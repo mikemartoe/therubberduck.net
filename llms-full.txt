@@ -41,6 +41,7 @@ This file is a plain-text map of the main rooms, with each room's own URL and th
 
 - https://therubberduck.net/memes.html — The Rubber Duck's meme archive, shuffled fresh every visit. Filter by type, look or the words inside a meme, then download or share what you find. Individual share pages live at /memes/share/{id}.html and open the meme in the dump.
 - https://therubberduck.net/newsroom.html — DUCK SAUCE, The Rubber Duck Newsroom: original news, commentary and X Articles by The Rubber Duck (@TheRubberDuck79).
+- https://therubberduck.net/newsroom/nasas-project-blue-beam/ — NASA's Project Blue Beam by Serge Monast (1994), rewritten for DUCK SAUCE by The Rubber Duck: Monast's four steps (fake discoveries, a holographic sky show, artificial thought, staged supernatural events) with his cited sources and a clear line between the record and his claims. Video and photo included.
 - https://therubberduck.net/newsroom/feed.xml — RSS feed of every DUCK SAUCE story, newest first, with dates and permalinks.
 - https://therubberduck.net/out-of-babylon/ — Out of Babylon, in memory of David Lester Straight (April 20, 1963 – April 1, 2025). Watch the eight-part seminar and download all 94 accompanying forms and study documents.
 
