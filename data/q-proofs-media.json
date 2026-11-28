@@ -1,0 +1,2401 @@
+{
+ "about": "Media used by each Q proof in The Book of Q Proofs v1.5: every outside link in the proof's pages, with the book's own capture saved on R2. Tweets are stored once and reused across proofs.",
+ "base": "https://memes.therubberduck.net/qproofs/media/",
+ "book": "TRD-0059",
+ "checked": "2026-11-28",
+ "items": {
+  "000869ac0a8e": {
+   "url": "https://twitter.com/realdonaldtrump/status/675523728055410689",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "Dopey Prince @Alwaleed_Talal wants to control our U.S. politicians with daddy’s money. Can’t do it when I get elected. #Trump2016",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "675523728055410689",
+   "x_url": "https://x.com/realdonaldtrump/status/675523728055410689",
+   "on_x": true,
+   "time": 1449892382,
+   "captures": [
+    {
+     "file": "000869ac0a8e-p65.webp",
+     "page": 65,
+     "w": 900,
+     "h": 375
+    }
+   ]
+  },
+  "21f998e7177c": {
+   "url": "https://www.vox.com/world/2017/11/5/16609090/saudi-arabia-arrests-bin-talal-bin-salman-corruption",
+   "kind": "article",
+   "host": "vox.com",
+   "title": "Saudi Arabia announces arrest of billionaire Prince Alwaleed bin Talal",
+   "wayback": "https://web.archive.org/web/20260601194144/https://www.vox.com/world/2017/11/5/16609090/saudi-arabia-arrests-bin-talal-bin-salman-corruption",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "21f998e7177c-p65.webp",
+     "page": 65,
+     "w": 900,
+     "h": 209
+    }
+   ]
+  },
+  "8f21a4f9edbf": {
+   "url": "http://www.dailymail.co.uk/news/article-5055653/Saudi-crown-prince-arrests-ally-Kushner.html",
+   "kind": "article",
+   "host": "dailymail.co.uk",
+   "title": "Saudi crown prince behind arrests has ally in Kushner",
+   "wayback": "https://web.archive.org/web/20250820231040/https://www.dailymail.co.uk/news/article-5055653/Saudi-crown-prince-arrests-ally-Kushner.html",
+   "link_check": {
+    "status": 500,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "8f21a4f9edbf-p66.webp",
+     "page": 66,
+     "w": 900,
+     "h": 805
+    }
+   ]
+  },
+  "8dfe21b94401": {
+   "url": "https://journal-neo.org/2016/09/03/saudi-arabia-the-bloody-wonderland/",
+   "kind": "article",
+   "host": "journal-neo.org",
+   "title": "Saudi Arabia – The Bloody Wonderland",
+   "wayback": "https://web.archive.org/web/20230327135434/https://journal-neo.org/2016/09/03/saudi-arabia-the-bloody-wonderland/",
+   "link_check": {
+    "status": 0,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "8dfe21b94401-p69.webp",
+     "page": 69,
+     "w": 485,
+     "h": 405
+    }
+   ]
+  },
+  "2a0a046cb61c": {
+   "url": "https://www.amazon.com/Hillary-Clinton-Wonderland-Quotes-Campaign-ebook/dp/B01HOM8AV2",
+   "kind": "article",
+   "host": "amazon.com",
+   "title": "Hillary Clinton in Wonderland: Includes Quotes from the Campaign Trail",
+   "wayback": "https://web.archive.org/web/20210317022440/https://www.amazon.com/Hillary-Clinton-Wonderland-Quotes-Campaign-ebook/dp/B01HOM8AV2",
+   "link_check": {
+    "status": 404,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "2a0a046cb61c-p69.webp",
+     "page": 69,
+     "w": 383,
+     "h": 573
+    }
+   ]
+  },
+  "d5f82f9a1bb4": {
+   "url": "https://www.google.com/maps/place/Pacific+Ocean+Oral+Cavity,+Hongkou+Qu,+Shanghai+Shi,+China,+200000/@31.244823,121.4900919,1259a,35y,180h/data=!3m1!1e3!4m5!3m4!1s0x35b2705510eaacf3:0x86d1c62b0282c287!8m2!3d31.2468381!4d121.4892879",
+   "kind": "map",
+   "host": "google.com",
+   "title": "Google Maps: Pacific Ocean Oral Cavity, Hongkou Qu, Shanghai Shi, China, 200000",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "d5f82f9a1bb4-p70.webp",
+     "page": 70,
+     "w": 529,
+     "h": 417
+    }
+   ]
+  },
+  "67db42bb3605": {
+   "url": "https://www.google.com/maps/place/Pacific+Ocean+Oral+Cavity,+Hongkou+Qu,+Shanghai+Shi,+China,+200000/@31.2384279,121.4870709,5989a,35y,180h/data=!3m1!1e3!4m5!3m4!1s0x35b2705510eaacf3:0x86d1c62b0282c287!8m2!3d31.2468381!4d121.4892879",
+   "kind": "map",
+   "host": "google.com",
+   "title": "Google Maps: Pacific Ocean Oral Cavity, Hongkou Qu, Shanghai Shi, China, 200000",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "67db42bb3605-p70.webp",
+     "page": 70,
+     "w": 529,
+     "h": 427
+    }
+   ]
+  },
+  "71d1c35d8819": {
+   "url": "https://twitter.com/realdonaldtrump/status/927672843504177152",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "I have great confidence in King Salman and the Crown Prince of Saudi Arabia, they know exactly what they are doing....",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "927672843504177152",
+   "x_url": "https://x.com/realdonaldtrump/status/927672843504177152",
+   "on_x": true,
+   "time": 1510009415,
+   "captures": [
+    {
+     "file": "71d1c35d8819-p71.webp",
+     "page": 71,
+     "w": 900,
+     "h": 624
+    }
+   ]
+  },
+  "50267b1d7515": {
+   "url": "http://content.time.com/time/specials/packages/article/0,28804,1883644_1883653_1884601,00.html",
+   "kind": "article",
+   "host": "content.time.com",
+   "title": "The 2009 TIME 100 Finalists",
+   "wayback": "https://web.archive.org/web/20251003004747/https://content.time.com/time/specials/packages/article/0,28804,1883644_1883653_1884601,00.html",
+   "link_check": {
+    "status": 500,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "50267b1d7515-p71.webp",
+     "page": 71,
+     "w": 537,
+     "h": 295
+    }
+   ]
+  },
+  "dc98a7b5c2d2": {
+   "url": "https://www.wsws.org/en/articles/2016/10/15/wiki-o15.html",
+   "kind": "article",
+   "host": "wsws.org",
+   "title": "Citigroup chose Obama’s 2008 cabinet, WikiLeaks document reveals",
+   "wayback": "https://web.archive.org/web/20261031082410/https://www.wsws.org/en/articles/2016/10/15/wiki-o15.html",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "dc98a7b5c2d2-p71.webp",
+     "page": 71,
+     "w": 537,
+     "h": 366
+    }
+   ]
+  },
+  "0d41dd683455": {
+   "url": "https://twitter.com/realdonaldtrump/status/926793510723796993",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "Would very much appreciate Saudi Arabia doing their IPO of Aramco with the New York Stock Exchange. Important to the United States!",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "926793510723796993",
+   "x_url": "https://x.com/realdonaldtrump/status/926793510723796993",
+   "on_x": true,
+   "time": 1509799766,
+   "captures": [
+    {
+     "file": "0d41dd683455-p81.webp",
+     "page": 81,
+     "w": 611,
+     "h": 252
+    }
+   ]
+  },
+  "f4803b0d3510": {
+   "url": "https://twitter.com/realdonaldtrump/status/926401530013642765",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "My Twitter account was taken down for 11 minutes by a rogue employee. I guess the word must finally be getting out-and having an impact.",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "926401530013642765",
+   "x_url": "https://x.com/realdonaldtrump/status/926401530013642765",
+   "on_x": true,
+   "time": 1509706311,
+   "captures": [
+    {
+     "file": "f4803b0d3510-p98.webp",
+     "page": 98,
+     "w": 900,
+     "h": 368
+    }
+   ]
+  },
+  "c266873dedad": {
+   "url": "https://twitter.com/realdonaldtrump/status/929511061954297857",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "Why would Kim Jong-un insult me by calling me \"old,\" when I would NEVER call him \"short and fat?\" Oh well, I try so hard to be his friend - and maybe someday that will happen!",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "929511061954297857",
+   "x_url": "https://x.com/realdonaldtrump/status/929511061954297857",
+   "on_x": true,
+   "time": 1510447681,
+   "captures": [
+    {
+     "file": "c266873dedad-p113.webp",
+     "page": 113,
+     "w": 900,
+     "h": 363
+    }
+   ]
+  },
+  "a4aba5c6d60c": {
+   "url": "https://literarydevices.net/foreshadowing/",
+   "kind": "article",
+   "host": "literarydevices.net",
+   "title": "Foreshadowing - Examples and Definition of Foreshadowing",
+   "wayback": "https://web.archive.org/web/20261025183136/https://literarydevices.net/foreshadowing/",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "a4aba5c6d60c-p113.webp",
+     "page": 113,
+     "w": 900,
+     "h": 196
+    }
+   ]
+  },
+  "ef082e6c0ac4": {
+   "url": "https://twitter.com/realdonaldtrump/status/930490487903084544",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "THANK YOU ASIA! #USA🇺🇸 pic.twitter.com/FziKSbrzcu",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "930490487903084544",
+   "x_url": "https://x.com/realdonaldtrump/status/930490487903084544",
+   "on_x": true,
+   "time": 1510681194,
+   "captures": [
+    {
+     "file": "ef082e6c0ac4-p114.webp",
+     "page": 114,
+     "w": 900,
+     "h": 709
+    }
+   ]
+  },
+  "81880a5c2f2e": {
+   "url": "https://www.google.com/maps/@39.9889455,126.2591864,3538a,35y,300.38h,50.08t/data=!3m1!1e3",
+   "kind": "map",
+   "host": "google.com",
+   "title": "Google Maps satellite view, 39.9889455,126.2591864",
+   "wayback": "https://web.archive.org/web/20210119002758/https://www.google.com/maps/@39.9889455,126.2591864,3538a,35y,300.38h,50.08t/data=%213m1%211e3",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "81880a5c2f2e-p118.webp",
+     "page": 118,
+     "w": 900,
+     "h": 861
+    }
+   ]
+  },
+  "eaff8101c1da": {
+   "url": "https://www.google.com/maps/place/Hyangsan,+North+Pyongan,+North+Korea/@37.785524,126.6789124,5.02z/data=!4m5!3m4!1s0x5fd481463320f261:0x793808940ec99a7c!8m2!3d40.024016!4d126.1981053",
+   "kind": "map",
+   "host": "google.com",
+   "title": "Google Maps: Hyangsan, North Pyongan, North Korea",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "eaff8101c1da-p120.webp",
+     "page": 120,
+     "w": 900,
+     "h": 556
+    }
+   ]
+  },
+  "dfdb54f2797e": {
+   "url": "https://www.nytimes.com/2018/03/06/world/asia/north-korea-south-nuclear-weapons.html",
+   "kind": "article",
+   "host": "nytimes.com",
+   "title": "North Korea Signals Willingness to ‘Denuclearize,’ South Says",
+   "wayback": "https://web.archive.org/web/20260125004600/https://www.nytimes.com/2018/03/06/world/asia/north-korea-south-nuclear-weapons.html",
+   "link_check": {
+    "status": 403,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "dfdb54f2797e-p122.webp",
+     "page": 122,
+     "w": 720,
+     "h": 188
+    }
+   ]
+  },
+  "66e1c969af81": {
+   "url": "https://twitter.com/realDonaldTrump/status/948355557022420992",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "North Korean Leader Kim Jong Un just stated that the “Nuclear Button is on his desk at all times.” Will someone from his depleted and food starved regime please inform him that I too have a Nuclear Button, but it is a much bigger & more powerful one than his, and my Button works!",
+   "author": "Donald J. Trump",
+   "user": "realDonaldTrump",
+   "tid": "948355557022420992",
+   "x_url": "https://x.com/realDonaldTrump/status/948355557022420992",
+   "on_x": true,
+   "time": 1514940559,
+   "captures": [
+    {
+     "file": "66e1c969af81-p124.webp",
+     "page": 124,
+     "w": 900,
+     "h": 516
+    }
+   ]
+  },
+  "42844ba6f38c": {
+   "url": "https://twitter.com/realdonaldtrump/status/968702480753315840",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "Such a beautiful map, thank you! https://t.co/FyQdgKvsRO",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "968702480753315840",
+   "x_url": "https://x.com/realdonaldtrump/status/968702480753315840",
+   "on_x": true,
+   "time": 1519791643,
+   "captures": [
+    {
+     "file": "42844ba6f38c-p130.webp",
+     "page": 130,
+     "w": 900,
+     "h": 454
+    }
+   ]
+  },
+  "3f05d0b9c4d3": {
+   "url": "https://twitter.com/realdonaldtrump/status/934563828834164739",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "Wow, even I didn’t realize we did so much. Wish the Fake News would report! Thank you. https://t.co/ApVbu2b0Jd",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "934563828834164739",
+   "x_url": "https://x.com/realdonaldtrump/status/934563828834164739",
+   "on_x": true,
+   "time": 1511652354,
+   "captures": [
+    {
+     "file": "3f05d0b9c4d3-p131.webp",
+     "page": 131,
+     "w": 900,
+     "h": 544
+    }
+   ]
+  },
+  "51aa32b92ba2": {
+   "url": "http://archive.is/ibrI7",
+   "kind": "archive",
+   "host": "archive.is",
+   "title": "Archived page on archive.today",
+   "captures": [
+    {
+     "file": "51aa32b92ba2-p132.webp",
+     "page": 132,
+     "w": 900,
+     "h": 850
+    }
+   ]
+  },
+  "6fbfd65d09a7": {
+   "url": "http://www.philly.com/philly/news/politics/presidential/trump-conspiracy-theory-magapill-cnn-fake-news-20171127.html",
+   "kind": "article",
+   "host": "philly.com",
+   "title": "Trump pushes crazy website promoting satanic cults and conspiracy theories",
+   "wayback": "https://web.archive.org/web/20181220230805/http://www.philly.com:80/philly/news/politics/presidential/trump-conspiracy-theory-magapill-cnn-fake-news-20171127.html",
+   "link_check": {
+    "status": 500,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "6fbfd65d09a7-p133.webp",
+     "page": 133,
+     "w": 900,
+     "h": 289
+    }
+   ]
+  },
+  "b97eb49d8021": {
+   "url": "https://www.timesofisrael.com/trump-promotes-conspiracy-mill-website-that-lauded-his-achievements/",
+   "kind": "article",
+   "host": "timesofisrael.com",
+   "title": "Trump promotes conspiracy mill website that lauded his achievements",
+   "wayback": "https://web.archive.org/web/20250822152146/https://www.timesofisrael.com/trump-promotes-conspiracy-mill-website-that-lauded-his-achievements/",
+   "link_check": {
+    "status": 403,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "b97eb49d8021-p133.webp",
+     "page": 133,
+     "w": 900,
+     "h": 413
+    }
+   ]
+  },
+  "dac98c292b2a": {
+   "url": "http://archive.is/jrysI",
+   "kind": "archive",
+   "host": "archive.is",
+   "title": "Archived page on archive.today",
+   "captures": [
+    {
+     "file": "dac98c292b2a-p134.webp",
+     "page": 134,
+     "w": 900,
+     "h": 450
+    }
+   ]
+  },
+  "c1c6c662d472": {
+   "url": "https://twitter.com/realdonaldtrump/status/934507210385829888",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "Happy #SmallBusinessSaturday!\n\nA great day to support your community and America’s JOB creators by shopping locally at a #SmallBiz. #ShopSmall pic.twitter.com/pBQaBHvl7k",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "934507210385829888",
+   "x_url": "https://x.com/realdonaldtrump/status/934507210385829888",
+   "on_x": true,
+   "time": 1511638855,
+   "captures": [
+    {
+     "file": "c1c6c662d472-p137.webp",
+     "page": 137,
+     "w": 900,
+     "h": 1072
+    },
+    {
+     "file": "c1c6c662d472-p138.webp",
+     "page": 138,
+     "w": 896,
+     "h": 379
+    }
+   ]
+  },
+  "10d41b92da74": {
+   "url": "https://twitter.com/realdonaldtrump/status/939564681743814661",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "Have a great game today, @USArmy and @USNavy - I will be watching. \n\nWe love our U.S. Military. On behalf of an entire Nation, THANK YOU for your sacrifice and service! #ArmyNavyGame #USA🇺🇸 pic.twitter.com/8m1W9rFwIh",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "939564681743814661",
+   "x_url": "https://x.com/realdonaldtrump/status/939564681743814661",
+   "on_x": true,
+   "time": 1512844651,
+   "captures": [
+    {
+     "file": "10d41b92da74-p140.webp",
+     "page": 140,
+     "w": 900,
+     "h": 1023
+    }
+   ]
+  },
+  "d027cf137297": {
+   "url": "https://twitter.com/realdonaldtrump/status/940706127309926400",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "Wishing all of those celebrating #Hanukkah around the world a happy and healthy eight nights in the company of those they love. https://t.co/A5W0PDWBxp pic.twitter.com/D9MVVPq39x",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "940706127309926400",
+   "x_url": "https://x.com/realdonaldtrump/status/940706127309926400",
+   "on_x": true,
+   "time": 1513116792,
+   "captures": [
+    {
+     "file": "d027cf137297-p151.webp",
+     "page": 151,
+     "w": 900,
+     "h": 739
+    }
+   ]
+  },
+  "b6af18e750a3": {
+   "url": "https://twitter.com/realdonaldtrump/status/942503059103604736",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "Wonderful weekend at Camp David. A very special place. A lot of very important work done. Heading back to the @WhiteHouse now. pic.twitter.com/cKxlsdr1ut",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "942503059103604736",
+   "x_url": "https://x.com/realdonaldtrump/status/942503059103604736",
+   "on_x": true,
+   "time": 1513545214,
+   "captures": [
+    {
+     "file": "b6af18e750a3-p162.webp",
+     "page": 162,
+     "w": 900,
+     "h": 777
+    }
+   ]
+  },
+  "da54103a4033": {
+   "url": "https://twitter.com/realdonaldtrump/status/944665687292817415",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "How can FBI Deputy Director Andrew McCabe, the man in charge, along with leakin’ James Comey, of the Phony Hillary Clinton investigation (including her 33,000 illegally deleted emails) be given $700,000 for wife’s campaign by Clinton Puppets during investigation?",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "944665687292817415",
+   "x_url": "https://x.com/realdonaldtrump/status/944665687292817415",
+   "on_x": true,
+   "time": 1514060825,
+   "captures": [
+    {
+     "file": "da54103a4033-p180.webp",
+     "page": 180,
+     "w": 900,
+     "h": 495
+    }
+   ]
+  },
+  "f34aa6650a36": {
+   "url": "https://twitter.com/realdonaldtrump/status/949616329463615489",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "Now that Russian collusion, after one year of intense study, has proven to be a total hoax on the American public, the Democrats and their lapdogs, the Fake News Mainstream Media, are taking out the old Ronald Reagan playbook and screaming mental stability and intelligence.....",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "949616329463615489",
+   "x_url": "https://x.com/realdonaldtrump/status/949616329463615489",
+   "on_x": true,
+   "time": 1515241150,
+   "captures": [
+    {
+     "file": "f34aa6650a36-p186.webp",
+     "page": 186,
+     "w": 900,
+     "h": 520
+    }
+   ]
+  },
+  "3f906a765a4a": {
+   "url": "http://web.archive.org/web/20180108030540/https:/twitter.com/realDonaldTrump/status/950190674661511168",
+   "kind": "tweet",
+   "host": "web.archive.org",
+   "text": "His is turning out to be an enormously consensual presidency. So much so that...there has never been a day that I wished Hillary Clinton were President. Not one. Indeed, as Trump’s accomplishments accumulate, the mere thought of Clinton in the W.H., doubling down on Obama’s.....",
+   "author": "Donald J. Trump",
+   "user": "realDonaldTrump",
+   "tid": "950190674661511168",
+   "x_url": "https://x.com/realDonaldTrump/status/950190674661511168",
+   "on_x": false,
+   "wayback": "https://web.archive.org/web/20180108030540/https://twitter.com/realDonaldTrump/status/950190674661511168",
+   "time": 1515378085,
+   "captures": [
+    {
+     "file": "3f906a765a4a-p188.webp",
+     "page": 188,
+     "w": 870,
+     "h": 525
+    }
+   ]
+  },
+  "18fcd8d8efec": {
+   "url": "http://web.archive.org/web/20180108030127/https:/twitter.com/realDonaldTrump/status/950194495223730176",
+   "kind": "tweet",
+   "host": "web.archive.org",
+   "text": "....failed policies, washes away any doubts that America made the right choice. This was truly a change election, and the changes Trump is bringing are far-reaching and necessary.”  Thank you Michael Goodwin! (Please read entire column) mgoodwin@nypost.com",
+   "author": "Donald J. Trump",
+   "user": "realDonaldTrump",
+   "tid": "950194495223730176",
+   "x_url": "https://x.com/realDonaldTrump/status/950194495223730176",
+   "on_x": false,
+   "wayback": "https://web.archive.org/web/20180108030127/https://twitter.com/realDonaldTrump/status/950194495223730176",
+   "time": 1515378996,
+   "captures": [
+    {
+     "file": "18fcd8d8efec-p189.webp",
+     "page": 189,
+     "w": 900,
+     "h": 514
+    }
+   ]
+  },
+  "66812cec13a8": {
+   "url": "https://twitter.com/realDonaldTrump/status/950206338411499520",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "“His is turning out to be an enormously consequential presidency. So much so that, despite my own frustration over his missteps, there has never been a day when I wished Hillary Clinton were president. Not one. Indeed, as Trump’s accomplishments accumulate, the mere thought of...",
+   "author": "Donald J. Trump",
+   "user": "realDonaldTrump",
+   "tid": "950206338411499520",
+   "x_url": "https://x.com/realDonaldTrump/status/950206338411499520",
+   "on_x": true,
+   "time": 1515381819,
+   "captures": [
+    {
+     "file": "66812cec13a8-p190.webp",
+     "page": 190,
+     "w": 894,
+     "h": 562
+    }
+   ]
+  },
+  "29184111df02": {
+   "url": "https://twitter.com/realdonaldtrump/status/950206523690639360",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "...Clinton in the WH, doubling down on Barack Obama’s failed policies, washes away any doubts that America made the right choice. This was truly a change election — and the changes Trump is bringing are far-reaching & necessary.” Thank you Michael Goodwin! https://t.co/4fHNcx2Ydg",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "950206523690639360",
+   "x_url": "https://x.com/realdonaldtrump/status/950206523690639360",
+   "on_x": true,
+   "time": 1515381863,
+   "captures": [
+    {
+     "file": "29184111df02-p191.webp",
+     "page": 191,
+     "w": 900,
+     "h": 1094
+    }
+   ]
+  },
+  "a5467911534f": {
+   "url": "https://freedom.press/people/john-perry-barlow/",
+   "kind": "article",
+   "host": "freedom.press",
+   "title": "John Perry Barlow",
+   "wayback": "https://web.archive.org/web/20260825173652/https://freedom.press/people/john-perry-barlow/",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "a5467911534f-p220.webp",
+     "page": 220,
+     "w": 811,
+     "h": 167
+    }
+   ]
+  },
+  "42bc2029da67": {
+   "url": "https://twitter.com/realdonaldtrump/status/957334999522533376",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "On Holocaust Remembrance Day we mourn and grieve the murder of 6 million innocent Jewish men, women and children, and the millions of others who perished in the evil Nazi Genocide. We pledge with all of our might and resolve: Never Again! https://t.co/PfHM7UiZ0C pic.twitter.com/25W0SZHTOu",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "957334999522533376",
+   "x_url": "https://x.com/realdonaldtrump/status/957334999522533376",
+   "on_x": true,
+   "time": 1517081424,
+   "captures": [
+    {
+     "file": "42bc2029da67-p222.webp",
+     "page": 222,
+     "w": 900,
+     "h": 1018
+    }
+   ]
+  },
+  "280712b76d65": {
+   "url": "https://www.rollingstone.com/culture/news/john-perry-barlow-grateful-dead-lyricist-dead-at-70-w516487",
+   "kind": "article",
+   "host": "rollingstone.com",
+   "title": "John Perry Barlow, Grateful Dead Lyricist, Internet Pioneer, Dead at 70",
+   "wayback": "https://web.archive.org/web/20180209052457/https://www.rollingstone.com/culture/news/john-perry-barlow-grateful-dead-lyricist-dead-at-70-w516487",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "280712b76d65-p224.webp",
+     "page": 224,
+     "w": 900,
+     "h": 136
+    }
+   ]
+  },
+  "747ff4843f2f": {
+   "url": "https://en.wikipedia.org/wiki/187_(slang)",
+   "kind": "reference",
+   "host": "en.wikipedia.org",
+   "title": "187 (slang)",
+   "wayback": "https://web.archive.org/web/20260908095012/https://en.wikipedia.org/wiki/187_(slang)",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "747ff4843f2f-p225.webp",
+     "page": 225,
+     "w": 602,
+     "h": 286
+    }
+   ]
+  },
+  "448c802bb0fc": {
+   "url": "https://en.wikipedia.org/wiki/SecureDrop",
+   "kind": "reference",
+   "host": "en.wikipedia.org",
+   "title": "SecureDrop",
+   "wayback": "https://web.archive.org/web/20261028012922/https://en.wikipedia.org/wiki/SecureDrop",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "448c802bb0fc-p225.webp",
+     "page": 225,
+     "w": 569,
+     "h": 427
+    }
+   ]
+  },
+  "cfffe268092a": {
+   "url": "https://en.wikipedia.org/wiki/Aaron_Swartz",
+   "kind": "reference",
+   "host": "en.wikipedia.org",
+   "title": "Aaron Swartz",
+   "wayback": "https://web.archive.org/web/20261115074245/https://en.wikipedia.org/wiki/Aaron_Swartz",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "cfffe268092a-p225.webp",
+     "page": 225,
+     "w": 419,
+     "h": 268
+    }
+   ]
+  },
+  "2b0ca75407ab": {
+   "url": "https://gizmodo.com/james-dolan-co-creator-of-securedrop-dead-at-36-1821921230",
+   "kind": "article",
+   "host": "gizmodo.com",
+   "title": "James Dolan, Co-Creator of SecureDrop, Dead at 36",
+   "wayback": "https://web.archive.org/web/20260712045339/https://gizmodo.com/james-dolan-co-creator-of-securedrop-dead-at-36-1821921230",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "2b0ca75407ab-p225.webp",
+     "page": 225,
+     "w": 565,
+     "h": 79
+    }
+   ]
+  },
+  "bb1c0a67c6d7": {
+   "url": "https://en.wikipedia.org/wiki/James_Dolan_(computer_security_expert)",
+   "kind": "reference",
+   "host": "en.wikipedia.org",
+   "title": "James Dolan (computer security expert)",
+   "wayback": "https://web.archive.org/web/20250918122311/https://en.wikipedia.org/wiki/James_Dolan_(computer_security_expert)",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "bb1c0a67c6d7-p225.webp",
+     "page": 225,
+     "w": 402,
+     "h": 106
+    }
+   ]
+  },
+  "ed2cfcfbbd31": {
+   "url": "https://twitter.com/realdonaldtrump/status/966118856874971138",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "So true, thank you! https://t.co/9TTXlfokYz",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "966118856874971138",
+   "x_url": "https://x.com/realdonaldtrump/status/966118856874971138",
+   "on_x": true,
+   "time": 1519175659,
+   "captures": [
+    {
+     "file": "ed2cfcfbbd31-p239.webp",
+     "page": 239,
+     "w": 900,
+     "h": 454
+    }
+   ]
+  },
+  "71a63039224f": {
+   "url": "https://pbs.twimg.com/media/DWhWtw4VoAQhjdm.jpg",
+   "kind": "article",
+   "host": "pbs.twimg.com",
+   "title": "Image posted with a tweet",
+   "wayback": "https://web.archive.org/web/20220907210745/https://pbs.twimg.com/media/DWhWtw4VoAQhjdm.jpg",
+   "link_check": {
+    "status": 404,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "71a63039224f-p239.webp",
+     "page": 239,
+     "w": 672,
+     "h": 675
+    }
+   ]
+  },
+  "aba06b5f6f58": {
+   "url": "https://twitter.com/realdonaldtrump/status/966681883206668289",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "What many people don’t understand, or don’t want to understand, is that Wayne, Chris and the folks who work so hard at the @NRA are Great People and Great American Patriots. They love our Country and will do the right thing.                  MAKE AMERICA GREAT AGAIN!",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "966681883206668289",
+   "x_url": "https://x.com/realdonaldtrump/status/966681883206668289",
+   "on_x": true,
+   "time": 1519309895,
+   "captures": [
+    {
+     "file": "aba06b5f6f58-p254.webp",
+     "page": 254,
+     "w": 896,
+     "h": 504
+    }
+   ]
+  },
+  "6d582c3d20ff": {
+   "url": "http://web.archive.org/web/20180310152215/https:/twitter.com/realDonaldTrump/status/972492834073927680",
+   "kind": "tweet",
+   "host": "web.archive.org",
+   "text": "Chinese President XI XINPING and I spoke at length about the meeting with KIM JONG UN of North Korea. President XI told me he appreciates that the U.S. is working to solve the problem diplomatically rather than going with the ominous alternative. China continues to be helpful!",
+   "author": "Donald J. Trump",
+   "user": "realDonaldTrump",
+   "tid": "972492834073927680",
+   "x_url": "https://x.com/realDonaldTrump/status/972492834073927680",
+   "on_x": false,
+   "wayback": "https://web.archive.org/web/20180310152215/https://twitter.com/realDonaldTrump/status/972492834073927680",
+   "time": 1520695334,
+   "captures": [
+    {
+     "file": "6d582c3d20ff-p265.webp",
+     "page": 265,
+     "w": 900,
+     "h": 516
+    }
+   ]
+  },
+  "47238b724b21": {
+   "url": "https://twitter.com/realdonaldtrump/status/972506194978983937",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "Chinese President XI JINPING and I spoke at length about the meeting with KIM JONG UN of North Korea. President XI told me he appreciates that the U.S. is working to solve the problem diplomatically rather than going with the ominous alternative. China continues to be helpful!",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "972506194978983937",
+   "x_url": "https://x.com/realdonaldtrump/status/972506194978983937",
+   "on_x": true,
+   "time": 1520698519,
+   "captures": [
+    {
+     "file": "47238b724b21-p265.webp",
+     "page": 265,
+     "w": 900,
+     "h": 511
+    }
+   ]
+  },
+  "c601fe955e88": {
+   "url": "https://twitter.com/realdonaldtrump/status/978932860307505153",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "THE SECOND AMENDMENT WILL NEVER BE REPEALED! As much as Democrats would like to see this happen, and despite the words yesterday of former Supreme Court Justice Stevens, NO WAY. We need more Republicans in 2018 and must ALWAYS hold the Supreme Court!",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "978932860307505153",
+   "x_url": "https://x.com/realdonaldtrump/status/978932860307505153",
+   "on_x": true,
+   "time": 1522230756,
+   "captures": [
+    {
+     "file": "c601fe955e88-p272.webp",
+     "page": 272,
+     "w": 894,
+     "h": 512
+    }
+   ]
+  },
+  "da1a79d8870e": {
+   "url": "https://twitter.com/realdonaldtrump/status/978936058795757568",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "For years and through many administrations, everyone said that peace and the denuclearization of the Korean Peninsula was not even a small possibility. Now there is a good chance that Kim Jong Un will do what is right for his people and for humanity. Look forward to our meeting!",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "978936058795757568",
+   "x_url": "https://x.com/realdonaldtrump/status/978936058795757568",
+   "on_x": true,
+   "time": 1522231518,
+   "captures": [
+    {
+     "file": "da1a79d8870e-p272.webp",
+     "page": 272,
+     "w": 896,
+     "h": 514
+    }
+   ]
+  },
+  "8d1f3b5da078": {
+   "url": "https://twitter.com/realdonaldtrump/status/978938860582440960",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "Received message last night from XI JINPING of China that his meeting with KIM JONG UN went very well and that KIM looks forward to his meeting with me. In the meantime, and unfortunately, maximum sanctions and pressure must be maintained at all cost!",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "978938860582440960",
+   "x_url": "https://x.com/realdonaldtrump/status/978938860582440960",
+   "on_x": true,
+   "time": 1522232186,
+   "captures": [
+    {
+     "file": "8d1f3b5da078-p272.webp",
+     "page": 272,
+     "w": 888,
+     "h": 462
+    }
+   ]
+  },
+  "d7118072c1db": {
+   "url": "https://twitter.com/realdonaldtrump/status/985489930343321600",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "Comey throws AG Lynch “under the bus!” Why can’t we all find out what happened on the tarmac in the back of the plane with Wild Bill and Lynch? Was she promised a Supreme Court seat, or AG, in order to lay off Hillary. No golf and grandkids talk (give us all a break)!",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "985489930343321600",
+   "x_url": "https://x.com/realdonaldtrump/status/985489930343321600",
+   "on_x": true,
+   "time": 1523794083,
+   "captures": [
+    {
+     "file": "d7118072c1db-p303.webp",
+     "page": 303,
+     "w": 894,
+     "h": 515
+    }
+   ]
+  },
+  "375e8a62d3a7": {
+   "url": "https://twitter.com/realdonaldtrump/status/985858100149309441",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "Russia and China are playing the Currency Devaluation game as the U.S. keeps raising interest rates. Not acceptable!",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "985858100149309441",
+   "x_url": "https://x.com/realdonaldtrump/status/985858100149309441",
+   "on_x": true,
+   "time": 1523881862,
+   "captures": [
+    {
+     "file": "375e8a62d3a7-p314.webp",
+     "page": 314,
+     "w": 846,
+     "h": 317
+    }
+   ]
+  },
+  "2f77292bad1b": {
+   "url": "http://www.foxnews.com/politics/2018/04/20/democratic-party-files-federal-lawsuit-alleging-conspiracy-by-trump-campaign-russia-wikileaks-to-disrupt-2016-presidential-election.html",
+   "kind": "article",
+   "host": "foxnews.com",
+   "title": "Democratic Party files suit alleging conspiracy by Trump campaign, Russia, WikiLeaks to sway 2016 election",
+   "wayback": "https://web.archive.org/web/20180913185913/http://www.foxnews.com/politics/2018/04/20/democratic-party-files-federal-lawsuit-alleging-conspiracy-by-trump-campaign-russia-wikileaks-to-disrupt-2016-presidential-election.html",
+   "link_check": {
+    "status": 500,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "2f77292bad1b-p337.webp",
+     "page": 337,
+     "w": 900,
+     "h": 425
+    }
+   ]
+  },
+  "f6ff902a7972": {
+   "url": "https://twitter.com/realdonaldtrump/status/987470932989050881",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "Just heard the Campaign was sued by the Obstructionist Democrats. This can be good news in that we will now counter for the DNC Server that they refused to give to the FBI, the Debbie Wasserman Schultz Servers and Documents held by the Pakistani mystery man and Clinton Emails.",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "987470932989050881",
+   "x_url": "https://x.com/realdonaldtrump/status/987470932989050881",
+   "on_x": true,
+   "time": 1524266391,
+   "captures": [
+    {
+     "file": "f6ff902a7972-p339.webp",
+     "page": 339,
+     "w": 900,
+     "h": 517
+    },
+    {
+     "file": "f6ff902a7972-p342.webp",
+     "page": 342,
+     "w": 900,
+     "h": 514
+    }
+   ]
+  },
+  "c938cef420be": {
+   "url": "http://web.archive.org/web/20180420223748/https:/twitter.com/realdonaldtrump/status/987459505855369221",
+   "kind": "tweet",
+   "host": "web.archive.org",
+   "text": "Just heard the Campaign was sued by the Obstructionist Democrats. This can be good news in that we will now counter for the DNC Server that they refused to give to the FBI, the Wendy Wasserman Schultz Servers and Documents held by the Pakistani mystery man and Clinton Emails.",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "987459505855369221",
+   "x_url": "https://x.com/realdonaldtrump/status/987459505855369221",
+   "on_x": false,
+   "wayback": "https://web.archive.org/web/20180420223748/https://twitter.com/realdonaldtrump/status/987459505855369221",
+   "time": 1524263666,
+   "captures": [
+    {
+     "file": "c938cef420be-p341.webp",
+     "page": 341,
+     "w": 900,
+     "h": 520
+    }
+   ]
+  },
+  "0642f6f7e0ad": {
+   "url": "https://www.schwartz-white.com/florida-child-custody-and-rape/",
+   "kind": "article",
+   "host": "schwartz-white.com",
+   "title": "Florida Child Custody and Rape",
+   "wayback": "https://web.archive.org/web/20260924054403/https://www.schwartz-white.com/florida-child-custody-and-rape/",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "0642f6f7e0ad-p342.webp",
+     "page": 342,
+     "w": 784,
+     "h": 291
+    }
+   ]
+  },
+  "91edebaef1f1": {
+   "url": "https://www.leewhitnum.com/arrest-in-brookfield.html",
+   "kind": "article",
+   "host": "leewhitnum.com",
+   "title": "Arrest in Brookfield",
+   "wayback": "https://web.archive.org/web/20190915102517/https://www.leewhitnum.com/arrest-in-brookfield.html",
+   "link_check": {
+    "status": 404,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "91edebaef1f1-p342.webp",
+     "page": 342,
+     "w": 900,
+     "h": 140
+    }
+   ]
+  },
+  "282bddfe5b77": {
+   "url": "http://newyork.cbslocal.com/2016/09/28/agnes-nixon-soap-operas/",
+   "kind": "article",
+   "host": "newyork.cbslocal.com",
+   "title": "Agnes Nixon, Who Created Popular Soaps 'One Life To Live' And 'All My Children,' Dies At 93",
+   "wayback": "https://web.archive.org/web/20220124022335/https://newyork.cbslocal.com/2016/09/28/agnes-nixon-soap-operas/",
+   "link_check": {
+    "status": 500,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "282bddfe5b77-p345.webp",
+     "page": 345,
+     "w": 900,
+     "h": 505
+    }
+   ]
+  },
+  "0e5a56543e42": {
+   "url": "https://www.urbandictionary.com/define.php?term=pet%20name",
+   "kind": "article",
+   "host": "urbandictionary.com",
+   "title": "Urban Dictionary: pet name",
+   "wayback": "https://web.archive.org/web/20251212194624/https://www.urbandictionary.com/define.php?term=Pet%20Name",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "0e5a56543e42-p350.webp",
+     "page": 350,
+     "w": 892,
+     "h": 198
+    }
+   ]
+  },
+  "73ba8f275bc1": {
+   "url": "http://archive.is/Xs5jp",
+   "kind": "archive",
+   "host": "archive.is",
+   "title": "Archived page on archive.today",
+   "captures": [
+    {
+     "file": "73ba8f275bc1-p352.webp",
+     "page": 352,
+     "w": 900,
+     "h": 755
+    }
+   ]
+  },
+  "09f24633672e": {
+   "url": "https://twitter.com/realdonaldtrump/status/987666600194183168",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "The New York Times and a third rate reporter named Maggie Habberman, known as a Crooked H flunkie who I don’t speak to and have nothing to do with, are going out of their way to destroy Michael Cohen and his relationship with me in the hope that he will “flip.” They use....",
+   "user": "realdonaldtrump",
+   "tid": "987666600194183168",
+   "x_url": "https://x.com/realdonaldtrump/status/987666600194183168",
+   "on_x": false,
+   "wayback": "https://web.archive.org/web/20220621231239/https://twitter.com/realdonaldtrump/status/987666600194183168",
+   "time": 1524313042,
+   "captures": [
+    {
+     "file": "09f24633672e-p353.webp",
+     "page": 353,
+     "w": 886,
+     "h": 565
+    }
+   ]
+  },
+  "f1a4d07c3fe3": {
+   "url": "https://twitter.com/realdonaldtrump/status/987679848284999680",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "The New York Times and a third rate reporter named Maggie Haberman, known as a Crooked H flunkie who I don’t speak to and have nothing to do with, are going out of their way to destroy Michael Cohen and his relationship with me in the hope that he will “flip.” They use....",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "987679848284999680",
+   "x_url": "https://x.com/realdonaldtrump/status/987679848284999680",
+   "on_x": true,
+   "time": 1524316200,
+   "captures": [
+    {
+     "file": "f1a4d07c3fe3-p354.webp",
+     "page": 354,
+     "w": 900,
+     "h": 1108
+    }
+   ]
+  },
+  "d8c14b1574a9": {
+   "url": "https://wikileaks.org/podesta-emails/emailid/7524",
+   "kind": "article",
+   "host": "wikileaks.org",
+   "title": "RE: Follow-up Media Call",
+   "wayback": "https://web.archive.org/web/20261024092303/https://wikileaks.org/podesta-emails/emailid/7524",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "d8c14b1574a9-p355.webp",
+     "page": 355,
+     "w": 900,
+     "h": 425
+    }
+   ]
+  },
+  "8ff7f63d7833": {
+   "url": "https://twitter.com/wikileaks/status/987724899614674944",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "The Clinton campaign office, wrong or rightly, saw Maggie Haberman as their pet, as this internal email, published by @WikiLeaks makes clear:https://t.co/bzmtX9KsJM pic.twitter.com/0AwNGstgGD",
+   "author": "WikiLeaks",
+   "user": "wikileaks",
+   "tid": "987724899614674944",
+   "x_url": "https://x.com/wikileaks/status/987724899614674944",
+   "on_x": true,
+   "time": 1524326941,
+   "captures": [
+    {
+     "file": "8ff7f63d7833-p356.webp",
+     "page": 356,
+     "w": 900,
+     "h": 1133
+    }
+   ]
+  },
+  "b1314d8cc7bb": {
+   "url": "https://twitter.com/realdonaldtrump/status/991886413686861824",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "Our great financial team is in China trying to negotiate a level playing field on trade! I look forward to being with President Xi in the not too distant future. We will always have a good (great) relationship!",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "991886413686861824",
+   "x_url": "https://x.com/realdonaldtrump/status/991886413686861824",
+   "on_x": true,
+   "time": 1525319124,
+   "captures": [
+    {
+     "file": "b1314d8cc7bb-p366.webp",
+     "page": 366,
+     "w": 900,
+     "h": 418
+    }
+   ]
+  },
+  "48b4e38ef2d7": {
+   "url": "https://twitter.com/realdonaldtrump/status/995428472674758656",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "The Senate should get funding done before the August break, or NOT GO HOME. Wall and Border Security should be included. Also waiting for approval of almost 300 nominations, worst in history. Democrats are doing everything possible to obstruct, all they know how to do. STAY!",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "995428472674758656",
+   "x_url": "https://x.com/realdonaldtrump/status/995428472674758656",
+   "on_x": true,
+   "time": 1526163616,
+   "captures": [
+    {
+     "file": "48b4e38ef2d7-p398.webp",
+     "page": 398,
+     "w": 894,
+     "h": 510
+    }
+   ]
+  },
+  "bb8c6bfc561a": {
+   "url": "https://twitter.com/realdonaldtrump/status/998256454590193665",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "I hereby demand, and will do so officially tomorrow, that the Department of Justice look into whether or not the FBI/DOJ infiltrated or surveilled the Trump Campaign for Political Purposes - and if any such demands or requests were made by people within the Obama Administration!",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "998256454590193665",
+   "x_url": "https://x.com/realdonaldtrump/status/998256454590193665",
+   "on_x": true,
+   "time": 1526837860,
+   "captures": [
+    {
+     "file": "bb8c6bfc561a-p410.webp",
+     "page": 410,
+     "w": 868,
+     "h": 518
+    }
+   ]
+  },
+  "f696ed64dc0b": {
+   "url": "https://twitter.com/realdonaldtrump/status/994587349718847489",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "The highly anticipated meeting between Kim Jong Un and myself will take place in Singapore on June 12th. We will both try to make it a very special moment for World Peace!",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "994587349718847489",
+   "x_url": "https://x.com/realdonaldtrump/status/994587349718847489",
+   "on_x": true,
+   "time": 1525963077,
+   "captures": [
+    {
+     "file": "f696ed64dc0b-p431.webp",
+     "page": 431,
+     "w": 900,
+     "h": 414
+    }
+   ]
+  },
+  "ce8e8f0ca6cc": {
+   "url": "https://www.google.com/maps/@1.3018055,103.8361942,141a,35y,119.48h,79.11t/data=!3m1!1e3",
+   "kind": "map",
+   "host": "google.com",
+   "title": "Google Maps satellite view, 1.3018055,103.8361942",
+   "wayback": "https://web.archive.org/web/20220429020446/https://www.google.com/maps/@1.3018055,103.8361942,141a,35y,119.48h,79.11t/data=!3m1!1e3",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "ce8e8f0ca6cc-p435.webp",
+     "page": 435,
+     "w": 900,
+     "h": 902
+    }
+   ]
+  },
+  "094e144b77b8": {
+   "url": "https://www.google.com/maps/@1.2839022,103.8565875,523a,35y,105.3h,53.15t/data=!3m1!1e3",
+   "kind": "map",
+   "host": "google.com",
+   "title": "Google Maps satellite view, 1.2839022,103.8565875",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "094e144b77b8-p442.webp",
+     "page": 442,
+     "w": 900,
+     "h": 695
+    }
+   ]
+  },
+  "61eefdb36449": {
+   "url": "https://www.google.com/maps/@1.2838695,103.8686648,584a,35y,275.18h,67.78t/data=!3m1!1e3",
+   "kind": "map",
+   "host": "google.com",
+   "title": "Google Maps satellite view, 1.2838695,103.8686648",
+   "wayback": "https://web.archive.org/web/20210119002823/https://www.google.com/maps/@1.2838695,103.8686648,584a,35y,275.18h,67.78t/data=%213m1%211e3",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "61eefdb36449-p444.webp",
+     "page": 444,
+     "w": 880,
+     "h": 937
+    }
+   ]
+  },
+  "97b32dac2e79": {
+   "url": "https://www.google.com/maps/@1.3018085,103.8361138,148a,35y,132.15h,79.1t/data=!3m1!1e3",
+   "kind": "map",
+   "host": "google.com",
+   "title": "Google Maps satellite view, 1.3018085,103.8361138",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "97b32dac2e79-p447.webp",
+     "page": 447,
+     "w": 900,
+     "h": 748
+    }
+   ]
+  },
+  "63c8997c6101": {
+   "url": "https://www.straitstimes.com/singapore/north-korean-leader-kim-jong-un-visiting-several-singapore-attractions-on-monday-night",
+   "kind": "article",
+   "host": "straitstimes.com",
+   "title": "North Korean leader Kim Jong Un visits Singapore attractions on eve of Trump-Kim summit",
+   "wayback": "https://web.archive.org/web/20260828095025/https://www.straitstimes.com/singapore/north-korean-leader-kim-jong-un-visiting-several-singapore-attractions-on-monday-night",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "63c8997c6101-p450.webp",
+     "page": 450,
+     "w": 900,
+     "h": 515
+    }
+   ]
+  },
+  "891e8b3c31cb": {
+   "url": "https://mothership.sg/2018/06/kim-jong-un-first-selfie-singapore/",
+   "kind": "article",
+   "host": "mothership.sg",
+   "title": "Kim Jong-un takes first-ever selfie in S'pore Gardens By The Bay",
+   "wayback": "https://web.archive.org/web/20230803082209/https://mothership.sg/2018/06/kim-jong-un-first-selfie-singapore/",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "891e8b3c31cb-p451.webp",
+     "page": 451,
+     "w": 900,
+     "h": 180
+    }
+   ]
+  },
+  "2530f60d274a": {
+   "url": "https://www.washingtonpost.com/news/worldviews/wp/2018/06/11/kim-jong-un-went-sightseeing-in-singapore-the-night-before-trump-summit/?noredirect=on&utm_term=.78d5f1727911",
+   "kind": "article",
+   "host": "washingtonpost.com",
+   "title": "Kim Jong Un went sightseeing in Singapore",
+   "link_check": {
+    "status": 0,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "2530f60d274a-p453.webp",
+     "page": 453,
+     "w": 900,
+     "h": 120
+    },
+    {
+     "file": "2530f60d274a-p457.webp",
+     "page": 457,
+     "w": 900,
+     "h": 201
+    }
+   ]
+  },
+  "c75fad7fc99f": {
+   "url": "https://twitter.com/realdonaldtrump/status/944222979147337728",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "Will be signing the biggest ever Tax Cut and Reform Bill in 30 minutes in Oval Office. Will also be signing a much needed 4 billion dollar missile defense bill.",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "944222979147337728",
+   "x_url": "https://x.com/realdonaldtrump/status/944222979147337728",
+   "on_x": true,
+   "time": 1513955275,
+   "captures": [
+    {
+     "file": "c75fad7fc99f-p461.webp",
+     "page": 461,
+     "w": 900,
+     "h": 373
+    }
+   ]
+  },
+  "1178077a802e": {
+   "url": "https://twitter.com/realdonaldtrump/status/1006296018210603008",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "The fact that I am having a meeting is a major loss for the U.S., say the haters & losers. We have our hostages, testing, research and all missle launches have stoped, and these pundits, who have called me wrong from the beginning, have nothing else they can say! We will be fine!",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "1006296018210603008",
+   "x_url": "https://x.com/realdonaldtrump/status/1006296018210603008",
+   "on_x": true,
+   "time": 1528754641,
+   "captures": [
+    {
+     "file": "1178077a802e-p464.webp",
+     "page": 464,
+     "w": 900,
+     "h": 516
+    }
+   ]
+  },
+  "185b31e00079": {
+   "url": "http://trumptwitterarchive.com/archive",
+   "kind": "article",
+   "host": "trumptwitterarchive.com",
+   "title": "Trump Twitter Archive",
+   "wayback": "https://web.archive.org/web/20210207071954/http://www.trumptwitterarchive.com/archive",
+   "link_check": {
+    "status": 500,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "185b31e00079-p470.webp",
+     "page": 470,
+     "w": 900,
+     "h": 359
+    }
+   ]
+  },
+  "dc90e81777bb": {
+   "url": "https://twitter.com/MichaelAvenatti/status/1006008288318668800",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "This week promises to be very interesting...\nMight want to follow my Insta handle - mjavenatti. pic.twitter.com/olsIuc5THo",
+   "author": "Michael Avenatti",
+   "user": "MichaelAvenatti",
+   "tid": "1006008288318668800",
+   "x_url": "https://x.com/MichaelAvenatti/status/1006008288318668800",
+   "on_x": true,
+   "time": 1528686041,
+   "captures": [
+    {
+     "file": "dc90e81777bb-p480.webp",
+     "page": 480,
+     "w": 900,
+     "h": 760
+    }
+   ]
+  },
+  "761e4a23f1c1": {
+   "url": "https://twitter.com/michaelavenatti/status/1024020664301248512",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "We are trying to identify the man in this picture, which was taken outside my office yesterday (Sun) afternoon. Please contact @NewportBeachPD if you have any details or observed him. We will NOT be intimidated into stopping or changing our course. #Basta pic.twitter.com/YIKS6D0Grq",
+   "author": "Michael Avenatti",
+   "user": "michaelavenatti",
+   "tid": "1024020664301248512",
+   "x_url": "https://x.com/michaelavenatti/status/1024020664301248512",
+   "on_x": true,
+   "time": 1532980526,
+   "captures": [
+    {
+     "file": "761e4a23f1c1-p483.webp",
+     "page": 483,
+     "w": 900,
+     "h": 1051
+    }
+   ]
+  },
+  "38f80bd1b5bf": {
+   "url": "https://www.straitstimes.com/singapore/air-force-one-set-to-land-in-paya-lebar-airbase-us-president-donald-trump-to-arrive-in",
+   "kind": "article",
+   "host": "straitstimes.com",
+   "title": "Trump-Kim summit: Trump's Air Force One lands at Paya Lebar Airbase",
+   "wayback": "https://web.archive.org/web/20260820123136/https://www.straitstimes.com/singapore/air-force-one-set-to-land-in-paya-lebar-airbase-us-president-donald-trump-to-arrive-in",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "38f80bd1b5bf-p486.webp",
+     "page": 486,
+     "w": 900,
+     "h": 459
+    }
+   ]
+  },
+  "6996b9a9e1a8": {
+   "url": "https://www.freemaptools.com/how-far-is-it-between-seattle_-washington-usa-and-singapore_-singapore.htm",
+   "kind": "article",
+   "host": "freemaptools.com",
+   "title": "How Far is it Between Seattle, Washington Usa and Singapore, Singapore",
+   "wayback": "https://web.archive.org/web/20210119002745/https://www.freemaptools.com/how-far-is-it-between-seattle_-washington-usa-and-singapore_-singapore.htm",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "6996b9a9e1a8-p487.webp",
+     "page": 487,
+     "w": 900,
+     "h": 780
+    }
+   ]
+  },
+  "4746be02231a": {
+   "url": "https://twitter.com/JohnBrennan/status/1005778524773416960",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "Your wrong-headed protectionist policies & antics are damaging our global standing as well as our national interests. Your worldview does not represent American ideals. To allies & friends: Be patient, Mr. Trump is a temporary aberration. The America you once knew will return. https://t.co/7qHthq2GuT",
+   "author": "John O. Brennan",
+   "user": "JohnBrennan",
+   "tid": "1005778524773416960",
+   "x_url": "https://x.com/JohnBrennan/status/1005778524773416960",
+   "on_x": true,
+   "time": 1528631261,
+   "captures": [
+    {
+     "file": "4746be02231a-p489.webp",
+     "page": 489,
+     "w": 900,
+     "h": 749
+    }
+   ]
+  },
+  "dbb953e51ccd": {
+   "url": "https://twitter.com/realdonaldtrump/status/1007752687792910336",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "Great discussions with European Union Commission President Jean-Claude Juncker and EU Council President Donald Tusk at the #G7Summit in Canada last week. pic.twitter.com/kGxXe50459",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "1007752687792910336",
+   "x_url": "https://x.com/realdonaldtrump/status/1007752687792910336",
+   "on_x": true,
+   "time": 1529101938,
+   "captures": [
+    {
+     "file": "dbb953e51ccd-p491.webp",
+     "page": 491,
+     "w": 900,
+     "h": 978
+    }
+   ]
+  },
+  "12e9f778a826": {
+   "url": "https://twitter.com/realdonaldtrump/status/1009071326219395073",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "I can’t think of something more concerning than a law enforcement officer suggesting that their going to use their powers to affect an election!” Inspector General Horowitz on what was going on with numerous people regarding my election. A Rigged Witch Hunt!p",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "1009071326219395073",
+   "x_url": "https://x.com/realdonaldtrump/status/1009071326219395073",
+   "on_x": true,
+   "time": 1529416326,
+   "captures": [
+    {
+     "file": "12e9f778a826-p502.webp",
+     "page": 502,
+     "w": 900,
+     "h": 513
+    }
+   ]
+  },
+  "8208f4a3c885": {
+   "url": "https://www.justice.gov/archives/nsd/staff-profile/former-assistant-attorney-general-john-p-carlin",
+   "kind": "article",
+   "host": "justice.gov",
+   "title": "Former Assistant Attorney General John P. Carlin",
+   "wayback": "https://web.archive.org/web/20260615091814/https://www.justice.gov/archives/nsd/staff-profile/former-assistant-attorney-general-john-p-carlin",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "8208f4a3c885-p504.webp",
+     "page": 504,
+     "w": 900,
+     "h": 345
+    }
+   ]
+  },
+  "9a3239a0bffa": {
+   "url": "https://twitter.com/realDonaldTrump/status/1034907478566359041",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "#StopTheBias pic.twitter.com/xqz599iQZw",
+   "author": "Donald J. Trump",
+   "user": "realDonaldTrump",
+   "tid": "1034907478566359041",
+   "x_url": "https://x.com/realDonaldTrump/status/1034907478566359041",
+   "on_x": true,
+   "time": 1535576145,
+   "captures": [
+    {
+     "file": "9a3239a0bffa-p573.webp",
+     "page": 573,
+     "w": 900,
+     "h": 725
+    }
+   ]
+  },
+  "300ebab2fb0e": {
+   "url": "https://twitter.com/realDonaldTrump/status/1035717747936768000",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "The ABC/Washington Post Poll was by far the least accurate one 2 weeks out from the 2016 Election. I call it a suppression poll - but by Election Day they brought us, out of shame, to about even. They will never learn!",
+   "author": "Donald J. Trump",
+   "user": "realDonaldTrump",
+   "tid": "1035717747936768000",
+   "x_url": "https://x.com/realDonaldTrump/status/1035717747936768000",
+   "on_x": true,
+   "time": 1535769328,
+   "captures": [
+    {
+     "file": "300ebab2fb0e-p578.webp",
+     "page": 578,
+     "w": 900,
+     "h": 413
+    }
+   ]
+  },
+  "35f3ec0469da": {
+   "url": "https://twitter.com/realDonaldTrump/status/1042258387730399233",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "The Supreme Court is one of the main reasons I got elected President. I hope Republican Voters, and others, are watching, and studying, the Democrats Playbook.",
+   "author": "Donald J. Trump",
+   "user": "realDonaldTrump",
+   "tid": "1042258387730399233",
+   "x_url": "https://x.com/realDonaldTrump/status/1042258387730399233",
+   "on_x": true,
+   "time": 1537328738,
+   "captures": [
+    {
+     "file": "35f3ec0469da-p595.webp",
+     "page": 595,
+     "w": 896,
+     "h": 371
+    }
+   ]
+  },
+  "e6cd926e2f16": {
+   "url": "https://twitter.com/realdonaldtrump/status/1042828275121369088",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": ".@JayWebberNJ is running for Congress in the 11th District of New Jersey. He is outstanding in every way. Strong on Borders, loves our Military and our Vets. Big Crime fighter. Jay has my Full and Total Endorsement!",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "1042828275121369088",
+   "x_url": "https://x.com/realdonaldtrump/status/1042828275121369088",
+   "on_x": true,
+   "time": 1537464610,
+   "captures": [
+    {
+     "file": "e6cd926e2f16-p597.webp",
+     "page": 597,
+     "w": 900,
+     "h": 472
+    }
+   ]
+  },
+  "cd5b3a3facb0": {
+   "url": "https://twitter.com/realdonaldtrump/status/1042844399300952064",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "pic.twitter.com/RzqoiQ4SmD",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "1042844399300952064",
+   "x_url": "https://x.com/realdonaldtrump/status/1042844399300952064",
+   "on_x": true,
+   "time": 1537468454,
+   "captures": [
+    {
+     "file": "cd5b3a3facb0-p599.webp",
+     "page": 599,
+     "w": 900,
+     "h": 656
+    }
+   ]
+  },
+  "f3dfc42ba469": {
+   "url": "https://twitter.com/realdonaldtrump/status/1044418753671417860",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "The Democrats are working hard to destroy a wonderful man, and a man who has the potential to be one of our greatest Supreme Court Justices ever, with an array of False Accusations the likes of which have never been seen before!",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "1044418753671417860",
+   "x_url": "https://x.com/realdonaldtrump/status/1044418753671417860",
+   "on_x": true,
+   "time": 1537843809,
+   "captures": [
+    {
+     "file": "f3dfc42ba469-p601.webp",
+     "page": 601,
+     "w": 900,
+     "h": 466
+    }
+   ]
+  },
+  "52f8c1f94ed4": {
+   "url": "https://twitter.com/realDonaldTrump/status/1048745061888880640",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "You don’t hand matches to an arsonist, and you don’t give power to an angry left-wing mob. Democrats have become too EXTREME and TOO DANGEROUS to govern. Republicans believe in the rule of law - not the rule of the mob. VOTE REPUBLICAN!",
+   "author": "Donald J. Trump",
+   "user": "realDonaldTrump",
+   "tid": "1048745061888880640",
+   "x_url": "https://x.com/realDonaldTrump/status/1048745061888880640",
+   "on_x": true,
+   "time": 1538875282,
+   "captures": [
+    {
+     "file": "52f8c1f94ed4-p603.webp",
+     "page": 603,
+     "w": 900,
+     "h": 465
+    }
+   ]
+  },
+  "cd31f74b288f": {
+   "url": "http://web.archive.org/web/20180412171318/https:/twitter.com/realdonaldtrump/status/984479558765350912",
+   "kind": "tweet",
+   "host": "web.archive.org",
+   "text": "Just had an Agricultural Roundtable with memembers of Congress and Governors.\n\nI will be making remarks on the large scale TAX CUTS given to American families and workers at 1:45 P.M. from the Rose Garden. Join me live: https://t.co/XAchZ3zUSe",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "984479558765350912",
+   "x_url": "https://x.com/realdonaldtrump/status/984479558765350912",
+   "on_x": false,
+   "wayback": "https://web.archive.org/web/20180412171318/https://twitter.com/realdonaldtrump/status/984479558765350912",
+   "time": 1523553192,
+   "captures": [
+    {
+     "file": "cd31f74b288f-p299.webp",
+     "page": 299,
+     "w": 900,
+     "h": 1156
+    }
+   ]
+  },
+  "51ab65849ada": {
+   "url": "http://web.archive.org/web/20180816015331/https:/twitter.com/realdonaldtrump/status/1029908960265027585",
+   "kind": "tweet",
+   "host": "web.archive.org",
+   "text": "WE’RE NOT GONG TO MAKE AMERICA GREAT AGAIN, IT WAS NEVER THAT GREAT.”  Can you believe this is the Governor of the Highest Taxed State in the U.S., Andrew Cuomo, having a total meltdown!",
+   "author": "Donald J. Trump",
+   "user": "realdonaldtrump",
+   "tid": "1029908960265027585",
+   "x_url": "https://x.com/realdonaldtrump/status/1029908960265027585",
+   "on_x": false,
+   "wayback": "https://web.archive.org/web/20180816015331/https://twitter.com/realdonaldtrump/status/1029908960265027585",
+   "time": 1534384405,
+   "captures": [
+    {
+     "file": "51ab65849ada-p571.webp",
+     "page": 571,
+     "w": 900,
+     "h": 476
+    }
+   ]
+  },
+  "0a513171f7dc": {
+   "url": "https://dailycaller.com/2018/09/16/house-intelligence-russia-transcripts/",
+   "kind": "article",
+   "host": "dailycaller.com",
+   "title": "House Intel Committee To Release Transcripts Of Trump-Russia Witness Interviews",
+   "wayback": "https://web.archive.org/web/20260110051627/https://dailycaller.com/2018/09/16/house-intelligence-russia-transcripts/",
+   "link_check": {
+    "status": 403,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "0a513171f7dc-p590.webp",
+     "page": 590,
+     "w": 900,
+     "h": 802
+    }
+   ]
+  },
+  "cbf72cd616a5": {
+   "url": "http://web.archive.org/web/20180916162522/https:/twitter.com/realDonaldTrump/status/1041362405350141952",
+   "kind": "tweet",
+   "host": "web.archive.org",
+   "text": "Just watched Sunday Morning Futures with @MariaBartiromo on @FoxNews. This show is MANDATORY watching if you want to understand the massive governmental corruption and the Russian Hoax. It will be rebroadcast this evening at 6:00 P.M. on @FoxBusiness. A must see!",
+   "author": "Donald J. Trump",
+   "user": "realDonaldTrump",
+   "tid": "1041362405350141952",
+   "x_url": "https://x.com/realDonaldTrump/status/1041362405350141952",
+   "on_x": false,
+   "wayback": "https://web.archive.org/web/20180916162522/https://twitter.com/realDonaldTrump/status/1041362405350141952",
+   "time": 1537115119,
+   "captures": [
+    {
+     "file": "cbf72cd616a5-p591.webp",
+     "page": 591,
+     "w": 900,
+     "h": 520
+    }
+   ]
+  }
+ },
+ "proofs": {
+  "the-saudi-purge": [
+   {
+    "key": "000869ac0a8e",
+    "page": 65
+   },
+   {
+    "key": "21f998e7177c",
+    "page": 65
+   },
+   {
+    "key": "8f21a4f9edbf",
+    "page": 66
+   },
+   {
+    "key": "8dfe21b94401",
+    "page": 69
+   },
+   {
+    "key": "2a0a046cb61c",
+    "page": 69
+   },
+   {
+    "key": "d5f82f9a1bb4",
+    "page": 70
+   },
+   {
+    "key": "67db42bb3605",
+    "page": 70
+   },
+   {
+    "key": "71d1c35d8819",
+    "page": 71
+   },
+   {
+    "key": "50267b1d7515",
+    "page": 71
+   },
+   {
+    "key": "dc98a7b5c2d2",
+    "page": 71
+   },
+   {
+    "key": "0d41dd683455",
+    "page": 81
+   }
+  ],
+  "having-an-impact": [
+   {
+    "key": "f4803b0d3510",
+    "page": 98
+   }
+  ],
+  "trump-met-kim-on-asia-trip": [
+   {
+    "key": "c266873dedad",
+    "page": 113
+   },
+   {
+    "key": "a4aba5c6d60c",
+    "page": 113
+   },
+   {
+    "key": "ef082e6c0ac4",
+    "page": 114
+   },
+   {
+    "key": "81880a5c2f2e",
+    "page": 118
+   },
+   {
+    "key": "eaff8101c1da",
+    "page": 120
+   },
+   {
+    "key": "dfdb54f2797e",
+    "page": 122
+   },
+   {
+    "key": "66e1c969af81",
+    "page": 124
+   }
+  ],
+  "beautiful-map": [
+   {
+    "key": "42844ba6f38c",
+    "page": 130
+   }
+  ],
+  "magapill": [
+   {
+    "key": "3f05d0b9c4d3",
+    "page": 131
+   },
+   {
+    "key": "51aa32b92ba2",
+    "page": 132
+   },
+   {
+    "key": "6fbfd65d09a7",
+    "page": 133
+   },
+   {
+    "key": "b97eb49d8021",
+    "page": 133
+   },
+   {
+    "key": "dac98c292b2a",
+    "page": 134
+   }
+  ],
+  "small-business-saturday": [
+   {
+    "key": "c1c6c662d472",
+    "page": 137
+   }
+  ],
+  "us-military": [
+   {
+    "key": "10d41b92da74",
+    "page": 140
+   }
+  ],
+  "merry-christmas-happy-hanukkah": [
+   {
+    "key": "d027cf137297",
+    "page": 151
+   }
+  ],
+  "a-very-special-place": [
+   {
+    "key": "b6af18e750a3",
+    "page": 162
+   }
+  ],
+  "number-2-in-the-fbi": [
+   {
+    "key": "da54103a4033",
+    "page": 180
+   }
+  ],
+  "rr-out": [
+   {
+    "key": "f34aa6650a36",
+    "page": 186
+   }
+  ],
+  "consensual-to-consequential": [
+   {
+    "key": "3f906a765a4a",
+    "page": 188
+   },
+   {
+    "key": "18fcd8d8efec",
+    "page": 189
+   },
+   {
+    "key": "66812cec13a8",
+    "page": 190
+   },
+   {
+    "key": "29184111df02",
+    "page": 191
+   }
+  ],
+  "john-perry-barlow": [
+   {
+    "key": "a5467911534f",
+    "page": 220
+   },
+   {
+    "key": "42bc2029da67",
+    "page": 222
+   },
+   {
+    "key": "280712b76d65",
+    "page": 224
+   },
+   {
+    "key": "747ff4843f2f",
+    "page": 225
+   },
+   {
+    "key": "448c802bb0fc",
+    "page": 225
+   },
+   {
+    "key": "cfffe268092a",
+    "page": 225
+   },
+   {
+    "key": "2b0ca75407ab",
+    "page": 225
+   },
+   {
+    "key": "bb1c0a67c6d7",
+    "page": 225
+   }
+  ],
+  "just-the-tip": [
+   {
+    "key": "ed2cfcfbbd31",
+    "page": 239
+   },
+   {
+    "key": "71a63039224f",
+    "page": 239
+   }
+  ],
+  "58-spaces": [
+   {
+    "key": "aba06b5f6f58",
+    "page": 254
+   }
+  ],
+  "11-11": [
+   {
+    "key": "6d582c3d20ff",
+    "page": 265
+   },
+   {
+    "key": "47238b724b21",
+    "page": 265
+   }
+  ],
+  "nk-china-guns": [
+   {
+    "key": "c601fe955e88",
+    "page": 272
+   },
+   {
+    "key": "da1a79d8870e",
+    "page": 272
+   },
+   {
+    "key": "8d1f3b5da078",
+    "page": 272
+   }
+  ],
+  "tarmac-meeting": [
+   {
+    "key": "d7118072c1db",
+    "page": 303
+   }
+  ],
+  "shenzhen-stock-exchange": [
+   {
+    "key": "375e8a62d3a7",
+    "page": 314
+   }
+  ],
+  "dnc-files-lawsuit": [
+   {
+    "key": "2f77292bad1b",
+    "page": 337
+   },
+   {
+    "key": "f6ff902a7972",
+    "page": 339
+   }
+  ],
+  "wendy-maggie": [
+   {
+    "key": "c938cef420be",
+    "page": 341
+   },
+   {
+    "key": "f6ff902a7972",
+    "page": 342
+   },
+   {
+    "key": "0642f6f7e0ad",
+    "page": 342
+   },
+   {
+    "key": "91edebaef1f1",
+    "page": 342
+   },
+   {
+    "key": "282bddfe5b77",
+    "page": 345
+   },
+   {
+    "key": "0e5a56543e42",
+    "page": 350
+   },
+   {
+    "key": "73ba8f275bc1",
+    "page": 352
+   },
+   {
+    "key": "09f24633672e",
+    "page": 353
+   },
+   {
+    "key": "f1a4d07c3fe3",
+    "page": 354
+   },
+   {
+    "key": "d8c14b1574a9",
+    "page": 355
+   },
+   {
+    "key": "8ff7f63d7833",
+    "page": 356
+   }
+  ],
+  "trade-team-in-china": [
+   {
+    "key": "b1314d8cc7bb",
+    "page": 366
+   }
+  ],
+  "stay": [
+   {
+    "key": "48b4e38ef2d7",
+    "page": 398
+   }
+  ],
+  "djt-signature-and-the-pen": [
+   {
+    "key": "bb8c6bfc561a",
+    "page": 410
+   }
+  ],
+  "kim-jong-un-singapore": [
+   {
+    "key": "f696ed64dc0b",
+    "page": 431
+   },
+   {
+    "key": "ce8e8f0ca6cc",
+    "page": 435
+   },
+   {
+    "key": "094e144b77b8",
+    "page": 442
+   },
+   {
+    "key": "61eefdb36449",
+    "page": 444
+   },
+   {
+    "key": "97b32dac2e79",
+    "page": 447
+   },
+   {
+    "key": "63c8997c6101",
+    "page": 450
+   },
+   {
+    "key": "891e8b3c31cb",
+    "page": 451
+   },
+   {
+    "key": "2530f60d274a",
+    "page": 453
+   }
+  ],
+  "missle-stoped": [
+   {
+    "key": "c75fad7fc99f",
+    "page": 461
+   },
+   {
+    "key": "1178077a802e",
+    "page": 464
+   },
+   {
+    "key": "185b31e00079",
+    "page": 470
+   },
+   {
+    "key": "dc90e81777bb",
+    "page": 480
+   },
+   {
+    "key": "761e4a23f1c1",
+    "page": 483
+   },
+   {
+    "key": "38f80bd1b5bf",
+    "page": 486
+   },
+   {
+    "key": "6996b9a9e1a8",
+    "page": 487
+   },
+   {
+    "key": "4746be02231a",
+    "page": 489
+   }
+  ],
+  "potus-going-for-a-stroll": [
+   {
+    "key": "dbb953e51ccd",
+    "page": 491
+   }
+  ],
+  "j-c": [
+   {
+    "key": "12e9f778a826",
+    "page": 502
+   },
+   {
+    "key": "8208f4a3c885",
+    "page": 504
+   }
+  ],
+  "google-search": [
+   {
+    "key": "9a3239a0bffa",
+    "page": 573
+   }
+  ],
+  "polls": [
+   {
+    "key": "300ebab2fb0e",
+    "page": 578
+   }
+  ],
+  "new-playbook-needed": [
+   {
+    "key": "35f3ec0469da",
+    "page": 595
+   }
+  ],
+  "9-20-twitter-proofs": [
+   {
+    "key": "e6cd926e2f16",
+    "page": 597
+   },
+   {
+    "key": "cd5b3a3facb0",
+    "page": 599
+   }
+  ],
+  "q-misspelling-request-fulfilled": [
+   {
+    "key": "f3dfc42ba469",
+    "page": 601
+   }
+  ],
+  "vote-republican": [
+   {
+    "key": "52f8c1f94ed4",
+    "page": 603
+   }
+  ],
+  "memembers": [
+   {
+    "key": "cd31f74b288f",
+    "page": 299
+   }
+  ],
+  "missing-i": [
+   {
+    "key": "51ab65849ada",
+    "page": 571
+   }
+  ],
+  "nunes-interview-1": [
+   {
+    "key": "0a513171f7dc",
+    "page": 590
+   },
+   {
+    "key": "cbf72cd616a5",
+    "page": 591
+   }
+  ]
+ }
+}
