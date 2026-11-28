@@ -134,11 +134,6 @@
   "about": "Annual report of The Judge Advocate General's School, US Army, Charlottesville, Virginia, for 1972-1973.",
   "source": "PDF metadata Title/Author and page 1 text"
  },
- "TRD-0081": {
-  "title": "The Book of Q Proofs v1.5 (Cover Page)",
-  "about": "Single-page cover image reading The Book of Q Proofs.",
-  "source": "text on the page image"
- },
  "TRD-0086": {
   "title": "Electromagnetic Radiation from Video Display Units: An Eavesdropping Risk? (Wim van Eck)",
   "about": "Paper by Wim van Eck, PTT Dr. Neher Laboratories, Leidschendam, The Netherlands.",
@@ -515,29 +510,9 @@
   "source": "SCI[F] label pass 2026-11-28: read from the PDF (page 1 text, metadata or OCR)"
  },
  "TRD-0059": {
-  "title": "The Book of Q Proofs v1.5 (10/26/2018), Copy 2",
-  "about": "Full 609-page Book of Q Proofs, version 1.5 dated 10/26/2018. Copy 2 of 2.",
-  "source": "SCI[F] label pass 2026-11-28: read from the PDF (page 1 text, metadata or OCR)"
- },
- "TRD-0060": {
-  "title": "The Book of Q Proofs v1.5, Page 29 (Trump Retweets @patrioticpepe, 2016)",
-  "about": "Single page (29) of The Book of Q Proofs v1.5 (10/26/2018): Trump retweets the @patrioticpepe account, July 30, 2016.",
-  "source": "SCI[F] label pass 2026-11-28: read from the PDF (page 1 text, metadata or OCR)"
- },
- "TRD-0061": {
-  "title": "The Book of Q Proofs v1.5, Page 30 (4chan Reaction to the Retweet)",
-  "about": "Single page (30) of The Book of Q Proofs v1.5 (10/26/2018): users on 4chan notice the retweet and start a thread.",
-  "source": "SCI[F] label pass 2026-11-28: read from the PDF (page 1 text, metadata or OCR)"
- },
- "TRD-0062": {
-  "title": "The Book of Q Proofs v1.5, Page 31 (Trump’s Next Tweet)",
-  "about": "Single page (31) of The Book of Q Proofs v1.5 (10/26/2018): Trump’s next tweet, about five hours after the retweet.",
-  "source": "SCI[F] label pass 2026-11-28: read from the PDF (page 1 text, metadata or OCR)"
- },
- "TRD-0063": {
-  "title": "The Book of Q Proofs v1.5 (10/26/2018), Copy 1",
-  "about": "Full 609-page Book of Q Proofs, version 1.5 dated 10/26/2018. Copy 1 of 2.",
-  "source": "SCI[F] label pass 2026-11-28: read from the PDF (page 1 text, metadata or OCR)"
+  "title": "The Book of Q Proofs",
+  "about": "The Book of Q Proofs, version 1.5 dated 10/26/2018: 609 pages with 99 proofs that set Q drops beside the public record that answered them.",
+  "source": "Duck’s rename 2026-11-28: the cover page inside the PDF reads THE BOOK OF Q PROOFS"
  },
  "TRD-0064": {
   "title": "Imperial British-Israelism: Justification for an Empire (Gregory S. Neal, SMU Thesis, 1987)",

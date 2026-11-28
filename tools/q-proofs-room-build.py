@@ -141,9 +141,12 @@ def dots_html(p):
           '</section><!-- qp-dots:end -->')
     return s
 
+SECTION_OF = {x['proof']: x['n'] for x in BOOK['sections'] if x.get('proof')}
 def src_html(p):
-    return ('<p class="qp-src">Compiled from <a href="%s">The Book of Q Proofs</a> v1.5, %s, in SCI[F].</p>'
-            % (bookp(first_page(p)), pages_txt(p)))
+    n = SECTION_OF.get(p['slug'])
+    more = (' <a href="/library/book-of-q-proofs/#s%d">Section %d of %d in the book&rsquo;s list</a>.' % (n, n, len(BOOK['sections']))) if n else ''
+    return ('<p class="qp-src">Compiled from <a href="%s">The Book of Q Proofs</a> v1.5, %s, in SCI[F].%s</p>'
+            % (bookp(first_page(p)), pages_txt(p), more))
 
 def nav_html(i):
     nav = []
@@ -261,8 +264,8 @@ def room_html():
             '<p class="qpx-lede">Each proof sets a Q drop beside the public record that answered it, with the time between them. '
             'Open one and follow the dots yourself. The count grows as each new proof is added.</p>'
             '<p class="qpx-src">Sourced through the rooms: <a href="/ledger.html">The Drop Ledger</a> &middot; '
-            '<a href="/pdfs.html?open=%s">The Book of Q Proofs in SCI[F]</a> &middot; <a href="/x/">X Archive</a></p>'
-            '<ol class="qpx-grid">%s</ol></section><!-- qp-room:end -->' % (len(PROOFS), CAT, ''.join(cards)))
+            '<a href="/library/book-of-q-proofs/">The Book of Q Proofs, all %d sections</a> &middot; <a href="/x/">X Archive</a></p>'
+            '<ol class="qpx-grid">%s</ol></section><!-- qp-room:end -->' % (len(PROOFS), len(BOOK['sections']), ''.join(cards)))
 
 def index_list():
     li = ''.join('<li><a href="/q-proofs/%s/">%s</a> <span class="n">Q drop %s &middot; tweet <time datetime="%s">%s</time></span></li>'

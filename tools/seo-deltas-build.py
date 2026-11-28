@@ -295,7 +295,7 @@ def build_hub():
 # ---------------------------------------------------------------- 3. q proofs
 def build_proofs():
     rows = ''.join(drop_row_full(d) for d in QPLUS)
-    pdfs = [('book-of-q-proofs-v1-5', 'Book of Q Proofs, version 1.5')] + [('book-of-q-proofs-v1-5-%s' % s, 'Book of Q Proofs, version 1.5, edition %s' % s) for s in ('2', '29', '30', '31')]
+    pdfs = [('book-of-q-proofs', 'The Book of Q Proofs, version 1.5 (609 pages)')]
     pdfs = [(s, t) for s, t in pdfs if os.path.exists('library/%s/index.html' % s)]
     pp = [p for p in XPOSTS if p['proof']]
     ctx = [(225, 'Trump&rsquo;s &ldquo;calm before the storm&rdquo; remark of October 5, 2017, set beside the drop'), (4948, 'context and sources set beside the drop')]
@@ -308,7 +308,7 @@ def build_proofs():
             proofs_index_html() +
             '<h2>Drops signed Q+</h2><p class="dx-note">%d drops carry the Q+ signature, oldest first.</p><ol class="dx-list">%s</ol>' % (len(QPLUS), rows) +
             (('<h2>Drops shown with their public record</h2><ul class="links">%s</ul>' % ''.join('<li><a href="/drops/%d/">Q drop #%d</a>: %s</li>' % (n, n, t) for n, t in ctx)) if ctx else '') +
-            (('<h2>The Book of Q Proofs</h2><p>Proof collections in SCI[F], each with its own page and PDF.</p><ul class="links">%s</ul>' % ''.join('<li><a href="/library/%s/">%s</a></li>' % (s, t) for s, t in pdfs)) if pdfs else '') +
+            (('<h2>The Book of Q Proofs</h2><p>The full book in SCI[F], with every one of its 99 sections linked to its page in the book and, where it has one, to its proof page.</p><ul class="links">%s</ul>' % ''.join('<li><a href="/library/%s/">%s</a></li>' % (s, t) for s, t in pdfs)) if pdfs else '') +
             (('<h2>Q proofs posted by The Rubber Duck</h2><ul class="dx-xl">%s</ul><p class="dx-more">More in <a href="/x/archive/">the X archive by month</a>.</p>' % ''.join(xpost_li(p) for p in pp[:25])) if pp else '') +
             '<p class="dx-more">Search every drop in <a href="/ledger.html">The Drop Ledger</a>, or browse <a href="/drops/">every Q drop by month</a>.</p>')
     items = [{'@type': 'ListItem', 'position': j + 1, 'url': SITE + '/drops/%d/' % d['n'], 'name': 'Q drop #%d, signed Q+' % d['n']} for j, d in enumerate(QPLUS)]
