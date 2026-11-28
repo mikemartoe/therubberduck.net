@@ -27,6 +27,7 @@ The site presents source material and leaves interpretation to the reader. Q dro
 - [X Archive Atom feed](https://therubberduck.net/x/feed.xml): recent original posts, with original dates, archive permalinks and links to the post on X
 - [X post permalinks](https://therubberduck.net/x/status/): 15,471 crawlable pages at /x/status/{id}/ for every original post already shown in the monthly archive (and posts already linked from DUCK SAUCE), each with the original date and a link to the post on X.
 - [DUCK SAUCE](https://therubberduck.net/newsroom.html): commentary, opinion and X threads by The Rubber Duck
+- [The Rubber Duck Presents: 1994 NWO Plans For Tesla Project Blue Beam [FOILED]](https://therubberduck.net/newsroom/nasas-project-blue-beam/): Serge Monast's 1994 claim of a four-step NASA plan (fake discoveries, a sky show, artificial thought, staged supernatural events), rewritten in plain English by The Rubber Duck with Monast's sources; includes the video and photo
 - [DUCK SAUCE RSS feed](https://therubberduck.net/newsroom/feed.xml): every DUCK SAUCE story, newest first, with dates and permalinks
 
 ## Video and audio
