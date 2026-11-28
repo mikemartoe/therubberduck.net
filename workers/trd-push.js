@@ -7,6 +7,8 @@
      POST /api/push/unsubscribe       {endpoint}
      GET  /api/push/admin/preview     (Bearer ADMIN_TOKEN) what the next digest / drop alert would say; sends nothing
      POST /api/push/admin/test        (Bearer ADMIN_TOKEN) {endpoint} send one test alert to ONE stored subscription
+     POST /api/push/admin/announce    (Bearer ADMIN_TOKEN) {title, body, url, tag, send:true|false} site-update alert to EVERY subscriber, whatever topics they chose.
+                                      Without send:true it is a dry run: validates, counts who would get it, sends nothing.
    Cron (scheduled):
      "0 13 * * *"    daily Deltas digest (9 AM New York in summer, 8 AM in winter)
      "every 30 minutes" (cron 0,30 * * * *)  new-drop check against SITE/data/drops-latest.json
@@ -113,6 +115,35 @@ async function fanOut(topic, message, env) {
   await env.SUBS.put('log:' + topic + ':last', JSON.stringify(log));
   return log;
 }
+// Site-update announcement: one short alert to every subscriber (the owner's rule: push after every finished site update).
+function cleanAnnounce(b) {
+  const t = String(b.title || '').trim(), body = String(b.body || '').trim(), url = String(b.url || '/').trim(), tag = String(b.tag || 'site-update').trim();
+  if (!t || t.length > 60) return { error: 'title: 1 to 60 characters' };
+  if (!body || body.length > 140) return { error: 'body: 1 to 140 characters' };
+  if (!/^\/[A-Za-z0-9\-._~\/?=&#%]*$/.test(url) || url.startsWith('//')) return { error: 'url must be a path on the site, starting with /' };
+  if (!/^[a-z0-9-]{1,40}$/.test(tag)) return { error: 'tag: lowercase letters, digits, hyphens' };
+  return { message: { title: t, body, url, tag } };
+}
+async function announce(message, env, send) {
+  let cursor, matched = 0, sent = 0, gone = 0, failed = 0;
+  do {
+    const page = await env.SUBS.list({ prefix: 'sub:', cursor, limit: 1000 });
+    const subs = [];
+    for (const k of page.keys) { const v = await env.SUBS.get(k.name, 'json'); if (v && v.subscription && v.subscription.endpoint) subs.push([k.name, v]); }
+    matched += subs.length;
+    if (send) {
+      for (let i = 0; i < subs.length; i += 20) {
+        await Promise.all(subs.slice(i, i + 20).map(async ([name, v]) => {
+          try { const st = await sendPush(v.subscription, message, env, 86400); if (st === 404 || st === 410) { gone++; await env.SUBS.delete(name); } else if (st >= 200 && st < 300) sent++; else failed++; } catch (e) { failed++; }
+        }));
+      }
+    }
+    cursor = page.list_complete ? null : page.cursor;
+  } while (cursor);
+  const log = { at: new Date().toISOString(), topic: 'announce', live: !!send, matched, sent, gone, failed, message };
+  await env.SUBS.put('log:announce:last', JSON.stringify(log));
+  return log;
+}
 export default {
   async fetch(req, env) {
     const url = new URL(req.url), path = url.pathname.replace(/\/+$/, '');
@@ -155,6 +186,12 @@ export default {
       if (which === 'deltas') return json(await fanOut('deltas', await deltasMessage(env), env));
       if (which === 'drops') { const m = await newDropMessage(env, true); return json(m ? await fanOut('drops', m, env) : { none: true, lastDropSeen: await env.SUBS.get('state:last-drop') }); }
       return json({ error: 'job=deltas|drops' }, 400);
+    }
+    if (path === '/api/push/admin/announce' && req.method === 'POST' && isAdmin(req, env)) {
+      const b = await req.json().catch(() => ({}));
+      const c = cleanAnnounce(b);
+      if (c.error) return json({ ok: false, error: c.error }, 400);
+      return json(await announce(c.message, env, b.send === true));
     }
     return json({ ok: false, error: 'not found' }, 404, h);
   },

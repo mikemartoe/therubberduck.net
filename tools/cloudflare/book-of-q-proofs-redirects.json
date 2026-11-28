@@ -1,0 +1,114 @@
+{
+ "zone": "therubberduck.net",
+ "phase": "http_request_dynamic_redirect",
+ "mode": "APPEND to the existing entrypoint rules; never PUT this list alone",
+ "prepared": "2026-11-28",
+ "applied": false,
+ "rules": [
+  {
+   "description": "Book of Q Proofs: old Copy 1 and Copy 2 PDF URLs to the single book PDF",
+   "expression": "(http.host eq \"memes.therubberduck.net\" and http.request.uri.path in {\"/scif/pdfs/book-of-q-proofs-v1-5.pdf\" \"/scif/pdfs/book-of-q-proofs-v1-5 (2).pdf\" \"/scif/pdfs/book-of-q-proofs-v1-5%20%282%29.pdf\"})",
+   "action": "redirect",
+   "enabled": true,
+   "action_parameters": {
+    "from_value": {
+     "status_code": 301,
+     "preserve_query_string": false,
+     "target_url": {
+      "value": "https://memes.therubberduck.net/scif/pdfs/book-of-q-proofs.pdf"
+     }
+    }
+   }
+  },
+  {
+   "description": "Book of Q Proofs: old page 29 PDF URL to page 29 of the book",
+   "expression": "(http.host eq \"memes.therubberduck.net\" and http.request.uri.path in {\"/scif/pdfs/book-of-q-proofs-v1-5 29.pdf\" \"/scif/pdfs/book-of-q-proofs-v1-5%2029.pdf\"})",
+   "action": "redirect",
+   "enabled": true,
+   "action_parameters": {
+    "from_value": {
+     "status_code": 301,
+     "preserve_query_string": false,
+     "target_url": {
+      "value": "https://memes.therubberduck.net/scif/pdfs/book-of-q-proofs.pdf#page=29"
+     }
+    }
+   }
+  },
+  {
+   "description": "Book of Q Proofs: old page 30 PDF URL to page 30 of the book",
+   "expression": "(http.host eq \"memes.therubberduck.net\" and http.request.uri.path in {\"/scif/pdfs/book-of-q-proofs-v1-5 30.pdf\" \"/scif/pdfs/book-of-q-proofs-v1-5%2030.pdf\"})",
+   "action": "redirect",
+   "enabled": true,
+   "action_parameters": {
+    "from_value": {
+     "status_code": 301,
+     "preserve_query_string": false,
+     "target_url": {
+      "value": "https://memes.therubberduck.net/scif/pdfs/book-of-q-proofs.pdf#page=30"
+     }
+    }
+   }
+  },
+  {
+   "description": "Book of Q Proofs: old page 31 PDF URL to page 31 of the book",
+   "expression": "(http.host eq \"memes.therubberduck.net\" and http.request.uri.path in {\"/scif/pdfs/book-of-q-proofs-v1-5 31.pdf\" \"/scif/pdfs/book-of-q-proofs-v1-5%2031.pdf\"})",
+   "action": "redirect",
+   "enabled": true,
+   "action_parameters": {
+    "from_value": {
+     "status_code": 301,
+     "preserve_query_string": false,
+     "target_url": {
+      "value": "https://memes.therubberduck.net/scif/pdfs/book-of-q-proofs.pdf#page=31"
+     }
+    }
+   }
+  },
+  {
+   "description": "Book of Q Proofs: old cover PDF URL to page 1 of the book",
+   "expression": "(http.host eq \"memes.therubberduck.net\" and http.request.uri.path in {\"/scif/pdfs/COVER.pdf\"})",
+   "action": "redirect",
+   "enabled": true,
+   "action_parameters": {
+    "from_value": {
+     "status_code": 301,
+     "preserve_query_string": false,
+     "target_url": {
+      "value": "https://memes.therubberduck.net/scif/pdfs/book-of-q-proofs.pdf#page=1"
+     }
+    }
+   }
+  },
+  {
+   "description": "Book of Q Proofs: old Copy 1, Copy 2 and cover library pages to the book page",
+   "expression": "(http.host eq \"therubberduck.net\" and http.request.uri.path in {\"/library/book-of-q-proofs-v1-5/\" \"/library/book-of-q-proofs-v1-5-2/\" \"/library/cover/\"})",
+   "action": "redirect",
+   "enabled": true,
+   "action_parameters": {
+    "from_value": {
+     "status_code": 301,
+     "preserve_query_string": false,
+     "target_url": {
+      "value": "https://therubberduck.net/library/book-of-q-proofs/"
+     }
+    }
+   }
+  },
+  {
+   "description": "Book of Q Proofs: old page 29/30/31 library pages to the book page timeline",
+   "expression": "(http.host eq \"therubberduck.net\" and http.request.uri.path in {\"/library/book-of-q-proofs-v1-5-29/\" \"/library/book-of-q-proofs-v1-5-30/\" \"/library/book-of-q-proofs-v1-5-31/\"})",
+   "action": "redirect",
+   "enabled": true,
+   "action_parameters": {
+    "from_value": {
+     "status_code": 301,
+     "preserve_query_string": false,
+     "target_url": {
+      "value": "https://therubberduck.net/library/book-of-q-proofs/#b7"
+     }
+    }
+   }
+  }
+ ]
+}

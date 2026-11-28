@@ -12,7 +12,7 @@
   var W = window, D = document;
   if (W.trdNav) return;
   var on = function (t, ty, fn, o) { EventTarget.prototype.addEventListener.call(t, ty, fn, o); };
-  var IDX = '/assets/search/site-index.json?v=20261128c', data = null, loading = null, hay = null, sel = -1, last = '';
+  var IDX = '/assets/search/site-index.json?v=20261128d', data = null, loading = null, hay = null, sel = -1, last = '';
   var RANK = [0, 6, 2, 3, 4, 1, 1, 7, 2];   /* Room, Q drop, PDF, Video, Recording, Collectible, Book, Meme, Duck Sauce */
   function $(id) { return D.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }

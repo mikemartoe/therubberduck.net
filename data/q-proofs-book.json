@@ -611,8 +611,11 @@
    "date": "Thursday, April 12th, 2018",
    "start": 299,
    "end": 300,
-   "proof": null,
-   "drops": []
+   "proof": "memembers",
+   "drops": [
+    1140,
+    1141
+   ]
   },
   {
    "n": 54,
@@ -968,8 +971,10 @@
    "date": "Wednesday, August 15th, 2018",
    "start": 570,
    "end": 571,
-   "proof": null,
-   "drops": []
+   "proof": "missing-i",
+   "drops": [
+    1884
+   ]
   },
   {
    "n": 90,
@@ -1018,8 +1023,11 @@
    "date": "Sunday, September 16th, 2018",
    "start": 589,
    "end": 593,
-   "proof": null,
-   "drops": []
+   "proof": "nunes-interview-1",
+   "drops": [
+    2180,
+    2182
+   ]
   },
   {
    "n": 95,
