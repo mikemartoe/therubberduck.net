@@ -222,6 +222,9 @@ h1.room-title .red{color:#e2312f}
 .toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#0c0c0a;color:#f0e9d3;border:2px solid #e9e3cf;padding:12px 18px;font-size:16px;z-index:60;display:none;max-width:90vw;text-align:center}
 .toast.show{display:block}
 
+.also-reading{margin:-4px 0 var(--gap);max-width:52rem;font-size:16px;line-height:1.45;color:#cfc6ad}
+.also-reading a{color:#e8d18a;text-decoration:underline;text-underline-offset:2px}
+.also-reading a:hover,.also-reading a:focus-visible{color:#f6e7b0}
 /* ---------- responsive ---------- */
 @media (max-width:1240px){h1.room-title{font-size:72px}}
 @media (max-width:980px){
@@ -255,6 +258,7 @@ h1.room-title .red{color:#e2312f}
   h1.room-title{font-size:58px}
   .rules{grid-template-columns:1fr}
   .grid{grid-template-columns:minmax(0,1fr)} .folder{min-width:0} .cover .h3,.cover .desc{overflow-wrap:anywhere}
+  .also-reading{font-size:15px}
   .filters{display:grid;grid-template-columns:1fr 1fr}
   .filters button{justify-content:center;padding:0 8px;font-size:15px}
   .filters button[data-f="U"]{grid-column:1/-1}
@@ -372,6 +376,7 @@ h1.room-title .red{color:#e2312f}
       <div class="filters" id="filters" role="group" aria-label="Filter by classification"></div>
     </section>
     <p class="countline" id="count" aria-live="polite"></p>
+    <p class="also-reading">Related reading for the TESLA shelf (TRD-0247 to 0249): <a href="/newsroom/nasas-project-blue-beam/">The Rubber Duck Presents: 1994 NWO Plans For Tesla Project Blue Beam [FOILED]</a> (DUCK SAUCE).</p>
     <section class="hits" id="hits" aria-label="Matches inside the documents" hidden>
       <h2 class="hits-h" id="hitsH"></h2>
       <ol class="hits-l" id="hitsL"></ol>
