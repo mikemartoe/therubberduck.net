@@ -1,0 +1,55 @@
+/* Q PROOFS room + "The dots, connected" chain (tools/q-proofs-room-build.py). Loaded after qp.css.
+   Phone rules first; desktop-only rules sit in the min-width blocks so neither disturbs the other. */
+.qp-dots{margin-top:26px}
+.qpc{list-style:none;margin:10px 0 0;padding:0 0 0 18px;border-left:2px solid var(--line);position:relative}
+.qpc-i{position:relative;margin:0;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.qpc-i::before{content:"";position:absolute;left:-26px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--bg)}
+.qpc-drop::before{background:var(--green)}
+.qpc-main{border-left:3px solid var(--gold)}
+.qpc-k{display:inline-block;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-right:8px}
+.qpc-drop .qpc-k{color:var(--green)}
+.qpc-i time{font-size:13px;color:var(--muted)}
+.qpc-h{margin:6px 0 2px;font-weight:700;font-size:16px;line-height:1.35}
+.qpc-t{margin:4px 0;font-size:15px;line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
+.qpc-q{margin:6px 0 0}
+.qpc-q p{margin:0;font-size:16px;line-height:1.5;color:#f3e9d2;overflow-wrap:anywhere}
+.qpc-l{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6}
+.qpc-gone{color:var(--red);font-weight:700}
+.qpc-cap,.qpr-i .qpc-cap{display:block;margin:10px 0 0;max-width:100%}
+.qpc-cap img{display:block;max-width:100%;height:auto;border-radius:6px;border:1px solid var(--line);background:#fff}
+.qpc-gap{list-style:none;margin:0;padding:6px 0 6px 2px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.qpc-gap span::before{content:"\2193  "}
+.qpr-h{margin-top:26px}
+.qpr{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
+.qpr-i{padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.qpr-i .qpc-cap img{max-height:340px;width:auto}
+.qp-book{margin:18px 0 0;font-weight:700}
+/* Room grid on /q-proofs/ */
+.qpx{margin:26px 0 30px}
+.qpx-h{display:flex;align-items:center;gap:10px;letter-spacing:.08em}
+.qpx-num{display:inline-block;min-width:1.6em;padding:2px 8px;border-radius:6px;background:#c02026;color:#fff;font-size:.8em;text-align:center}
+.qpx-lede{margin:6px 0 4px}
+.qpx-src{font-size:14px;color:var(--muted);margin:0 0 12px}
+.qpx-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
+.qpx-c{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.qpx-a{display:flex;gap:12px;padding:10px;color:inherit;text-decoration:none}
+.qpx-a:hover .qpx-t{color:var(--gold)}
+.qpx-img{flex:0 0 96px;height:96px;border-radius:6px;overflow:hidden;background:#fff;display:flex;align-items:flex-start;justify-content:center}
+.qpx-img img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.qpx-noimg{font:900 40px/96px system-ui;color:#c02026}
+.qpx-b{display:flex;flex-direction:column;gap:3px;min-width:0}
+.qpx-t{font-weight:700;font-size:16px;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+.qpx-d,.qpx-n{font-size:13px;color:var(--muted)}
+.qpx-g{font-size:13.5px}
+.qpx-g b{color:var(--gold)}
+.qpx-l{display:flex;gap:16px;padding:0 10px 10px 118px;font-size:13px}
+@media (min-width:760px){
+  .qpr{grid-template-columns:1fr 1fr}
+  .qpx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1100px){
+  .qpc{padding-left:24px}
+  .qpc-i::before{left:-32px}
+  .qpc-cap img{max-width:560px}
+  .qpx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

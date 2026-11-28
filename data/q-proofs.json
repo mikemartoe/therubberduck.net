@@ -1,6 +1,6 @@
 {
  "source": "The Book of Q Proofs v1.5",
- "tweets_retrieved": "X API, 2026-10-30",
+ "tweets_retrieved": "X API, 2026-10-30; deleted tweets from the Wayback Machine (twitter.com form), 2026-11-28",
  "proofs": [
   {
    "slug": "the-saudi-purge",
@@ -377,6 +377,29 @@
    "note": null
   },
   {
+   "slug": "memembers",
+   "title": "Memembers",
+   "book_section": "MEMEMBERS",
+   "book_pages": "299-300",
+   "drops": [
+    1140,
+    1141
+   ],
+   "tweets": [
+    {
+     "id": "984479558765350912",
+     "url": "https://twitter.com/realDonaldTrump/status/984479558765350912",
+     "created_at": "2018-04-12T17:13:12.000Z",
+     "text_raw": "Just had an Agricultural Roundtable with memembers of Congress and Governors.\n\nI will be making remarks on the large scale TAX CUTS given to American families and workers at 1:45 P.M. from the Rose Garden. Join me live: https://t.co/XAchZ3zUSe",
+     "text": "Just had an Agricultural Roundtable with memembers of Congress and Governors.\n\nI will be making remarks on the large scale TAX CUTS given to American families and workers at 1:45 P.M. from the Rose Garden. Join me live: https://t.co/XAchZ3zUSe",
+     "has_media": true,
+     "source": "wayback",
+     "wayback": "https://web.archive.org/web/20180412171318/https://twitter.com/realDonaldTrump/status/984479558765350912"
+    }
+   ],
+   "note": "This tweet is no longer on X. Its words and time come from the Wayback Machine copy of the twitter.com page, captured April 12, 2018."
+  },
+  {
    "slug": "tarmac-meeting",
    "title": "Tarmac Meeting",
    "book_section": "TARMAC MEETING",
@@ -624,6 +647,28 @@
    "note": null
   },
   {
+   "slug": "missing-i",
+   "title": "Missing I",
+   "book_section": "MISSING I",
+   "book_pages": "570-571",
+   "drops": [
+    1884
+   ],
+   "tweets": [
+    {
+     "id": "1029908960265027585",
+     "url": "https://twitter.com/realDonaldTrump/status/1029908960265027585",
+     "created_at": "2018-08-16T01:53:25.000Z",
+     "text_raw": "“WE’RE NOT GONG TO MAKE AMERICA GREAT AGAIN, IT WAS NEVER THAT GREAT.”  Can you believe this is the Governor of the Highest Taxed State in the U.S., Andrew Cuomo, having a total meltdown!",
+     "text": "“WE’RE NOT GONG TO MAKE AMERICA GREAT AGAIN, IT WAS NEVER THAT GREAT.”  Can you believe this is the Governor of the Highest Taxed State in the U.S., Andrew Cuomo, having a total meltdown!",
+     "has_media": false,
+     "source": "wayback",
+     "wayback": "https://web.archive.org/web/20180816015331/https://twitter.com/realDonaldTrump/status/1029908960265027585"
+    }
+   ],
+   "note": "This tweet is no longer on X. Its words and time come from the Wayback Machine copy of the twitter.com page, captured August 16, 2018."
+  },
+  {
    "slug": "google-search",
    "title": "Google Search",
    "book_section": "GOOGLE SEARCH",
@@ -663,6 +708,29 @@
     }
    ],
    "note": null
+  },
+  {
+   "slug": "nunes-interview-1",
+   "title": "Nunes Interview [1]",
+   "book_section": "NUNES INTERVIEW – [1]",
+   "book_pages": "589-593",
+   "drops": [
+    2180,
+    2182
+   ],
+   "tweets": [
+    {
+     "id": "1041362405350141952",
+     "url": "https://twitter.com/realDonaldTrump/status/1041362405350141952",
+     "created_at": "2018-09-16T16:25:19.000Z",
+     "text_raw": "Just watched Sunday Morning Futures with @MariaBartiromo on @FoxNews. This show is MANDATORY watching if you want to understand the massive governmental corruption and the Russian Hoax. It will be rebroadcast this evening at 6:00 P.M. on @FoxBusiness. A must see!",
+     "text": "Just watched Sunday Morning Futures with @MariaBartiromo on @FoxNews. This show is MANDATORY watching if you want to understand the massive governmental corruption and the Russian Hoax. It will be rebroadcast this evening at 6:00 P.M. on @FoxBusiness. A must see!",
+     "has_media": false,
+     "source": "wayback",
+     "wayback": "https://web.archive.org/web/20180916162522/https://twitter.com/realDonaldTrump/status/1041362405350141952"
+    }
+   ],
+   "note": "This tweet is no longer on X. Its words and time come from the Wayback Machine copy of the twitter.com page, captured September 16, 2018."
   },
   {
    "slug": "new-playbook-needed",
@@ -753,18 +821,6 @@
   {
    "book_section": "DOITQ",
    "reason": "No Q drop is shown in this section (its pages hold only tweets, an image file name and a newspaper page), so no drop number can be verified."
-  },
-  {
-   "book_section": "MEMEMBERS",
-   "reason": "The linked tweet (status 984479558765350912) is no longer on X; its exact words cannot be retrieved."
-  },
-  {
-   "book_section": "MISSING I",
-   "reason": "The linked tweet (status 1029908960265027585) is no longer on X; its exact words cannot be retrieved."
-  },
-  {
-   "book_section": "NUNES INTERVIEW – [1]",
-   "reason": "The linked tweet (status 1041362405350141952) is no longer on X; its exact words cannot be retrieved."
   }
  ]
 }
