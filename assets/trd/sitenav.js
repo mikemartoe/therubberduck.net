@@ -12,8 +12,8 @@
   var W = window, D = document;
   if (W.trdNav) return;
   var on = function (t, ty, fn, o) { EventTarget.prototype.addEventListener.call(t, ty, fn, o); };
-  var IDX = '/assets/search/site-index.json?v=20261128b', data = null, loading = null, hay = null, sel = -1, last = '';
-  var RANK = [0, 6, 2, 3, 4, 1, 1, 7];   /* Room, Q drop, PDF, Video, Recording, Collectible, Book, Meme */
+  var IDX = '/assets/search/site-index.json?v=20261128c', data = null, loading = null, hay = null, sel = -1, last = '';
+  var RANK = [0, 6, 2, 3, 4, 1, 1, 7, 2];   /* Room, Q drop, PDF, Video, Recording, Collectible, Book, Meme, Duck Sauce */
   function $(id) { return D.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fold(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'"); }
@@ -137,7 +137,7 @@
     inDocs(q, b);
     fullText(q, b);
   }
-  var FULL = '/assets/trd/fulltext-search.js?v=e758a0b3bf', fullP = null, fseq = 0;
+  var FULL = '/assets/trd/fulltext-search.js?v=7eda0f2d77', fullP = null, fseq = 0;
   function fullLoad() {
     if (W.trdFulltext) return Promise.resolve(W.trdFulltext);
     if (fullP) return fullP;

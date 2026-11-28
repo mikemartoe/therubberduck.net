@@ -34,6 +34,7 @@ const LABELS = {
   lyric: 'Lyric',
   listen: 'Recording',
   video: 'Video',
+  ducksauce: 'Duck Sauce',
 };
 
 function arg(name, fallback) {
@@ -112,6 +113,14 @@ function textFrag(s) {
   return '#:~:text=' + encodeURIComponent(words);
 }
 
+/* A heading's own words as a text fragment, so a hit lands on that section (articles carry no h2 ids,
+   and the article pages stay untouched). '-' is a text-directive separator, so it is percent-encoded. */
+function headingFrag(s) {
+  const words = clean(s).split(/\s+/).slice(0, 8).join(' ');
+  if (words.length < 4) return '';
+  return '#:~:text=' + encodeURIComponent(words).replace(/-/g, '%2D');
+}
+
 function pre(w, n) {
   return (w + '_____').slice(0, n);
 }
@@ -151,7 +160,7 @@ function scanExcluded(outDir) {
 async function main() {
   assertExclusionList();
   /* Same folder the live SCI[F] search uses. Override with --scif for a local copy. */
-const SCIF_R2 = 'https://scif-search.therubberduck.net/scif-search/2beb375c5b/';
+const SCIF_R2 = 'https://scif-search.therubberduck.net/scif-search/1186c17667/';
 const scif = arg('--scif', SCIF_R2);
   const scifManifest = arg('--scif-manifest', '');
   const out = path.resolve(arg('--out', 'search/unified'));
@@ -421,6 +430,47 @@ const scif = arg('--scif', SCIF_R2);
   }
   end();
   console.log('Videos ' + videos);
+
+  /* DUCK SAUCE articles (newsroom/<slug>/index.html). One record per section: the opening, then each <h2>.
+     Sections link to the heading with a text fragment. Support box, share row and back link are not indexed.
+     New articles are picked up on the next build; nothing here lists slugs. */
+  begin('ducksauce');
+  let articles = 0;
+  let dsSections = 0;
+  const nrDirs = fs.readdirSync('newsroom').filter((name) => fs.existsSync(path.join('newsroom', name, 'index.html')));
+  for (const slug of nrDirs) {
+    const html = fs.readFileSync(path.join('newsroom', slug, 'index.html'), 'utf8');
+    const am = html.match(/<article class="sheet"[^>]*>([\s\S]*?)<\/article>/);
+    if (!am) continue;
+    const h1m = am[1].match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+    const title = clean(stripTags(h1m ? h1m[1] : slug));
+    const body = am[1]
+      .replace(/<(script|style|video|aside|section class="dx-share")[\s\S]*?<\/(script|style|video|aside|section)>/g, ' ')
+      .replace(/<p class="(?:ear|mast|strip|after)">[\s\S]*?<\/p>/g, ' ');
+    const parts = body.split(/<h2[^>]*>/);
+    let any = false;
+    for (let i = 0; i < parts.length; i++) {
+      let heading = '';
+      let chunk = parts[i];
+      if (i > 0) {
+        const hm = chunk.match(/^([\s\S]*?)<\/h2>([\s\S]*)$/);
+        if (!hm) continue;
+        heading = clean(stripTags(hm[1]));
+        chunk = hm[2];
+        if (/^(the archive|support|contact)\b/i.test(heading)) continue;
+      }
+      const text = clean(stripTags(chunk.replace(/<\/(p|div|li|h\d|figcaption|blockquote)>/g, '$& ')));
+      const label = title + (heading ? ' · ' + heading : '');
+      const url = '/newsroom/' + slug + '/' + (heading ? headingFrag(heading) : '');
+      if (add('ducksauce', label, url, (heading ? heading + ' ' : title + ' ') + text)) {
+        any = true;
+        dsSections++;
+      }
+    }
+    if (any) articles++;
+  }
+  end();
+  console.log('Duck Sauce articles ' + articles + '; sections ' + dsSections);
   flush();
 
   /* Inverted index, sharded by prefix. A shard over SHARD_MAX chars is split. */

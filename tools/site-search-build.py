@@ -2,7 +2,7 @@
 """Build the header search index for therubberduck.net.
 
 Writes /assets/search/site-index.json: one small row per page in the archive
-(rooms, Q drops, PDFs, videos, recordings, store items, the book and every meme).
+(rooms, Q drops, PDFs, videos, recordings, store items, the book, every meme and every DUCK SAUCE article).
 X posts are searched by the X Archive's own static index (/x/data/), so the
 header links straight into it with the query filled in.
 
@@ -11,7 +11,7 @@ Run from the repo root after adding pages:  python3 tools/site-search-build.py
 import html, json, os, re, glob, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-TYPES = ['Room', 'Q drop', 'PDF', 'Video', 'Recording', 'Collectible', 'Book', 'Meme']
+TYPES = ['Room', 'Q drop', 'PDF', 'Video', 'Recording', 'Collectible', 'Book', 'Meme', 'Duck Sauce']
 rows = []
 def clean(s, n=None):
     s = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s or ''))).strip()
@@ -22,14 +22,15 @@ def page(path):
     t = re.search(r'<title>(.*?)</title>', s, re.S)
     d = re.search(r'<meta name="description" content="(.*?)"', s, re.S)
     t = clean(t.group(1)) if t else ''
-    t = re.sub(r'\s*\|\s*(The Rubber Duck™|The Rubber Duck&trade;|TRD Collectibles).*$', '', t)
+    t = re.sub(r'\s*\|\s*(DUCK SAUCE|The Rubber Duck™|The Rubber Duck&trade;|TRD Collectibles).*$', '', t)
     return t, clean(d.group(1), 220) if d else ''
 ROOMS = [('index.html', '/', 'Home'), ('videos.html', '/videos.html', 'Private Theater (videos)'),
          ('listening-room.html', '/listening-room.html', 'The Listening Room (recordings)'),
          ('pdfs.html', '/pdfs.html', 'SCI[F] (PDFs)'), ('eo-library/index.html', '/eo-library/', 'Executive Order Library (President Trump)'), ('ledger.html', '/ledger.html', 'The Drop Ledger (every Q drop)'),
          ('memes.html', '/memes.html', 'The Meme Dump'), ('x/index.html', '/x/', 'X Archive'),
          ('album.html', '/album.html', 'The Red Pill Album'), ('merch.html', '/merch.html', 'TRD Collectibles (store)'),
-         ('sponsor.html', '/sponsor.html', 'Sponsor the Site'), ('Qdrops/index.html', '/Qdrops/', 'Q drops by month')]
+         ('sponsor.html', '/sponsor.html', 'Sponsor the Site'), ('Qdrops/index.html', '/Qdrops/', 'Q drops by month'),
+         ('newsroom.html', '/newsroom.html', 'DUCK SAUCE (the Newsroom)')]
 FROZEN = {'ledger.html': 'Every Q drop, dated and searchable.',      # frozen pages: never opened by this script
           'album.html': 'The Red Pill Album by The Rubber Duck: 22 tracks, play it right here.'}
 PHOTO_SEARCH = (0, 'Photo Search (drop images)', '/ledger.html?view=photos',
@@ -70,6 +71,8 @@ for _d in json.loads(re.search(r'var DOCS = (\[.*?\]);\n', open('pdfs.html', enc
     if _d['id'] in _lib or _d['id'] in NO_TITLE_ROW or _u in _seen:
         continue
     rows.append([2, _d['title'] + ' (PDF)', _u, clean(_d.get('desc'), 220)])
+# DUCK SAUCE: one title row per article folder newsroom/<slug>/index.html (new articles are picked up on the next run).
+section('newsroom', 8)
 m = json.load(open('memes/data/memes.json', encoding='utf-8'))
 for it in m['items']:
     tags = ' '.join(x for x in (it.get('topics') or []) if x != 'text-in-image')
