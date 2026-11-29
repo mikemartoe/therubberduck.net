@@ -3,7 +3,7 @@
 Live since 2026-10-30 (owner approved). Installed app opens /app/ (start_url); homepage layout unchanged; email digest hook stays off.
 
 ## Preview
-- Site preview (this branch, noindex): https://trd-pwa-preview.therubberduck.workers.dev/ (Worker `trd-pwa-preview`, source `workers/trd-pwa-preview.js`)
+- Site preview (this branch, noindex): https://trd-pwa-preview.therubberduck.workers.dev/ (Worker `trd-pwa-preview`, source `.github/unpublished/trd-pwa-preview.js`)
 - Push API preview: https://trd-push-preview.therubberduck.workers.dev/api/push/health (Worker `trd-push-preview`, KV `trd-push-preview-subs`, SEND_ENABLED=false so the crons only log)
 
 ## Going live
