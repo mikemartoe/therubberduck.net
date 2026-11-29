@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Nightly X archive sync, after Grok Bot has saved the fetched pages into a folder (see HOWTO.md, "Keeping the X archive current").
+# Nightly X archive sync, after Grok Bot has saved the fetched pages into a folder (see .github/unpublished/HOWTO.md, "Keeping the X archive current").
 # Usage: tools/x_archive_nightly.sh <drop-folder> [--push]
 # Without --push it stops after the local commit. With --push it tags the current origin/main as
 # rollback-pre-xsync-YYYYMMDD (New York date), pushes the tag, then pushes the commit to main.
