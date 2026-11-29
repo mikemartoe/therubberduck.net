@@ -375,12 +375,12 @@ def patch_index():
                r'(?: Each page shows the drop numbers, the tweet&rsquo;s exact words with its date and time, and the time between them\.| Each page shows the drop numbers, the exact words of the tweet or news report with its date, and the time between them\.)?',
                '<p class="dx-note">%d proofs where the drop and the public record that answered it can be checked today, on X, in the news or in the Wayback Machine. '
                'Each page shows the drop numbers, the exact words of the tweet or news report with its date, and the time between them.' % n, s, count=1)
-    s = re.sub(r'(?<=Donald Trump\. )\d+ proofs with the drop and the (?:tweet|public record) side', '%d proofs with the drop and the public record side' % n, s)
+    s = re.sub(r'(?:(?<=Donald Trump\. )|(?<=answered them\. ))\d+ proofs with the drop and the (?:tweet|public record) side', '%d proofs with the drop and the public record side' % n, s)
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
     ld = json.loads(m.group(1))
     for g in ld['@graph']:
         if g.get('@type') == 'CollectionPage':
-            g['description'] = re.sub(r'(?<=Donald Trump\. )\d+ proofs with the drop and the (?:tweet|public record) side', '%d proofs with the drop and the public record side' % n, g['description'])
+            g['description'] = re.sub(r'(?:(?<=Donald Trump\. )|(?<=answered them\. ))\d+ proofs with the drop and the (?:tweet|public record) side', '%d proofs with the drop and the public record side' % n, g['description'])
             g['hasPart']['numberOfItems'] = n
             g['hasPart']['itemListElement'] = [{'@type': 'ListItem', 'position': j + 1, 'url': SITE + '/q-proofs/%s/' % p['slug'], 'name': 'Q Proof: ' + p['title']} for j, p in enumerate(PROOFS)]
     s = s[:m.start(1)] + json.dumps(ld, ensure_ascii=False, separators=(',', ':')) + s[m.end(1):]

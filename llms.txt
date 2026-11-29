@@ -12,7 +12,7 @@ The site presents source material and leaves interpretation to the reader. Q dro
 - [Q drops by month](https://therubberduck.net/drops/): one page per drop (/drops/1/ to /drops/4966/) and one page per month, with full text and original source links
 - [The Process](https://therubberduck.net/process.html): a plain-language explanation of how drops were discussed and worked ("dough, crumbs, bakers, bread")
 - [Q Drop Deltas](https://therubberduck.net/deltas/): every Q drop grouped by calendar date (anniversaries), 2017 to 2022
-- [Q Proofs](https://therubberduck.net/q-proofs/): Q drops confirmed publicly by Donald Trump, and drops signed Q+
+- [Q Proofs](https://therubberduck.net/q-proofs/): Q drops set beside the public record that answered them, and drops signed Q+
 
 ## Library
 
