@@ -101,7 +101,7 @@ DEF_HTML = ('<dl class="dx-def">'
             '<dt>Drop</dt><dd>A post by the Q team.</dd>'
             '<dt>Delta</dt><dd>A drop&rsquo;s anniversary. Each day, anons read the drops posted on the same date in past years, 2017 to 2022, to see how they read today.</dd>'
             '<dt>Delta proof</dt><dd>A delta becomes a proof when the past drop proves true on its anniversary date.</dd>'
-            '<dt>Q proof</dt><dd>A Q drop confirmed publicly by Donald Trump. Drops signed Q+ are attributed to President Trump.</dd>'
+            '<dt>Q proof</dt><dd>A Q drop set beside the public record that answered it: a tweet from President Trump or another public account, a news report, or an official release, with the time between them. Drops signed Q+ are attributed to President Trump.</dd>'
             '</dl>')
 
 
@@ -301,9 +301,9 @@ def build_proofs():
     ctx = [(225, 'Trump&rsquo;s &ldquo;calm before the storm&rdquo; remark of October 5, 2017, set beside the drop'), (4948, 'context and sources set beside the drop')]
     ctx = [(n, t) for n, t in ctx if os.path.exists('tools/witness-blocks/%d.html' % n)]
     title = 'Q Proofs: Q Drops Confirmed by Donald Trump, and Q+ Drops'
-    desc = clip('Q proofs: Q drops confirmed publicly by Donald Trump. %d proofs with the drop and the tweet side by side, all %d drops signed Q+, the Book of Q Proofs PDFs, and delta proofs from The Rubber Duck.' % (len(PROOFS), len(QPLUS)))
+    desc = clip('Q proofs: Q drops set beside the public record that answered them. %d proofs with the drop and the public record side by side, all %d drops signed Q+, and the Book of Q Proofs.' % (len(PROOFS), len(QPLUS)))
     body = ('<h1>Q Proofs</h1>'
-            '<p class="lede">A Q proof is a Q drop confirmed publicly by Donald Trump. '
+            '<p class="lede">A Q proof is a Q drop set beside the public record that answered it: a tweet from President Trump or another public account, a news report, or an official release, with the time between them. '
             'Drops signed Q+ are attributed to President Trump himself. A delta proof is a drop that proves true on its anniversary date; see <a href="/deltas/">Deltas</a>.</p>' + DEF_HTML +
             proofs_index_html() +
             '<h2>Drops signed Q+</h2><p class="dx-note">%d drops carry the Q+ signature, oldest first.</p><ol class="dx-list">%s</ol>' % (len(QPLUS), rows) +
@@ -313,7 +313,7 @@ def build_proofs():
             '<p class="dx-more">Search every drop in <a href="/ledger.html">The Drop Ledger</a>, or browse <a href="/drops/">every Q drop by month</a>.</p>')
     items = [{'@type': 'ListItem', 'position': j + 1, 'url': SITE + '/drops/%d/' % d['n'], 'name': 'Q drop #%d, signed Q+' % d['n']} for j, d in enumerate(QPLUS)]
     g = [{'@type': 'CollectionPage', '@id': SITE + '/q-proofs/#c', 'name': title, 'url': SITE + '/q-proofs/', 'description': desc,
-          'about': [{'@type': 'DefinedTerm', 'name': 'Q proof', 'description': 'A Q drop confirmed publicly by Donald Trump.'},
+          'about': [{'@type': 'DefinedTerm', 'name': 'Q proof', 'description': 'A Q drop set beside the public record that answered it: a tweet from President Trump or another public account, a news report, or an official release, with the time between them.'},
                     {'@type': 'DefinedTerm', 'name': 'Q+', 'description': 'The signature on drops attributed to President Trump.'},
                     {'@type': 'Person', 'name': 'Donald J. Trump'}],
           'hasPart': {'@type': 'ItemList', 'name': 'Q proofs, one by one', 'numberOfItems': len(PROOFS), 'itemListElement': [{'@type': 'ListItem', 'position': j + 1, 'url': SITE + '/q-proofs/%s/' % p['slug'], 'name': 'Q Proof: ' + p['title']} for j, p in enumerate(PROOFS)]},

@@ -14,7 +14,7 @@ This file is a plain-text map of the main rooms, with each room's own URL and th
 - https://therubberduck.net/drops/ — All 4,966 numbered Q drops, October 2017 to November 2022, by month and by number, with full text and dates. Individual drops live at /drops/1/ through /drops/4966/.
 - https://therubberduck.net/process.html — Dough, crumbs, bakers, bread and dissemination: how a drop was worked, explained in plain words. It shows the process and leaves the answers to you.
 - https://therubberduck.net/deltas/ — Q drop deltas, day by day: every Q drop posted on each calendar date from 2017 to 2022, on 319 date pages.
-- https://therubberduck.net/q-proofs/ — Q proofs: Q drops confirmed publicly by Donald Trump. 34 proofs with the drop and the tweet side by side, all 35 drops signed Q+, and the Book of Q Proofs.
+- https://therubberduck.net/q-proofs/ — Q proofs: Q drops set beside the public record that answered them. 81 proofs with the drop and the public record side by side, all 35 drops signed Q+, and the Book of Q Proofs.
 
 ## Library
 

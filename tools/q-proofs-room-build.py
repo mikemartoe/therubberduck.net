@@ -45,6 +45,14 @@ def drop_list(ns):
     return ns[0] if len(ns) == 1 else (', '.join(ns[:-1]) + ' and ' + ns[-1])
 def tw_dt(t): return datetime.datetime.fromisoformat(t['created_at'].replace('Z', '+00:00')).astimezone(ET)
 def tid_dt(tid): return datetime.datetime.fromtimestamp(((int(tid) >> 22) + 1288834974657) / 1000, ET)
+def ans_date(p): return datetime.date.fromisoformat(p['answer']['date'])
+def day_gap(d_dt, day):
+    n = (day - d_dt.date()).days
+    if n == 0: return None
+    return '%d day%s' % (abs(n), '' if abs(n) == 1 else 's'), ('before' if n > 0 else 'after')
+def ans_item(p):
+    a = p.get('answer') or {}
+    return MEDIA['items'].get(a.get('key')) if a.get('key') else None
 def first_page(p): return int(str(p['book_pages']).split('-')[0])
 def pages_txt(p):
     a = str(p['book_pages']).split('-')
@@ -109,12 +117,14 @@ def dot_li(kind, dt, o):
     else:
         links = tweet_links(it, pg); cap = cap_img(it, pg)
     return ('<li class="qpc-i qpc-tw%s"><span class="qpc-k">%s</span><time datetime="%s">%s</time>'
-            '<blockquote class="qpc-q"><p>%s</p></blockquote>%s<p class="qpc-l">%s</p></li>'
-            % (' qpc-main' if o['main'] else '', label, dt.isoformat(), et_long(dt), E(text).replace('\n', '<br>'), cap, links))
+            '%s%s<p class="qpc-l">%s</p></li>'
+            % (' qpc-main' if o['main'] else '', label, dt.isoformat(), et_long(dt),
+               ('<blockquote class="qpc-q"><p>%s</p></blockquote>' % E(text).replace('\n', '<br>')) if text.strip() else
+               '<p class="qpc-t">This tweet is no longer on X. The book&rsquo;s own capture below shows its words.</p>', cap, links))
 
 def record_li(it, pg):
     k = KIND_LABEL.get(it['kind'], 'Link')
-    title = it.get('title') or it['host']
+    title = it.get('title') or ('%s on %s' % ({'map': 'Map view', 'video': 'Video', 'reference': 'Reference page'}.get(it['kind'], 'Linked page'), it['host']))
     links = ['<a href="%s" target="_blank" rel="noopener">Original link</a>' % E(it['url'])]
     if it.get('wayback'): links.append('<a href="%s" target="_blank" rel="noopener">Archived copy (Wayback Machine)</a>' % E(it['wayback']))
     links.append('<a href="%s">In the book, page %d</a>' % (bookp(pg), pg))
@@ -163,13 +173,16 @@ def ensure_css(s):
 def new_page(i, p, shell):
     """A page for a proof not yet on the site, built inside an existing proof page's shell."""
     url = '/q-proofs/%s/' % p['slug']
+    if not p['tweets']: return new_page_answer(i, p, shell)
     tws = p['tweets']; t0 = tws[0]; t0dt = tw_dt(t0)
+    trump = all(t.get('user', 'realDonaldTrump').lower() == 'realdonaldtrump' for t in tws)
+    def who(t): return '%s (@%s)' % (t.get('author') or 'Donald J. Trump', t.get('user') or 'realDonaldTrump')
     drops = [DROPS[n] for n in p['drops']]
     title = 'Q Proof: %s' % p['title']
     seo_title = '%s (Q Drop %s) | The Rubber Duck\u2122' % (title, drop_list(p['drops']))
     fg = (t0dt - drops[0]['dt']).total_seconds()
     gone = t0.get('source') == 'wayback'
-    desc = clip('Q drop %s and President Trump\u2019s tweet of %s: \u201c%s\u201d Q drop #%d was posted %s %s the tweet.%s Compiled from The Book of Q Proofs v1.5.'
+    desc = clip(('Q drop %s and ' + ('President Trump\u2019s tweet' if trump else 'the tweet') + ' of %s: \u201c%s\u201d Q drop #%d was posted %s %s the tweet.%s Compiled from The Book of Q Proofs v1.5.')
                 % (drop_list(p['drops']), t0dt.strftime('%B %-d, %Y'), clip(t0['text'], 90), drops[0]['n'], gap_text(fg), 'before' if fg > 0 else 'after',
                    ' The tweet is gone from X; the archived copy is linked.' if gone else ''), 300)
     dl = ''.join('<li><a href="/drops/%d/">Q drop #%d</a> <span class="n"><time datetime="%s">%s</time></span><span class="dx-q">%s</span></li>'
@@ -182,15 +195,15 @@ def new_page(i, p, shell):
         link = ('<a href="%s" target="_blank" rel="noopener">Archived copy (Wayback Machine)</a> &middot; <span class="qp-media">deleted from X</span>' % E(t['wayback'])) if g \
             else '<a href="%s" target="_blank" rel="noopener">View on X</a>' % E(t['url'])
         tl += ('<figure class="qp-tw"><blockquote cite="%s"><p>%s</p></blockquote>'
-               '<figcaption>Donald J. Trump (@realDonaldTrump) &middot; <time datetime="%s">%s</time> &middot; %s</figcaption><ul class="qp-gap">%s</ul></figure>'
-               % (E(t['wayback'] if g else t['url']), E(t['text']).replace('\n', '<br>'), dt.isoformat(), et_long(dt), link, gaps))
+               '<figcaption>%s &middot; <time datetime="%s">%s</time> &middot; %s</figcaption><ul class="qp-gap">%s</ul></figure>'
+               % (E(t['wayback'] if g else t['url']), E(t['text']).replace('\n', '<br>'), E(who(t)), dt.isoformat(), et_long(dt), link, gaps))
     crumbs = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">&rsaquo;</span> <a href="/drops/">Q Drops</a> '
               '<span aria-hidden="true">&rsaquo;</span> <a href="/q-proofs/">Q Proofs</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">%s</span></nav>\n' % E(p['title']))
     body = (crumbs + '<h1>%s</h1>' % E(title) +
-            '<p class="lede">Q drop %s set beside President Trump&rsquo;s tweet%s. Times are US Eastern.</p>'
-            % (', '.join('<a href="/drops/%d/">#%d</a>' % (n, n) for n in p['drops']), ', now kept by the Wayback Machine' if gone else ' on X') +
+            '<p class="lede">Q drop %s set beside %s%s. Times are US Eastern.</p>'
+            % (', '.join('<a href="/drops/%d/">#%d</a>' % (n, n) for n in p['drops']), 'President Trump&rsquo;s tweet' if trump else ('the tweet' if len(tws) == 1 else 'the tweets'), ', now kept by the Wayback Machine' if gone else ' on X') +
             '<div class="qp-grid"><section class="qp-col"><h2>The Q drop%s</h2><ol class="dx-list">%s</ol></section>' % ('' if len(drops) == 1 else 's', dl) +
-            '<section class="qp-col"><h2>President Trump&rsquo;s tweet</h2>%s</section></div>' % tl +
+            '<section class="qp-col"><h2>%s</h2>%s</section></div>' % ('President Trump&rsquo;s tweet' if trump else ('The tweet' if len(tws) == 1 else 'The tweets'), tl) +
             ('<p class="qp-note">%s</p>' % E(p['note']) if p.get('note') else '') +
             dots_html(p) + src_html(p) + nav_html(i) +
             '<p class="dx-more"><a href="/q-proofs/">All Q proofs</a> &middot; <a href="/ledger.html">The Drop Ledger</a> &middot; <a href="/deltas/">Deltas</a></p>\n')
@@ -216,8 +229,76 @@ def new_page(i, p, shell):
             g.update({'@id': SITE + url + '#proof', 'name': title, 'url': SITE + url, 'description': desc,
                       'about': [{'@type': 'CreativeWork', '@id': SITE + '/drops/%d/#drop' % d['n'], 'name': 'Q drop #%d' % d['n'], 'url': SITE + '/drops/%d/' % d['n'], 'datePublished': d['dt'].isoformat()} for d in drops],
                       'mentions': [{'@type': 'SocialMediaPosting', 'url': t['url'], 'datePublished': tw_dt(t).isoformat(), 'text': t['text'],
-                                    'author': {'@type': 'Person', 'name': 'Donald J. Trump', 'url': 'https://x.com/realDonaldTrump'},
+                                    'author': {'@type': 'Person', 'name': t.get('author') or 'Donald J. Trump', 'url': 'https://x.com/%s' % (t.get('user') or 'realDonaldTrump')},
                                     **({'archivedAt': t['wayback']} if t.get('wayback') else {})} for t in tws]})
+        elif g['@type'] == 'BreadcrumbList':
+            g['@id'] = SITE + url + '#crumbs'; g['itemListElement'][3].update({'name': p['title'], 'item': SITE + url})
+    s = s[:m.start(1)] + json.dumps(ld, ensure_ascii=False, separators=(',', ':')) + s[m.end(1):]
+    return ensure_css(s)
+
+def new_page_answer(i, p, shell):
+    """A proof answered by the public record (news, a document, an event) rather than a tweet."""
+    url = '/q-proofs/%s/' % p['slug']
+    a = p['answer']; day = ans_date(p); it = ans_item(p)
+    drops = [DROPS[n] for n in p['drops']]
+    title = 'Q Proof: %s' % p['title']
+    seo_title = '%s (Q Drop %s) | The Rubber Duck\u2122' % (title, drop_list(p['drops']))
+    g0 = day_gap(drops[0]['dt'], day)
+    gap0 = ('Q drop #%d was posted %s %s it.' % (drops[0]['n'], g0[0], g0[1])) if g0 else ('Q drop #%d was posted the same day.' % drops[0]['n'])
+    desc = clip('Q drop %s and the public record of %s: \u201c%s\u201d (%s). %s Compiled from The Book of Q Proofs v1.5.'
+                % (drop_list(p['drops']), day.strftime('%B %-d, %Y'), clip(a['headline'], 90), a['outlet'], gap0), 300)
+    dl = ''.join('<li><a href="/drops/%d/">Q drop #%d</a> <span class="n"><time datetime="%s">%s</time></span><span class="dx-q">%s</span></li>'
+                 % (d['n'], d['n'], d['dt'].isoformat(), et_long(d['dt']), E(clip(d['text'], 240) or 'An image-only drop.')) for d in drops)
+    gaps = ''
+    for d in drops:
+        g = day_gap(d['dt'], day)
+        gaps += ('<li>Q drop <a href="/drops/%d/">#%d</a> was posted <b>%s %s</b> this.</li>' % (d['n'], d['n'], g[0], g[1])) if g \
+            else '<li>Q drop <a href="/drops/%d/">#%d</a> was posted <b>the same day</b>.</li>' % (d['n'], d['n'])
+    links = []
+    if a.get('url'): links.append('<a href="%s" target="_blank" rel="noopener">Original link</a>' % E(a['url']))
+    wb = (it or {}).get('wayback') or a.get('wayback')
+    if wb: links.append('<a href="%s" target="_blank" rel="noopener">Archived copy (Wayback Machine)</a>' % E(wb))
+    if a.get('page'): links.append('<a href="%s">In the book, page %d</a>' % (bookp(a['page']), a['page']))
+    cap = cap_img(it, a.get('page'), 'qpc-cap qp-ans-cap') if it else ''
+    rec = ('<figure class="qp-tw qp-ans"><blockquote%s><p>%s</p></blockquote>%s'
+           '<figcaption>%s &middot; <time datetime="%s">%s</time>%s</figcaption><ul class="qp-gap">%s</ul></figure>'
+           % ((' cite="%s"' % E(a['url'])) if a.get('url') else '', E(a['headline']), cap, E(a['outlet']), day.isoformat(), day.strftime('%B %-d, %Y'),
+              (' &middot; ' + ' &middot; '.join(links)) if links else '', gaps))
+    crumbs = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">&rsaquo;</span> <a href="/drops/">Q Drops</a> '
+              '<span aria-hidden="true">&rsaquo;</span> <a href="/q-proofs/">Q Proofs</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">%s</span></nav>\n' % E(p['title']))
+    body = (crumbs + '<h1>%s</h1>' % E(title) +
+            '<p class="lede">Q drop %s set beside the public record that answered it. Times are US Eastern.</p>'
+            % ', '.join('<a href="/drops/%d/">#%d</a>' % (n, n) for n in p['drops']) +
+            '<div class="qp-grid"><section class="qp-col"><h2>The Q drop%s</h2><ol class="dx-list">%s</ol></section>' % ('' if len(drops) == 1 else 's', dl) +
+            '<section class="qp-col"><h2>The public record</h2>%s</section></div>' % rec +
+            ('<p class="qp-note">%s</p>' % E(p['note']) if p.get('note') else '') +
+            dots_html(p) + src_html(p) + nav_html(i) +
+            '<p class="dx-more"><a href="/q-proofs/">All Q proofs</a> &middot; <a href="/ledger.html">The Drop Ledger</a> &middot; <a href="/deltas/">Deltas</a></p>\n')
+    s = shell
+    s = re.sub(r'(<main class="wrap">\n).*?(</main>)', lambda m: m.group(1) + body + m.group(2), s, count=1, flags=re.S)
+    s = re.sub(r'<title>.*?</title>', '<title>%s</title>' % E(seo_title).replace('&amp;', '&amp;'), s, count=1)
+    for prop in ('og:title', 'twitter:title'):
+        s = re.sub(r'(<meta (?:property|name)="%s" content=")[^"]*' % prop, lambda m: m.group(1) + E(seo_title), s, count=1)
+    for prop in ('description', 'og:description', 'twitter:description'):
+        s = re.sub(r'(<meta (?:property|name)="%s" content=")[^"]*' % prop, lambda m: m.group(1) + E(desc), s, count=1)
+    s = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + SITE + url, s, count=1)
+    s = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + SITE + url, s, count=1)
+    og = 'https://memes.therubberduck.net/drops/v3/og2/%d.jpg' % drops[0]['n']
+    for prop in ('og:image', 'twitter:image'):
+        s = re.sub(r'(<meta (?:property|name)="%s" content=")[^"]*' % prop, lambda m: m.group(1) + og, s, count=1)
+    s = re.sub(r'(<meta property="og:image:alt" content=")[^"]*', lambda m: m.group(1) + 'Q drop #%d. The Rubber Duck.' % drops[0]['n'], s, count=1)
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
+    ld = json.loads(m.group(1))
+    for g in ld['@graph']:
+        if g['@type'] == 'WebPage':
+            g.update({'@id': SITE + url + '#page', 'url': SITE + url, 'name': seo_title, 'description': desc, 'breadcrumb': {'@id': SITE + url + '#crumbs'}})
+        elif g['@type'] == 'CreativeWork':
+            men = {'@type': 'CreativeWork', 'name': a['headline'], 'datePublished': day.isoformat(), 'publisher': {'@type': 'Organization', 'name': a['outlet']}}
+            if a.get('url'): men['url'] = a['url']
+            if wb: men['archivedAt'] = wb
+            g.update({'@id': SITE + url + '#proof', 'name': title, 'url': SITE + url, 'description': desc,
+                      'about': [{'@type': 'CreativeWork', '@id': SITE + '/drops/%d/#drop' % d['n'], 'name': 'Q drop #%d' % d['n'], 'url': SITE + '/drops/%d/' % d['n'], 'datePublished': d['dt'].isoformat()} for d in drops],
+                      'mentions': [men]})
         elif g['@type'] == 'BreadcrumbList':
             g['@id'] = SITE + url + '#crumbs'; g['itemListElement'][3].update({'name': p['title'], 'item': SITE + url})
     s = s[:m.start(1)] + json.dumps(ld, ensure_ascii=False, separators=(',', ':')) + s[m.end(1):]
@@ -242,22 +323,28 @@ def room_html():
         thumb = ''
         it = main and main['it']
         if it is None:
-            it = next((o['it'] for o in tws if o['it']), None) or (record[0][0] if record else None)
+            it = (not p['tweets'] and ans_item(p)) or next((o['it'] for o in tws if o['it']), None) or (record[0][0] if record else None)
         if it and it.get('captures'):
             c = it['captures'][0]
             thumb = '<img loading="lazy" decoding="async" src="%s%s" width="%d" height="%d" alt="">' % (BASE, c['file'], c['w'], c['h'])
         else:
             thumb = '<span class="qpx-noimg">Q</span>'
-        t0 = tw_dt(p['tweets'][0]); d0 = DROPS[p['drops'][0]]['dt']
-        gap = (t0 - d0).total_seconds()
+        d0 = DROPS[p['drops'][0]]['dt']
+        if p['tweets']:
+            t0 = tw_dt(p['tweets'][0]); gap = (t0 - d0).total_seconds()
+            when = t0.strftime('%b %-d, %Y'); gtxt = '%s %s' % (gap_text(gap), 'before' if gap > 0 else 'after'); what = 'the tweet'
+        else:
+            day = ans_date(p); when = day.strftime('%b %-d, %Y'); g = day_gap(d0, day); what = 'the news'
+            gtxt = ('%s %s' % g) if g else 'the same day as'
+
         nd = len(p['drops']); nt = len(tws); nr = len(record)
-        bits = ['%d drop%s' % (nd, '' if nd == 1 else 's'), '%d tweet%s' % (nt, '' if nt == 1 else 's')]
+        bits = ['%d drop%s' % (nd, '' if nd == 1 else 's')] + (['%d tweet%s' % (nt, '' if nt == 1 else 's')] if nt else [])
         if nr: bits.append('%d more source%s' % (nr, '' if nr == 1 else 's'))
         cards.append('<li class="qpx-c"><a class="qpx-a" href="/q-proofs/%s/#dots"><span class="qpx-img">%s</span>'
                      '<span class="qpx-b"><span class="qpx-t">%s</span><span class="qpx-d">Q drop %s &middot; %s</span>'
-                     '<span class="qpx-g">Drop posted <b>%s %s</b> the tweet</span><span class="qpx-n">%s</span></span></a>'
+                     '<span class="qpx-g">Drop posted <b>%s</b> %s</span><span class="qpx-n">%s</span></span></a>'
                      '<span class="qpx-l"><a href="/ledger.html#drop-%d">Ledger</a><a href="%s">Book, p.&nbsp;%d</a></span></li>'
-                     % (p['slug'], thumb, E(p['title']), drop_list(p['drops']), t0.strftime('%b %-d, %Y'), gap_text(gap), 'before' if gap > 0 else 'after',
+                     % (p['slug'], thumb, E(p['title']), drop_list(p['drops']), when, gtxt, what,
                         ' &middot; '.join(bits), p['drops'][0], bookp(first_page(p)), first_page(p)))
     return ('<!-- qp-room:begin --><section class="qpx" id="room" aria-labelledby="qpx-h">'
             '<h2 id="qpx-h" class="qpx-h">Q PROOFS <b class="qpx-num">%d</b></h2>'
@@ -268,8 +355,11 @@ def room_html():
             '<ol class="qpx-grid">%s</ol></section><!-- qp-room:end -->' % (len(PROOFS), len(BOOK['sections']), ''.join(cards)))
 
 def index_list():
-    li = ''.join('<li><a href="/q-proofs/%s/">%s</a> <span class="n">Q drop %s &middot; tweet <time datetime="%s">%s</time></span></li>'
-                 % (p['slug'], E(p['title']), drop_list(p['drops']), tw_dt(p['tweets'][0]).isoformat(), tw_dt(p['tweets'][0]).strftime('%B %-d, %Y')) for p in PROOFS)
+    def when(p):
+        if p['tweets']: d = tw_dt(p['tweets'][0]); return 'tweet', d.isoformat(), d.strftime('%B %-d, %Y')
+        d = ans_date(p); return 'news', d.isoformat(), d.strftime('%B %-d, %Y')
+    li = ''.join('<li><a href="/q-proofs/%s/">%s</a> <span class="n">Q drop %s &middot; %s <time datetime="%s">%s</time></span></li>'
+                 % ((p['slug'], E(p['title']), drop_list(p['drops'])) + when(p)) for p in PROOFS)
     return '<ol class="dx-list qp-index">%s</ol>' % li
 
 def patch_index():
@@ -281,14 +371,16 @@ def patch_index():
         s = s.replace('<h2>Q proofs, one by one</h2>', room + '<h2>Q proofs, one by one</h2>', 1)
     s = re.sub(r'<ol class="dx-list qp-index">.*?</ol>', lambda m: index_list(), s, count=1, flags=re.S)
     n = len(PROOFS)
-    s = re.sub(r'<p class="dx-note">\d+ proofs where both the drop and President Trump&rsquo;s tweet can be checked today\.',
-               '<p class="dx-note">%d proofs where both the drop and President Trump&rsquo;s tweet can be checked today, on X or in the Wayback Machine.' % n, s, count=1)
-    s = re.sub(r'(?<=Donald Trump\. )\d+(?= proofs with the drop and the tweet side)', str(n), s)
+    s = re.sub(r'<p class="dx-note">\d+ proofs where (?:both the drop and President Trump&rsquo;s tweet|the drop and the public record that answered it) can be checked today(?:, on X or in the Wayback Machine|, on X, in the news or in the Wayback Machine)?\.'
+               r'(?: Each page shows the drop numbers, the tweet&rsquo;s exact words with its date and time, and the time between them\.| Each page shows the drop numbers, the exact words of the tweet or news report with its date, and the time between them\.)?',
+               '<p class="dx-note">%d proofs where the drop and the public record that answered it can be checked today, on X, in the news or in the Wayback Machine. '
+               'Each page shows the drop numbers, the exact words of the tweet or news report with its date, and the time between them.' % n, s, count=1)
+    s = re.sub(r'(?:(?<=Donald Trump\. )|(?<=answered them\. ))\d+ proofs with the drop and the (?:tweet|public record) side', '%d proofs with the drop and the public record side' % n, s)
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
     ld = json.loads(m.group(1))
     for g in ld['@graph']:
         if g.get('@type') == 'CollectionPage':
-            g['description'] = re.sub(r'(?<=Donald Trump\. )\d+(?= proofs)', str(n), g['description'])
+            g['description'] = re.sub(r'(?:(?<=Donald Trump\. )|(?<=answered them\. ))\d+ proofs with the drop and the (?:tweet|public record) side', '%d proofs with the drop and the public record side' % n, g['description'])
             g['hasPart']['numberOfItems'] = n
             g['hasPart']['itemListElement'] = [{'@type': 'ListItem', 'position': j + 1, 'url': SITE + '/q-proofs/%s/' % p['slug'], 'name': 'Q Proof: ' + p['title']} for j, p in enumerate(PROOFS)]
     s = s[:m.start(1)] + json.dumps(ld, ensure_ascii=False, separators=(',', ':')) + s[m.end(1):]
