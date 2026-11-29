@@ -119,8 +119,12 @@
    "date": "Thursday, November 2nd, 2017",
    "start": 91,
    "end": 96,
-   "proof": null,
-   "drops": []
+   "proof": "trumps-twitter-account-disappears",
+   "drops": [
+    61,
+    65,
+    73
+   ]
   },
   {
    "n": 4,
@@ -157,8 +161,12 @@
    "date": "Saturday, November 11th, 2017",
    "start": 105,
    "end": 112,
-   "proof": null,
-   "drops": []
+   "proof": "a-message-to-ldr",
+   "drops": [
+    150,
+    155,
+    175
+   ]
   },
   {
    "n": 8,
@@ -178,8 +186,10 @@
    "date": "Tuesday, November 14th, 2017",
    "start": 125,
    "end": 129,
-   "proof": null,
-   "drops": []
+   "proof": "highly-classified-meeting-after-election",
+   "drops": [
+    153
+   ]
   },
   {
    "n": 10,
@@ -231,8 +241,12 @@
    "date": "Friday, December 8th, 2017 &",
    "start": 143,
    "end": 148,
-   "proof": null,
-   "drops": []
+   "proof": "blunt-and-direct-time",
+   "drops": [
+    325,
+    326,
+    327
+   ]
   },
   {
    "n": 15,
@@ -252,8 +266,12 @@
    "date": "Sunday, November 5th, 2017",
    "start": 152,
    "end": 160,
-   "proof": null,
-   "drops": []
+   "proof": "atl-airport-power-outage",
+   "drops": [
+    88,
+    364,
+    370
+   ]
   },
   {
    "n": 17,
@@ -273,8 +291,10 @@
    "date": "Saturday, December 23rd, 2017",
    "start": 163,
    "end": 167,
-   "proof": null,
-   "drops": []
+   "proof": "space-force",
+   "drops": [
+    438
+   ]
   },
   {
    "n": 19,
@@ -282,8 +302,10 @@
    "date": "Tuesday, December 19th, 2017",
    "start": 168,
    "end": 170,
-   "proof": null,
-   "drops": []
+   "proof": "divert-att-cap-h",
+   "drops": [
+    397
+   ]
   },
   {
    "n": 20,
@@ -291,8 +313,10 @@
    "date": "Tuesday, December 19th, 2017",
    "start": 171,
    "end": 176,
-   "proof": null,
-   "drops": []
+   "proof": "22-wh-potus-press",
+   "drops": [
+    397
+   ]
   },
   {
    "n": 21,
@@ -312,8 +336,10 @@
    "date": "Tuesday, December 19th, 2017",
    "start": 184,
    "end": 185,
-   "proof": null,
-   "drops": []
+   "proof": "term-2-19-y",
+   "drops": [
+    373
+   ]
   },
   {
    "n": 23,
@@ -345,8 +371,10 @@
    "date": "Sunday, January 7th, 2018",
    "start": 194,
    "end": 197,
-   "proof": null,
-   "drops": []
+   "proof": "2-q-chapters",
+   "drops": [
+    499
+   ]
   },
   {
    "n": 26,
@@ -354,8 +382,12 @@
    "date": "",
    "start": 198,
    "end": 205,
-   "proof": null,
-   "drops": []
+   "proof": "defcon-1",
+   "drops": [
+    498,
+    500,
+    501
+   ]
   },
   {
    "n": 27,
@@ -372,8 +404,12 @@
    "date": "Friday, January 19th, 2018",
    "start": 210,
    "end": 213,
-   "proof": null,
-   "drops": []
+   "proof": "thank-you-for-visiting-the-white-house",
+   "drops": [
+    565,
+    584,
+    681
+   ]
   },
   {
    "n": 29,
@@ -381,8 +417,11 @@
    "date": "Sunday, January 21st, 2018",
    "start": 214,
    "end": 216,
-   "proof": null,
-   "drops": []
+   "proof": "the-flood-is-coming",
+   "drops": [
+    576,
+    578
+   ]
   },
   {
    "n": 30,
@@ -411,8 +450,10 @@
    "date": "Saturday, February 10th, 2018",
    "start": 227,
    "end": 230,
-   "proof": null,
-   "drops": []
+   "proof": "truth-to-power",
+   "drops": [
+    712
+   ]
   },
   {
    "n": 33,
@@ -420,8 +461,11 @@
    "date": "Friday, February 9th, 2018",
    "start": 231,
    "end": 234,
-   "proof": null,
-   "drops": []
+   "proof": "suicide-weekend",
+   "drops": [
+    700,
+    840
+   ]
   },
   {
    "n": 34,
@@ -429,8 +473,12 @@
    "date": "Sunday, February 18th, 2018",
    "start": 235,
    "end": 237,
-   "proof": null,
-   "drops": []
+   "proof": "protect-6-14-46",
+   "drops": [
+    791,
+    793,
+    798
+   ]
   },
   {
    "n": 35,
@@ -449,8 +497,10 @@
    "date": "Wednesday, February 21st, 2018",
    "start": 240,
    "end": 241,
-   "proof": null,
-   "drops": []
+   "proof": "phase-2",
+   "drops": [
+    797
+   ]
   },
   {
    "n": 37,
@@ -458,8 +508,12 @@
    "date": "",
    "start": 242,
    "end": 252,
-   "proof": null,
-   "drops": []
+   "proof": "i-wont-use-his-name",
+   "drops": [
+    25,
+    524,
+    1022
+   ]
   },
   {
    "n": 38,
@@ -497,8 +551,10 @@
    "date": "Thursday, March 8th, 2018",
    "start": 262,
    "end": 263,
-   "proof": null,
-   "drops": []
+   "proof": "thank-you-kim-iran-next",
+   "drops": [
+    888
+   ]
   },
   {
    "n": 42,
@@ -517,8 +573,11 @@
    "date": "Wednesday, March 28th, 2018",
    "start": 268,
    "end": 271,
-   "proof": null,
-   "drops": []
+   "proof": "free-flynn",
+   "drops": [
+    970,
+    1281
+   ]
   },
   {
    "n": 44,
@@ -539,8 +598,10 @@
    "date": "Monday, April 2nd, 2018",
    "start": 274,
    "end": 275,
-   "proof": null,
-   "drops": []
+   "proof": "border-wall-military-start",
+   "drops": [
+    988
+   ]
   },
   {
    "n": 46,
@@ -548,8 +609,12 @@
    "date": "Saturday, April 7th, 2018",
    "start": 276,
    "end": 278,
-   "proof": null,
-   "drops": []
+   "proof": "chongqing-china",
+   "drops": [
+    1067,
+    1116,
+    1120
+   ]
   },
   {
    "n": 47,
@@ -566,8 +631,10 @@
    "date": "Monday, April 9th, 2018",
    "start": 282,
    "end": 283,
-   "proof": null,
-   "drops": []
+   "proof": "troop-unwind-to-still-occur",
+   "drops": [
+    1106
+   ]
   },
   {
    "n": 49,
@@ -575,8 +642,11 @@
    "date": "Tuesday, April 3rd, 2018",
    "start": 284,
    "end": 288,
-   "proof": null,
-   "drops": []
+   "proof": "april-showers",
+   "drops": [
+    1007,
+    1146
+   ]
   },
   {
    "n": 50,
@@ -584,8 +654,11 @@
    "date": "Monday, April 2nd, 2018",
    "start": 289,
    "end": 291,
-   "proof": null,
-   "drops": []
+   "proof": "rr-problems",
+   "drops": [
+    988,
+    1142
+   ]
   },
   {
    "n": 51,
@@ -602,8 +675,11 @@
    "date": "Thursday, April 12th, 2018",
    "start": 295,
    "end": 298,
-   "proof": null,
-   "drops": []
+   "proof": "plane-17",
+   "drops": [
+    1137,
+    1174
+   ]
   },
   {
    "n": 53,
@@ -648,8 +724,11 @@
    "date": "Sunday, April 15th, 2018",
    "start": 316,
    "end": 327,
-   "proof": null,
-   "drops": []
+   "proof": "armenia",
+   "drops": [
+    1160,
+    1243
+   ]
   },
   {
    "n": 57,
@@ -657,8 +736,11 @@
    "date": "Thursday, April 19th, 2018",
    "start": 328,
    "end": 335,
-   "proof": null,
-   "drops": []
+   "proof": "seth-rich-june-eta",
+   "drops": [
+    1195,
+    1626
+   ]
   },
   {
    "n": 58,
@@ -710,8 +792,11 @@
    "date": "Wednesday, May 2nd, 2018",
    "start": 367,
    "end": 388,
-   "proof": null,
-   "drops": []
+   "proof": "jetblue-plane",
+   "drops": [
+    1588,
+    1589
+   ]
   },
   {
    "n": 63,
@@ -739,8 +824,10 @@
    "date": "Thursday, May 10th, 2018",
    "start": 399,
    "end": 405,
-   "proof": null,
-   "drops": []
+   "proof": "fourth-pen-picture",
+   "drops": [
+    1381
+   ]
   },
   {
    "n": 66,
@@ -760,8 +847,11 @@
    "date": "Tuesday, May 15th, 2018",
    "start": 412,
    "end": 418,
-   "proof": null,
-   "drops": []
+   "proof": "2-nypd-detectives-murdered",
+   "drops": [
+    1371,
+    1376
+   ]
   },
   {
    "n": 68,
@@ -778,8 +868,11 @@
    "date": "Sunday, June 3rd, 2018",
    "start": 425,
    "end": 427,
-   "proof": null,
-   "drops": []
+   "proof": "north-korea-4-booms",
+   "drops": [
+    1440,
+    1468
+   ]
   },
   {
    "n": 70,
@@ -787,8 +880,11 @@
    "date": "Sunday, June 3rd, 2018",
    "start": 428,
    "end": 430,
-   "proof": null,
-   "drops": []
+   "proof": "north-korea-dark-to-light",
+   "drops": [
+    1440,
+    1468
+   ]
   },
   {
    "n": 71,
@@ -841,8 +937,10 @@
    "date": "Thursday, June 14th, 2018",
    "start": 495,
    "end": 498,
-   "proof": null,
-   "drops": []
+   "proof": "viva-vs-vive",
+   "drops": [
+    1559
+   ]
   },
   {
    "n": 76,
@@ -863,8 +961,11 @@
    "date": "Monday, June 18th, 2018",
    "start": 505,
    "end": 510,
-   "proof": null,
-   "drops": []
+   "proof": "grab-the-popcorn",
+   "drops": [
+    1543,
+    1557
+   ]
   },
   {
    "n": 78,
@@ -872,8 +973,11 @@
    "date": "Wednesday, June 20th, 2018",
    "start": 511,
    "end": 524,
-   "proof": null,
-   "drops": []
+   "proof": "q-shirt-duluth-rally",
+   "drops": [
+    1578,
+    1581
+   ]
   },
   {
    "n": 79,
@@ -890,8 +994,11 @@
    "date": "Saturday, June 30th, 2018",
    "start": 528,
    "end": 531,
-   "proof": null,
-   "drops": []
+   "proof": "divide-they-try-fail-they-will",
+   "drops": [
+    1645,
+    1674
+   ]
   },
   {
    "n": 81,
@@ -899,8 +1006,11 @@
    "date": "Tuesday, July 24th, 2018",
    "start": 532,
    "end": 540,
-   "proof": null,
-   "drops": []
+   "proof": "from-sea-to-shining-sea",
+   "drops": [
+    1682,
+    1692
+   ]
   },
   {
    "n": 82,
@@ -908,8 +1018,10 @@
    "date": "Wednesday, July 25th, 2018",
    "start": 541,
    "end": 545,
-   "proof": null,
-   "drops": []
+   "proof": "no-name-returning-to-headlines",
+   "drops": [
+    1706
+   ]
   },
   {
    "n": 83,
@@ -926,8 +1038,12 @@
    "date": "Wednesday, August 1st, 2018",
    "start": 549,
    "end": 558,
-   "proof": null,
-   "drops": []
+   "proof": "eric-trump-washington-post",
+   "drops": [
+    1785,
+    1789,
+    1796
+   ]
   },
   {
    "n": 85,
@@ -944,8 +1060,11 @@
    "date": "Friday, July 27th, 2018",
    "start": 561,
    "end": 563,
-   "proof": null,
-   "drops": []
+   "proof": "wilkes-barre-rally-missiles",
+   "drops": [
+    1728,
+    1729
+   ]
   },
   {
    "n": 87,
@@ -962,8 +1081,11 @@
    "date": "Wednesday, August 15th, 2018",
    "start": 566,
    "end": 569,
-   "proof": null,
-   "drops": []
+   "proof": "xbox-chat-logs",
+   "drops": [
+    1891,
+    1905
+   ]
   },
   {
    "n": 89,
@@ -994,8 +1116,10 @@
    "date": "Thursday, August 30th, 2018",
    "start": 575,
    "end": 576,
-   "proof": null,
-   "drops": []
+   "proof": "indiana-rally-8-of-9-miners",
+   "drops": [
+    2021
+   ]
   },
   {
    "n": 92,
@@ -1014,8 +1138,11 @@
    "date": "Tuesday, April 24th, 2018",
    "start": 579,
    "end": 588,
-   "proof": null,
-   "drops": []
+   "proof": "red-carpet-event",
+   "drops": [
+    1304,
+    2188
+   ]
   },
   {
    "n": 94,
