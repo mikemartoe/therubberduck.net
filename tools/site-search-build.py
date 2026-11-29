@@ -29,10 +29,14 @@ ROOMS = [('index.html', '/', 'Home'), ('videos.html', '/videos.html', 'Private T
          ('pdfs.html', '/pdfs.html', 'SCI[F] (PDFs)'), ('eo-library/index.html', '/eo-library/', 'Executive Order Library (President Trump)'), ('ledger.html', '/ledger.html', 'The Drop Ledger (every Q drop)'),
          ('memes.html', '/memes.html', 'The Meme Dump'), ('x/index.html', '/x/', 'X Archive'),
          ('album.html', '/album.html', 'The Red Pill Album'), ('merch.html', '/merch.html', 'TRD Collectibles (store)'),
-         ('sponsor.html', '/sponsor.html', 'Sponsor the Site'), ('Qdrops/index.html', '/Qdrops/', 'Q drops by month'),
+         ('sponsor.html', '/sponsor.html', 'Sponsor the Site'), ('Qdrops/index.html', '/Qdrops/', 'Q Drops Archive: What People Call QAnon — 4,966 Posts'),
          ('newsroom.html', '/newsroom.html', 'DUCK SAUCE (the Newsroom)'),
          ('q-proofs/index.html', '/q-proofs/', 'Q Proofs (drops beside the public record)'),
-         ('process.html', '/process.html', 'The Process (how a Q drop was worked)')]
+         ('process.html', '/process.html', 'The Process (how a Q drop was worked)'),
+         ('what-is-qanon/index.html', '/what-is-qanon/', 'What Is QAnon? The Original Q Drops, in One Archive'),
+         ('ru/what-is-qanon/index.html', '/ru/what-is-qanon/', 'Что такое QAnon: исходные Q drops в одном архиве'),
+         ('ru/Qdrops/index.html', '/ru/Qdrops/', 'Архив Q drops: то, что называют QAnon — 4 966 постов'),
+         ('ru/index.html', '/ru/', 'The Rubber Duck™ — Архив Q drops (русский вход)')]
 FROZEN = {'ledger.html': 'Every Q drop, dated and searchable.',      # frozen pages: never opened by this script
           'album.html': 'The Red Pill Album by The Rubber Duck: 22 tracks, play it right here.'}
 PHOTO_SEARCH = (0, 'Photo Search (drop images)', '/ledger.html?view=photos',

@@ -294,7 +294,7 @@
       if (!box || !inp || inp.value.trim() !== String(q).trim()) return res;
       var slot = box.querySelector('.tn-full-slot');
       if (!slot) return res;
-      slot.innerHTML = (o.it ? o.I.card(o.it) : '') + blockHtml(res, q) + (!o.it && o.I && o.I.loneQ(q) ? o.I.qHint() : '');
+      slot.innerHTML = (o.it ? o.I.card(o.it, q) : '') + blockHtml(res, q) + (!o.it && o.I && o.I.loneQ(q) ? o.I.qHint() : '');
       if (res.total || o.it) { var empty = box.querySelector('#tn-empty'); if (empty) empty.remove(); }
       return res;
     }).catch(function () { return null; });
@@ -328,7 +328,7 @@
       el.innerHTML = '<p class="ft-wait">Searching the text\u2026</p>';
       return intentSearch(q, { sample: only ? 12 : 4, show: only ? 12 : 4, only: only }).then(function (o) {
         var res = o.res;
-        el.innerHTML = (o.it ? o.I.card(o.it) : '') + (!o.it && o.I && o.I.loneQ(q) ? o.I.qHint() : '') + pageHtml(res, q, only);
+        el.innerHTML = (o.it ? o.I.card(o.it, q) : '') + (!o.it && o.I && o.I.loneQ(q) ? o.I.qHint() : '') + pageHtml(res, q, only);
         [].forEach.call(el.querySelectorAll('[data-room]'), function (b) {
           b.addEventListener('click', function () {
             only = b.getAttribute('data-room') || '';

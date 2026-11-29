@@ -24,7 +24,8 @@
       out: [['Wikipedia', '\u201ca far-right American political conspiracy myth and political movement that originated in 2017\u201d', 'https://en.wikipedia.org/wiki/QAnon'],
             ['BBC News (Jan 6, 2021)', '\u201ca wide-ranging, completely unfounded theory\u201d', 'https://www.bbc.com/news/53498434'],
             ['CSIS (Jun 10, 2021)', 'a \u201cbig tent\u201d conspiracy theory that emerged in 2017', 'https://www.csis.org/blogs/examining-extremism/examining-extremism-qanon']],
-      more: [['Every drop, searchable', '/ledger.html'], ['Board history and method', '/Qdrops/']] },
+      ru: ['\u0427\u0442\u043e \u0442\u0430\u043a\u043e\u0435 QAnon? (\u043f\u043e-\u0440\u0443\u0441\u0441\u043a\u0438)', '/ru/what-is-qanon/'],
+      more: [['What is QAnon? The explainer', '/what-is-qanon/'], ['Every drop, searchable', '/ledger.html'], ['Board history and method', '/Qdrops/']] },
     { id: 'who-is-q', t: 'q clearance', ft: ['q clearance patriot', 'military intelligence', 'tripcode'],
       k: ['who is q', 'who is qanon', 'who is q anon', 'who is behind qanon', 'who was q', 'who is the q', 'who is q qanon', 'is q one person', 'was qanon a person', 'was qanon ever identified', 'who wrote the q drops', 'q clearance', 'q clearance patriot', 'кто такой q', 'кто такой кьюанон', 'wer ist q'],
       q: 'Who is Q?',
@@ -107,7 +108,8 @@
             ['Q drop #2687 \u00b7 Feb 10, 2019', '\u201cWhy does the FAKE NEWS media continue to attack a so-called \u2018conspiracy\u2019?\u201d', '/drops/2687/']],
       out: [['CSIS (Jun 10, 2021)', 'backgrounder on the movement\u2019s history and ideology', 'https://www.csis.org/blogs/examining-extremism/examining-extremism-qanon'],
             ['Wikipedia', 'mainstream overview', 'https://en.wikipedia.org/wiki/QAnon']],
-      more: [['Board history and method', '/Qdrops/']] }
+      ru: ['\u0427\u0442\u043e \u0442\u0430\u043a\u043e\u0435 QAnon? (\u043f\u043e-\u0440\u0443\u0441\u0441\u043a\u0438)', '/ru/what-is-qanon/'],
+      more: [['What is QAnon? The explainer', '/what-is-qanon/'], ['Board history and method', '/Qdrops/']] }
   ];
   var BY = Object.create(null);
   I.forEach(function (it) { it.k.forEach(function (k) { BY[fold(k)] = it; }); });
@@ -154,17 +156,20 @@
     ].join('');
     (document.head || document.documentElement).appendChild(st);
   }
-  function card(it) {
+  function card(it, q) {
     css();
+    var more = it.more;
+    /* a Russian query gets the Russian explainer first */
+    if (it.ru && /[\u0400-\u04FF]/.test(String(q || ''))) more = [it.ru].concat(more.filter(function (r) { return r[1] !== '/what-is-qanon/'; }));
     var h = '<div class="trd-card" data-intent="' + esc(it.id) + '"><p class="trd-card-q">' + esc(it.q) + '</p><div class="trd-card-h">In Q\u2019s words \u00b7 the record</div>';
     it.rec.forEach(function (r) { h += '<a role="option" href="' + esc(r[2]) + '"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></a>'; });
     if (it.out.length) {
       h += '<div class="trd-card-h">What others say</div>';
       it.out.forEach(function (r) { h += '<a role="option" href="' + esc(r[2]) + '" target="_blank" rel="noopener nofollow"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + ' \u2197</span></a>'; });
     }
-    if (it.more.length) {
+    if (more.length) {
       h += '<div class="trd-card-more">';
-      it.more.forEach(function (r) { h += '<a role="option" href="' + esc(r[1]) + '">' + esc(r[0]) + ' \u203a</a>'; });
+      more.forEach(function (r) { h += '<a role="option" href="' + esc(r[1]) + '">' + esc(r[0]) + ' \u203a</a>'; });
       h += '</div>';
     }
     return h + '<p class="trd-card-note">The record beside the public record. You decide.</p></div>';
