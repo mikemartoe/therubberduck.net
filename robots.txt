@@ -3,6 +3,7 @@ Allow: /
 Disallow: /tools/
 Disallow: /workers/
 Disallow: /archive/
+Disallow: /desk/
 
 User-agent: OAI-SearchBot
 Allow: /

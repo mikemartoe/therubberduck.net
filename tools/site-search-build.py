@@ -76,6 +76,9 @@ section('newsroom', 8)
 m = json.load(open('memes/data/memes.json', encoding='utf-8'))
 for it in m['items']:
     tags = ' '.join(x for x in (it.get('topics') or []) if x != 'text-in-image')
+    ocr = clean(it.get('ocr') or '', 400)
+    if ocr:
+        tags = (tags + ' ' + ocr).strip()
     rows.append([7, it.get('title') or it['id'], '/memes/share/' + it['id'] + '.html', tags])
 meta = json.load(open('x/data/meta.json'))
 out = {'v': 1, 'built': datetime.date.today().isoformat(), 'types': TYPES, 'xPosts': meta['n'], 'rows': rows}
