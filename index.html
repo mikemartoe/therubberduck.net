@@ -1281,6 +1281,78 @@ button.spine{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;
   .b-bay3 .mk-sugc b{font-size:clamp(15px,1.9vw,18px)}
 }
 </style>
+<style id="stk-css">
+/* ===== PREVIEW 2026-11-28: stackable tapes + press-play welcome + live lyric line. Everything here is absolutely
+   placed or sits in free space; the 11 tapes, the Walkman, the shop and the suggestion card keep their sizes. ===== */
+.tcase .spine{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.tcase .spine.stk-lift{z-index:6;box-shadow:0 2px 0 rgba(0,0,0,.55),0 16px 24px rgba(0,0,0,.6),0 0 0 2px var(--mustard),0 0 28px rgba(255,190,90,.4)}
+.tcase.stk-dragging .spine,.tcase.stk-dragging .spine *{cursor:grabbing}
+.tcase.stk-dragging .spine:not(.stk-lift){transition:transform .25s var(--ease),box-shadow .25s var(--ease),translate .16s ease}
+html.stk-drag #trd-face-portal{display:none!important}
+/* the little tab and the reset link live in the lid of the case */
+.stk-bar{position:absolute;z-index:4;top:calc(var(--D) + 1px);height:calc(var(--lid) - 2px);right:calc(var(--prot) + 8px);display:flex;gap:6px;align-items:stretch;pointer-events:none}
+.stk-bar button{pointer-events:auto;position:relative;appearance:none;-webkit-appearance:none;margin:0;padding:0 7px;border-radius:3px;border:1px solid rgba(227,168,43,.5);background:rgba(0,0,0,.4);color:#f3d48a;
+  font:700 9px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.stk-bar button::before{content:"";position:absolute;inset:-7px -4px}
+.stk-bar button:hover{border-color:var(--mustard);color:#fff1c7}
+.stk-bar button:focus-visible{outline:2px solid var(--mustard);outline-offset:2px}
+.stk-bar svg{width:9px;height:9px;flex:none}
+.stk-tab[aria-pressed="true"]{background:var(--mustard);color:#2a190e;border-color:var(--mustard)}
+.stk-tab .stk-long{display:none}
+.stk-bar.stk-hot .stk-short{display:none}.stk-bar.stk-hot .stk-long{display:inline}
+.stk-bar.stk-hot .stk-tab{border-color:var(--mustard);box-shadow:0 0 10px rgba(255,190,90,.55)}
+.stk-reset[hidden]{display:none}
+.stk-reset{border-color:rgba(243,212,138,.28)!important;color:#d9c08a!important}
+/* move up / move down buttons (the non-drag way), shown while the tab is on */
+.stk-ctl{position:absolute;inset:0;z-index:3;pointer-events:none;display:none}
+.tcase.stk-arr .stk-ctl{display:block}
+.tcase.stk-arr .sp-go{visibility:hidden}
+.stk-bg{position:absolute;right:21px;display:flex;gap:4px;align-items:stretch;pointer-events:auto}
+.stk-b{appearance:none;-webkit-appearance:none;width:30px;margin:0;padding:0;border:0;border-radius:4px;display:grid;place-items:center;cursor:pointer;color:#2a190e;
+  background:linear-gradient(180deg,#f2c04a,#c98a17);box-shadow:0 2px 0 #6e4a0c,0 3px 6px rgba(0,0,0,.4)}
+.stk-b svg{width:12px;height:12px}
+.stk-b:disabled{opacity:.3;cursor:default}
+.stk-b:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.stk-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* the welcome: one soft glow on the Walkman and a tape-label callout above PRESS PLAY (first visit only) */
+@keyframes stkGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,150,70,0)}50%{box-shadow:0 0 30px 8px rgba(255,150,70,.75),0 0 0 2px rgba(255,190,90,.8)}}
+.deck.stk-glow .deck-well{animation:stkGlow 2.4s ease-in-out 2}
+.stk-tip{position:absolute;z-index:6;left:9%;right:9%;box-sizing:border-box;padding:12px 32px 10px 12px;border-radius:3px;color:#3a2616;
+  background:linear-gradient(180deg,#c8302b 0 5px,#f4ead2 5px);box-shadow:0 10px 22px rgba(0,0,0,.55),0 0 0 2px #2e1f13;
+  opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.stk-tip[hidden]{display:none}
+.stk-tip.on{opacity:1;transform:none;pointer-events:auto}
+.stk-tip p{margin:0;font:700 13.5px/1.3 var(--body)}
+.stk-tip-k{display:block;margin:0 0 4px;font:700 9px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:#a3231c}
+.stk-tip-x{position:absolute;top:9px;right:5px;width:24px;height:24px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#6b4a2a;font:700 18px/1 var(--body);cursor:pointer}
+.stk-tip-x:hover{background:rgba(0,0,0,.08)}.stk-tip-x:focus-visible{outline:2px solid #a3231c}
+.stk-tip::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#f4ead2}
+/* the live lyric line under the deck */
+.stk-lyric{position:relative;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:5px;width:100%;height:70px;margin-top:10px;padding:8px 10px 9px;border-radius:5px;
+  background:linear-gradient(180deg,#140c06,#22150b);border:1px solid rgba(227,168,43,.55);box-shadow:inset 0 2px 8px rgba(0,0,0,.7),0 0 0 2px #2a190e}
+.stk-ly-k{display:flex;justify-content:space-between;gap:8px;font:700 10px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mustard);white-space:nowrap;overflow:hidden}
+.stk-ly-k b{overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.stk-ly-k i{flex:none;font-style:normal;opacity:.85}
+.stk-ly-k i::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:#6b5a3e;vertical-align:1px}
+.stk-lyric.is-on .stk-ly-k i::before{background:#ff3b33;box-shadow:0 0 6px #ff3b33}
+.stk-ly-a{display:flex;align-items:center;gap:10px;margin:0;color:#ffe3a6;text-decoration:none;font:700 15px/1.2 var(--body)}
+.stk-ly-a[hidden]{display:none}
+.stk-ly-t{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;animation:stkIn .35s ease}
+@keyframes stkIn{from{opacity:.15;transform:translateY(3px)}}
+.stk-ly-go{flex:none;display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:var(--mustard);color:#2a190e;font:700 10.5px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.stk-ly-go svg{width:11px;height:11px}
+a.stk-ly-a:hover .stk-ly-go,a.stk-ly-a:focus-visible .stk-ly-go{background:#ffc94d}
+a.stk-ly-a:focus-visible{outline:2px solid var(--mustard);outline-offset:3px;border-radius:3px}
+p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
+/* PC: the iPod player docks bottom-left and would sit on a strip under the Walkman, so on PC the lyric strip is the display between the plaque and the Walkman; on phones it is right under the deck */
+@media (min-width:900px){.stk-ly-a{font-size:14px}.stk-lyric{height:64px}.b-bay1 .stk-lyric{order:1;margin:0 0 10px;width:100%}.b-bay1 .deck{order:2}.b-bay1 .b-plaque{order:0}}
+@media (max-width:379px){.stk-ly-go{font-size:9.5px;padding:5px 7px}.stk-ly-a{font-size:14px;gap:8px}.stk-bar button{padding:0 5px;letter-spacing:.08em}}
+/* reels keep still, and every new motion stays off, for people who ask for reduced motion */
+@media (prefers-reduced-motion:reduce){
+  .deck.is-playing .reel b{animation:none}.key-play{animation:none}
+  .deck.stk-glow .deck-well{animation:none}.stk-tip{transition:none}.stk-ly-t{animation:none}
+}
+</style>
 <style id="mfs-phone-fonts">/* phones only: latin-only copies of the same fonts (same glyphs, fewer bytes); anything outside the range still uses the full font above */
 @media (max-width:699px){
 @font-face{font-family:'Steelfish';src:url('/assets/trd/fonts/phone/Steelfish-Bd-latin.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-024F,U+0259,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2113,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -1401,14 +1473,14 @@ button.spine{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;
         </span>
         <span class="deck-keys" aria-hidden="true"><span class="key"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11 6v12l-8.5-6zM21 6v12l-8.5-6z"/></svg></span><span class="key key-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5.14v13.72a.5.5 0 0 0 .77.42l10.28-6.86a.5.5 0 0 0 0-.84L8.77 4.72A.5.5 0 0 0 8 5.14Z"/></svg><span class="kp-off">Press play</span><span class="kp-on">Open player</span></span><span class="key"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13 6v12l8.5-6zM3 6v12l8.5-6z"/></svg></span><span class="key"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor"/></svg></span></span>
         <span class="spine-face" aria-hidden="true"><img data-src="/assets/trd/img/cassettes/face-redpill-400.webp" data-srcset="/assets/trd/img/cassettes/face-redpill-200.webp 200w, /assets/trd/img/cassettes/face-redpill-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for the Red Pill Album, TRD-022" decoding="async"></span>
-      </a></div><div class="b-bay b-bay2"><section class="tcase-wrap " aria-label="The rooms"><div class="tcase"><span class="tc-shell" aria-hidden="true"><span class="tc-side"></span><span class="tc-top"></span><span class="tc-front"></span><span class="tc-bay"></span><span class="tc-hl"></span><span class="tc-hl2"></span><span class="tc-hl3"></span></span><nav class="tc-tapes" aria-label="Rooms"><a class="spine t4" href="ledger.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-004</span><img loading="lazy" class="sp-ic" src="images/icons/drop-ledger-84.webp" srcset="images/icons/drop-ledger-84.webp 84w, images/icons/drop-ledger.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">The Drop Ledger</span><span class="sp-s">Every post, dated, searchable</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-ledger-400.webp" data-srcset="/assets/trd/img/cassettes/face-ledger-200.webp 200w, /assets/trd/img/cassettes/face-ledger-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-004 The Drop Ledger" decoding="async"></span></a>
+      </a><div class="stk-lyric" id="stk-lyric" role="group" aria-label="Lyrics from the album. Each line links to the Q drop it quotes."><div class="stk-ly-k"><b>the red pill album</b><i>22 tracks</i></div><a class="stk-ly-a" href="/ledger.html" hidden><span class="stk-ly-t"></span><span class="stk-ly-go"><span>Q drop</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><p class="stk-ly-a"><span class="stk-ly-t">lyrics show here as the music plays. every line is a Q drop.</span></p></div><div class="stk-tip" id="stk-tip" role="note" hidden><span class="stk-tip-k">TRD &middot; side A</span><p>press play. the music follows you page to page. the lyrics are the drops.</p><button type="button" class="stk-tip-x" aria-label="Dismiss this tip">&times;</button></div></div><div class="b-bay b-bay2"><section class="tcase-wrap " aria-label="The rooms"><div class="tcase"><span class="tc-shell" aria-hidden="true"><span class="tc-side"></span><span class="tc-top"></span><span class="tc-front"></span><span class="tc-bay"></span><span class="tc-hl"></span><span class="tc-hl2"></span><span class="tc-hl3"></span></span><nav class="tc-tapes" aria-label="Rooms"><a class="spine t4" href="ledger.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-004</span><img loading="lazy" class="sp-ic" src="images/icons/drop-ledger-84.webp" srcset="images/icons/drop-ledger-84.webp 84w, images/icons/drop-ledger.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">The Drop Ledger</span><span class="sp-s">Every post, dated, searchable</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-ledger-400.webp" data-srcset="/assets/trd/img/cassettes/face-ledger-200.webp 200w, /assets/trd/img/cassettes/face-ledger-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-004 The Drop Ledger" decoding="async"></span></a>
 <a class="spine t11" href="/q-proofs/" aria-label="Q PROOFS: 34 proofs, each Q drop set beside its proof" data-qp-count-label><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-011</span><img loading="lazy" class="sp-ic" src="/images/icons/q-proofs-84.webp" srcset="/images/icons/q-proofs-84.webp 84w, /images/icons/q-proofs.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Q PROOFS <b class="qp-num" data-qp-count>34</b></span><span class="sp-s">Drop and proof, side by side</span></span><span class="sp-end"><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-qproofs-400.webp" data-srcset="/assets/trd/img/cassettes/face-qproofs-200.webp 200w, /assets/trd/img/cassettes/face-qproofs-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-011 Q PROOFS" decoding="async"></span></a>
 <a class="spine t8" href="/eo-library/"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-008</span><img loading="lazy" class="sp-ic" src="images/icons/eo-library-84.webp" srcset="images/icons/eo-library-84.webp 84w, images/icons/eo-library.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Executive Order Library</span><span class="sp-s">Signed orders, both terms</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-eo-library-400.webp" data-srcset="/assets/trd/img/cassettes/face-eo-library-200.webp 200w, /assets/trd/img/cassettes/face-eo-library-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-008 Executive Order Library" decoding="async"></span></a><a class="spine t10" href="/out-of-babylon/" data-face-wide aria-label="Out of Babylon, in memory of David Lester Straight. Seminar and 94 free documents"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-010</span><img loading="lazy" class="sp-ic" src="/images/videos/out-of-babylon-banner-160.webp" srcset="/images/videos/out-of-babylon-banner-160.webp 160w, /images/videos/out-of-babylon-banner-336.webp 336w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Out of Babylon</span><span class="sp-s">David Straight &middot; 94 free docs</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/images/videos/out-of-babylon-banner-560.webp" data-srcset="/images/videos/out-of-babylon-banner-560.webp 560w, /images/videos/out-of-babylon-banner-840.webp 840w" sizes="280px" width="1672" height="941" alt="Out of Babylon with David Straight" decoding="async"></span></a>
 <a class="spine t5" href="memes.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-005</span><img loading="lazy" class="sp-ic" src="images/icons/meme-dump-84.webp" srcset="images/icons/meme-dump-84.webp 84w, images/icons/meme-dump.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">The Meme Dump</span><span class="sp-s">Images and memes, catalogued</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Stereo</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-memes-400.webp" data-srcset="/assets/trd/img/cassettes/face-memes-200.webp 200w, /assets/trd/img/cassettes/face-memes-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-005 The Meme Dump" decoding="async"></span></a>
 <a class="spine t1" href="videos.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-001</span><img loading="lazy" class="sp-ic" src="images/icons/videos-84.webp" srcset="images/icons/videos-84.webp 84w, images/icons/videos.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Private Theater</span><span class="sp-s">Red pill clips, movies, shows</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Stereo</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-private-theater-400.webp" data-srcset="/assets/trd/img/cassettes/face-private-theater-200.webp 200w, /assets/trd/img/cassettes/face-private-theater-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-001 Private Theater" decoding="async"></span></a>
 <a class="spine t3" href="/pdfs.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-003</span><img loading="lazy" class="sp-ic" src="images/icons/scif-84.webp" srcset="images/icons/scif-84.webp 84w, images/icons/scif.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">SCI[F]</span><span class="sp-s">The document library (PDFs)</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Stereo</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-scif-400.webp" data-srcset="/assets/trd/img/cassettes/face-scif-200.webp 200w, /assets/trd/img/cassettes/face-scif-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-003 SCI[F]" decoding="async"></span></a>
 <a class="spine t6" href="/x/"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-006</span><img loading="lazy" class="sp-ic" src="/assets/trd/img/duck-banner.webp" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Twitter / X Archive</span><span class="sp-s">Past posts, all in one place</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-x-400.webp" data-srcset="/assets/trd/img/cassettes/face-x-200.webp 200w, /assets/trd/img/cassettes/face-x-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-006 Twitter / X Archive" decoding="async"></span></a><a class="spine t2" href="listening-room.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-002</span><img loading="lazy" class="sp-ic" src="images/icons/listening-room-84.webp" srcset="images/icons/listening-room-84.webp 84w, images/icons/listening-room.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">The Listening Room</span><span class="sp-s">Recordings, with summaries</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-listening-400.webp" data-srcset="/assets/trd/img/cassettes/face-listening-200.webp 200w, /assets/trd/img/cassettes/face-listening-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-002 The Listening Room" decoding="async"></span></a>
-<a class="spine t7" href="/newsroom.html" aria-label="DUCK SAUCE, The Rubber Duck Newsroom. Original articles and breaking news, live dispatches"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-007</span><img loading="lazy" class="sp-ic" src="/images/icons/ducksauce-84.webp" srcset="/images/icons/ducksauce-84.webp 84w, /images/icons/ducksauce.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">DUCK SAUCE</span><span class="sp-s">ORIGINAL&nbsp;ARTICLES&nbsp;&bull; BREAKING&nbsp;NEWS</span></span><span class="sp-end"><span class="ds-tags" aria-hidden="true"><span class="ds-tally"><i></i>On air</span><span class="ds-stamp">Classified</span></span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-ducksauce-400.webp" data-srcset="/assets/trd/img/cassettes/face-ducksauce-200.webp 200w, /assets/trd/img/cassettes/face-ducksauce-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-007 DUCK SAUCE, The Rubber Duck Newsroom" decoding="async"></span></a><a class="spine t9" href="album.html" aria-label="Red Pill Room. The Red Pill Album, 22 tracks"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-009</span><img loading="lazy" class="sp-ic" src="images/icons/red-pill-album.webp" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Red Pill Room</span><span class="sp-s">22 tracks</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-redpill-400.webp" data-srcset="/assets/trd/img/cassettes/face-redpill-200.webp 200w, /assets/trd/img/cassettes/face-redpill-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-009 Red Pill Room" decoding="async"></span></a></nav></div><p class="tc-cap"><i></i><span>Eleven rooms &middot; Tap a tape to enter</span><i></i></p></section></div><div class="b-bay b-bay3 mini"><div class="b-pair"><a class="shop" href="merch.html" aria-label="TRD Collectibles. Caps, tees and signed pieces. Step inside the store">
+<a class="spine t7" href="/newsroom.html" aria-label="DUCK SAUCE, The Rubber Duck Newsroom. Original articles and breaking news, live dispatches"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-007</span><img loading="lazy" class="sp-ic" src="/images/icons/ducksauce-84.webp" srcset="/images/icons/ducksauce-84.webp 84w, /images/icons/ducksauce.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">DUCK SAUCE</span><span class="sp-s">ORIGINAL&nbsp;ARTICLES&nbsp;&bull; BREAKING&nbsp;NEWS</span></span><span class="sp-end"><span class="ds-tags" aria-hidden="true"><span class="ds-tally"><i></i>On air</span><span class="ds-stamp">Classified</span></span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-ducksauce-400.webp" data-srcset="/assets/trd/img/cassettes/face-ducksauce-200.webp 200w, /assets/trd/img/cassettes/face-ducksauce-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-007 DUCK SAUCE, The Rubber Duck Newsroom" decoding="async"></span></a><a class="spine t9" href="album.html" aria-label="Red Pill Room. The Red Pill Album, 22 tracks"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-009</span><img loading="lazy" class="sp-ic" src="images/icons/red-pill-album.webp" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Red Pill Room</span><span class="sp-s">22 tracks</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-redpill-400.webp" data-srcset="/assets/trd/img/cassettes/face-redpill-200.webp 200w, /assets/trd/img/cassettes/face-redpill-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-009 Red Pill Room" decoding="async"></span></a></nav><script>/* saved tape order (this browser only): applied before first paint so tapes never visibly jump */(function(){try{var n=document.querySelector('.tc-tapes');if(!n)return;var a=[].slice.call(n.children),id=function(e){var m=/\bt(\d+)\b/.exec(e.className);return m?'t'+m[1]:''};n.setAttribute('data-stk-default',a.map(id).join(','));var o=JSON.parse(localStorage.getItem('trd.stack.v1')||'null');if(!Array.isArray(o))return;var m={};a.forEach(function(e){m[id(e)]=e});var s=[];o.forEach(function(k){if(m[k]){s.push(m[k]);delete m[k]}});a.forEach(function(e){if(m[id(e)])s.push(e)});s.forEach(function(e){n.appendChild(e)})}catch(e){}})();</script></div><p class="tc-cap"><i></i><span>Eleven rooms &middot; Tap a tape to enter</span><i></i></p></section></div><div class="b-bay b-bay3 mini"><div class="b-pair"><a class="shop" href="merch.html" aria-label="TRD Collectibles. Caps, tees and signed pieces. Step inside the store">
     <span class="shop-cornice" aria-hidden="true"></span>
     <span class="shop-sign" aria-hidden="true"><span class="shop-sign-pre">The Rubber Duck&trade; presents</span><span class="shop-sign-name">TRD Collectibles</span></span>
     <span class="shop-awning" aria-hidden="true"></span>
@@ -1552,6 +1624,8 @@ button.spine{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;
    and flies to the floating player's spot, then the album page opens. After that the deck shows what is
    playing (reels turn, PLAY lit) and simply opens the album page. Without the player script it is a plain link. */
 (function(){
+  /* duckpod.js is deferred (since 21 Nov), so wait for it: without this the deck was only a plain link to album.html */
+  function init(){
   var deck=document.querySelector('[data-trd-pod-door]'); if(!deck||!window.trdPod)return;
   var cas=document.getElementById('podCas')||deck.querySelector('.cas'), meta=cas.querySelector('.cas-meta');
   function paint(st){
@@ -1584,6 +1658,8 @@ button.spine{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;
   document.addEventListener('trdpod:state',function(e){paint(e.detail);});
   document.addEventListener('trdpod:repaint',function(){paint(window.trdPod.state());});
   paint(window.trdPod.state());
+  }
+  if(window.trdPod)init();else document.addEventListener('DOMContentLoaded',init);
 })();
 /* upright Norelco faces: ONE #trd-face-portal on body (never reparent in-spine faces).
    Desktop (fine pointer): one card at a time, tied to the spine under the cursor. A short intent delay before a
@@ -1980,5 +2056,273 @@ button.spine{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;
 </script>
 <script src="/assets/trd/onair.js?v=20261122a" defer data-trd-keep></script>
 <script>/* Q PROOFS cassette: running count from data/q-proofs.json (the number in the HTML is the build-time count) */(function(){function go(){fetch("/data/q-proofs.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.proofs)return;var n=d.proofs.length;document.querySelectorAll("[data-qp-count]").forEach(function(e){e.textContent=n;});document.querySelectorAll("[data-qp-count-label]").forEach(function(a){a.setAttribute("aria-label","Q PROOFS: "+n+" proofs, each Q drop set beside its proof");});}).catch(function(){});}if(document.readyState==="complete")setTimeout(go,1200);else addEventListener("load",function(){setTimeout(go,1200);});})();</script>
+<script>
+/* PREVIEW 2026-11-28: stackable tapes, press-play welcome, live lyric line.
+   Anonymous aggregate counts only (GoatCounter events through window.trdTrack): no ids, no cookies, nothing per person.
+   The saved order lives only in this browser's localStorage (trd.stack.v1). */
+(function(){
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function track(p,t){try{if(window.trdTrack)window.trdTrack(p,t);}catch(e){}}
+  function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function lsSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}
+  function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+
+  /* ---------- 1. stackable tapes ---------- */
+  (function(){
+    var nav=document.querySelector('.tc-tapes'),tcase=nav&&nav.closest('.tcase');
+    if(!nav||!tcase||nav.__stk)return; nav.__stk=1;
+    var KEY='trd.stack.v1',NUDGE='trd.stk.nudge';
+    var DEF=(nav.getAttribute('data-stk-default')||'').split(',').filter(Boolean);
+    function id(a){var m=/\bt(\d+)\b/.exec(a.className);return m?'t'+m[1]:'';}
+    function list(){return [].filter.call(nav.children,function(e){return e.classList&&e.classList.contains('spine');});}
+    function order(){return list().map(id);}
+    if(!DEF.length)DEF=order();
+    function name(a){var n=a.querySelector('.sp-n');return n?n.textContent.replace(/\s+\d+\s*$/,'').replace(/\s+/g,' ').trim():id(a);}
+    function slug(a){var h=a.getAttribute('href')||'',s=h.replace(/[?#].*$/,'').split('/').filter(Boolean),r=s.length?s[s.length-1].replace(/\.html?$/i,''):'home';return String(r).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'unknown';}
+    list().forEach(function(a){a.setAttribute('draggable','false');[].forEach.call(a.querySelectorAll('img'),function(i){i.setAttribute('draggable','false');});});
+    nav.addEventListener('dragstart',function(e){e.preventDefault();});
+
+    /* live region + the two small controls in the lid */
+    var live=document.createElement('p');live.className='stk-sr';live.setAttribute('aria-live','polite');live.setAttribute('role','status');tcase.appendChild(live);
+    function say(m){live.textContent='';setTimeout(function(){live.textContent=m;},30);}
+    var bar=document.createElement('div');bar.className='stk-bar';
+    var ICON='<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10V2M1 4.5l2.5-2.5L6 4.5M8.5 2v8M6 7.5l2.5 2.5L11 7.5"/></svg>';
+    bar.innerHTML='<button type="button" class="stk-reset" hidden aria-label="Reset the tapes to the original order">reset order</button>'+
+      '<button type="button" class="stk-tab" aria-pressed="false" aria-label="Stack your tapes. Show move up and move down buttons on each tape">'+ICON+'<span class="stk-short">stack your tapes</span><span class="stk-long">stack your tapes. drag to build your mixtape.</span></button>';
+    tcase.appendChild(bar);
+    var tab=bar.querySelector('.stk-tab'),reset=bar.querySelector('.stk-reset');
+    var ctl=document.createElement('div');ctl.className='stk-ctl';nav.appendChild(ctl);
+    var UP='<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg>',
+        DN='<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg>';
+    var groups={};
+    list().forEach(function(a){
+      var g=document.createElement('span');g.className='stk-bg';
+      g.innerHTML='<button type="button" class="stk-b up">'+UP+'</button><button type="button" class="stk-b dn">'+DN+'</button>';
+      g.setAttribute('data-k',id(a));ctl.appendChild(g);groups[id(a)]=g;
+    });
+    function arranging(){return tcase.classList.contains('stk-arr');}
+    function paintCtl(){
+      var L=list(),n=L.length;
+      L.forEach(function(a,i){
+        var g=groups[id(a)];if(!g)return;ctl.appendChild(g);
+        g.style.top=(a.offsetTop+2)+'px';g.style.height=(a.offsetHeight-4)+'px';
+        var up=g.querySelector('.up'),dn=g.querySelector('.dn'),nm=name(a);
+        up.setAttribute('aria-label','Move '+nm+' up. Now tape '+(i+1)+' of '+n);
+        dn.setAttribute('aria-label','Move '+nm+' down. Now tape '+(i+1)+' of '+n);
+        up.disabled=i===0;dn.disabled=i===n-1;
+      });
+      var custom=order().join()!==DEF.join();reset.hidden=!custom;
+    }
+    function persist(){var o=order();if(o.join()===DEF.join())lsDel(KEY);else lsSet(KEY,JSON.stringify(o));}
+
+    /* move one tape to a new place (everything else slides, never jumps) */
+    function place(a,to,animate){
+      var L=list(),from=L.indexOf(a);if(to<0||to>=L.length||to===from)return false;
+      var before=new Map();L.forEach(function(e){if(e!==a)before.set(e,e.getBoundingClientRect().top);});
+      var ref=L.filter(function(e){return e!==a;})[to]||null;
+      if(ref)nav.insertBefore(a,ref);else nav.insertBefore(a,ctl);
+      if(animate&&!RM&&a.animate)before.forEach(function(top,e){var d=top-e.getBoundingClientRect().top;if(d)e.animate({translate:['0 '+d+'px','0 0']},{duration:170,easing:'ease'});});
+      return true;
+    }
+    function commit(a,startOrder){
+      var o=order();if(o.join()===startOrder.join())return;
+      persist();paintCtl();
+      var pos=o.indexOf(id(a)),s=slug(a);
+      say(name(a)+' moved to '+(pos+1)+' of '+o.length);
+      track('stack/place/'+s+'/'+(pos+1),'Stack: '+s+' placed at '+(pos+1));
+      if(pos===0)track('stack/top/'+s,'Stack: '+s+' moved to the top');
+      nudged=true;
+    }
+
+    /* drag: mouse after a 5px pull, touch after a short press-and-hold (so normal scrolling and taps still work).
+       While dragging, only transforms move (the DOM order changes once, on drop), so the browser keeps tracking the finger. */
+    var drag=null,suppress=0,clientY=0,raf=0,root=document.documentElement;
+    function pageY(){return clientY+(window.scrollY||window.pageYOffset||0);}
+    function apply(){
+      if(!drag||!drag.on)return;var d=drag,dy=pageY()-d.py0;
+      d.a.style.transform='translateX(calc(var(--off) + 12px)) translateY('+dy+'px) scale(1.03)';
+      var c=d.tops[d.i0]+d.hs[d.i0]/2+dy,v=0,best=1e9,k;
+      for(k=0;k<d.tops.length;k++){var m=Math.abs(d.tops[k]+d.hs[k]/2-c);if(m<best){best=m;v=k;}}
+      if(v===d.v)return;d.v=v;
+      d.L.forEach(function(e,j){
+        if(j===d.i0)return;
+        var ni=j;if(d.i0<v&&j>d.i0&&j<=v)ni=j-1;else if(v<d.i0&&j>=v&&j<d.i0)ni=j+1;
+        var delta=d.tops[ni]-d.tops[j];e.style.translate=delta?('0 '+delta+'px'):'';
+      });
+    }
+    function loop(){
+      if(!drag||!drag.on){raf=0;return;}
+      var h=window.innerHeight,s=0;if(clientY<64)s=-12;else if(clientY>h-64)s=12;
+      if(s){window.scrollBy(0,s);apply();}
+      raf=requestAnimationFrame(loop);
+    }
+    function begin(){
+      var d=drag,a=d.a;d.on=true;d.L=list();d.i0=d.L.indexOf(a);d.v=d.i0;
+      d.tops=d.L.map(function(e){return e.offsetTop;});d.hs=d.L.map(function(e){return e.offsetHeight;});d.py0=pageY();
+      try{a.setPointerCapture(d.id);}catch(e){}
+      a.style.transition='none';a.classList.add('stk-lift');tcase.classList.add('stk-dragging');root.classList.add('stk-drag');
+      if(navigator.vibrate&&d.type!=='mouse')try{navigator.vibrate(12);}catch(e){}
+      if(!raf)raf=requestAnimationFrame(loop);
+      apply();
+    }
+    function finish(){
+      if(!drag)return;var d=drag;drag=null;clearTimeout(d.timer);
+      if(!d.on)return;
+      var a=d.a;try{a.releasePointerCapture(d.id);}catch(e){}
+      /* the one real reorder: remember where everything is on screen, set the DOM order, then glide each tape from there */
+      var vis=d.L.map(function(e){return e.getBoundingClientRect().top;});
+      var rest=d.L.filter(function(e){return e!==a;});rest.splice(d.v,0,a);
+      d.L.forEach(function(e){e.style.translate='';});
+      a.style.transform='';a.style.transition='none';
+      rest.forEach(function(e){nav.insertBefore(e,ctl);});
+      var ai=d.L.indexOf(a),aTop=a.getBoundingClientRect().top;
+      d.L.forEach(function(e,j){
+        if(e===a)return;var dl=vis[j]-e.getBoundingClientRect().top;
+        if(dl&&!RM&&e.animate)e.animate({translate:['0 '+dl+'px','0 0']},{duration:180,easing:'ease'});
+      });
+      var off=vis[ai]-aTop;
+      if(!RM&&off){a.style.transform='translateX(calc(var(--off) + 12px)) translateY('+off+'px) scale(1.03)';void a.offsetWidth;}
+      a.style.transition='';a.style.transform='';a.classList.remove('stk-lift');
+      tcase.classList.remove('stk-dragging');root.classList.remove('stk-drag');
+      suppress=Date.now()+450;commit(a,d.start);
+    }
+    nav.addEventListener('pointerdown',function(e){
+      if(e.pointerType==='mouse'&&e.button!==0)return;
+      var a=e.target.closest&&e.target.closest('.spine');if(!a||a.parentNode!==nav||drag)return;
+      clientY=e.clientY;
+      drag={a:a,id:e.pointerId,x:e.clientX,y:e.clientY,type:e.pointerType,on:false,start:order(),timer:0};
+      if(e.pointerType!=='mouse')drag.timer=setTimeout(function(){if(drag&&!drag.on)begin();},380);
+    });
+    nav.addEventListener('pointermove',function(e){
+      if(!drag||e.pointerId!==drag.id)return;clientY=e.clientY;
+      if(!drag.on){
+        var dist=Math.max(Math.abs(e.clientX-drag.x),Math.abs(e.clientY-drag.y));
+        if(drag.type==='mouse'){if(dist>5)begin();}
+        else if(dist>9){clearTimeout(drag.timer);drag=null;}
+        return;
+      }
+      e.preventDefault();apply();
+    });
+    nav.addEventListener('pointerup',function(e){if(drag&&e.pointerId===drag.id)finish();});
+    nav.addEventListener('pointercancel',function(e){if(drag&&e.pointerId===drag.id)finish();});
+    nav.addEventListener('lostpointercapture',function(){if(drag&&drag.on)finish();});
+    nav.addEventListener('touchmove',function(e){if(drag&&drag.on&&e.cancelable)e.preventDefault();},{passive:false});
+    nav.addEventListener('contextmenu',function(e){if(drag&&(drag.on||drag.type!=='mouse'))e.preventDefault();});
+    nav.addEventListener('click',function(e){
+      if(Date.now()<suppress||(arranging()&&e.target.closest&&e.target.closest('.spine'))){e.preventDefault();e.stopPropagation();}
+    },true);
+
+    /* keyboard: Alt + Up / Down on a focused tape moves it */
+    nav.addEventListener('keydown',function(e){
+      if(!e.altKey||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;
+      var a=e.target.closest&&e.target.closest('.spine');if(!a||a.parentNode!==nav)return;
+      e.preventDefault();var start=order();
+      if(place(a,list().indexOf(a)+(e.key==='ArrowUp'?-1:1),true)){commit(a,start);a.focus();}
+    });
+    /* the buttons */
+    ctl.addEventListener('click',function(e){
+      var b=e.target.closest&&e.target.closest('.stk-b');if(!b||b.disabled)return;
+      var k=b.parentNode.getAttribute('data-k'),a=list().filter(function(x){return id(x)===k;})[0];if(!a)return;
+      var up=b.classList.contains('up'),start=order();
+      if(place(a,list().indexOf(a)+(up?-1:1),true)){
+        commit(a,start);
+        var g=groups[k],t=g.querySelector(up?'.up':'.dn');if(t.disabled)t=g.querySelector(up?'.dn':'.up');t.focus();
+      }
+    });
+    tab.addEventListener('click',function(){
+      var on=!arranging();tcase.classList.toggle('stk-arr',on);tab.setAttribute('aria-pressed',on?'true':'false');
+      bar.classList.remove('stk-hot');
+      if(on){paintCtl();track('stack/tab-open','Stack: tab opened (move buttons on)');say('Move buttons on. Use up and down on each tape.');}
+      else say('Move buttons off.');
+      nudged=true;
+    });
+    reset.addEventListener('click',function(){
+      var by={};list().forEach(function(a){by[id(a)]=a;});
+      var before=new Map();list().forEach(function(e){before.set(e,e.getBoundingClientRect().top);});
+      DEF.forEach(function(k){if(by[k])nav.insertBefore(by[k],ctl);});
+      if(!RM&&nav.animate)before.forEach(function(top,e){var d=top-e.getBoundingClientRect().top;if(d&&e.animate)e.animate({translate:['0 '+d+'px','0 0']},{duration:200,easing:'ease'});});
+      persist();paintCtl();say('Tapes back in the original order.');track('stack/reset','Stack: order reset');
+    });
+    paintCtl();
+    if(window.ResizeObserver){try{new ResizeObserver(function(){paintCtl();}).observe(nav);}catch(e){}}
+    else window.addEventListener('resize',paintCtl);
+
+    /* first visit: the first tape nudges and settles, and the tab says what it is for */
+    var nudged=false;
+    function nudge(){
+      if(nudged||lsGet(NUDGE))return;if(!lsSet(NUDGE,'1'))return;
+      var a=list()[0];if(!a)return;
+      bar.classList.add('stk-hot');track('hint/stack-shown','Hint: stack your tapes (nudge + tab)');
+      if(!RM&&a.animate)a.animate([
+        {translate:'0 0',scale:'1'},{translate:'16px -7px',scale:'1.03',offset:.28},{translate:'16px 5px',scale:'1.03',offset:.62},{translate:'-3px 0',scale:'1',offset:.84},{translate:'0 0',scale:'1'}
+      ],{duration:1300,easing:'ease-in-out'});
+      setTimeout(function(){bar.classList.remove('stk-hot');},8000);
+    }
+    if(!lsGet(NUDGE))setTimeout(nudge,3600);
+  })();
+
+  /* ---------- 2. press-play welcome (first visit only, never autoplays) ---------- */
+  (function(){
+    var deck=document.querySelector('[data-trd-pod-door]'),bay=deck&&deck.closest('.b-bay1'),tip=document.getElementById('stk-tip');
+    if(!deck||!bay||!tip||tip.__stk)return;tip.__stk=1;
+    var KEY='trd.stk.tip';if(lsGet(KEY))return;
+    try{if(window.trdPod&&window.trdPod.state().started)return;}catch(e){}
+    var shown=false,timer=0,x=tip.querySelector('.stk-tip-x');
+    function place(){var k=deck.querySelector('.deck-keys');if(!k)return;var kr=k.getBoundingClientRect(),br=bay.getBoundingClientRect();tip.style.top=Math.max(4,kr.top-br.top-tip.offsetHeight-14)+'px';}
+    function hide(){
+      if(!shown)return;shown=false;clearTimeout(timer);tip.classList.remove('on');deck.classList.remove('stk-glow');
+      setTimeout(function(){tip.hidden=true;},520);
+    }
+    function show(){
+      if(window.trdPod&&window.trdPod.state().started)return;
+      if(!lsSet(KEY,'1'))return;
+      tip.hidden=false;place();shown=true;deck.classList.add('stk-glow');
+      requestAnimationFrame(function(){requestAnimationFrame(function(){tip.classList.add('on');});});
+      track('hint/play-shown','Hint: press play callout shown');
+      timer=setTimeout(hide,18000);
+    }
+    x.addEventListener('click',function(){track('hint/play-dismiss','Hint: press play callout dismissed');hide();});
+    /* a press counts when the album starts while the callout is up (whichever way it was pressed) */
+    document.addEventListener('trdpod:state',function(e){if(shown&&e.detail&&e.detail.started){track('hint/play-press','Hint: PRESS PLAY tapped while the callout was up');hide();}});
+    window.addEventListener('resize',function(){if(shown)place();});
+    setTimeout(show,1100);
+  })();
+
+  /* ---------- 3. live lyric line under the deck ---------- */
+  (function(){
+    var box=document.getElementById('stk-lyric');if(!box||box.__stk)return;box.__stk=1;
+    var K=box.querySelector('.stk-ly-k b'),S=box.querySelector('.stk-ly-k i'),
+        A=box.querySelector('a.stk-ly-a'),P=box.querySelector('p.stk-ly-a'),
+        AT=A.querySelector('.stk-ly-t'),GO=A.querySelector('.stk-ly-go span'),PT=P.querySelector('.stk-ly-t');
+    var IDLE='lyrics show here as the music plays. every line is a Q drop.';
+    var data=null,loading=false,lastKey='';
+    function load(){if(data||loading)return;loading=true;
+      fetch('/data/album/lyric-drops.json').then(function(r){return r.json();}).then(function(j){data=j;loading=false;paint(window.trdPod&&window.trdPod.state());}).catch(function(){loading=false;});}
+    function pad(n){return n<10?'0'+n:''+n;}
+    function idle(k,s,t){K.textContent=k;S.textContent=s;box.classList.remove('is-on');A.hidden=true;P.hidden=false;if(PT.textContent!==t)PT.textContent=t;lastKey='';}
+    function paint(st){
+      if(!st||st.src!=='album'||!st.started){idle('the red pill album','22 tracks',IDLE);return;}
+      load();
+      var n=st.i+1,L=data&&data[String(n)];
+      K.textContent=pad(n)+' \u00b7 '+(st.title||'');S.textContent=st.playing?'playing':'paused';box.classList.toggle('is-on',!!st.playing);
+      if(!L){P.hidden=false;A.hidden=true;PT.textContent='\u266a loading the lyrics\u2026';return;}
+      var t=(st.t||0)+0.08,idx=-1,i;for(i=0;i<L.length;i++){if(t>=L[i][0])idx=i;else break;}
+      var key=n+':'+idx;if(key===lastKey)return;lastKey=key;
+      var row=idx>=0?L[idx]:null;
+      if(!row||!row[2]){A.hidden=true;P.hidden=false;PT.textContent='\u266a';PT.style.animation='none';void PT.offsetWidth;PT.style.animation='';return;}
+      var d=row[3],href=d?'/drops/'+d+'/':'/ledger.html?q='+encodeURIComponent(row[2]);
+      P.hidden=true;A.hidden=false;AT.textContent=row[2];
+      A.setAttribute('href',href);A.setAttribute('data-d',d||'');
+      GO.textContent=d?'Q drop #'+d:'search the drops';
+      A.setAttribute('aria-label','Lyric: '+row[2]+'. '+(d?'Open Q drop '+d+'.':'Search the drops for this line.'));
+      AT.style.animation='none';void AT.offsetWidth;AT.style.animation='';
+    }
+    A.addEventListener('click',function(){track(A.getAttribute('data-d')?'click/lyric-drop':'click/lyric-search',A.getAttribute('data-d')?'Homepage lyric line: opened its Q drop':'Homepage lyric line: searched the drops');});
+    document.addEventListener('trdpod:state',function(e){paint(e.detail);});
+    document.addEventListener('trdpod:repaint',function(){paint(window.trdPod&&window.trdPod.state());});
+    paint(window.trdPod&&window.trdPod.state());
+  })();
+})();
+</script>
 </body>
 </html>
