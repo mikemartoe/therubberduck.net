@@ -2088,7 +2088,7 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
     var bar=document.createElement('div');bar.className='stk-bar';
     var ICON='<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10V2M1 4.5l2.5-2.5L6 4.5M8.5 2v8M6 7.5l2.5 2.5L11 7.5"/></svg>';
     bar.innerHTML='<button type="button" class="stk-reset" hidden aria-label="Reset the tapes to the original order">reset order</button>'+
-      '<button type="button" class="stk-tab" aria-pressed="false" aria-label="Stack your tapes. Show move up and move down buttons on each tape">'+ICON+'<span class="stk-short">stack your tapes</span><span class="stk-long">stack your tapes. drag to build your mixtape.</span></button>';
+      '<button type="button" class="stk-tab" aria-pressed="false" aria-label="Stack your tapes. Show move up and move down buttons on each tape">'+ICON+'<span class="stk-short">stack your tapes</span><span class="stk-long">stack your tapes. drag them into your own order.</span></button>';
     tcase.appendChild(bar);
     var tab=bar.querySelector('.stk-tab'),reset=bar.querySelector('.stk-reset');
     var ctl=document.createElement('div');ctl.className='stk-ctl';nav.appendChild(ctl);
