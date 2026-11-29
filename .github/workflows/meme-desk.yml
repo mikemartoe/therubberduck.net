@@ -39,31 +39,26 @@ jobs:
         if: success()
         env:
           INTAKE_PULL_SECRET: ${{ secrets.INTAKE_PULL_SECRET }}
-        run: python3 - <<'PY'
-import os, subprocess, sys
-# Re-read pending and ack ids that are now in memes.json
-import json, urllib.request
-root = os.getcwd()
-ids = {it["id"] for it in json.load(open(os.path.join(root, "memes/data/memes.json")))["items"]}
-# call pending then ack those present
-sys.path.insert(0, os.path.join(root, "tools"))
-# Use the script's req via a small inline
-secret = os.environ["INTAKE_PULL_SECRET"]
-import urllib.request, json
-def call(method, path, body=None):
-    data = None if body is None else json.dumps(body).encode()
-    r = urllib.request.Request(
-        "https://therubberduck.net/desk/m/api" + path,
-        data=data, method=method,
-        headers={"Authorization": "Bearer " + secret, "Accept": "application/json", "Content-Type": "application/json", "User-Agent": "trd-meme-desk-ack"},
-    )
-    with urllib.request.urlopen(r, timeout=60) as res:
-        return json.load(res)
-pending = call("GET", "/pending").get("items") or []
-done = [it["id"] for it in pending if it.get("id") in ids]
-if done:
-    call("POST", "/ack", {"ids": done})
-    print("acked", done)
-else:
-    print("nothing to ack")
-PY
+        shell: python
+        run: |
+          import os, json, urllib.request
+          # Re-read pending and ack ids that are now in memes.json
+          root = os.getcwd()
+          ids = {it["id"] for it in json.load(open(os.path.join(root, "memes/data/memes.json")))["items"]}
+          secret = os.environ["INTAKE_PULL_SECRET"]
+          def call(method, path, body=None):
+              data = None if body is None else json.dumps(body).encode()
+              r = urllib.request.Request(
+                  "https://therubberduck.net/desk/m/api" + path,
+                  data=data, method=method,
+                  headers={"Authorization": "Bearer " + secret, "Accept": "application/json", "Content-Type": "application/json", "User-Agent": "trd-meme-desk-ack"},
+              )
+              with urllib.request.urlopen(r, timeout=60) as res:
+                  return json.load(res)
+          pending = call("GET", "/pending").get("items") or []
+          done = [it["id"] for it in pending if it.get("id") in ids]
+          if done:
+              call("POST", "/ack", {"ids": done})
+              print("acked", done)
+          else:
+              print("nothing to ack")
