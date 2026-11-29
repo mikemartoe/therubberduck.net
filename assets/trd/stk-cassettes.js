@@ -32,7 +32,9 @@
     qDrop:"Q drop #{d}",
     searchDrops:"search the drops",
     lyricAriaDrop:"Lyric: {line}. Open Q drop {d}.",
-    lyricAriaSearch:"Lyric: {line}. Search the drops for this line."
+    lyricAriaSearch:"Lyric: {line}. Search the drops for this line.",
+    enterHint:"tap again to enter the red pill room",
+    enterDismiss:"Dismiss this tip"
   };
   var C=(function(){
     var d={},el=document.getElementById('stk-i18n');
@@ -301,4 +303,48 @@
     document.addEventListener('trdpod:repaint',function(){paint(window.trdPod&&window.trdPod.state());});
     paint(window.trdPod&&window.trdPod.state());
   })();
+
+  /* ---------- 4. after play starts: hint that a second tap on the Walkman enters the Red Pill Room ---------- */
+  (function(){
+    var deck=document.querySelector('[data-trd-pod-door]'),bay=deck&&deck.closest('.b-bay1');
+    if(!deck||!bay)return;
+    var tip=document.getElementById('stk-enter');
+    if(!tip){
+      tip=document.createElement('div');
+      tip.className='stk-tip stk-enter';tip.id='stk-enter';tip.setAttribute('role','note');tip.hidden=true;
+      var kicker='TRD \u00b7 side A', welcome=document.getElementById('stk-tip');
+      if(welcome){var k=welcome.querySelector('.stk-tip-k');if(k)kicker=k.innerHTML;}
+      tip.innerHTML='<span class="stk-tip-k">'+kicker+'</span><p></p><button type="button" class="stk-tip-x" aria-label="">&times;</button>';
+      tip.querySelector('p').textContent=C.enterHint;
+      tip.querySelector('.stk-tip-x').setAttribute('aria-label',C.enterDismiss);
+      if(welcome&&welcome.parentNode)welcome.parentNode.insertBefore(tip,welcome.nextSibling);
+      else bay.appendChild(tip);
+    }else{
+      var p=tip.querySelector('p'); if(p&&C.enterHint)p.textContent=C.enterHint;
+    }
+    if(tip.__stk)return;tip.__stk=1;
+    var shown=false,timer=0,x=tip.querySelector('.stk-tip-x'),armed=true;
+    function check(){try{if(window.trdPod&&window.trdPod.state().started)armed=false;}catch(e){}}
+    check();
+    if(!window.trdPod)document.addEventListener('DOMContentLoaded',check);
+    function place(){var k=deck.querySelector('.deck-keys');if(!k)return;var kr=k.getBoundingClientRect(),br=bay.getBoundingClientRect();tip.style.top=Math.max(4,kr.top-br.top-tip.offsetHeight-14)+'px';}
+    function hide(){
+      if(!shown)return;shown=false;clearTimeout(timer);tip.classList.remove('on');
+      setTimeout(function(){if(!shown)tip.hidden=true;},520);
+    }
+    function show(){
+      if(shown)return;
+      var welcome=document.getElementById('stk-tip');
+      if(welcome&&!welcome.hidden){welcome.classList.remove('on');welcome.hidden=true;deck.classList.remove('stk-glow');}
+      tip.hidden=false;place();shown=true;
+      requestAnimationFrame(function(){requestAnimationFrame(function(){tip.classList.add('on');});});
+      track('hint/enter-shown','Hint: tap again to enter the Red Pill Room');
+      timer=setTimeout(hide,16000);
+    }
+    window.__trdShowEnterHint=show;
+    if(x)x.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();track('hint/enter-dismiss','Hint: enter Red Pill Room callout dismissed');hide();});
+    document.addEventListener('trdpod:state',function(e){if(armed&&e.detail&&e.detail.started){armed=false;show();}});
+    window.addEventListener('resize',function(){if(shown)place();});
+  })();
+
 })();
