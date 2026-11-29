@@ -11,7 +11,7 @@ Run from the repo root after adding pages:  python3 tools/site-search-build.py
 import html, json, os, re, glob, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-TYPES = ['Room', 'Q drop', 'PDF', 'Video', 'Recording', 'Collectible', 'Book', 'Meme', 'Duck Sauce']
+TYPES = ['Room', 'Q drop', 'PDF', 'Video', 'Recording', 'Collectible', 'Book', 'Meme', 'Duck Sauce', 'Q proof', 'Song']
 rows = []
 def clean(s, n=None):
     s = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s or ''))).strip()
@@ -30,7 +30,9 @@ ROOMS = [('index.html', '/', 'Home'), ('videos.html', '/videos.html', 'Private T
          ('memes.html', '/memes.html', 'The Meme Dump'), ('x/index.html', '/x/', 'X Archive'),
          ('album.html', '/album.html', 'The Red Pill Album'), ('merch.html', '/merch.html', 'TRD Collectibles (store)'),
          ('sponsor.html', '/sponsor.html', 'Sponsor the Site'), ('Qdrops/index.html', '/Qdrops/', 'Q drops by month'),
-         ('newsroom.html', '/newsroom.html', 'DUCK SAUCE (the Newsroom)')]
+         ('newsroom.html', '/newsroom.html', 'DUCK SAUCE (the Newsroom)'),
+         ('q-proofs/index.html', '/q-proofs/', 'Q Proofs (drops beside the public record)'),
+         ('process.html', '/process.html', 'The Process (how a Q drop was worked)')]
 FROZEN = {'ledger.html': 'Every Q drop, dated and searchable.',      # frozen pages: never opened by this script
           'album.html': 'The Red Pill Album by The Rubber Duck: 22 tracks, play it right here.'}
 PHOTO_SEARCH = (0, 'Photo Search (drop images)', '/ledger.html?view=photos',
@@ -73,6 +75,9 @@ for _d in json.loads(re.search(r'var DOCS = (\[.*?\]);\n', open('pdfs.html', enc
     rows.append([2, _d['title'] + ' (PDF)', _u, clean(_d.get('desc'), 220)])
 # DUCK SAUCE: one title row per article folder newsroom/<slug>/index.html (new articles are picked up on the next run).
 section('newsroom', 8)
+# Q PROOFS: one row per proof page q-proofs/<slug>/index.html. SONGS: one row per track album/<slug>/index.html
+# (the song pages are noindex for search engines; they are still part of the site's own search).
+section('q-proofs', 9); section('album', 10)
 m = json.load(open('memes/data/memes.json', encoding='utf-8'))
 for it in m['items']:
     tags = ' '.join(x for x in (it.get('topics') or []) if x != 'text-in-image')
@@ -83,6 +88,7 @@ for it in m['items']:
 meta = json.load(open('x/data/meta.json'))
 out = {'v': 1, 'built': datetime.date.today().isoformat(), 'types': TYPES, 'xPosts': meta['n'], 'rows': rows}
 os.makedirs('assets/search', exist_ok=True)
-with open('assets/search/site-index.json', 'w', encoding='utf-8') as fh:
+OUT = os.environ.get('TRD_INDEX_OUT', 'assets/search/site-index.json')   # a preview writes a new versioned file instead
+with open(OUT, 'w', encoding='utf-8') as fh:
     json.dump(out, fh, ensure_ascii=False, separators=(',', ':'))
-print(len(rows), 'rows;', os.path.getsize('assets/search/site-index.json') // 1024, 'KB;', meta['n'], 'X posts via /x/')
+print(len(rows), 'rows;', os.path.getsize(OUT) // 1024, 'KB;', meta['n'], 'X posts via /x/', '->', OUT)

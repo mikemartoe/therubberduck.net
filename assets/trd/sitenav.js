@@ -12,13 +12,16 @@
   var W = window, D = document;
   if (W.trdNav) return;
   var on = function (t, ty, fn, o) { EventTarget.prototype.addEventListener.call(t, ty, fn, o); };
-  var IDX = '/assets/search/site-index.json?v=20261128d', data = null, loading = null, hay = null, sel = -1, last = '';
-  var RANK = [0, 6, 2, 3, 4, 1, 1, 7, 2];   /* Room, Q drop, PDF, Video, Recording, Collectible, Book, Meme, Duck Sauce */
+  var IDX = '/assets/search/site-index-20261129q.json?v=20261129q', data = null, loading = null, hay = null, sel = -1, last = '';
+  var RANK = [0, 6, 2, 3, 4, 1, 1, 7, 2, 1, 3];   /* Room, Q drop, PDF, Video, Recording, Collectible, Book, Meme, Duck Sauce, Q proof, Song */
   function $(id) { return D.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fold(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'"); }
+  /* search intents (assets/trd/search-intents.js): a whole-query question like "who is q" runs a better title search */
+  var INTENTS = '/assets/trd/search-intents.js?v=20261129q';
   function load() {
     if (data || loading) return loading;
+    if (!W.trdIntents && !$('trd-intents-js')) { var si = D.createElement('script'); si.id = 'trd-intents-js'; si.src = INTENTS; si.onload = function () { var q = $('tn-q'); if (q && q.value.trim() && data) run(q.value); }; (D.head || D.documentElement).appendChild(si); }
     loading = fetch(IDX).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
       data = j; hay = j.rows.map(function (r) { return fold(r[1] + ' ' + r[3]); });
       var q = $('tn-q'); if (q && q.value.trim()) run(q.value);
@@ -39,10 +42,13 @@
     var q = String(raw || '').trim();
     var empty = { q: q, total: 0, items: [], xPosts: (data && data.xPosts) || 0, xHref: '/x/?q=' + encodeURIComponent(q), ready: !!data };
     if (q.length < 2 || !data || !hay) return empty;
-    var words = fold(q).split(/\s+/).filter(Boolean), num = /^#?\d{1,4}$/.test(q) ? q.replace('#', '') : null, found = [];
+    var words = fold(q).split(/\s+/).filter(Boolean);
+    /* a lone "q" (not beside drop/post/clearance/anon/proof) must be the word Q, not any q inside a word (Iraq, queen) */
+    var qw = words.length > 1 && words.indexOf('q') >= 0 && !words.some(function (w) { return /^(drops?|posts?|clearance|anons?|proofs?)$/.test(w); }) ? /(^|[^a-z0-9])q([^a-z0-9]|$)/ : null;
+    var num = /^#?\d{1,4}$/.test(q) ? q.replace('#', '') : null, found = [];
     for (var i = 0; i < hay.length && found.length < 4000; i++) {
       var h = hay[i], ok = true;
-      for (var k = 0; k < words.length; k++) if (h.indexOf(words[k]) < 0) { ok = false; break; }
+      for (var k = 0; k < words.length; k++) if (qw && words[k] === 'q' ? !qw.test(h) : h.indexOf(words[k]) < 0) { ok = false; break; }
       if (ok) found.push(i);
     }
     var rows = data.rows, fq = fold(q);
@@ -123,7 +129,7 @@
     if (!b) return;
     if (q.length < 2) { close(); return; }
     if (!data) { msg('Loading the archive index\u2026'); load(); return; }
-    var res = hits(q), html = ledgerBackRow();
+    var it = W.trdIntents && W.trdIntents.match(q), res = hits(it ? it.t : q), html = ledgerBackRow();
     if (html) ensureLedgerBackStyle();
     html += '<div class="tn-full-slot"></div>';
     res.items.forEach(function (r) {
@@ -137,7 +143,7 @@
     inDocs(q, b);
     fullText(q, b);
   }
-  var FULL = '/assets/trd/fulltext-search.js?v=fa6e3728bc', fullP = null, fseq = 0;
+  var FULL = '/assets/trd/fulltext-search.js?v=f0bbd4fc04', fullP = null, fseq = 0;
   function fullLoad() {
     if (W.trdFulltext) return Promise.resolve(W.trdFulltext);
     if (fullP) return fullP;
