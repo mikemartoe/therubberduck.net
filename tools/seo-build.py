@@ -179,7 +179,23 @@ def drop_og(n):
     return DROP_OG.replace('/drops/', '/drops/' + DROP_V2['prefix'], 1) % n if str(n) in DROP_V2['drops'] else DROP_OG % n
 
 
-def page(path, title, desc, body, graph, crumb_items, og_image=SHARE, og_type='website', extra_head='', og_desc=None, signup=False, robots='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1', support_strip=None):
+# Footer Substack embed (lazy-loaded). Kept out of the page() f-string because the
+# IntersectionObserver options object uses {braces} that would be read as f-string fields.
+FOOTER_SUBSTACK = (
+    '  <iframe data-src="https://therubberduck78.substack.com/embed" width="480" height="260" '
+    'style="border: 1px solid #EEE; background: white; max-width: 100%; width: 480px; height: 260px;" '
+    'frameborder="0" scrolling="no" loading="lazy" title="Subscribe to The Rubber Duck on Substack"></iframe>'
+    '<noscript><iframe src="https://therubberduck78.substack.com/embed" width="480" height="260" '
+    'style="border: 1px solid #EEE; background: white; max-width: 100%; width: 480px; height: 260px;" '
+    'frameborder="0" scrolling="no" loading="lazy" title="Subscribe to The Rubber Duck on Substack"></iframe></noscript>'
+    '<script>(function(){var f=document.querySelector(".sf-substack iframe[data-src]");if(!f)return;'
+    'function go(){if(!f.src||f.src==="about:blank"){f.src=f.getAttribute("data-src");}}'
+    'if(!("IntersectionObserver" in window)){go();return;}'
+    'var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();go();}},'
+    '{rootMargin:"400px 0px"});o.observe(f);})();</script>'
+)
+
+def page(path, title, desc, body, graph, crumb_items, og_image=SHARE, og_type='website', extra_head='', og_desc=None, signup=False, robots='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1', support_strip=None, tail_graph=None):
     url = SITE + path
     full_title = title if title.endswith(BRAND) else title + ' | ' + BRAND
     graph = [{'@type': 'Organization', '@id': ORG_ID, 'name': 'The Rubber Duck', 'url': SITE + '/', 'sameAs': SAME_AS[:3]},
@@ -188,6 +204,8 @@ def page(path, title, desc, body, graph, crumb_items, og_image=SHARE, og_type='w
                                  'isPartOf': {'@id': SITE_ID}, 'publisher': {'@id': ORG_ID}, 'inLanguage': 'en',
                                  'breadcrumb': {'@id': url + '#crumbs'}}] + graph
     bc = crumbs(crumb_items); bc['@id'] = url + '#crumbs'; graph.append(bc)
+    if tail_graph:
+        graph.extend(tail_graph)
     nav = ''.join('<a href="%s">%s</a>' % (u, E(n)) for u, n in NAV)
     crumb_html = ' <span aria-hidden="true">&rsaquo;</span> '.join(
         ('<a href="%s">%s</a>' % (u, E(n)) if i < len(crumb_items) - 1 else '<span aria-current="page">%s</span>' % E(n))
@@ -261,7 +279,7 @@ def page(path, title, desc, body, graph, crumb_items, og_image=SHARE, og_type='w
 {signup_block() if signup else ''}{support_html}
 <footer class="wrap foot">
 <div class="sf-substack" role="region" aria-label="Subscribe by email on Substack">
-  <iframe data-src="https://therubberduck78.substack.com/embed" width="480" height="260" style="border: 1px solid #EEE; background: white; max-width: 100%; width: 480px; height: 260px;" frameborder="0" scrolling="no" loading="lazy" title="Subscribe to The Rubber Duck on Substack"></iframe><noscript><iframe src="https://therubberduck78.substack.com/embed" width="480" height="260" style="border: 1px solid #EEE; background: white; max-width: 100%; width: 480px; height: 260px;" frameborder="0" scrolling="no" loading="lazy" title="Subscribe to The Rubber Duck on Substack"></iframe></noscript><script>(function(){var f=document.querySelector(".sf-substack iframe[data-src]");if(!f)return;function go(){if(!f.src||f.src==="about:blank"){f.src=f.getAttribute("data-src");}}if(!("IntersectionObserver" in window)){go();return;}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();go();}},{rootMargin:"400px 0px"});o.observe(f);})();</script>
+{FOOTER_SUBSTACK}
 </div>
 <p>{E(BRAND)} &middot; <a href="/">therubberduck.net</a> &middot; <a href="https://x.com/TheRubberDuck79" rel="me">@TheRubberDuck79</a> &middot; <a href="https://x.com/TheRubberDuck78" rel="me">@TheRubberDuck78</a> &middot; <a href="https://rumble.com/user/TheRubberDuck78" rel="me">Rumble</a> &middot; <a href="/drops/">Q drops by month</a> &middot; <a href="/x/archive/">X posts by month</a> &middot; <a href="/library/">PDF library</a> &middot; <a href="/watch/">Videos</a> &middot; <a href="/listen/">Spaces and shows</a> &middot; <a href="mailto:therubberduk@gmail.com">therubberduk@gmail.com</a> &middot; <a href="https://therubberduck78.substack.com/subscribe" target="_blank" rel="noopener">email updates</a> &middot; <a href="/suggest.html">suggestion box</a></p></footer>
 <script src="/assets/trd/drop-view.js?v=20261112b" data-trd-keep></script>
@@ -389,6 +407,34 @@ def build_drops():
     return len(drops), len(mkeys)
 
 # ---------------------------------------------------------------- 2. X archive months
+
+def x_posting_ld(p, mk, permalink):
+    """SocialMediaPosting node for a month-page ItemList (same shape as tools/back-catalog-schema.py)."""
+    dt_et = datetime.datetime.fromisoformat(p['c'].replace('Z', '+00:00')).astimezone(ET)
+    if permalink:
+        url = SITE + '/x/status/%s/' % p['i']
+        nid = url + '#post'
+    else:
+        url = SITE + '/x/archive/%s/#p%s' % (mk, p['i'])
+        nid = url
+    obj = {
+        '@type': 'SocialMediaPosting',
+        '@id': nid,
+        'url': url,
+        'datePublished': dt_et.isoformat(),
+        'author': {'@type': 'Person', '@id': 'https://x.com/TheRubberDuck79'},
+        'isPartOf': {'@id': SITE_ID},
+        'identifier': p['i'],
+        'sharedContent': {'@type': 'SocialMediaPosting', 'url': 'https://x.com/TheRubberDuck79/status/%s' % p['i']},
+        'inLanguage': p.get('l') or 'en',
+    }
+    if p.get('m'):
+        imgs = [m[1] for m in p['m'] if len(m) > 1 and str(m[1]).startswith('http')]
+        if imgs:
+            obj['image'] = imgs
+    return obj
+
+
 def build_x():
     meta = json.load(open('x/data/meta.json', encoding='utf-8'))
     months = [m[0] for m in meta['months']]
@@ -436,8 +482,30 @@ def build_x():
         desc = clip(desc)
         body = ('<h1>@TheRubberDuck79 on X, %s</h1><p class="lede">%d original posts and quote posts from %s, oldest first. Replies and reposts are in the full, searchable <a href="/x/">X Archive</a>.</p>' % (mname, len(sel), mname)
                 + pn + ''.join(items) + pn)
-        g = [{'@type': 'CollectionPage', 'name': title, 'url': SITE + '/x/archive/%s/' % mk, 'about': {'@id': ORG_ID}, 'author': {'@id': ORG_ID}}]
-        write('x/archive/%s/index.html' % mk, page('/x/archive/%s/' % mk, title, desc, body, g, [('Home', '/'), ('X Archive', '/x/'), ('X posts by month', '/x/archive/'), (mname, '/x/archive/%s/' % mk)]))
+        # ItemList + CollectionPage dates/counts belong in the generator so a later
+        # month-page rebuild (or nightly sync) does not wipe the back-catalog SEO layer.
+        list_id = SITE + '/x/archive/%s/#post-list' % mk
+        itemlist = {
+            '@type': 'ItemList',
+            '@id': list_id,
+            'name': 'Original @TheRubberDuck79 posts, %s' % mk,
+            'numberOfItems': len(sel),
+            'itemListOrder': 'https://schema.org/ItemListOrderAscending',
+            'itemListElement': [
+                {'@type': 'ListItem', 'position': i, 'item': x_posting_ld(p, mk, os.path.isdir('x/status/%s' % p['i']))}
+                for i, p in enumerate(sel, 1)
+            ],
+        }
+        g = [{
+            '@type': 'CollectionPage', 'name': title, 'url': SITE + '/x/archive/%s/' % mk,
+            'about': {'@id': ORG_ID},
+            'author': {'@type': 'Person', 'name': 'The Rubber Duck', 'url': 'https://x.com/TheRubberDuck79'},
+            'mainEntity': {'@id': list_id},
+            'numberOfItems': len(sel),
+            'datePublished': dts[0].isoformat(),
+            'dateModified': dts[-1].isoformat(),
+        }]
+        write('x/archive/%s/index.html' % mk, page('/x/archive/%s/' % mk, title, desc, body, g, [('Home', '/'), ('X Archive', '/x/'), ('X posts by month', '/x/archive/'), (mname, '/x/archive/%s/' % mk)], tail_graph=[itemlist]))
         add_sm('x', '/x/archive/%s/' % mk, lm)
     rows = ''.join('<li><a href="/x/archive/%s/">%s</a> <span class="n">%s posts</span></li>' % (mk, datetime.date(int(mk[:4]), int(mk[5:]), 1).strftime('%B %Y'), format(counts[mk], ',')) for mk, _ in keep_months)
     total = sum(counts.values())
@@ -445,7 +513,8 @@ def build_x():
     desc = clip('Every original post by The Rubber Duck (@TheRubberDuck79) on X, %s to %s, by month with full text. %s posts in all, out of %s in the searchable archive.' % (
         datetime.date(int(keep_months[0][0][:4]), int(keep_months[0][0][5:]), 1).strftime('%B %Y'), datetime.date(int(keep_months[-1][0][:4]), int(keep_months[-1][0][5:]), 1).strftime('%B %Y'), format(total, ','), format(meta['n'], ',')))
     body = '<h1>The X Archive, by Month</h1><p class="lede">%s original posts and quote posts by @TheRubberDuck79, one page per month. Search all %s posts, including replies and reposts, in <a href="/x/">The X Archive</a>.</p><ul class="months">%s</ul>' % (format(total, ','), format(meta['n'], ','), rows)
-    write('x/archive/index.html', page('/x/archive/', title, desc, body, [], [('Home', '/'), ('X Archive', '/x/'), ('X posts by month', '/x/archive/')]))
+    write('x/archive/index.html', page('/x/archive/', title, desc, body, [], [('Home', '/'), ('X Archive', '/x/'), ('X posts by month', '/x/archive/')],
+                    extra_head='<link rel="alternate" type="application/atom+xml" title="The Rubber Duck X Archive" href="https://therubberduck.net/x/feed.xml">\n'))
     add_sm('x', '/x/archive/', lm)
     return total, len(keep_months)
 
