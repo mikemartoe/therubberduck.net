@@ -74,3 +74,8 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
 .stk-bar{max-width:calc(100% - var(--prot) - var(--D) - 16px)}
 .stk-bar.stk-hot .stk-tab{max-width:100%;overflow:hidden}
 .stk-bar.stk-hot .stk-long{overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* after the album starts: a small hint on the Walkman that a second tap enters the Red Pill Room */
+.stk-enter{z-index:7;padding:8px 28px 8px 10px}
+.stk-enter p{margin:0;font:700 12.5px/1.3 var(--body)}
+.stk-enter .stk-tip-k{margin-bottom:2px}
