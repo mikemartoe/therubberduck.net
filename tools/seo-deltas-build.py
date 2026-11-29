@@ -300,7 +300,7 @@ def build_proofs():
     pp = [p for p in XPOSTS if p['proof']]
     ctx = [(225, 'Trump&rsquo;s &ldquo;calm before the storm&rdquo; remark of October 5, 2017, set beside the drop'), (4948, 'context and sources set beside the drop')]
     ctx = [(n, t) for n, t in ctx if os.path.exists('tools/witness-blocks/%d.html' % n)]
-    title = 'Q Proofs: Q Drops Confirmed by Donald Trump, and Q+ Drops'
+    title = 'Q Proofs: Q Drops Set Beside the Public Record'
     desc = clip('Q proofs: Q drops set beside the public record that answered them. %d proofs with the drop and the public record side by side, all %d drops signed Q+, and the Book of Q Proofs.' % (len(PROOFS), len(QPLUS)))
     body = ('<h1>Q Proofs</h1>'
             '<p class="lede">A Q proof is a Q drop set beside the public record that answered it: a tweet from President Trump or another public account, a news report, or an official release, with the time between them. '
@@ -319,8 +319,8 @@ def build_proofs():
           'hasPart': {'@type': 'ItemList', 'name': 'Q proofs, one by one', 'numberOfItems': len(PROOFS), 'itemListElement': [{'@type': 'ListItem', 'position': j + 1, 'url': SITE + '/q-proofs/%s/' % p['slug'], 'name': 'Q Proof: ' + p['title']} for j, p in enumerate(PROOFS)]},
           'mainEntity': {'@type': 'ItemList', 'name': 'Q drops signed Q+', 'numberOfItems': len(QPLUS), 'itemListElement': items}}]
     S.write('q-proofs/index.html', page('/q-proofs/', title, desc, body, g, [('Home', '/'), ('Q Drops', '/drops/'), ('Q Proofs', '/q-proofs/')],
-                                      og_image=SITE + '/images/brand/social-q-proofs-20261030.png',
-                                      extra_head=og_size('Q Proofs: explore the drops and public record. The Rubber Duck.') + DX_CSS + QP_CSS + PWA_HEAD + APPBAR))
+                                      og_image=SITE + '/images/brand/room-q-proofs-20261128.jpg?v=20261128',
+                                      extra_head=og_size('The Q Proofs room on The Rubber Duck: a Q proof is a Q drop set beside the public record that answered it. %d proofs.' % len(PROOFS)) + DX_CSS + QP_CSS + PWA_HEAD + APPBAR))
     SM.insert(1, ('/q-proofs/', TODAY))
 
 def drop_row_full(d):
