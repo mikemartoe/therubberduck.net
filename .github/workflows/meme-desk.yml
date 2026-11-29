@@ -3,11 +3,19 @@ name: Meme Desk persist
 # Writes pending Meme Desk uploads into memes.json, a share page and the
 # header search index. Images already live on R2. Runs every 5 minutes and
 # can be started by hand. Needs the INTAKE_PULL_SECRET repo secret.
+#
+# No on.push: this workflow's own commits to main must not retrigger it.
+# Persist commits are ordinary (non-merge) commits and do not use [skip ci],
+# so the IndexNow Action can still diff HEAD~1 and ping the new share pages.
 
 on:
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
+
+concurrency:
+  group: meme-desk
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -19,13 +27,15 @@ jobs:
       - name: Check out
         uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          ref: main
+          fetch-depth: 0
       - name: Persist pending uploads
         env:
           INTAKE_PULL_SECRET: ${{ secrets.INTAKE_PULL_SECRET }}
         run: python3 tools/meme-desk-commit.py --no-ack
       - name: Commit as The Rubber Duck
         run: |
+          set -e
           if git diff --quiet -- memes/data/memes.json memes/share assets/search/site-index.json; then
             echo "nothing to commit"
             exit 0
@@ -34,7 +44,22 @@ jobs:
           git config user.email "noreply@therubberduck.net"
           git add memes/data/memes.json memes/share assets/search/site-index.json
           git commit -m "Meme Dump: persist desk upload(s)"
-          git push origin HEAD:main
+          n=0
+          while true; do
+            git fetch origin main
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              echo "pushed to main"
+              exit 0
+            fi
+            n=$((n + 1))
+            if [ "$n" -ge 5 ]; then
+              echo "push rejected after 5 rebase retries" >&2
+              exit 1
+            fi
+            echo "push rejected, rebase retry $n"
+            sleep $((n * 5))
+          done
       - name: Ack the desk
         if: success()
         env:
