@@ -136,9 +136,10 @@ def build():
     ld = json.loads(m.group(1)); g = ld['@graph']
     for n in g:
         t = n['@type']
-        if t == 'WebPage':
+        types = t if isinstance(t, list) else [t]
+        if 'WebPage' in types:
             n.update({'@id': SITE + URL + '#page', 'url': SITE + URL, 'name': title, 'description': desc, 'breadcrumb': {'@id': SITE + URL + '#crumbs'}})
-        elif t == 'DigitalDocument':
+        elif 'DigitalDocument' in types:
             n.clear()
             n.update({'@type': ['DigitalDocument', 'Book'], '@id': SITE + URL + '#book', 'name': 'The Book of Q Proofs', 'description': desc, 'url': SITE + URL, 'encodingFormat': 'application/pdf',
                       'bookEdition': '1.5', 'dateCreated': BOOK['dated'], 'keywords': 'book of q proofs q anon proofs trump tweets q drops', 'numberOfPages': BOOK['pages'], 'contentSize': size_mb,
@@ -148,7 +149,7 @@ def build():
                       'hasPart': {'@type': 'ItemList', 'name': 'Proofs with their own page', 'numberOfItems': NP,
                                   'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': SITE + '/q-proofs/%s/' % x['proof'], 'name': 'Q Proof: ' + x['title']}
                                                       for i, x in enumerate(sx for sx in BOOK['sections'] if sx['proof'])]}})
-        elif t == 'BreadcrumbList':
+        elif 'BreadcrumbList' in types:
             n['@id'] = SITE + URL + '#crumbs'; n['itemListElement'][-1].update({'name': 'The Book of Q Proofs', 'item': SITE + URL})
     s = s[:m.start(1)] + json.dumps(ld, ensure_ascii=False, separators=(',', ':')) + s[m.end(1):]
     os.makedirs(os.path.dirname(f), exist_ok=True)
