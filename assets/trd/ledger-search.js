@@ -114,7 +114,7 @@
     var dm=s.match(/^(?:(today|yesterday|tomorrow)(?:'?s)?(?:\s+deltas?)?|deltas?|(?:on\s+)?this\s+day)$/);
     if(dm){ return {kind:'delta', which:(dm[1]||'today'), spread:spread}; }
     /* ranges */
-    var rm=s.match(/^(?:from\s+)?(.+?)\s*(?:\s-\s|\s?[\u2013\u2014]\s?|\s+to\s+|\s+through\s+|\s+thru\s+|\s+until\s+)\s*(.+)$/);
+    var rm=s.match(/^(?:from\s+)?(.+?)\s*(?:\s-\s|\s?[\u2013\u2014]\s?|\s*\.\.\s*|\s+to\s+|\s+through\s+|\s+thru\s+|\s+until\s+)\s*(.+)$/);
     if(rm){
       var A=parseOne(rm[1]) || (isYear(rm[1].trim())?{y:+rm[1].trim(),m:null,d:null}:null);
       var B=parseOne(rm[2]) || (isYear(rm[2].trim())?{y:+rm[2].trim(),m:null,d:null}:null);
@@ -151,6 +151,24 @@
     var m=s.match(/^(?:#|q\s?|>>|drop\s*#?\s*|no\.?\s*|number\s*)?(\d{1,9})$/);
     return m ? parseInt(m[1],10) : null;
   }
+
+  /* Drop-number lists and ranges: "#10-20, 3500", "##10-20,50-60", "#3803|#3800|#14", "#10 to 20".
+     Needs a leading # (or ##) so dates like 10-20 stay dates. Returns [{a,b}] or null for a single number. */
+  function parseNumberList(q){
+    var s=norm(q).trim().replace(/\s+to\s+/g,'-').replace(/\s*-\s*/g,'-');
+    if(!/^#/.test(s)) return null;
+    s=s.replace(/^#+\s*/,'');
+    var parts=s.split(/\s*(?:,|\||\s)\s*/).filter(Boolean), out=[];
+    for(var i=0;i<parts.length;i++){
+      var m=parts[i].replace(/^#+/,'').match(/^(\d{1,5})(?:-#*(\d{1,5}))?$/);
+      if(!m) return null;
+      var a=+m[1], b=m[2]!=null?+m[2]:a; if(b<a){ var t=a; a=b; b=t; }
+      out.push({a:a,b:b});
+    }
+    if(!out.length || (out.length===1 && out[0].a===out[0].b)) return null;
+    return out;
+  }
+  function fmtList(L){ return L.map(function(x){ return x.a===x.b?'#'+x.a.toLocaleString('en-US'):'#'+x.a.toLocaleString('en-US')+'\u2013'+x.b.toLocaleString('en-US'); }).join(', '); }
 
   /* ---------- words ---------- */
   var SYN=[
@@ -466,12 +484,45 @@
 
   /* ---------- the main entry ---------- */
   function today(now){ var x=now||new Date(); return {y:x.getFullYear(), m:x.getMonth()+1, d:x.getDate()}; }
+  function refine(steps, typed, opts){
+    var o=Object.assign({}, opts, {inRefine:true});
+    var first=search(steps[0], o), rows=first.rows, hl=(first.hl||[]).slice(), parts=[first.label.replace(/\.$/,'')];
+    for(var i=1;i<steps.length;i++){
+      var r=search(steps[i], o), keep={};
+      (r.rows||[]).forEach(function(x){ keep[x.n]=1; });
+      rows=rows.filter(function(x){ return keep[x.n]; });
+      (r.hl||[]).forEach(function(a){ if(hl.indexOf(a)<0) hl.push(a); });
+      parts.push('narrowed to \u201c'+steps[i]+'\u201d');
+    }
+    return {q:typed, kind:'refine', rows:rows, label:parts.join(' \u203a ')+'.', note:'', nearest:null, numberDeltas:null, alt:null, used:[], fuzzy:null,
+            captions:first.captions||null, order:first.order||null, jump:null, hl:hl, steps:steps,
+            empty:rows.length?null:'None of those drops also match \u201c'+steps.slice(1).join('\u201d and \u201c')+'\u201d.'};
+  }
   function search(q, opts){
     opts=opts||{}; q=String(q||'');
     var typed=q.trim();
     var raw=typed.replace(/[?!.,;:]+$/,'');
     var info={q:typed, kind:'all', rows:R, label:'', note:'', nearest:null, numberDeltas:null, alt:null, used:[], fuzzy:null, captions:null, order:null, jump:null, empty:null, hl:[]};
     if(!typed) return info;
+    /* Refine: "storm ; military" searches for storm, then keeps only those that also match military. */
+    if(!opts.inRefine && typed.indexOf(';')>-1){
+      var steps=typed.split(';').map(function(x){ return x.trim(); }).filter(Boolean);
+      if(steps.length>1) return refine(steps, typed, opts);
+      if(steps.length===1){ var one=search(steps[0], opts); one.q=typed; return one; }
+      return info;
+    }
+    /* Drop-number lists and ranges */
+    var NL=opts.asText ? null : parseNumberList(raw);
+    if(NL){
+      var want={}, total=0, rowsN=[], missing=0;
+      NL.forEach(function(x){ var lo=Math.max(1,x.a), hi=Math.min(LAST?LAST.n:0,x.b); for(var k=lo;k<=hi && total<6000;k++){ if(!want[k]){ want[k]=1; total++; } } if(x.b>(LAST?LAST.n:0)||x.a<1) missing++; });
+      R.forEach(function(r){ if(want[r.n]) rowsN.push(r); });
+      info.kind='numbers'; info.order='list'; info.rows=rowsN; info.list=NL;
+      info.label='Drops '+fmtList(NL)+', in number order.';
+      if(missing) info.note='The ledger runs from #1 to #'+LAST.n.toLocaleString('en-US')+'.';
+      if(!rowsN.length) info.empty='No drops in '+fmtList(NL)+'. The ledger runs from #1 to #'+LAST.n.toLocaleString('en-US')+'.';
+      return info;
+    }
     /* Questions: strip filler words, then AND the remaining terms through the same engine.
        Recurses once with skipQuestionFix so plain queries in the inner call stay on the normal path. */
     if(!opts.skipQuestionFix && looksLikeQuestion(typed)){
@@ -599,7 +650,7 @@
     return info;
   }
 
-  var API={build:build, search:search, etParts:etParts, etStats:etStats, parseDateQuery:parseDateQuery, parseNumber:parseNumber,
+  var API={build:build, search:search, etParts:etParts, etStats:etStats, parseDateQuery:parseDateQuery, parseNumber:parseNumber, parseNumberList:parseNumberList,
            nearestMD:nearestMD, numberDeltas:numberDeltas, fmtDay:fmtDay, fmtMD:fmtMD, today:today, addDays:addDays,
            looksLikeQuestion:looksLikeQuestion, cleanQuestionQuery:cleanQuestionQuery,
            START:START, SYN:SYN, records:function(){ return R; }, byN:function(n){ return BYN[n]; }, MON:MON, MONF:MONF};

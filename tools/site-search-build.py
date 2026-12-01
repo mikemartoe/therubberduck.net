@@ -96,3 +96,7 @@ OUT = os.environ.get('TRD_INDEX_OUT', 'assets/search/site-index.json')   # a pre
 with open(OUT, 'w', encoding='utf-8') as fh:
     json.dump(out, fh, ensure_ascii=False, separators=(',', ':'))
 print(len(rows), 'rows;', os.path.getsize(OUT) // 1024, 'KB;', meta['n'], 'X posts via /x/', '->', OUT)
+if OUT == 'assets/search/site-index.json':   # keep the header search's content-hash pointer in step (tools/search-index-pointer.py)
+    import hashlib
+    with open('assets/search/site-index.v.json', 'w', encoding='utf-8') as fh:
+        fh.write(json.dumps({'h': hashlib.sha256(open(OUT, 'rb').read()).hexdigest()[:10]}, separators=(',', ':')) + '\n')
