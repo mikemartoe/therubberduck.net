@@ -626,8 +626,12 @@
    "date": "Sunday, April 8th, 2018",
    "start": 279,
    "end": 281,
-   "proof": null,
-   "drops": []
+   "proof": "israel-strike-harmed-ability-to-prove-events",
+   "drops": [
+    1080,
+    1106,
+    1107
+   ]
   },
   {
    "n": 48,
@@ -936,8 +940,11 @@
    "date": "Sunday, June 17th, 2018",
    "start": 493,
    "end": 494,
-   "proof": null,
-   "drops": []
+   "proof": "happy-fathers-day",
+   "drops": [
+    1530,
+    1534
+   ]
   },
   {
    "n": 75,

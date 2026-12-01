@@ -840,6 +840,27 @@
    }
   },
   {
+   "slug": "israel-strike-harmed-ability-to-prove-events",
+   "title": "Israel Strike Harmed Ability to Prove Events",
+   "book_section": "ISRAEL STRIKE HARMED ABILITY TO PROVE EVENTS",
+   "book_pages": "279-281",
+   "drops": [
+    1080,
+    1106,
+    1107
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.nytimes.com/2018/04/08/world/middleeast/syria-chemical-attack-ghouta.html",
+    "date": "2018-04-08",
+    "outlet": "The New York Times",
+    "headline": "Dozens Suffocate in Syria as Government Is Accused of Chemical Attack",
+    "key": "2eef7b586473",
+    "page": 279
+   }
+  },
+  {
    "slug": "troop-unwind-to-still-occur",
    "title": "Troop Unwind to Still Occur",
    "book_section": "TROOP UNWIND TO STILL OCCUR",
@@ -1333,6 +1354,30 @@
    "note": null
   },
   {
+   "slug": "happy-fathers-day",
+   "title": "Happy Father's Day!",
+   "book_section": "HAPPY FATHER’S DAY!",
+   "book_pages": "493-494",
+   "drops": [
+    1530,
+    1534
+   ],
+   "tweets": [
+    {
+     "id": "1008392634468093955",
+     "url": "https://x.com/realDonaldTrump/status/1008392634468093955",
+     "created_at": "2018-06-17T16:55:13.000Z",
+     "text_raw": "RT @WhiteHouse: Happy Father's Day! https://t.co/1Legof68lb",
+     "text": "RT @WhiteHouse: Happy Father's Day! https://t.co/1Legof68lb",
+     "has_media": true,
+     "user": "realDonaldTrump",
+     "author": "Donald J. Trump",
+     "wayback": "https://web.archive.org/web/20201109022230/https://twitter.com/realDonaldTrump/status/1008392634468093955"
+    }
+   ],
+   "note": null
+  },
+  {
    "slug": "viva-vs-vive",
    "title": "Viv[a] vs Viv[e]",
    "book_section": "VIV[A] VS VIV[E]",
@@ -1787,7 +1832,7 @@
   },
   {
    "book_section": "CHAIN OF COMMAND & Q MUG",
-   "reason": "The proof is a Q mug in the series' end credits, shown only as a book screenshot; the only link is a NatGeo promo tweet posted before the drop."
+   "reason": "The only dated link on the pages is a NatGeo promo tweet posted January 12, 2018, the day before drop #521. A proof cannot use an answer that predates the drop. The Q mug appears only as a book still from the January 15 end credits; the National Geographic watch link is dead. A July 2019 Wayback copy of that watch page exists, but it is not a dated public record of the mug."
   },
   {
    "book_section": "THIRD PEN PICTURE",
@@ -1802,10 +1847,6 @@
    "reason": "The answer is a ytcropper clip (site now errors); the clip's exact wording and time need checking against a full video."
   },
   {
-   "book_section": "ISRAEL STRIKE HARMED ABILITY TO PROVE EVENTS",
-   "reason": "The section's only link is a June 2018 Kremlin interview; the April 8 NYT chemical-attack report it cites has no link on these pages."
-  },
-  {
    "book_section": "Q SUN – ERIC TRUMP",
    "reason": "No Q drop on the pages (Eric Trump tweet only)."
   },
@@ -1816,10 +1857,6 @@
   {
    "book_section": "WHITE HOUSE GARDEN – A CLOSER LOOK",
    "reason": "No Q drop on the pages (three White House tweets only)."
-  },
-  {
-   "book_section": "HAPPY FATHER’S DAY!",
-   "reason": "WhiteHouse 'Happy Father's Day!' tweet is shown without a link or status number; cannot pin the tweet."
   },
   {
    "book_section": "VIPANON AT NORTH DAKOTA RALLY",

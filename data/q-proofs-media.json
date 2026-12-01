@@ -338,7 +338,7 @@
    "wayback": "https://web.archive.org/web/20260125004600/https://www.nytimes.com/2018/03/06/world/asia/north-korea-south-nuclear-weapons.html",
    "link_check": {
     "status": 403,
-    "date": "2026-11-28"
+    "date": "2026-11-30"
    },
    "captures": [
     {
@@ -3267,17 +3267,17 @@
    "kind": "article",
    "host": "nytimes.com",
    "title": "Dozens Suffocate in Syria as Government Is Accused of Chemical Attack",
-   "wayback": "https://web.archive.org/web/20260209173656/https://www.nytimes.com/2018/04/08/world/middleeast/syria-chemical-attack-ghouta.html",
+   "wayback": "https://web.archive.org/web/20180408180906/https://www.nytimes.com/2018/04/08/world/middleeast/syria-chemical-attack-ghouta.html",
    "link_check": {
     "status": 403,
-    "date": "2026-11-28"
+    "date": "2026-11-30"
    },
    "captures": [
     {
-     "file": "2eef7b586473-p285.webp",
-     "page": 285,
+     "file": "2eef7b586473-p279.webp",
+     "page": 279,
      "w": 900,
-     "h": 259
+     "h": 649
     }
    ]
   },
@@ -4494,7 +4494,7 @@
    "title": "Email to Hillary Clinton from Marty Torrey referring to her as Alice",
    "link_check": {
     "status": 404,
-    "date": "2026-11-28"
+    "date": "2026-11-30"
    },
    "captures": [
     {
@@ -4512,7 +4512,7 @@
    "wayback": "https://web.archive.org/web/20181005072809/https://foia.state.gov/searchapp/DOCUMENTS/Litigation_F-2016-07895_41/F-2016-07895/DOC_0C06152133/C06152133.pdf",
    "link_check": {
     "status": 404,
-    "date": "2026-11-28"
+    "date": "2026-11-30"
    },
    "captures": [
     {
@@ -4529,7 +4529,7 @@
    "host": "foia.state.gov",
    "link_check": {
     "status": 404,
-    "date": "2026-11-28"
+    "date": "2026-11-30"
    },
    "captures": [
     {
@@ -4546,7 +4546,7 @@
    "host": "foia.state.gov",
    "link_check": {
     "status": 404,
-    "date": "2026-11-28"
+    "date": "2026-11-30"
    },
    "captures": [
     {
@@ -4565,7 +4565,7 @@
    "wayback": "https://web.archive.org/web/20261009132749/https://www.voanews.com/a/trump-north-korea-summit-will-be-in-singapore-on-june-12/4388056.html",
    "link_check": {
     "status": 200,
-    "date": "2026-11-28"
+    "date": "2026-11-30"
    },
    "captures": [
     {
@@ -4584,14 +4584,72 @@
    "wayback": "https://web.archive.org/web/20241130064807/https://www.youtube.com/watch?v=9PcUGy_6AV8&t=1h1m52s",
    "link_check": {
     "status": 200,
-    "date": "2026-11-28"
+    "date": "2026-11-30"
    },
    "captures": [
     {
      "file": "5bcd7385a811-p608.webp",
      "page": 608,
-     "w": 817,
-     "h": 48
+     "w": 900,
+     "h": 689
+    }
+   ]
+  },
+  "be0fb1e49604": {
+   "url": "http://en.kremlin.ru/events/president/news/57675",
+   "kind": "article",
+   "host": "kremlin.ru",
+   "title": "Interview with Austrian ORF television channel",
+   "wayback": "https://web.archive.org/web/20180606003308/http://en.kremlin.ru/events/president/news/57675",
+   "link_check": {
+    "status": 500,
+    "date": "2026-11-30"
+   },
+   "captures": [
+    {
+     "file": "be0fb1e49604-p281.webp",
+     "page": 281,
+     "w": 900,
+     "h": 791
+    }
+   ]
+  },
+  "69f07fcabb59": {
+   "url": "https://twitter.com/realDonaldTrump/status/1008392634468093955",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "RT @WhiteHouse: Happy Father's Day! https://t.co/1Legof68lb",
+   "author": "Donald J. Trump",
+   "user": "realDonaldTrump",
+   "tid": "1008392634468093955",
+   "x_url": "https://x.com/realDonaldTrump/status/1008392634468093955",
+   "on_x": true,
+   "time": 1529254513,
+   "wayback": "https://web.archive.org/web/20201109022230/https://twitter.com/realDonaldTrump/status/1008392634468093955",
+   "captures": [
+    {
+     "file": "69f07fcabb59-p493.webp",
+     "page": 493,
+     "w": 900,
+     "h": 428
+    }
+   ]
+  },
+  "3ce5723a4a68": {
+   "url": "https://www.judicialwatch.org/wp-content/uploads/2018/08/JW-v-State-Hillary-emails-July-2-00687-99-100.pdf",
+   "kind": "article",
+   "host": "judicialwatch.org",
+   "title": "Judicial Watch release of Hillary Clinton emails, July 2, 2018",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-30"
+   },
+   "captures": [
+    {
+     "file": "3ce5723a4a68-p90.webp",
+     "page": 90,
+     "w": 723,
+     "h": 262
     }
    ]
   }
@@ -5699,6 +5757,10 @@
    {
     "key": "48dcadd2d0d9",
     "page": 88
+   },
+   {
+    "key": "3ce5723a4a68",
+    "page": 90
    }
   ],
   "north-korea-we-took-control": [
@@ -5715,6 +5777,22 @@
    {
     "key": "5bcd7385a811",
     "page": 608
+   }
+  ],
+  "israel-strike-harmed-ability-to-prove-events": [
+   {
+    "key": "2eef7b586473",
+    "page": 279
+   },
+   {
+    "key": "be0fb1e49604",
+    "page": 281
+   }
+  ],
+  "happy-fathers-day": [
+   {
+    "key": "69f07fcabb59",
+    "page": 493
    }
   ]
  }
