@@ -23,6 +23,27 @@
    "note": null
   },
   {
+   "slug": "alice-wonderland",
+   "title": "Alice & Wonderland",
+   "book_section": "ALICE & WONDERLAND",
+   "book_pages": "82-90",
+   "drops": [
+    83,
+    2049,
+    2053
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://foia.state.gov/searchapp/DOCUMENTS/Litigation_F-2016-07895_45/F-2016-07895/DOC_0C06166848/C06166848.pdf",
+    "date": "2018-08-29",
+    "outlet": "U.S. Department of State FOIA",
+    "headline": "Email to Hillary Clinton from Marty Torrey referring to her as Alice",
+    "key": "a0503187d4b4",
+    "page": 87
+   }
+  },
+  {
    "slug": "trumps-twitter-account-disappears",
    "title": "Trump's Twitter Account Disappears",
    "book_section": "TRUMP’S TWITTER ACCOUNT DISAPPEARS",
@@ -1180,6 +1201,27 @@
    }
   },
   {
+   "slug": "north-korea-we-took-control",
+   "title": "North Korea: We Took Control",
+   "book_section": "NORTH KOREA: WE TOOK CONTROL",
+   "book_pages": "419-424",
+   "drops": [
+    29,
+    430,
+    888
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.nytimes.com/2018/03/06/world/asia/north-korea-south-nuclear-weapons.html",
+    "date": "2018-03-06",
+    "outlet": "The New York Times",
+    "headline": "North Korea Signals Willingness to 'Denuclearize,' South Says",
+    "key": "dfdb54f2797e",
+    "page": 421
+   }
+  },
+  {
    "slug": "north-korea-4-booms",
    "title": "North Korea: 4 BOOMs",
    "book_section": "NORTH KOREA: 4 BOOMS",
@@ -1711,16 +1753,33 @@
     }
    ],
    "note": null
+  },
+  {
+   "slug": "these-people-are-sick",
+   "title": "These People Are SICK",
+   "book_section": "THESE PEOPLE ARE SICK",
+   "book_pages": "604-608",
+   "drops": [
+    493,
+    1616,
+    2316
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.youtube.com/watch?v=9PcUGy_6AV8&t=1h1m52s",
+    "date": "2018-10-06",
+    "outlet": "YouTube",
+    "headline": "LIVE: President Trump in Topeka, KS! GOP",
+    "key": "5bcd7385a811",
+    "page": 608
+   }
   }
  ],
  "left_off": [
   {
    "book_section": "DOITQ",
    "reason": "No Q drop is shown in this section (its pages hold only tweets, an image file name and a newspaper page), so no drop number can be verified."
-  },
-  {
-   "book_section": "ALICE & WONDERLAND",
-   "reason": "Answer is a State Department FOIA PDF; the release date the book relies on is unclear (July vs August 2018). Needs a dated source."
   },
   {
    "book_section": "PODESTA GROUP SET TO SHUT DOWN",
@@ -1759,10 +1818,6 @@
    "reason": "No Q drop on the pages (three White House tweets only)."
   },
   {
-   "book_section": "NORTH KOREA: WE TOOK CONTROL",
-   "reason": "The 'We took control' drop the title quotes (#888) is not among this section's matched stamps; matched drops (#29, #883) do not carry the phrase. Needs a page-by-page look."
-  },
-  {
    "book_section": "HAPPY FATHER’S DAY!",
    "reason": "WhiteHouse 'Happy Father's Day!' tweet is shown without a link or status number; cannot pin the tweet."
   },
@@ -1781,10 +1836,6 @@
   {
    "book_section": "Q JUST WATCH",
    "reason": "No Q drop on the pages; its videos are on mega.nz (not used)."
-  },
-  {
-   "book_section": "THESE PEOPLE ARE SICK",
-   "reason": "A collection of 11 drops with one video link; no single dated answer to pair."
   }
  ]
 }

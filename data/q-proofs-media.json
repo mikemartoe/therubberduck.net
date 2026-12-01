@@ -346,6 +346,12 @@
      "page": 122,
      "w": 720,
      "h": 188
+    },
+    {
+     "file": "dfdb54f2797e-p421.webp",
+     "page": 421,
+     "w": 884,
+     "h": 577
     }
    ]
   },
@@ -4480,6 +4486,114 @@
      "h": 534
     }
    ]
+  },
+  "a0503187d4b4": {
+   "url": "https://foia.state.gov/searchapp/DOCUMENTS/Litigation_F-2016-07895_45/F-2016-07895/DOC_0C06166848/C06166848.pdf",
+   "kind": "article",
+   "host": "foia.state.gov",
+   "title": "Email to Hillary Clinton from Marty Torrey referring to her as Alice",
+   "link_check": {
+    "status": 404,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "a0503187d4b4-p87.webp",
+     "page": 87,
+     "w": 900,
+     "h": 1163
+    }
+   ]
+  },
+  "67744a5d6cd3": {
+   "url": "https://foia.state.gov/searchapp/DOCUMENTS/Litigation_F-2016-07895_41/F-2016-07895/DOC_0C06152133/C06152133.pdf",
+   "kind": "article",
+   "host": "foia.state.gov",
+   "wayback": "https://web.archive.org/web/20181005072809/https://foia.state.gov/searchapp/DOCUMENTS/Litigation_F-2016-07895_41/F-2016-07895/DOC_0C06152133/C06152133.pdf",
+   "link_check": {
+    "status": 404,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "67744a5d6cd3-p84.webp",
+     "page": 84,
+     "w": 900,
+     "h": 1163
+    }
+   ]
+  },
+  "a7e52caf5262": {
+   "url": "https://foia.state.gov/searchapp/DOCUMENTS/Litigation_F-2016-07895_42/F-2016-07895/DOC_0C06152883/C06152883.pdf",
+   "kind": "article",
+   "host": "foia.state.gov",
+   "link_check": {
+    "status": 404,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "a7e52caf5262-p85.webp",
+     "page": 85,
+     "w": 900,
+     "h": 790
+    }
+   ]
+  },
+  "48dcadd2d0d9": {
+   "url": "https://foia.state.gov/searchapp/DOCUMENTS/Litigation_F-2016-07895_45/F-2016-07895/DOC_0C06166924/C06166924.pdf",
+   "kind": "article",
+   "host": "foia.state.gov",
+   "link_check": {
+    "status": 404,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "48dcadd2d0d9-p88.webp",
+     "page": 88,
+     "w": 900,
+     "h": 1163
+    }
+   ]
+  },
+  "a10f6eaf4d16": {
+   "url": "https://www.voanews.com/a/trump-north-korea-summit-will-be-in-singapore-on-june-12/4388056.html",
+   "kind": "article",
+   "host": "voanews.com",
+   "title": "Trump: North Korea Summit Will Be in Singapore on June 12",
+   "wayback": "https://web.archive.org/web/20261009132749/https://www.voanews.com/a/trump-north-korea-summit-will-be-in-singapore-on-june-12/4388056.html",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "a10f6eaf4d16-p423.webp",
+     "page": 423,
+     "w": 900,
+     "h": 823
+    }
+   ]
+  },
+  "5bcd7385a811": {
+   "url": "https://www.youtube.com/watch?v=9PcUGy_6AV8&t=1h1m52s",
+   "kind": "video",
+   "host": "youtube.com",
+   "title": "LIVE: President Trump in Topeka, KS! GOP",
+   "wayback": "https://web.archive.org/web/20241130064807/https://www.youtube.com/watch?v=9PcUGy_6AV8&t=1h1m52s",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-28"
+   },
+   "captures": [
+    {
+     "file": "5bcd7385a811-p608.webp",
+     "page": 608,
+     "w": 817,
+     "h": 48
+    }
+   ]
   }
  },
  "proofs": {
@@ -5567,6 +5681,40 @@
    {
     "key": "318219879ed0",
     "page": 586
+   }
+  ],
+  "alice-wonderland": [
+   {
+    "key": "a0503187d4b4",
+    "page": 87
+   },
+   {
+    "key": "67744a5d6cd3",
+    "page": 84
+   },
+   {
+    "key": "a7e52caf5262",
+    "page": 85
+   },
+   {
+    "key": "48dcadd2d0d9",
+    "page": 88
+   }
+  ],
+  "north-korea-we-took-control": [
+   {
+    "key": "dfdb54f2797e",
+    "page": 421
+   },
+   {
+    "key": "a10f6eaf4d16",
+    "page": 423
+   }
+  ],
+  "these-people-are-sick": [
+   {
+    "key": "5bcd7385a811",
+    "page": 608
    }
   ]
  }

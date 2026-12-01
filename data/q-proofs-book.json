@@ -110,8 +110,12 @@
    "date": "Sunday, November 5th, 2017",
    "start": 82,
    "end": 90,
-   "proof": null,
-   "drops": []
+   "proof": "alice-wonderland",
+   "drops": [
+    83,
+    2049,
+    2053
+   ]
   },
   {
    "n": 3,
@@ -859,8 +863,12 @@
    "date": "Wednesday, November 1st, 2017",
    "start": 419,
    "end": 424,
-   "proof": null,
-   "drops": []
+   "proof": "north-korea-we-took-control",
+   "drops": [
+    29,
+    430,
+    888
+   ]
   },
   {
    "n": 69,
@@ -1210,8 +1218,12 @@
    "date": "",
    "start": 604,
    "end": 608,
-   "proof": null,
-   "drops": []
+   "proof": "these-people-are-sick",
+   "drops": [
+    493,
+    1616,
+    2316
+   ]
   }
  ]
 }
