@@ -111,6 +111,12 @@ a{color:inherit}
 .plate{position:relative;margin-top:9px;background:var(--cream);border-radius:5px;padding:5px 10px 7px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .team{display:block;font-family:var(--script);font-size:1.25rem;line-height:1;color:var(--a);margin-top:-1px}
 .nm{display:block;font-family:var(--retro);font-size:clamp(.95rem,1.32vw,1.18rem);line-height:1.1;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Long hat names (TRD Red Pill Hat - <Style>) wrap so the full title stays visible on the desktop card plate */
+.nm.nm-long{white-space:normal;overflow:visible;text-overflow:unset;line-height:1.15;font-size:clamp(.78rem,1.12vw,1rem)}
+.item[data-slug="signed-dad-hat"] .bk-nm,
+.item[data-slug="signed-trucker-hat"] .bk-nm,
+.item[data-slug="duck-dad-hat"] .bk-nm,
+.item[data-slug="duck-trucker-hat"] .bk-nm{white-space:normal;line-height:1.15}
 .pos{position:absolute;left:3px;top:3px;z-index:5;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   font-family:var(--retro);font-size:14px;color:#fff;background:var(--b);border:3px solid var(--cream);box-shadow:0 3px 6px rgba(0,0,0,.4);text-shadow:1px 1px 0 rgba(0,0,0,.35)}
 .cno{position:absolute;right:0;top:0;z-index:5;width:60px;height:60px;background:var(--cream);clip-path:polygon(0 0,100% 0,100% 100%);border-top-right-radius:12px}
@@ -218,7 +224,12 @@ footer a{margin:0 6px;white-space:nowrap;color:#e9d8b2}
   .photo{border-width:3px}
   .plate{margin-top:6px;padding:3px 5px 5px}
   .team{font-size:.95rem}.nm{font-size:.74rem}
-  .nm.nm-long{font-size:.62rem;letter-spacing:0}
+  /* Phone layout only: wrap long hat names; do not share the desktop plate size */
+  .nm.nm-long{white-space:normal;overflow:visible;text-overflow:unset;font-size:.58rem;letter-spacing:0;line-height:1.12}
+  .item[data-slug="signed-dad-hat"] .bk-nm,
+  .item[data-slug="signed-trucker-hat"] .bk-nm,
+  .item[data-slug="duck-dad-hat"] .bk-nm,
+  .item[data-slug="duck-trucker-hat"] .bk-nm{font-size:.62rem;line-height:1.12;white-space:normal}
   .pos{width:36px;height:36px;font-size:10px;border-width:2px;left:2px;top:2px}
   .cno{width:40px;height:40px}.cno i{font-size:11px;right:5px;top:4px}
   .rookie{font-size:9px;padding:3px 7px;right:5px;bottom:5px;border-width:1.5px;box-shadow:1px 1px 0 var(--ink)}
@@ -762,7 +773,7 @@ v.addEventListener("ended",function(){v.currentTime=0;go()});})();</script>
           <div class="photo"><picture><source srcset="/store-img/signed-trucker-hat-f_white.webp" type="image/webp"><img src="/store-img/signed-trucker-hat-f_white.jpg" alt="Gesigneerde TRD Red Pill Hat - Truckerpet - White" width="800" height="800" loading="eager" decoding="async"></picture><span class="seal" aria-hidden="true"><b>Gesigneerd</b><i>and</i><b>Genummerd</b></span><span class="auto" aria-hidden="true">TRD</span><span class="serial"><i>No.</i> ___ <b>/500</b></span></div>
           <span class="pos" aria-hidden="true">CAP</span>
           <span class="cno" aria-hidden="true"><i>S2</i></span>
-          <div class="plate"><span class="team">Autograph Series</span><span class="nm">Gesigneerde TRD Red Pill Hat - Truckerpet</span></div>
+          <div class="plate"><span class="team">Autograph Series</span><span class="nm nm-long">Gesigneerde TRD Red Pill Hat - Truckerpet</span></div>
         </div>
         <div class="face back">
           <div class="bk-top"><span class="bk-no">No. S2</span><span class="bk-nm">Gesigneerde TRD Red Pill Hat - Truckerpet</span><span class="bk-pos">CAP</span></div>
@@ -894,7 +905,7 @@ v.addEventListener("ended",function(){v.currentTime=0;go()});})();</script>
           <div class="photo"><picture><source srcset="/store-img/duck-trucker-hat-f_white.webp" type="image/webp"><img src="/store-img/duck-trucker-hat-f_white.jpg" alt="TRD Red Pill Hat - Truckerpet - White" width="800" height="800" loading="eager" decoding="async"></picture><span class="rookie">Rookie-kaart</span></div>
           <span class="pos" aria-hidden="true">CAP</span>
           <span class="cno" aria-hidden="true"><i>03</i></span>
-          <div class="plate"><span class="team">Rubber Ducks</span><span class="nm">TRD Red Pill Hat - Truckerpet</span></div>
+          <div class="plate"><span class="team">Rubber Ducks</span><span class="nm nm-long">TRD Red Pill Hat - Truckerpet</span></div>
         </div>
         <div class="face back">
           <div class="bk-top"><span class="bk-no">No. 03</span><span class="bk-nm">TRD Red Pill Hat - Truckerpet</span><span class="bk-pos">CAP</span></div>
