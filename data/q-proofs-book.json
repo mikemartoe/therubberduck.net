@@ -110,8 +110,12 @@
    "date": "Sunday, November 5th, 2017",
    "start": 82,
    "end": 90,
-   "proof": null,
-   "drops": []
+   "proof": "alice-wonderland",
+   "drops": [
+    83,
+    2049,
+    2053
+   ]
   },
   {
    "n": 3,
@@ -622,8 +626,12 @@
    "date": "Sunday, April 8th, 2018",
    "start": 279,
    "end": 281,
-   "proof": null,
-   "drops": []
+   "proof": "israel-strike-harmed-ability-to-prove-events",
+   "drops": [
+    1080,
+    1106,
+    1107
+   ]
   },
   {
    "n": 48,
@@ -859,8 +867,12 @@
    "date": "Wednesday, November 1st, 2017",
    "start": 419,
    "end": 424,
-   "proof": null,
-   "drops": []
+   "proof": "north-korea-we-took-control",
+   "drops": [
+    29,
+    430,
+    888
+   ]
   },
   {
    "n": 69,
@@ -928,8 +940,11 @@
    "date": "Sunday, June 17th, 2018",
    "start": 493,
    "end": 494,
-   "proof": null,
-   "drops": []
+   "proof": "happy-fathers-day",
+   "drops": [
+    1530,
+    1534
+   ]
   },
   {
    "n": 75,
@@ -1210,8 +1225,12 @@
    "date": "",
    "start": 604,
    "end": 608,
-   "proof": null,
-   "drops": []
+   "proof": "these-people-are-sick",
+   "drops": [
+    493,
+    1616,
+    2316
+   ]
   }
  ]
 }
