@@ -399,6 +399,7 @@ def build_drops():
     global DROP_RANGE
     DROP_RANGE = (drops[0]['dt'], drops[-1]['dt'])
     body = ('<h1>Every Q Drop, by Month</h1><p class="lede">All %s numbered drops, #1 to #%d, as originally posted. Each month has its own page, and every drop has its own page. For search and filters, open <a href="/ledger.html">The Drop Ledger</a>; for how a drop was worked, read <a href="/process.html">The Process</a>.</p>' % (format(len(drops), ','), drops[-1]['n'])
+            + '<p class="dx-more">Read the drops by phrase in <a href="/phrases/">Well-Known Q Phrases</a>, every drop that uses lines like &ldquo;trust the plan&rdquo; and &ldquo;future proves past&rdquo;.</p>'
             + '<ul class="months">' + rows + '</ul>'
             + '<h2>Jump to a drop</h2><p class="jump">' + ' &middot; '.join('<a href="/drops/%d/">Q drop #%d</a>' % (k, k) for k in [1, 2, 3, 4, 34, 100, 500, 1000, 1061, 1500, 2000, 2500, 3000, 3500, 4000, 4500, drops[-1]['n']] if k <= drops[-1]['n']) + '</p>')
     g = [{'@type': 'CollectionPage', '@id': SITE + '/drops/#archive', 'name': 'Every Q drop, #1 to #%d' % drops[-1]['n'], 'url': SITE + '/drops/', 'about': 'Q drops'}]
