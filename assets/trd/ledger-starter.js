@@ -48,8 +48,10 @@
       return '<h3>How to search</h3><ul class="lx-tips">'+
         '<li>Type a <b>word</b> or two: <code>storm trump</code> finds drops with both.</li>'+
         '<li>Type a <b>date</b> any way you like: <code>10/24</code>, <code>Oct 2018</code>, <code>October 22, 2020</code>, <code>2019</code>, <code>Oct 2019 - Dec 2019</code>, or <code>today</code>.</li>'+
-        '<li>Type a <b>number</b> like <code>#1024</code> to open that drop.</li>'+
+        '<li>Type a <b>number</b> like <code>#1024</code> to open that drop, or a <b>list and range</b> like <code>#10-20, 3500</code> (or <code>##10-20,50-60</code>) to see just those drops.</li>'+
         '<li>Use <b>&ldquo;quotes&rdquo;</b> for an exact phrase, <code>|</code> or <code>OR</code> for either word, and <code>-word</code> to leave a word out.</li>'+
+        '<li>Date ranges work with <code>..</code> too: <code>2018-01-01..2018-02-01</code>.</li>'+
+        '<li><b>Narrow</b> a result with <code>;</code>: <code>storm ; military</code> keeps only the storm drops that also say military. The <b>Search within these results</b> button adds the <code>;</code> for you.</li>'+
         '<li>All dates are US Eastern time, the same as the drop pages.</li></ul>';
     }
   };

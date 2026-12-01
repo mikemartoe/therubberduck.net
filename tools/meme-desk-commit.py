@@ -171,7 +171,17 @@ def persist(items):
             idx['built'] = today()
             with open(idx_path, 'w', encoding='utf-8') as f:
                 json.dump(idx, f, ensure_ascii=False, separators=(',', ':'))
+            write_index_pointer()
     return added
+
+
+def write_index_pointer():
+    """New rows give site-index.json a new content hash; the header search reads it from site-index.v.json."""
+    import hashlib
+    idx = os.path.join(ROOT, 'assets/search/site-index.json')
+    h = hashlib.sha256(open(idx, 'rb').read()).hexdigest()[:10]
+    with open(os.path.join(ROOT, 'assets/search/site-index.v.json'), 'w', encoding='utf-8') as f:
+        f.write(json.dumps({'h': h}, separators=(',', ':')) + '\n')
 
 
 def delete_id(mid):
@@ -201,6 +211,7 @@ def delete_id(mid):
         idx['built'] = today()
         with open(idx_path, 'w', encoding='utf-8') as f:
             json.dump(idx, f, ensure_ascii=False, separators=(',', ':'))
+        write_index_pointer()
         print('removed site-index row')
     try:
         req('POST', '/delete', {'id': mid})
