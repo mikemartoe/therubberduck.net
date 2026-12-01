@@ -4652,6 +4652,69 @@
      "h": 262
     }
    ]
+  },
+  "ad4fae52b7e5": {
+   "url": "https://www.reddit.com/r/CBTS_Stream/comments/7qpu82/we_caught_this_while_watching_pt1_of_nat_geo/",
+   "kind": "article",
+   "host": "reddit.com",
+   "title": "We caught this while watching Pt1 of Nat. Geo. Chain of Command",
+   "alt": "Photo posted by u/Banjama on January 15, 2018: a white mug with a large letter Q on screen at 58:20 in National Geographic's Chain of Command, episode 1, By, With & Through",
+   "saved": "https://memes.therubberduck.net/qproofs/media/ad4fae52b7e5-reddit-original.jpg",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-30",
+    "note": "Live image and thread were reachable on Nov 30, 2026. Wayback and archive.today save attempts on Nov 30 and Dec 1 returned 520 or timed out, so the original is linked and a hashed local copy is kept on R2."
+   },
+   "captures": [
+    {
+     "file": "ad4fae52b7e5-reddit-screen.webp",
+     "w": 1600,
+     "h": 1019
+    }
+   ]
+  },
+  "953110814818": {
+   "url": "https://twitter.com/pamela04Christ/status/953110814818480128",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "show chain of command on natgeo tonight..ended with commander using coffee cup with big \"Q\".....",
+   "author": "pamela04Christ",
+   "user": "pamela04Christ",
+   "tid": "953110814818480128",
+   "x_url": "https://x.com/pamela04Christ/status/953110814818480128",
+   "on_x": true,
+   "time": 1516074300
+  },
+  "953433131826": {
+   "url": "https://twitter.com/_GirlMaher_/status/953433131826208769",
+   "kind": "tweet",
+   "host": "twitter.com",
+   "text": "I'm going to get myself another cup of #QAnon and watch \"Chain of Command\", a propaganda documentary on National Geographic timed with the largest military police operation in US History, that the media doesn't want to talk about.",
+   "author": "_GirlMaher_",
+   "user": "_GirlMaher_",
+   "tid": "953433131826208769",
+   "x_url": "https://x.com/_GirlMaher_/status/953433131826208769",
+   "on_x": true,
+   "time": 1516151147,
+   "captures": [
+    {
+     "file": "f064f108d2eb-girlmaher.jpg",
+     "w": 675,
+     "h": 576,
+     "alt": "Close crop of the same coffee-machine shot, with the white mug and large letter Q, posted the day after the premiere"
+    }
+   ]
+  },
+  "bww-chain-2017": {
+   "url": "https://www.broadwayworld.com/bwwtv/article/Nat-Geo-Premieres-Groundbreaking-Documentary-Series-CHAIN-OF-COMMAND-115-20171214",
+   "kind": "article",
+   "host": "broadwayworld.com",
+   "title": "Nat Geo press item of December 14, 2017: at the end of his deployment, Capt. Quincy Bahler “savors the simple pleasure of a well-brewed espresso.”",
+   "wayback": "https://web.archive.org/web/20240527045420/https://www.broadwayworld.com/bwwtv/article/Nat-Geo-Premieres-Groundbreaking-Documentary-Series-CHAIN-OF-COMMAND-115-20171214",
+   "link_check": {
+    "status": 200,
+    "date": "2026-11-30"
+   }
   }
  },
  "proofs": {
@@ -5793,6 +5856,20 @@
    {
     "key": "69f07fcabb59",
     "page": 493
+   }
+  ],
+  "chain-of-command-q-mug": [
+   {
+    "key": "ad4fae52b7e5"
+   },
+   {
+    "key": "953110814818"
+   },
+   {
+    "key": "953433131826"
+   },
+   {
+    "key": "bww-chain-2017"
    }
   ]
  }

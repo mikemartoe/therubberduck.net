@@ -61,10 +61,12 @@ def pages_txt(p):
 KIND_LABEL = {'article': 'News', 'reference': 'Reference', 'map': 'Map', 'video': 'Video', 'archive': 'Archived page'}
 
 def cap_img(it, page=None, cls='qpc-cap'):
+    if not it: return ''
     caps = it.get('captures') or []
     if not caps: return ''
-    c = next((c for c in caps if c['page'] == page), caps[0])
-    alt = 'The Book of Q Proofs, page %d: %s' % (c['page'], clip(it.get('title') or it.get('text') or it['host'], 110))
+    c = next((c for c in caps if page is not None and c.get('page') == page), caps[0])
+    label = clip(it.get('title') or it.get('text') or it.get('host') or 'Saved capture', 110)
+    alt = it.get('alt') or c.get('alt') or (('The Book of Q Proofs, page %d: %s' % (c['page'], label)) if c.get('page') else label)
     return ('<a class="%s" href="%s%s" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="%s%s" width="%d" height="%d" alt="%s"></a>'
             % (cls, BASE, c['file'], BASE, c['file'], c['w'], c['h'], E(alt)))
 
@@ -86,8 +88,8 @@ def chain_for(p):
     tw_items = {}
     for m in mlist:
         it = MEDIA['items'][m['key']]
-        if it['kind'] == 'tweet': tw_items.setdefault(it['tid'], (it, m['page']))
-        else: record.append((it, m['page']))
+        if it['kind'] == 'tweet': tw_items.setdefault(it['tid'], (it, m.get('page')))
+        else: record.append((it, m.get('page')))
     for t in p['tweets']:
         it, pg = tw_items.get(t['id'], (None, None))
         dots.append(('tweet', tw_dt(t), {'t': t, 'it': it, 'page': pg, 'main': True})); seen_t.add(t['id'])
@@ -106,7 +108,7 @@ def dot_li(kind, dt, o):
                 % (dt.isoformat(), et_long(dt), d['n'], d['n'], E(txt), d['n'], d['n']))
     it, t, pg = o['it'], o['t'], o['page']
     text = (t and t['text']) or (it and it.get('text')) or ''
-    user = (it and it.get('user')) or 'realDonaldTrump'
+    user = (t and t.get('user')) or (it and it.get('user')) or 'realDonaldTrump'
     who = 'President Trump' if user.lower() == 'realdonaldtrump' else '@' + user
     label = '%s&rsquo;s tweet' % E(who) if o['main'] else ('Tweet &middot; %s' % E(who))
     if it is None:
@@ -127,12 +129,21 @@ def record_li(it, pg):
     title = it.get('title') or ('%s on %s' % ({'map': 'Map view', 'video': 'Video', 'reference': 'Reference page'}.get(it['kind'], 'Linked page'), it['host']))
     links = ['<a href="%s" target="_blank" rel="noopener">Original link</a>' % E(it['url'])]
     if it.get('wayback'): links.append('<a href="%s" target="_blank" rel="noopener">Archived copy (Wayback Machine)</a>' % E(it['wayback']))
-    links.append('<a href="%s">In the book, page %d</a>' % (bookp(pg), pg))
+    elif it.get('saved'): links.append('<a href="%s" target="_blank" rel="noopener">Saved copy</a>' % E(it['saved']))
+    if pg: links.append('<a href="%s">In the book, page %d</a>' % (bookp(pg), pg))
     return ('<li class="qpr-i"><span class="qpc-k">%s &middot; %s</span><p class="qpc-h">%s</p>%s<p class="qpc-l">%s</p></li>'
             % (k, E(it['host']), E(title), cap_img(it, pg), ' &middot; '.join(links)))
 
 def dots_html(p):
     dots, record = chain_for(p)
+    uses_book_only = True
+    for m in MEDIA['proofs'].get(p['slug'], []):
+        for c in (MEDIA['items'][m['key']].get('captures') or []):
+            if not c.get('page'):
+                uses_book_only = False
+    pic_note = ('Pictures are the book&rsquo;s own captures, saved here so the trail holds even if a link goes dark.'
+                if uses_book_only else
+                'Pictures are saved here so the trail holds even if a link goes dark.')
     lis = []
     for i, (k, dt, o) in enumerate(dots):
         if i:
@@ -142,7 +153,7 @@ def dots_html(p):
     nd = sum(1 for k, _, _ in dots if k == 'drop'); nt = len(dots) - nd
     s = ('<!-- qp-dots:begin --><section class="qp-dots" id="dots"><h2>The dots, connected</h2>'
          '<p class="dx-note">Every drop and tweet this proof uses, in time order, with the time between each one. '
-         'Pictures are the book&rsquo;s own captures, saved here so the trail holds even if a link goes dark. Times are US Eastern.</p>'
+         '%s Times are US Eastern.</p>' % pic_note +
          '<ol class="qpc">%s</ol>' % ''.join(lis))
     if record:
         s += ('<h3 class="qpr-h">The record around it</h3><p class="dx-note">News, maps and references the book sets beside this proof, each with its original link and an archived copy.</p>'
@@ -170,10 +181,15 @@ def ensure_css(s):
     if 'qp-dots.css' in s: return re.sub(r'/assets/seo/qp-dots\.css\?v=[^"]*', '/assets/seo/qp-dots.css?v=20261128a', s)
     return s.replace('<link rel="stylesheet" href="/assets/seo/qp.css?v=1">\n', '<link rel="stylesheet" href="/assets/seo/qp.css?v=1">\n' + CHAIN_CSS, 1)
 
+def note_html(p):
+    n = (p.get('note') or '').strip()
+    if not n: return ''
+    return ''.join('<p class="qp-note">%s</p>' % E(part.strip()) for part in n.split('\n\n') if part.strip())
+
 def new_page(i, p, shell):
     """A page for a proof not yet on the site, built inside an existing proof page's shell."""
     url = '/q-proofs/%s/' % p['slug']
-    if not p['tweets']: return new_page_answer(i, p, shell)
+    if p.get('answer') or not p['tweets']: return new_page_answer(i, p, shell)
     tws = p['tweets']; t0 = tws[0]; t0dt = tw_dt(t0)
     trump = all(t.get('user', 'realDonaldTrump').lower() == 'realdonaldtrump' for t in tws)
     def who(t): return '%s (@%s)' % (t.get('author') or 'Donald J. Trump', t.get('user') or 'realDonaldTrump')
@@ -204,7 +220,7 @@ def new_page(i, p, shell):
             % (', '.join('<a href="/drops/%d/">#%d</a>' % (n, n) for n in p['drops']), 'President Trump&rsquo;s tweet' if trump else ('the tweet' if len(tws) == 1 else 'the tweets'), ', now kept by the Wayback Machine' if gone else ' on X') +
             '<div class="qp-grid"><section class="qp-col"><h2>The Q drop%s</h2><ol class="dx-list">%s</ol></section>' % ('' if len(drops) == 1 else 's', dl) +
             '<section class="qp-col"><h2>%s</h2>%s</section></div>' % ('President Trump&rsquo;s tweet' if trump else ('The tweet' if len(tws) == 1 else 'The tweets'), tl) +
-            ('<p class="qp-note">%s</p>' % E(p['note']) if p.get('note') else '') +
+            (note_html(p)) +
             dots_html(p) + src_html(p) + nav_html(i) +
             '<p class="dx-more"><a href="/q-proofs/">All Q proofs</a> &middot; <a href="/ledger.html">The Drop Ledger</a> &middot; <a href="/deltas/">Deltas</a></p>\n')
     s = shell
@@ -258,6 +274,8 @@ def new_page_answer(i, p, shell):
     if a.get('url'): links.append('<a href="%s" target="_blank" rel="noopener">Original link</a>' % E(a['url']))
     wb = (it or {}).get('wayback') or a.get('wayback')
     if wb: links.append('<a href="%s" target="_blank" rel="noopener">Archived copy (Wayback Machine)</a>' % E(wb))
+    elif (it or {}).get('saved') or a.get('saved'):
+        links.append('<a href="%s" target="_blank" rel="noopener">Saved copy</a>' % E((it or {}).get('saved') or a.get('saved')))
     if a.get('page'): links.append('<a href="%s">In the book, page %d</a>' % (bookp(a['page']), a['page']))
     cap = cap_img(it, a.get('page'), 'qpc-cap qp-ans-cap') if it else ''
     rec = ('<figure class="qp-tw qp-ans"><blockquote%s><p>%s</p></blockquote>%s'
@@ -271,7 +289,7 @@ def new_page_answer(i, p, shell):
             % ', '.join('<a href="/drops/%d/">#%d</a>' % (n, n) for n in p['drops']) +
             '<div class="qp-grid"><section class="qp-col"><h2>The Q drop%s</h2><ol class="dx-list">%s</ol></section>' % ('' if len(drops) == 1 else 's', dl) +
             '<section class="qp-col"><h2>The public record</h2>%s</section></div>' % rec +
-            ('<p class="qp-note">%s</p>' % E(p['note']) if p.get('note') else '') +
+            (note_html(p)) +
             dots_html(p) + src_html(p) + nav_html(i) +
             '<p class="dx-more"><a href="/q-proofs/">All Q proofs</a> &middot; <a href="/ledger.html">The Drop Ledger</a> &middot; <a href="/deltas/">Deltas</a></p>\n')
     s = shell
@@ -321,16 +339,19 @@ def room_html():
         tws = [o for k, _, o in dots if k == 'tweet']
         main = next((o for o in tws if o['main']), None)
         thumb = ''
-        it = main and main['it']
+        it = ans_item(p) if p.get('answer') else (main and main['it'])
         if it is None:
-            it = (not p['tweets'] and ans_item(p)) or next((o['it'] for o in tws if o['it']), None) or (record[0][0] if record else None)
+            it = (main and main['it']) or next((o['it'] for o in tws if o['it']), None) or (record[0][0] if record else None)
         if it and it.get('captures'):
             c = it['captures'][0]
             thumb = '<img loading="lazy" decoding="async" src="%s%s" width="%d" height="%d" alt="">' % (BASE, c['file'], c['w'], c['h'])
         else:
             thumb = '<span class="qpx-noimg">Q</span>'
         d0 = DROPS[p['drops'][0]]['dt']
-        if p['tweets']:
+        if p.get('answer'):
+            day = ans_date(p); when = day.strftime('%b %-d, %Y'); g = day_gap(d0, day); what = (p.get('answer') or {}).get('what') or 'the news'
+            gtxt = ('%s %s' % g) if g else 'the same day as'
+        elif p['tweets']:
             t0 = tw_dt(p['tweets'][0]); gap = (t0 - d0).total_seconds()
             when = t0.strftime('%b %-d, %Y'); gtxt = '%s %s' % (gap_text(gap), 'before' if gap > 0 else 'after'); what = 'the tweet'
         else:
@@ -356,6 +377,8 @@ def room_html():
 
 def index_list():
     def when(p):
+        if p.get('answer'):
+            d = ans_date(p); return 'news', d.isoformat(), d.strftime('%B %-d, %Y')
         if p['tweets']: d = tw_dt(p['tweets'][0]); return 'tweet', d.isoformat(), d.strftime('%B %-d, %Y')
         d = ans_date(p); return 'news', d.isoformat(), d.strftime('%B %-d, %Y')
     li = ''.join('<li><a href="/q-proofs/%s/">%s</a> <span class="n">Q drop %s &middot; %s <time datetime="%s">%s</time></span></li>'
@@ -414,7 +437,7 @@ def sitemaps():
         s = open(f, encoding='utf-8').read()
         for p in PROOFS:
             loc = '%s/q-proofs/%s/' % (SITE, p['slug'])
-            if loc not in s: s = s.replace('</urlset>', '  <url><loc>%s</loc><lastmod>2026-11-28</lastmod></url>\n</urlset>' % loc)
+            if loc not in s: s = s.replace('</urlset>', '  <url><loc>%s</loc><lastmod>2026-12-01</lastmod></url>\n</urlset>' % loc)
         open(f, 'w', encoding='utf-8').write(s)
     f = 'sitemaps/all-urls.txt'
     if os.path.exists(f):

@@ -399,8 +399,10 @@
    "date": "Friday, January 12th, 2018",
    "start": 206,
    "end": 209,
-   "proof": null,
-   "drops": []
+   "proof": "chain-of-command-q-mug",
+   "drops": [
+    521
+   ]
   },
   {
    "n": 28,
