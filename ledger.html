@@ -841,7 +841,7 @@ figure.sect-plate figcaption{font-family:var(--font-display)!important;font-size
 .e3-footer-editorial .k-f span{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .e3-footer-editorial form textarea{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-1);color:var(--text);font:inherit;font-size:15px;resize:vertical}
 </style>
-<script src="data/drops.js?v=a5e3883fe2"></script>
+<script src="data/drops.js?v=0c928f82e1"></script>
 <script src="data/drop-proofs.js?v=20261128b"></script>
 <script src="data/drop-images.js?v=20261030a"></script>
 <script src="data/drop-image-text.js?v=20261109p1"></script>
@@ -1559,17 +1559,9 @@ figure.sect-plate figcaption{font-family:var(--font-display)!important;font-size
     return String(text||'').split('\n').map(fmtLine).join('\n');
   }
   function hostOf(u){ try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return ''; } }
-  /* Label the link by what the URL actually is. An archive capture is never called "the original post". */
+  /* Every original-drop link button reads the same, per Duck (Dec 3, 2026). */
   function srcLabel(u){
-    var h=hostOf(u);
-    if(h==='archive.4plebs.org'||/\.?4plebs\.org$/.test(h)) return 'See original drop now';
-    if(/archive\.(today|ph|li|is|vn|md)$/.test(h)) return 'archive.today capture';
-    if(/web\.archive\.org$/.test(h)) return 'Wayback Machine capture';
-    if(h==='8kun.top'||/\.8kun\.top$/.test(h)) return '8kun post';
-    if(h==='8ch.net'||/\.8ch\.net$/.test(h)) return '8chan post';
-    if(h==='4chan.org'||/\.4chan\.org$/.test(h)) return '4chan post';
-    if(/dchan/.test(h)) return 'dChan archive capture';
-    return h ? ('source: '+h) : 'source link';
+    return 'original drop source';
   }
   /* The thread a drop was posted in, derived from its source URL by dropping the '#reply' fragment.
      A 4plebs thread archive is normalised to end with '/'. Returns '' when nothing can be derived. */

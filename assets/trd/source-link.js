@@ -74,16 +74,9 @@
   function hostOf(u) {
     try { return new URL(u, location.href).hostname.replace(/^www\./i, ''); } catch (e) { return ''; }
   }
+  /* Every original-drop link button reads the same, per Duck (Dec 3, 2026). */
   function label(u) {
-    var h = hostOf(u);
-    if (h === 'archive.4plebs.org' || /\.?4plebs\.org$/i.test(h)) return 'See original drop now';
-    if (/archive\.(today|ph|li|is|vn|md)$/i.test(h)) return 'archive.today capture';
-    if (/web\.archive\.org$/i.test(h)) return 'Wayback Machine capture';
-    if (h === '8kun.top' || /\.8kun\.top$/i.test(h)) return '8kun post';
-    if (h === '8ch.net' || /\.8ch\.net$/i.test(h)) return '8chan post';
-    if (h === '4chan.org' || /\.4chan\.org$/i.test(h)) return '4chan post';
-    if (/dchan/i.test(h)) return 'dChan archive capture';
-    return h ? ('source: ' + h) : 'source link';
+    return 'original drop source';
   }
   /* '' means this 8ch.net address has no thread id, so it must not be opened
      (8ch.net would show its homepage). Any other site is returned unchanged. */
