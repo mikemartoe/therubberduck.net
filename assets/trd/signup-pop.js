@@ -65,7 +65,7 @@
             '<button class="trd-signup-go" type="submit">Subscribe</button>' +
             '<p class="trd-signup-err" role="status" hidden></p>' +
           '</form>' +
-          '<p class="trd-signup-fine">free weekly recap. unsubscribe in one click. we never sell or share your email.</p>' +
+          '<p class="trd-signup-fine">unsubscribe in one click.</p>' +
           '<div class="trd-signup-ok" hidden role="status" aria-live="polite">' +
             '<p class="trd-signup-ok-h">almost there.</p>' +
             '<p class="trd-signup-ok-s">press <b>subscribe</b> on the substack tab that just opened, and the sunday recap starts coming.</p>' +
