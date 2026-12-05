@@ -18,7 +18,15 @@
 <meta name="twitter:title" content="Daily Evening Scripture | The Rubber Duck™">
 <link rel="icon" href="/favicon-duck-white.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-duck-white-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/seo/archive.css?v=2c7e4dc25a">
-<link rel="stylesheet" href="/assets/trd/scripture-signup.css?v=20261204a">
+<script>
+    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+    .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+    n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+    ml('account', '2747950');
+</script>
+<link rel="stylesheet" href="/assets/trd/scripture-signup.css?v=20261204c">
+<script src="/assets/trd/scripture-signup.js?v=20261204c" defer></script>
 <link rel="stylesheet" href="/assets/trd/i18n.css?v=20261126sl">
 </head>
 <body>
@@ -31,22 +39,19 @@
   <h1 id="es-h">Daily Evening Scripture</h1>
   <p class="lede">A short free email each night with a King James verse. The image comes from the Bible App. The weekly DUCK SAUCE newsletter is separate — take one, the other, or both.</p>
 
-  <p class="es-preview-note">Preview only. This form does not sign anyone up and no email is sent.</p>
-
   <figure class="es-sample">
-    <img src="/assets/trd/img/scripture/votd-philippians-1-21.jpg" width="1280" height="1280" alt="Tonight's verse image from the Bible App: Philippians 1:21" decoding="async">
+    <img src="/assets/trd/img/scripture/votd-philippians-1-21.jpg" width="1280" height="1280" alt="A sample evening verse from the Bible App: Philippians 1:21" decoding="async">
     <figcaption>
       <b>For to me to live is Christ, and to die is gain.</b>
-      Philippians 1:21 &middot; KJV &middot; image from the Bible App
+      Sample &middot; Philippians 1:21 &middot; KJV &middot; image from the Bible App
     </figcaption>
   </figure>
 
   <div class="signup-box join-box es-form-col">
-    <form class="signup-form es-scripture-form" action="#" method="post" accept-charset="utf-8">
-      <label class="sr" for="es-email">Email address</label>
-      <input id="es-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required maxlength="254">
-      <button type="submit">Sign me up</button>
-    </form>
+    <label class="sr" for="es-email">Email address</label>
+    <div class="es-ml">
+      <div class="ml-embedded" data-form="W4SyZn"></div>
+    </div>
     <ul class="es-choices">
       <li>
         <label for="es-opt-scripture">
@@ -79,25 +84,5 @@
 <footer class="wrap foot">
 <p>The Rubber Duck™ &middot; <a href="/">therubberduck.net</a> &middot; <a href="https://x.com/TheRubberDuck79" rel="me">@TheRubberDuck79</a> &middot; <a href="https://x.com/TheRubberDuck78" rel="me">@TheRubberDuck78</a> &middot; <a href="/newsroom.html">DUCK SAUCE</a> &middot; <a href="mailto:therubberduk@gmail.com">therubberduk@gmail.com</a> &middot; <a href="/suggest.html">suggestion box</a></p>
 </footer>
-<script>
-(function(){
-  var form = document.querySelector('.es-scripture-form');
-  if(!form) return;
-  form.addEventListener('submit', function(ev){
-    ev.preventDefault();
-    var s = form.querySelector('#es-opt-scripture') || document.getElementById('es-opt-scripture');
-    var n = document.getElementById('es-opt-sauce');
-    var msg = document.querySelector('.signup-msg');
-    if(!document.getElementById('es-email').value){ return; }
-    if(!(s && s.checked) && !(n && n.checked)){
-      msg.className = 'signup-msg err';
-      msg.textContent = 'Tick at least one: the evening scripture, the newsletter, or both.';
-      return;
-    }
-    msg.className = 'signup-msg';
-    msg.textContent = 'Preview only. Nothing was sent, and no one was added to a list.';
-  });
-})();
-</script>
 </body>
 </html>
