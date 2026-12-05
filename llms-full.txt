@@ -6,7 +6,7 @@ therubberduck.net is The Rubber Duck's open archive of the Q era. The homepage d
 
 The site presents source material and leaves interpretation to the reader. Q drop pages reproduce the posted text; the drop ledger links each drop to its original post on the 4plebs archive and to the original anon research thread. Library documents are public records, papers and books as published by their authors; a library page's summary describes the document, it does not endorse it. Executive orders are official Federal Register documents. DUCK SAUCE pages are commentary, opinion and X threads by The Rubber Duck, distinct from the primary-source archive rooms. Everything in the archive is free to read.
 
-This file is a plain-text map of the main rooms, with each room's own URL and the short description published on that page. There is no paywall on the archive itself.
+This file is a plain-text map of the main rooms, with each room's own URL and the short description published on that page.
 
 ## Q drops
 

@@ -85,40 +85,33 @@ GLOSSARY = [
 ]
 
 # Localized chrome around the English-only Substack embed (locale pages only).
-# Paywall wording matches catalog.json (muro de pago, paywall, mur payant, Bezahlschranke, betaalmuur).
+# No lead-in line is injected (free / paywall wording was removed on purpose, Dec 4 2026).
 SUBSTACK_COPY = {
     "en-au": {
-        "lead": "free newsletter. no paywall.",
         "title": "Subscribe to The Rubber Duck on Substack",
         "aria": "Subscribe by email on Substack",
     },
     "es": {
-        "lead": "boletín gratis. sin muro de pago.",
         "title": "Suscríbete a The Rubber Duck en Substack",
         "aria": "Suscríbete por correo en Substack",
     },
     "fr": {
-        "lead": "newsletter gratuite. pas de paywall.",
         "title": "S’abonner à The Rubber Duck sur Substack",
         "aria": "S’abonner par e-mail sur Substack",
     },
     "fr-ca": {
-        "lead": "infolettre gratuite. pas de mur payant.",
         "title": "S’abonner à The Rubber Duck sur Substack",
         "aria": "S’abonner par courriel sur Substack",
     },
     "de": {
-        "lead": "kostenloser newsletter. keine bezahlschranke.",
         "title": "The Rubber Duck auf Substack abonnieren",
         "aria": "Per E-Mail auf Substack abonnieren",
     },
     "nl": {
-        "lead": "gratis nieuwsbrief. geen betaalmuur.",
         "title": "Abonneer je op The Rubber Duck via Substack",
         "aria": "Abonneren via e-mail op Substack",
     },
     "ja": {
-        "lead": "無料ニュースレター。有料の壁はありません。",
         "title": "SubstackでThe Rubber Duckを購読",
         "aria": "Substackでメール購読",
     },
@@ -423,7 +416,7 @@ def localize_substack(html: str, prefix: str, lang: str) -> str:
     copy = SUBSTACK_COPY.get(prefix)
     if not copy or "sf-substack" not in html:
         return html
-    lead = f'<p class="sf-substack-lead" lang="{lang}">{copy["lead"]}</p>\n  '
+    lead = ""  # no visible lead-in line; an existing one is stripped by the pattern below
     pattern = re.compile(
         r'(<div class="sf-substack" role="region" aria-label=")([^"]*)(">\s*)'
         r'(?:<p class="sf-substack-lead"[^>]*>.*?</p>\s*)?'

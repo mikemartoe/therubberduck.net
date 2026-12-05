@@ -123,7 +123,7 @@ def render_card(track, cover_img, avatar_img, out_path):
     d.ellipse((rx, fy, rx + av_sz, fy + av_sz), outline=(225, 6, 0, 255), width=2)
 
     d.text((rx + av_sz + 14, fy + 2), "therubberduck.net/album/enjoy-the-show/" if track['n'] == 4 else f"therubberduck.net/album/{track['slug']}/", font=f_foot, fill=(255, 255, 255, 255))
-    d.text((rx + av_sz + 14, fy + 26), "free in the red pill room", font=font('Roboto-Regular.ttf', 16), fill=(185, 185, 185, 255))
+    d.text((rx + av_sz + 14, fy + 26), "in the red pill room", font=font('Roboto-Regular.ttf', 16), fill=(185, 185, 185, 255))
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     canvas.convert('RGB').save(out_path, 'JPEG', quality=92, optimize=True)

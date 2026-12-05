@@ -145,7 +145,7 @@
               '<p class="eyebrow">' + (mode === 'song' ? 'the red pill room · single track' : 'the red pill room · player &amp; lyrics') + '</p>' +
               '<h2 id="tracklist-title">' + (mode === 'song' ? 'now playing in the red pill room' : 'stream the record, follow the lyrics') + '</h2>' +
             '</div>' +
-            '<p class="al-ws-sub">22 tracks · 1 hr 21 min · free in the red pill room</p>' +
+            '<p class="al-ws-sub">22 tracks · 1 hr 21 min · in the red pill room</p>' +
           '</div>' +
 
           '<div class="al-ws-grid">' +

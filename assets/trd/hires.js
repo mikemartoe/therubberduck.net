@@ -126,7 +126,7 @@
     return fetch(it.original, { mode: 'cors' }).then(function (r) { if (!r.ok) throw r.status; return r.blob(); }).then(function (b) { if (b.size !== it.bytes) throw 'size'; blobs[it.slug] = b; return b; });
   }
   function shareUrl(it) { return it.share || (location.origin + '/ledger.html#hires=' + it.slug); }
-  function shareText(it) { return it.name + ', full resolution, free to zoom and download at The Rubber Duck'; }
+  function shareText(it) { return it.name + ', full resolution, zoom and download at The Rubber Duck'; }
   function mimeOf(it) { return it.format === 'PNG' ? 'image/png' : 'image/jpeg'; }
   function canShareFiles() {
     try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File([''], item.file, { type: mimeOf(item) })] })); } catch (e) { return false; }
@@ -186,7 +186,7 @@
     item = it; lastFocus = from || document.activeElement;
     if (!root) build();
     $('#hxvTitle').textContent = it.name;
-    $('#hxvMeta').textContent = it.format + ' · ' + fmtNum(it.width) + ' × ' + fmtNum(it.height) + ' px · ' + fmtBytes(it.bytes) + ' · free to download';
+    $('#hxvMeta').textContent = it.format + ' · ' + fmtNum(it.width) + ' × ' + fmtNum(it.height) + ' px · ' + fmtBytes(it.bytes);
     var dl = $('[data-a="dl"]', root); dl.href = it.original; dl.setAttribute('download', it.file);
     dl.innerHTML = 'Download<span class="hxv-do">&nbsp;original</span><span class="hxv-dd">&nbsp;(' + fmtBytes(it.bytes) + ', ' + fmtNum(it.width) + ' × ' + fmtNum(it.height) + ' px)</span>';
     dl.setAttribute('aria-label', 'Download original ' + it.file + ', ' + fmtBytes(it.bytes) + ', ' + fmtNum(it.width) + ' by ' + fmtNum(it.height) + ' pixels');

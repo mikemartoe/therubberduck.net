@@ -185,8 +185,8 @@ def page(v, img, meta, others):
     date = when(v)
     bits = [b for b in [date, ('Running time ' + v['dur']) if v.get('dur') else ''] if b]
     lead = ' \u00b7 '.join(bits)
-    desc = n if exact else (clip(n, 200) if n else ((lead + '. ') if lead else '') + 'Free to watch in the Video Room at therubberduck.net.')
-    shown = n if exact else ((n if v.get('fullDesc') else clip(n, 420)) if n else ('Free to watch in The Rubber Duck Video Room. Tap the poster to play it on the big screen.'))
+    desc = n if exact else (clip(n, 200) if n else ((lead + '. ') if lead else '') + 'Watch it in the Video Room at therubberduck.net.')
+    shown = n if exact else ((n if v.get('fullDesc') else clip(n, 420)) if n else ('Watch it in The Rubber Duck Video Room. Tap the poster to play it on the big screen.'))
     url = SITE + '/videos/share/' + vid + '.html'
     room = '/videos.html#v=' + vid
     m = meta.get(img)
@@ -209,7 +209,7 @@ def page(v, img, meta, others):
     frame_alt = alt if v['id'] in CARD_ALT else ('Poster frame from ' + t)
     ld = {'@context': 'https://schema.org', '@type': 'VideoObject', 'name': social, 'description': n or desc, 'url': url,
           'thumbnailUrl': [img, poster(v) if poster(v).startswith('http') else SITE + poster(v)],
-          'isAccessibleForFree': True, 'publisher': {'@type': 'Organization', 'name': 'The Rubber Duck', 'url': SITE + '/'}}
+          'publisher': {'@type': 'Organization', 'name': 'The Rubber Duck', 'url': SITE + '/'}}
     if v.get('ts'):
         import datetime
         ld['uploadDate'] = datetime.datetime.fromtimestamp(int(v['ts']), datetime.timezone.utc).isoformat()

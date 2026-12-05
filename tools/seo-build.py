@@ -222,7 +222,6 @@ def page(path, title, desc, body, graph, crumb_items, og_image=SHARE, og_type='w
         support_html = (
             '<aside class="wrap trd-ss" id="trdSupportStrip" data-ss-kind="%s" data-ss-id="%s" aria-label="support the mission">\n'
             '<div class="trd-ss-in">\n'
-            '<p class="trd-ss-line">‼️ this archive stays free.</p>\n'
             '<div class="trd-ss-acts">\n'
             '<a class="trd-ss-b" href="/merch.html">👉🏼 Grab a shirt in the store</a>\n'
             '<span class="trd-ss-dot" aria-hidden="true">·</span>\n'
@@ -237,7 +236,7 @@ def page(path, title, desc, body, graph, crumb_items, og_image=SHARE, og_type='w
     else:
         support_html = (
             '<aside class="wrap support" aria-label="support the mission">\n'
-            '<p><b>The archive stays free.</b> Keep it running: pick up a signed cap or tee at '
+            '<p>Keep the archive running: pick up a signed cap or tee at '
             '<a href="/merch.html">TRD Collectibles</a>, or get the book '
             '<a href="/book/anon-mission/">anon mission, Volume 1</a> ($19.99 on Gumroad).</p>\n'
             '</aside>'
@@ -591,7 +590,7 @@ def build_library():
         thumb_q = '/'.join(__import__('urllib.parse').parse.quote(x) for x in thumb.split('/')) if thumb else ''
         size = ('%d KB' % max(1, round(d['bytes'] / 1024))) if d['mb'] < 0.1 else '%.1f MB' % d['mb']
         title = '%s (PDF)' % d['title']
-        desc = clip('%s %s Free to read or download: %s pages, %s.' % (d['title'] + ('' if d['title'].endswith(('.', '?', '!')) else '.'), d.get('about') or d.get('desc', ''), d.get('pages', '?'), size), 158)
+        desc = clip('%s %s Read or download: %s pages, %s.' % (d['title'] + ('' if d['title'].endswith(('.', '?', '!')) else '.'), d.get('about') or d.get('desc', ''), d.get('pages', '?'), size), 158)
         # Resized WebP copies of the same first-page render (w240/ and w480/ beside the PNG) for the 240px thumb; the PNG stays for og:image and pdfs.html.
         _wq = lambda w: thumb_q.rsplit('/', 1)[0] + '/w%d/' % w + re.sub(r'\.png$', '.webp', thumb_q.rsplit('/', 1)[1])
         if thumb and thumb.endswith('.png') and os.path.exists(os.path.join(ROOT, thumb.lstrip('/').rsplit('/', 1)[0], 'w480', thumb.rsplit('/', 1)[1][:-4] + '.webp')):
@@ -608,7 +607,7 @@ def build_library():
             body += '<h2>More on %s</h2><ul class="list">%s</ul>' % (E(d.get('topic')), ''.join('<li><a href="/library/%s/">%s</a></li>' % (x['slug'], E(x['title'])) for x in rel))
         g = [{'@type': 'DigitalDocument', 'name': d['title'], 'description': d.get('about') or d.get('desc', ''), 'url': SITE + url, 'encodingFormat': 'application/pdf',
               **({'keywords': d['kw']} if d.get('kw') else {}),
-              'numberOfPages': d.get('pages'), 'contentSize': size, 'about': d.get('topic'), 'isAccessibleForFree': True,
+              'numberOfPages': d.get('pages'), 'contentSize': size, 'about': d.get('topic'),
               'provider': {'@id': ORG_ID},
               'associatedMedia': {'@type': 'MediaObject', 'contentUrl': pdf_abs, 'encodingFormat': 'application/pdf'},
               **({'thumbnailUrl': SITE + thumb_q, 'image': SITE + thumb_q} if thumb else {})}]
@@ -617,8 +616,8 @@ def build_library():
               og_image=(SITE + thumb_q) if thumb else SHARE, signup=True))
         add_sm('library', url, lm, images=[(SITE + thumb_q, d['title'])] if thumb else [])
     secs = ''.join('<h2>%s</h2><ul class="list">%s</ul>' % (E(t), ''.join('<li><a href="/library/%s/">%s</a> <span class="n">%s pages</span></li>' % (d['slug'], E(d['title']), d.get('pages', '?')) for d in ds)) for t, ds in topics.items())
-    title = 'SCI[F] Library: %d Free PDFs' % len(docs)
-    desc = clip('%d public documents and books to read or download free: PSYOP doctrine, Q drops, the Epstein files and more, grouped by topic, each with a summary.' % len(docs))
+    title = 'SCI[F] Library: %d PDFs' % len(docs)
+    desc = clip('%d public documents and books to read or download: PSYOP doctrine, Q drops, the Epstein files and more, grouped by topic, each with a summary.' % len(docs))
     body = '<h1>SCI[F] Library</h1><p class="lede">%d documents, grouped by topic. Each has its own page with a summary. Search and read them all in <a href="/pdfs.html">SCI[F]</a>.</p>%s' % (len(docs), secs)
     write('library/index.html', page('/library/', title, desc, body, [{'@type': 'CollectionPage', '@id': SITE + '/library/#collection', 'url': SITE + '/library/', 'name': title, 'description': desc, 'isPartOf': {'@id': SITE_ID}, 'inLanguage': 'en', 'breadcrumb': {'@id': SITE + '/library/#crumbs'}}], [('Home', '/'), ('SCI[F]', '/pdfs.html'), ('PDF library', '/library/')], signup=True))
     add_sm('library', '/library/', lm)
@@ -657,7 +656,7 @@ def build_videos():
         desc = clip('%s%s' % ((v['t'] + ': ') if not desc_full.startswith(v['t']) else '', desc_full))
         if desc_full.strip() == v['t'].strip():
             # No description beyond the title: give search a factual one built from the date and length (metadata only; page text unchanged).
-            desc = clip('%s%s Video%s%s in The Rubber Duck Drive-In archive. Watch free.' % (v['t'].strip(), '' if v['t'].strip().endswith(('.', '!', '?')) else '.', (' posted ' + when) if when else '', (' (' + v['dur'] + ')') if v.get('dur') else ''), 158)
+            desc = clip('%s%s Video%s%s in The Rubber Duck Drive-In archive.' % (v['t'].strip(), '' if v['t'].strip().endswith(('.', '!', '?')) else '.', (' posted ' + when) if when else '', (' (' + v['dur'] + ')') if v.get('dur') else ''), 158)
         th = v['th'] if v['th'].startswith('http') else SITE + v['th']
         if v.get('e'):
             player = '<div class="player"><iframe src="%s" title="%s" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' % (E(v['e']), E(v['t']))
@@ -833,7 +832,7 @@ def build_shop():
                % (E(webp), E(img), E(it['alt'] or it['name']))) if not gal else ''
         body = ('<h1>%s</h1>%s<div class="doc%s%s">%s<div>'
                 '<p class="lede">%s%s</p>%s%s'
-                '<p class="meta">%s. Made to order and paid securely through Stripe. Every order helps keep therubberduck.net free.</p></div></div>'
+                '<p class="meta">%s. Made to order and paid securely through Stripe.</p></div></div>'
                 % (E(it['name']), gal, ' tg-doc' if gal else '', ' ho-doc' if hat else '', pic, E(it['name']), ', signed and numbered by hand out of 500.' if it['signed'] else ' from TRD Collectibles.',
                    sig_preview(it['slug']) + facts, order or '<p class="cta"><a class="btn" href="/merch.html">Choose color and size in the store</a> <a href="%s" rel="noopener">Buy now through Stripe</a></p>' % E(it['buy']),
                    E(it['shipin'] or 'Ships in 3 to 8 business days')))
@@ -883,14 +882,14 @@ ROOMS = OrderedDict([
                      'crumbs': [('Home', '/'), ('Video Room', '/videos.html')], 'img': '/assets/trd/img/share-videos.jpg'}),
     ('listening-room.html', {'path': '/listening-room.html', 'title': None, 'desc': None, 'crumbs': [('Home', '/'), ('Listening Room', '/listening-room.html')], 'img': '/assets/trd/img/share-listening.jpg'}),
     ('memes.html', {'path': '/memes.html', 'title': None, 'desc': None, 'crumbs': [('Home', '/'), ('The Meme Dump', '/memes.html')], 'img': None}),
-    ('pdfs.html', {'path': '/pdfs.html', 'title': 'SCI[F] | Free PDF Library on Q, PSYOP and Epstein | The Rubber Duck&trade;', 'desc': None,
+    ('pdfs.html', {'path': '/pdfs.html', 'title': 'SCI[F] | PDF Library on Q, PSYOP and Epstein | The Rubber Duck&trade;', 'desc': None,
                    'crumbs': [('Home', '/'), ('SCI[F]', '/pdfs.html')], 'img': None}),
     ('eo-library/index.html', {'path': '/eo-library/', 'title': None, 'desc': None, 'crumbs': [('Home', '/'), ('Executive Order Library', '/eo-library/')], 'img': '/eo-library/img/signing.jpg'}),
     ('scif/rooms/oss/index.html', {'path': '/scif/rooms/oss/', 'title': None, 'desc': None, 'crumbs': [('Home', '/'), ('SCI[F]', '/pdfs.html'), ('OSS Secret Room', '/scif/rooms/oss/')], 'img': None}),
     ('x/index.html', {'path': '/x/', 'title': 'The X Archive: Every @TheRubberDuck79 Post | The Rubber Duck&trade;', 'desc': None, 'crumbs': [('Home', '/'), ('X Archive', '/x/')], 'img': None}),
     ('album.html', {'path': '/album.html', 'title': None, 'desc': None, 'crumbs': [('Home', '/'), ('The Red Pill Album', '/album.html')], 'img': None}),
     ('merch.html', {'path': '/merch.html', 'title': 'TRD Collectibles | Signed Caps, Tees and Merch | The Rubber Duck&trade;',
-                    'desc': 'The Rubber Duck merch store: caps, tees, mugs, patches and stickers from $5, plus signed caps and tees numbered by hand out of 500. Every order keeps the site free.',
+                    'desc': 'The Rubber Duck merch store: caps, tees, mugs, patches and stickers from $5, plus signed caps and tees numbered by hand out of 500.',
                     'crumbs': [('Home', '/'), ('TRD Collectibles', '/merch.html')], 'img': None}),
     ('process.html', {'path': '/process.html', 'title': None, 'desc': None, 'crumbs': [('Home', '/'), ('The Process', '/process.html')], 'img': None}),
 ])
@@ -946,11 +945,11 @@ def room_extra(f, info, merch_items):
     if f == 'eo-library/index.html':
         g.append({'@type': 'Dataset', '@id': url + '#dataset', 'name': 'The Executive Order Library: President Donald J. Trump',
                   'description': '512 official Federal Register executive orders signed by President Donald J. Trump, first term (220) and second term (292), with short summaries.',
-                  'url': url, 'creator': {'@id': ORG_ID}, 'isAccessibleForFree': True, 'numberOfItems': 512,
+                  'url': url, 'creator': {'@id': ORG_ID}, 'numberOfItems': 512,
                   'about': {'@type': 'Person', 'name': 'Donald J. Trump'}})
     if f in ('ledger.html', 'Qdrops/index.html'):
         g.append({'@type': 'Dataset', 'name': 'The Drop Ledger: every numbered Q drop, #1 to #4,966', 'description': 'Every numbered Q drop from %s to %s, in order, with dates and full text.' % (DROP_RANGE[0].strftime('%B %Y'), DROP_RANGE[1].strftime('%B %Y')),
-                  'url': SITE + '/drops/', 'creator': {'@id': ORG_ID}, 'isAccessibleForFree': True, 'temporalCoverage': '%s/%s' % (DROP_RANGE[0].date().isoformat(), DROP_RANGE[1].date().isoformat()),
+                  'url': SITE + '/drops/', 'creator': {'@id': ORG_ID}, 'temporalCoverage': '%s/%s' % (DROP_RANGE[0].date().isoformat(), DROP_RANGE[1].date().isoformat()),
                   'distribution': {'@type': 'DataDownload', 'encodingFormat': 'application/javascript', 'contentUrl': SITE + '/data/drops.js'}})
     return g
 
