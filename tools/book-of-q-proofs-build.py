@@ -113,7 +113,7 @@ def build():
     else: shell = subprocess.check_output(['git', 'show', SHELL_REF], text=True)
     title = 'The Book of Q Proofs (PDF) | The Rubber Duck\u2122'
     desc = clip('The Book of Q Proofs, version 1.5 (October 26, 2018): %d pages and %d proofs that set Q drops beside the public record that answered them. '
-                'Read it free, with each proof linked to its drops in The Drop Ledger and to its own page. %d proofs have pages so far.' % (BOOK['pages'], N, NP))
+                'Read it here, with each proof linked to its drops in The Drop Ledger and to its own page. %d proofs have pages so far.' % (BOOK['pages'], N, NP))
     s = shell
     s = re.sub(r'(<main class="wrap">\n).*?(</main>)', lambda m: m.group(1) + main_html() + m.group(2), s, count=1, flags=re.S)
     s = re.sub(r'<title>.*?</title>', lambda m: '<title>%s</title>' % E(title), s, count=1)
@@ -143,7 +143,7 @@ def build():
             n.clear()
             n.update({'@type': ['DigitalDocument', 'Book'], '@id': SITE + URL + '#book', 'name': 'The Book of Q Proofs', 'description': desc, 'url': SITE + URL, 'encodingFormat': 'application/pdf',
                       'bookEdition': '1.5', 'dateCreated': BOOK['dated'], 'keywords': 'book of q proofs q anon proofs trump tweets q drops', 'numberOfPages': BOOK['pages'], 'contentSize': size_mb,
-                      'about': 'Q DROPS', 'inLanguage': 'en', 'isAccessibleForFree': True, 'provider': {'@id': SITE + '/#org'},
+                      'about': 'Q DROPS', 'inLanguage': 'en', 'provider': {'@id': SITE + '/#org'},
                       'associatedMedia': {'@type': 'MediaObject', 'contentUrl': PDF, 'encodingFormat': 'application/pdf'},
                       'thumbnailUrl': THUMB_PNG, 'image': OG,
                       'hasPart': {'@type': 'ItemList', 'name': 'Proofs with their own page', 'numberOfItems': NP,

@@ -67,7 +67,7 @@ html,body{{width:1200px;height:630px;overflow:hidden;background:#04060d}}
 </style></head><body><div class="bg"></div><div class="card">
 <div class="left"><div class="thumb"><img id="im" src="{e(img)}" alt=""><span class="play"></span>{('<span class="dur">' + e(dur) + '</span>') if dur else ''}</div>
 <div class="brand"><img src="{DUCK}" alt=""><b>therubberduck.net</b></div></div>
-<div class="right"><div class="kick">{e(kind)}</div><div class="tbox" id="tb"><div class="title" id="tt">{e(t)}</div></div><div class="foot">Free in the<br>Video Room</div></div>
+<div class="right"><div class="kick">{e(kind)}</div><div class="tbox" id="tb"><div class="title" id="tt">{e(t)}</div></div><div class="foot">In the<br>Video Room</div></div>
 </div><script>
 (function(){{var tb=document.getElementById('tb'),tt=document.getElementById('tt'),lo=24,hi=84;
 while(hi-lo>1){{var m=(lo+hi)>>1;tt.style.fontSize=m+'px';(tt.scrollHeight<=tb.clientHeight&&tt.scrollWidth<=tt.clientWidth+1)?lo=m:hi=m;}}
