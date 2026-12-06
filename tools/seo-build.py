@@ -709,6 +709,12 @@ def build_listen():
                 '<li><b>%s %s</b><p>%s</p></li>' % (E(t.get('at', '')), E(t.get('t', '')), E(t.get('x', ''))) for t in mn['tops']) + '</ol>'
             if mn.get('closing'): mins += '<p>%s</p>' % E(mn['closing'])
             if v.get('note'): mins += '<p class="meta">%s</p>' % E(v['note'])
+        if mn.get('bul'):
+            mins = '<h2>What to know</h2><ul>' + ''.join('<li>%s</li>' % E(b) for b in mn['bul']) + '</ul>' + mins
+        if v.get('clips'):
+            mins += '<h2>Clips from this Space</h2>' + ''.join(
+                '<figure><video controls preload="none" playsinline width="420" poster="%s" src="%s"></video><figcaption>%s (%s, starts at %s in the replay)</figcaption></figure>' % (
+                    E(c['p']), E(c['v']), E(c['t']), E(c['len']), E(c['at'])) for c in v['clips'])
         links = '<ul class="links"><li><a href="/listening-room.html#vol=%s">Take it down from the shelf in The Listening Room</a></li><li><a href="%s" rel="noopener" target="_blank">%s</a></li></ul>' % (
             E(v['id']), E(v['url']), 'Listen on Rumble' if v['src'] == 'rumble' else 'Open the Space on X')
         body = '<h1>%s</h1><p class="meta">%s</p>%s<p class="lede">%s</p>%s%s%s' % (E(v['t']), E(v.get('orig', '')), player, E(summ), facts, mins, links)
