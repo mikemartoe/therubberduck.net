@@ -6,7 +6,7 @@
   'use strict';
   var W = window;
   if (W.trdFulltext) return;
-  var TRD_FULLTEXT_BASE = 'https://scif-search.therubberduck.net/fulltext/981b404b79/';
+  var TRD_FULLTEXT_BASE = 'https://scif-search.therubberduck.net/fulltext/bd4e851911/';
   var BASE = TRD_FULLTEXT_BASE;
   var man = null, manP = null, stopSet = null, splitSet = null, shardSet = null;
   var cache = Object.create(null);
@@ -29,6 +29,7 @@
     }
     return out;
   }
+  function flatText(s) { var f = fold(s).replace(/[^a-z0-9]+/g, ' ').trim(); return f ? ' ' + f + ' ' : ''; }
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
@@ -144,6 +145,22 @@
     }
     return s;
   }
+  function idsFor(terms) {
+    return Promise.all(terms.map(postings)).then(function (lists) {
+      lists.sort(function (a, b) { return a.length - b.length; });
+      var ids = lists[0];
+      for (var i = 1; i < lists.length && ids.length; i++) ids = intersect(ids, lists[i]);
+      return ids;
+    });
+  }
+  function union(sets) {
+    if (sets.length === 1) return sets[0];
+    var seen = {}, out = [];
+    sets.forEach(function (s) { for (var i = 0; i < s.length; i++) if (!seen[s[i]]) { seen[s[i]] = 1; out.push(s[i]); } });
+    out.sort(function (a, b) { return a - b; });
+    return Int32Array.from(out);
+  }
+  /* opt.any (search intents): an array of searches; a passage matching any one of them counts. opt.rooms limits the rooms. */
   function search(q, opt) {
     opt = opt || {};
     var sample = opt.sample || 4;
@@ -151,21 +168,26 @@
     var only = opt.only || '';
     var before = { fetches: net.fetches, bytes: net.bytes };
     return manifest().then(function () {
-      var terms = rawTokens(q).filter(function (t) { return !stopSet[t]; });
+      var groups = (opt.any || [q]).map(function (s) { return rawTokens(s).filter(function (t) { return !stopSet[t]; }); }).filter(function (g) { return g.length; });
+      var terms = [];
+      groups.forEach(function (g) { g.forEach(function (t) { if (terms.indexOf(t) < 0) terms.push(t); }); });
       var empty = { q: q, terms: terms, total: 0, rooms: [], fetches: 0, bytes: 0 };
       if (!terms.length) {
         empty.fetches = net.fetches - before.fetches;
         empty.bytes = net.bytes - before.bytes;
         return empty;
       }
-      return Promise.all(terms.map(postings)).then(function (lists) {
-        lists.sort(function (a, b) { return a.length - b.length; });
-        var ids = lists[0];
-        for (var i = 1; i < lists.length && ids.length; i++) ids = intersect(ids, lists[i]);
+      /* opt.not (power syntax): passages with any of these words are left out. */
+      var notG = (opt.not || []).map(function (s) { return rawTokens(s).filter(function (t) { return !stopSet[t]; }); }).filter(function (g) { return g.length; });
+      var phr = (opt.phrases || []).map(flatText).filter(Boolean);
+      if (phr.length) sample = Math.max(sample * 4, 12);
+      return Promise.all([Promise.all(groups.map(idsFor)), Promise.all(notG.map(idsFor))]).then(function (two) {
+        var ids = union(two[0]);
+        if (two[1].length) { var no = {}, nx = union(two[1]); for (var z = 0; z < nx.length; z++) no[nx[z]] = 1; ids = Int32Array.from(Array.prototype.filter.call(ids, function (x) { return !no[x]; })); }
         var buckets = {}, counts = {}, order = [];
         for (var k = 0; k < ids.length; k++) {
           var id = ids[k], room = roomOf(id);
-          if (!room) continue;
+          if (!room || (opt.rooms && opt.rooms.indexOf(room.id) < 0)) continue;
           counts[room.id] = (counts[room.id] || 0) + 1;
           if (only && room.id !== only) continue;
           var b = buckets[room.id];
@@ -192,6 +214,7 @@
             var hits = buckets[room.id].map(function (id) {
               var rec = recAt(id);
               if (!rec) return null;
+              if (phr.length) { var ft = flatText(rec[0] + ' ' + rec[2]); if (!phr.every(function (p) { return ft.indexOf(p) >= 0; })) return null; }
               return { title: rec[0], url: rec[1], excerpt: excerpt(rec[2], terms), score: score(rec, terms) };
             }).filter(Boolean).sort(function (a, b) { return b.score - a.score; }).slice(0, show);
             return { id: room.id, label: room.label, total: counts[room.id] || 0, hits: hits };
@@ -202,6 +225,7 @@
           return {
             q: q,
             terms: terms,
+            approx: phr.length > 0,
             total: total,
             rooms: rooms,
             fetches: net.fetches - before.fetches,
@@ -243,19 +267,59 @@
       if (!hit) return;
       h += '<a role="option" href="' + esc(hit.url) + '"><span class="tn-k">' + esc(room.label) + '</span><span class="tn-t">' + esc(hit.title) + '</span><span class="tn-d">' + hit.excerpt + '</span></a>';
     });
-    h += '<a class="tn-full-all" role="option" href="/search.html?q=' + encodeURIComponent(q) + '">All ' + res.total.toLocaleString('en-US') + ' full-text matches</a></div>';
+    h += '<a class="tn-full-all" role="option" href="/search.html?q=' + encodeURIComponent(q) + '">' + (res.approx ? 'Up to ' : 'All ') + res.total.toLocaleString('en-US') + ' full-text matches</a></div>';
     return h;
+  }
+  /* Search intents (assets/trd/search-intents.js): whole-query questions like "is q real" get an answer card and a
+     better search. A query that matches no intent runs exactly as before. */
+  var INTENTS = '/assets/trd/search-intents.js?v=20261129q', intP = null;
+  function intents() {
+    if (W.trdIntents) return Promise.resolve(W.trdIntents);
+    if (intP) return intP;
+    intP = new Promise(function (ok) {
+      if (typeof document === 'undefined' || !document.createElement) { ok(null); return; }
+      var s = document.createElement('script');
+      s.src = INTENTS;
+      s.onload = function () { ok(W.trdIntents || null); };
+      s.onerror = function () { intP = null; ok(null); };
+      (document.head || document.documentElement).appendChild(s);
+    });
+    return intP;
+  }
+  var SYNTAX = '/assets/trd/search-syntax.js?v=d1dcb13480', synP = null;
+  function syntax() {
+    if (W.trdSyntax) return Promise.resolve(W.trdSyntax);
+    if (synP) return synP;
+    synP = new Promise(function (ok) {
+      if (typeof document === 'undefined' || !document.createElement) { ok(null); return; }
+      var s = document.createElement('script'); s.src = SYNTAX;
+      s.onload = function () { ok(W.trdSyntax || null); }; s.onerror = function () { synP = null; ok(null); };
+      (document.head || document.documentElement).appendChild(s);
+    });
+    return synP;
+  }
+  function intentSearch(q, opt) {
+    return Promise.all([intents(), syntax()]).then(function (two) { return two[0]; }).then(function (I) {
+      var it = I && I.match(q);
+      if (it) { opt.any = it.ft; if (it.rooms && !opt.only) opt.rooms = it.rooms; }
+      else if (W.trdSyntax) {
+        var P = W.trdSyntax.parse(q);
+        if (P.power) { var plan = W.trdSyntax.fulltextPlan(P); opt.any = plan.any.length ? plan.any : ['']; opt.not = plan.not; opt.phrases = plan.phrases; }
+      }
+      return search(q, opt).then(function (res) { return { res: res, I: I, it: it }; });
+    });
   }
   function fill(box, q, still) {
     ensureCss();
-    return search(q, { sample: 3, show: 1 }).then(function (res) {
+    return intentSearch(q, { sample: 3, show: 1 }).then(function (o) {
+      var res = o.res;
       if (still && !still()) return res;
       var inp = document.getElementById('tn-q');
       if (!box || !inp || inp.value.trim() !== String(q).trim()) return res;
       var slot = box.querySelector('.tn-full-slot');
       if (!slot) return res;
-      slot.innerHTML = blockHtml(res, q);
-      if (res.total) { var empty = box.querySelector('#tn-empty'); if (empty) empty.remove(); }
+      slot.innerHTML = (o.it ? o.I.card(o.it, q) : '') + blockHtml(res, q) + (!o.it && o.I && o.I.loneQ(q) ? o.I.qHint() : '');
+      if (res.total || o.it) { var empty = box.querySelector('#tn-empty'); if (empty) empty.remove(); }
       return res;
     }).catch(function () { return null; });
   }
@@ -271,7 +335,7 @@
     if (!res.total) {
       return chips + '<p class="ft-wait">No passage contains every word in \u201c' + esc(q) + '\u201d.</p>';
     }
-    var h = chips + '<p class="ft-count">' + res.total.toLocaleString('en-US') + ' passages</p>';
+    var h = chips + '<p class="ft-count">' + (res.approx ? 'Up to ' : '') + res.total.toLocaleString('en-US') + ' passages</p>';
     res.rooms.forEach(function (room) {
       h += '<section class="ft-room"><h2>' + esc(room.label) + '</h2>';
       room.hits.forEach(function (hit) {
@@ -286,8 +350,9 @@
     var only = '';
     function draw() {
       el.innerHTML = '<p class="ft-wait">Searching the text\u2026</p>';
-      return search(q, { sample: only ? 12 : 4, show: only ? 12 : 4, only: only }).then(function (res) {
-        el.innerHTML = pageHtml(res, q, only);
+      return intentSearch(q, { sample: only ? 12 : 4, show: only ? 12 : 4, only: only }).then(function (o) {
+        var res = o.res;
+        el.innerHTML = (o.it ? o.I.card(o.it, q) : '') + (!o.it && o.I && o.I.loneQ(q) ? o.I.qHint() : '') + pageHtml(res, q, only);
         [].forEach.call(el.querySelectorAll('[data-room]'), function (b) {
           b.addEventListener('click', function () {
             only = b.getAttribute('data-room') || '';

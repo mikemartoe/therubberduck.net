@@ -19,3 +19,6 @@ eo-library/pdfs/*.pdf
 
 # Re-OCR output for the SCI[F] thin pages. Publish by hand. Not part of the site.
 /scif-ocr-repair/
+
+# Packed Worker bundle (source is workers/trd-meme-desk/src)
+workers/trd-meme-desk/dist/

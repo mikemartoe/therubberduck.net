@@ -12,7 +12,7 @@ The site presents source material and leaves interpretation to the reader. Q dro
 - [Q drops by month](https://therubberduck.net/drops/): one page per drop (/drops/1/ to /drops/4966/) and one page per month, with full text and original source links
 - [The Process](https://therubberduck.net/process.html): a plain-language explanation of how drops were discussed and worked ("dough, crumbs, bakers, bread")
 - [Q Drop Deltas](https://therubberduck.net/deltas/): every Q drop grouped by calendar date (anniversaries), 2017 to 2022
-- [Q Proofs](https://therubberduck.net/q-proofs/): Q drops confirmed publicly by Donald Trump, and drops signed Q+
+- [Q Proofs](https://therubberduck.net/q-proofs/): Q drops set beside the public record that answered them, and drops signed Q+
 
 ## Library
 
@@ -27,6 +27,7 @@ The site presents source material and leaves interpretation to the reader. Q dro
 - [X Archive Atom feed](https://therubberduck.net/x/feed.xml): recent original posts, with original dates, archive permalinks and links to the post on X
 - [X post permalinks](https://therubberduck.net/x/status/): 15,471 crawlable pages at /x/status/{id}/ for every original post already shown in the monthly archive (and posts already linked from DUCK SAUCE), each with the original date and a link to the post on X.
 - [DUCK SAUCE](https://therubberduck.net/newsroom.html): commentary, opinion and X threads by The Rubber Duck
+- [The Rubber Duck Presents: 1994 NWO Plans For Tesla Project Blue Beam [FOILED]](https://therubberduck.net/newsroom/nasas-project-blue-beam/): Serge Monast's 1994 claim of a four-step NASA plan (fake discoveries, a sky show, artificial thought, staged supernatural events), rewritten in plain English by The Rubber Duck with Monast's sources; includes the video and photo
 - [DUCK SAUCE RSS feed](https://therubberduck.net/newsroom/feed.xml): every DUCK SAUCE story, newest first, with dates and permalinks
 
 ## Video and audio

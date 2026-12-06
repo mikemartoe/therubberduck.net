@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#140e09">
+  <title>Meme Desk</title>
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    :root {
+      --bg: #140e09;
+      --bg2: #1d1610;
+      --well: #241c14;
+      --ink: #f6e3b4;
+      --muted: #b9a88a;
+      --line: #3a2f24;
+      --gold: #e3a82b;
+      --gold2: #f0c45c;
+      --ok: #8fce6a;
+      --err: #e07a6a;
+      --btn: #e3a82b;
+      --btn-ink: #1a1208;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink);
+      font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+    body { padding: 24px 18px calc(28px + env(safe-area-inset-bottom)); max-width: 560px; margin: 0 auto; }
+    h1 { font-size: 1.35rem; font-weight: 700; margin: 0 0 6px; letter-spacing: .01em; }
+    .sub { color: var(--muted); margin: 0 0 22px; font-size: .95rem; }
+    label { display: block; font-weight: 600; margin: 0 0 6px; }
+    .hint { font-weight: 400; color: var(--muted); font-size: .85rem; }
+    input[type=text], input[type=password], textarea {
+      width: 100%; padding: 14px 12px; border-radius: 8px; border: 1px solid var(--line);
+      background: var(--well); color: var(--ink); font-size: 16px; margin: 0 0 16px;
+    }
+    textarea { min-height: 72px; resize: vertical; }
+    input:focus, textarea:focus, button:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+    button, .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 15px 16px; border: 0; border-radius: 8px;
+      background: var(--btn); color: var(--btn-ink); font-size: 1.05rem; font-weight: 700;
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    button.secondary { background: var(--well); color: var(--ink); border: 1px solid var(--line); margin-top: 10px; }
+    .pick {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; min-height: 180px; margin: 0 0 16px; padding: 16px; border: 1.5px dashed var(--line);
+      border-radius: 12px; background: var(--bg2); text-align: center; color: var(--muted); cursor: pointer;
+    }
+    .pick strong { color: var(--ink); font-size: 1.05rem; }
+    .pick input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+    .pick img { max-width: 100%; max-height: 280px; border-radius: 8px; display: block; }
+    .status { margin: 0 0 14px; color: var(--muted); min-height: 1.2em; }
+    .status.ok { color: var(--ok); }
+    .status.err { color: var(--err); }
+    .ocr { white-space: pre-wrap; background: var(--well); border: 1px solid var(--line); border-radius: 8px;
+      padding: 10px 12px; font-size: .9rem; color: var(--muted); margin: 0 0 16px; max-height: 140px; overflow: auto; }
+    .done { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+    .done a { color: var(--gold2); word-break: break-all; }
+    .done .url { margin: 0 0 10px; font-size: .95rem; }
+    .row { margin-top: 10px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Meme Desk</h1>
+  <p class="sub">Add a meme to the Meme Dump. It goes live when you hit Submit, and the text in the picture is searchable.</p>
+
+  <form id="gate" class="hidden" autocomplete="on">
+    <label for="pass">Passphrase</label>
+    <input id="pass" name="passphrase" type="password" autocomplete="current-password" required>
+    <p class="status err" id="gate-err"></p>
+    <button type="submit" id="gate-btn">Open</button>
+  </form>
+
+  <form id="desk" class="hidden">
+    <label class="pick" id="pick">
+      <input id="file" type="file" accept="image/*">
+      <span id="pick-label"><strong>Upload</strong><br>Tap to choose a picture</span>
+    </label>
+    <label for="title">Title</label>
+    <input id="title" name="title" type="text" maxlength="160" required placeholder="A short name for this meme">
+    <label for="keywords">Keywords <span class="hint">(names, topics, anything you want found in search)</span></label>
+    <textarea id="keywords" name="keywords" maxlength="1000" placeholder="One line or a few words, separated by commas"></textarea>
+    <p class="status" id="ocr-status"></p>
+    <pre class="ocr hidden" id="ocr-box"></pre>
+    <p class="status" id="form-status"></p>
+    <button type="submit" id="go">Submit</button>
+  </form>
+
+  <div id="done" class="done hidden">
+    <p class="status ok">It's in the Meme Dump.</p>
+    <p class="url">Live link<br><a id="live" href="#" target="_blank" rel="noopener"></a></p>
+    <button type="button" id="copy-live">Copy link</button>
+    <p class="url row">Share page (preview picture for posts; ready within a few minutes)<br><a id="share" href="#" target="_blank" rel="noopener"></a></p>
+    <button type="button" class="secondary" id="copy-share">Copy share link</button>
+    <button type="button" class="secondary" id="again">Add another</button>
+  </div>
+
+  <script>
+  (function () {
+    var fileEl = document.getElementById('file');
+    var pick = document.getElementById('pick');
+    var pickLabel = document.getElementById('pick-label');
+    var titleEl = document.getElementById('title');
+    var kwEl = document.getElementById('keywords');
+    var ocrStatus = document.getElementById('ocr-status');
+    var ocrBox = document.getElementById('ocr-box');
+    var formStatus = document.getElementById('form-status');
+    var go = document.getElementById('go');
+    var processed = null;
+    var ocrText = '';
+    var busy = false;
+
+    function show(id, on) { document.getElementById(id).classList.toggle('hidden', !on); }
+    function setStatus(el, msg, kind) { el.textContent = msg || ''; el.className = 'status' + (kind ? ' ' + kind : ''); }
+
+    fetch('api/session', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.ok) { show('desk', true); }
+      else { show('gate', true); }
+    }).catch(function () { show('gate', true); });
+
+    document.getElementById('gate').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = document.getElementById('gate-btn');
+      btn.disabled = true;
+      setStatus(document.getElementById('gate-err'), '');
+      fetch('api/login', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ passphrase: document.getElementById('pass').value })
+      }).then(function (r) { return r.json().then(function (j) { return { r: r, j: j }; }); }).then(function (x) {
+        if (!x.r.ok || !x.j.ok) throw new Error((x.j && x.j.error) || 'Could not open the desk.');
+        show('gate', false);
+        show('desk', true);
+      }).catch(function (err) {
+        setStatus(document.getElementById('gate-err'), err.message || 'Wrong passphrase.', 'err');
+      }).finally(function () { btn.disabled = false; });
+    });
+
+    function loadImage(file) {
+      return new Promise(function (resolve, reject) {
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('Could not read that picture.')); };
+        img.src = url;
+      });
+    }
+    function canvasToBlob(cv, q) {
+      return new Promise(function (resolve) { cv.toBlob(function (b) { resolve(b); }, 'image/jpeg', q); });
+    }
+    async function toWebJpeg(img) {
+      var max = 1600, w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      var s = Math.min(1, max / Math.max(w, h));
+      var cw = Math.max(1, Math.round(w * s)), ch = Math.max(1, Math.round(h * s));
+      var cv = document.createElement('canvas');
+      cv.width = cw; cv.height = ch;
+      var ctx = cv.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.drawImage(img, 0, 0, cw, ch);
+      var blob, q = 0.82;
+      for (var i = 0; i < 6; i++) {
+        blob = await canvasToBlob(cv, q);
+        if (blob.size <= 350000) break;
+        if (i === 3) {
+          var s2 = 1200 / Math.max(cw, ch);
+          if (s2 < 1) {
+            var cv2 = document.createElement('canvas');
+            cv2.width = Math.max(1, Math.round(cw * s2));
+            cv2.height = Math.max(1, Math.round(ch * s2));
+            cv2.getContext('2d').drawImage(cv, 0, 0, cv2.width, cv2.height);
+            cv = cv2; cw = cv.width; ch = cv.height;
+          }
+        }
+        q = [0.82, 0.78, 0.74, 0.70, 0.76, 0.70][i];
+      }
+      return { blob: blob, width: cw, height: ch, canvas: cv };
+    }
+    async function toCard(img) {
+      var W = 1200, H = 630, SAFE_W = 1152, SAFE_H = 582;
+      var cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      var ctx = cv.getContext('2d');
+      ctx.fillStyle = '#140e09';
+      ctx.fillRect(0, 0, W, H);
+      var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      var s = Math.min(SAFE_W / w, SAFE_H / h);
+      var nw = Math.max(1, Math.round(w * s)), nh = Math.max(1, Math.round(h * s));
+      ctx.drawImage(img, Math.round((W - nw) / 2), Math.round((H - nh) / 2), nw, nh);
+      return canvasToBlob(cv, 0.82);
+    }
+
+    var tessP = null;
+    function tess() {
+      if (tessP) return tessP;
+      tessP = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+        s.onload = resolve;
+        s.onerror = function () { tessP = null; reject(new Error('Could not load the text reader.')); };
+        document.head.appendChild(s);
+      });
+      return tessP;
+    }
+    async function readText(canvas) {
+      await tess();
+      var w = Tesseract.createWorker ? null : null;
+      var worker = await Tesseract.createWorker('eng');
+      try {
+        var max = 1280, s = Math.min(1, max / Math.max(canvas.width, canvas.height));
+        var src = canvas;
+        if (s < 1) {
+          src = document.createElement('canvas');
+          src.width = Math.max(1, Math.round(canvas.width * s));
+          src.height = Math.max(1, Math.round(canvas.height * s));
+          src.getContext('2d').drawImage(canvas, 0, 0, src.width, src.height);
+        }
+        var out = await worker.recognize(src);
+        return ((out && out.data && out.data.text) || '').replace(/\s+/g, ' ').trim();
+      } finally {
+        try { await worker.terminate(); } catch (e) {}
+      }
+    }
+
+    fileEl.addEventListener('change', function () {
+      var file = fileEl.files && fileEl.files[0];
+      processed = null; ocrText = '';
+      ocrBox.classList.add('hidden'); ocrBox.textContent = '';
+      setStatus(ocrStatus, ''); setStatus(formStatus, '');
+      if (!file) { pickLabel.innerHTML = '<strong>Upload</strong><br>Tap to choose a picture'; return; }
+      if (!titleEl.value.trim()) {
+        titleEl.value = file.name.replace(/\.[A-Za-z0-9]+$/, '').replace(/[_-]+/g, ' ').trim();
+      }
+      setStatus(ocrStatus, 'Preparing the picture…');
+      go.disabled = true;
+      loadImage(file).then(function (img) {
+        pickLabel.innerHTML = '';
+        var preview = img.cloneNode();
+        preview.alt = 'Selected meme';
+        pickLabel.appendChild(preview);
+        return toWebJpeg(img).then(function (web) {
+          return toCard(img).then(function (card) {
+            processed = { web: web, card: card, name: file.name };
+            setStatus(ocrStatus, 'Reading the text in the picture…');
+            return readText(web.canvas).then(function (text) {
+              ocrText = text || '';
+              if (ocrText) {
+                setStatus(ocrStatus, 'Text found in the picture. It will be searchable.', 'ok');
+                ocrBox.textContent = ocrText;
+                ocrBox.classList.remove('hidden');
+              } else {
+                setStatus(ocrStatus, 'No text was found in the picture. You can still submit it; add any words you want found to Keywords.');
+              }
+            }).catch(function () {
+              ocrText = '';
+              setStatus(ocrStatus, 'Could not read the text automatically. You can still submit; add the words to Keywords.');
+            });
+          });
+        });
+      }).catch(function (err) {
+        processed = null;
+        setStatus(formStatus, err.message || 'Could not use that picture.', 'err');
+      }).finally(function () { go.disabled = false; });
+    });
+
+    document.getElementById('desk').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+      if (!processed) { setStatus(formStatus, 'Choose a picture first.', 'err'); return; }
+      var title = titleEl.value.trim();
+      if (!title) { setStatus(formStatus, 'Add a title.', 'err'); return; }
+      busy = true; go.disabled = true;
+      setStatus(formStatus, 'Sending…');
+      var fd = new FormData();
+      fd.append('title', title);
+      fd.append('keywords', kwEl.value.trim());
+      fd.append('ocr', ocrText);
+      fd.append('width', String(processed.web.width));
+      fd.append('height', String(processed.web.height));
+      fd.append('image', processed.web.blob, 'meme.jpg');
+      fd.append('card', processed.card, 'card.jpg');
+      fetch('api/upload', { method: 'POST', credentials: 'same-origin', body: fd }).then(function (r) {
+        return r.json().then(function (j) { return { r: r, j: j }; });
+      }).then(function (x) {
+        if (!x.r.ok || !x.j.ok) throw new Error((x.j && x.j.error) || 'Upload failed.');
+        document.getElementById('live').href = x.j.liveUrl;
+        document.getElementById('live').textContent = x.j.liveUrl;
+        document.getElementById('share').href = x.j.shareUrl;
+        document.getElementById('share').textContent = x.j.shareUrl;
+        show('desk', false);
+        show('done', true);
+        setStatus(formStatus, '');
+      }).catch(function (err) {
+        setStatus(formStatus, err.message || 'Upload failed.', 'err');
+      }).finally(function () { busy = false; go.disabled = false; });
+    });
+
+    function copy(id, url) {
+      var btn = document.getElementById(id);
+      function ok() { var t = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = t; }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(ok).catch(function () { window.prompt('Copy this link', url); });
+      } else { window.prompt('Copy this link', url); }
+    }
+    document.getElementById('copy-live').addEventListener('click', function () { copy('copy-live', document.getElementById('live').href); });
+    document.getElementById('copy-share').addEventListener('click', function () { copy('copy-share', document.getElementById('share').href); });
+    document.getElementById('again').addEventListener('click', function () {
+      processed = null; ocrText = ''; fileEl.value = '';
+      titleEl.value = ''; kwEl.value = '';
+      pickLabel.innerHTML = '<strong>Upload</strong><br>Tap to choose a picture';
+      ocrBox.classList.add('hidden'); ocrBox.textContent = '';
+      setStatus(ocrStatus, ''); setStatus(formStatus, '');
+      show('done', false); show('desk', true);
+    });
+  })();
+  </script>
+</body>
+</html>

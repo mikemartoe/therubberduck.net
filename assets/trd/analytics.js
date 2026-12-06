@@ -3,6 +3,8 @@
    (website 39b0d7e9-44bb-42f0-aad8-c9e4ef61e694) live here so every public
    page can include one script. GoatCounter (gc.zgo.at) and Cloudflare
    analytics stay on the pages themselves; this file does not replace them.
+   It also loads milestones.js, which adds anonymous GoatCounter milestone
+   counts (read a drop, watch a video, stay with a PDF).
 
    GA is queued immediately, but the gtag.js script itself waits until
    window load + requestIdleCallback so it does not compete with first paint.
@@ -42,4 +44,12 @@
   umami.src = 'https://cloud.umami.is/script.js';
   umami.setAttribute('data-website-id', '39b0d7e9-44bb-42f0-aad8-c9e4ef61e694');
   document.head.appendChild(umami);
+
+  // --- GoatCounter milestone counts (anonymous totals per item; no cookies) ---
+  if (!document.querySelector('script[src*="/assets/trd/milestones.js"]')) {
+    var ms = document.createElement('script');
+    ms.src = '/assets/trd/milestones.js?v=20261129a';
+    ms.setAttribute('data-trd-keep', '');
+    (document.head || document.documentElement).appendChild(ms);
+  }
 })();

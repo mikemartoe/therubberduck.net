@@ -544,6 +544,20 @@ body.eol-home .hello-btn.hello-coin:active .hello-coin-bob{
 @media (max-width:699px){
   body.eol-home .hello-coin-bob{animation-name:coinFloatPhone}
 }
+
+/* 11-tape PC first-view (2026-11-28): on shorter desktop screens, slightly
+   shrink the coin and its reserved row so the shelf can start higher.
+   The coin still overlaps the flag stripe and the gold shelf edge the same
+   way. Tall monitors keep the 215px coin. Phone/tablet (<900px) unchanged. */
+@media (min-width:900px) and (max-height:979px){
+  body.eol-home .hello{--coin:168px;--row:124px}
+  body.eol-home .eol-cheat{--coin:168px}
+}
+@media (min-width:900px) and (max-height:820px){
+  body.eol-home .hello{--coin:156px;--row:112px}
+  body.eol-home .eol-cheat{--coin:156px}
+}
+
 @media (prefers-reduced-motion:reduce){
   body.eol-home .hello-coin-bob,
   body.eol-home .hello-coin-shadow{animation:none}

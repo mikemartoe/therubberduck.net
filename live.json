@@ -1,15 +1,15 @@
 {
-  "live": false,
-  "liveUrl": "",
-  "liveLabel": "",
-  "liveStart": "",
-  "liveEnd": "",
-  "replayUntil": "",
-  "replayLabel": "",
+  "live": true,
+  "liveUrl": "https://therubberduck.net/listening-room.html#vol=1XyedygoPKjPMm",
+  "liveLabel": "MILITARY VS CIVILIAN, live on X Spaces",
+  "liveStart": "2026-12-05T17:15:00-05:00",
+  "liveEnd": "2026-12-05T19:22:00-05:00",
+  "replayUntil": "2026-12-12T23:59:00-05:00",
+  "replayLabel": "Listen to the replay",
   "latestArticle": {
-    "slug": "new-israeli-leadership-will-investigate-failures-that-allowed-october-7-hamas-attack",
-    "title": "🇮🇱NEW ISRAELI LEADERSHIP🇮🇱WILL INVESTIGATE Failures That Allowed October 7 Hamas Attack!",
-    "url": "/newsroom/new-israeli-leadership-will-investigate-failures-that-allowed-october-7-hamas-attack/",
-    "publishedAt": "2026-11-10"
+    "slug": "nasas-project-blue-beam",
+    "title": "The Rubber Duck Presents: 1994 NWO Plans For Tesla Project Blue Beam [FOILED]",
+    "url": "/newsroom/nasas-project-blue-beam/",
+    "publishedAt": "2026-11-28T17:14:00-05:00"
   }
 }

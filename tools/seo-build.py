@@ -179,7 +179,23 @@ def drop_og(n):
     return DROP_OG.replace('/drops/', '/drops/' + DROP_V2['prefix'], 1) % n if str(n) in DROP_V2['drops'] else DROP_OG % n
 
 
-def page(path, title, desc, body, graph, crumb_items, og_image=SHARE, og_type='website', extra_head='', og_desc=None, signup=False, robots='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1', support_strip=None):
+# Footer Substack embed (lazy-loaded). Kept out of the page() f-string because the
+# IntersectionObserver options object uses {braces} that would be read as f-string fields.
+FOOTER_SUBSTACK = (
+    '  <iframe data-src="https://therubberduck78.substack.com/embed" width="480" height="260" '
+    'style="border: 1px solid #EEE; background: white; max-width: 100%; width: 480px; height: 260px;" '
+    'frameborder="0" scrolling="no" loading="lazy" title="Subscribe to The Rubber Duck on Substack"></iframe>'
+    '<noscript><iframe src="https://therubberduck78.substack.com/embed" width="480" height="260" '
+    'style="border: 1px solid #EEE; background: white; max-width: 100%; width: 480px; height: 260px;" '
+    'frameborder="0" scrolling="no" loading="lazy" title="Subscribe to The Rubber Duck on Substack"></iframe></noscript>'
+    '<script>(function(){var f=document.querySelector(".sf-substack iframe[data-src]");if(!f)return;'
+    'function go(){if(!f.src||f.src==="about:blank"){f.src=f.getAttribute("data-src");}}'
+    'if(!("IntersectionObserver" in window)){go();return;}'
+    'var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();go();}},'
+    '{rootMargin:"400px 0px"});o.observe(f);})();</script>'
+)
+
+def page(path, title, desc, body, graph, crumb_items, og_image=SHARE, og_type='website', extra_head='', og_desc=None, signup=False, robots='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1', support_strip=None, tail_graph=None):
     url = SITE + path
     full_title = title if title.endswith(BRAND) else title + ' | ' + BRAND
     graph = [{'@type': 'Organization', '@id': ORG_ID, 'name': 'The Rubber Duck', 'url': SITE + '/', 'sameAs': SAME_AS[:3]},
@@ -188,6 +204,8 @@ def page(path, title, desc, body, graph, crumb_items, og_image=SHARE, og_type='w
                                  'isPartOf': {'@id': SITE_ID}, 'publisher': {'@id': ORG_ID}, 'inLanguage': 'en',
                                  'breadcrumb': {'@id': url + '#crumbs'}}] + graph
     bc = crumbs(crumb_items); bc['@id'] = url + '#crumbs'; graph.append(bc)
+    if tail_graph:
+        graph.extend(tail_graph)
     nav = ''.join('<a href="%s">%s</a>' % (u, E(n)) for u, n in NAV)
     crumb_html = ' <span aria-hidden="true">&rsaquo;</span> '.join(
         ('<a href="%s">%s</a>' % (u, E(n)) if i < len(crumb_items) - 1 else '<span aria-current="page">%s</span>' % E(n))
@@ -204,7 +222,6 @@ def page(path, title, desc, body, graph, crumb_items, og_image=SHARE, og_type='w
         support_html = (
             '<aside class="wrap trd-ss" id="trdSupportStrip" data-ss-kind="%s" data-ss-id="%s" aria-label="support the mission">\n'
             '<div class="trd-ss-in">\n'
-            '<p class="trd-ss-line">‼️ this archive stays free.</p>\n'
             '<div class="trd-ss-acts">\n'
             '<a class="trd-ss-b" href="/merch.html">👉🏼 Grab a shirt in the store</a>\n'
             '<span class="trd-ss-dot" aria-hidden="true">·</span>\n'
@@ -219,7 +236,7 @@ def page(path, title, desc, body, graph, crumb_items, og_image=SHARE, og_type='w
     else:
         support_html = (
             '<aside class="wrap support" aria-label="support the mission">\n'
-            '<p><b>The archive stays free.</b> Keep it running: pick up a signed cap or tee at '
+            '<p>Keep the archive running: pick up a signed cap or tee at '
             '<a href="/merch.html">TRD Collectibles</a>, or get the book '
             '<a href="/book/anon-mission/">anon mission, Volume 1</a> ($19.99 on Gumroad).</p>\n'
             '</aside>'
@@ -261,7 +278,7 @@ def page(path, title, desc, body, graph, crumb_items, og_image=SHARE, og_type='w
 {signup_block() if signup else ''}{support_html}
 <footer class="wrap foot">
 <div class="sf-substack" role="region" aria-label="Subscribe by email on Substack">
-  <iframe data-src="https://therubberduck78.substack.com/embed" width="480" height="260" style="border: 1px solid #EEE; background: white; max-width: 100%; width: 480px; height: 260px;" frameborder="0" scrolling="no" loading="lazy" title="Subscribe to The Rubber Duck on Substack"></iframe><noscript><iframe src="https://therubberduck78.substack.com/embed" width="480" height="260" style="border: 1px solid #EEE; background: white; max-width: 100%; width: 480px; height: 260px;" frameborder="0" scrolling="no" loading="lazy" title="Subscribe to The Rubber Duck on Substack"></iframe></noscript><script>(function(){var f=document.querySelector(".sf-substack iframe[data-src]");if(!f)return;function go(){if(!f.src||f.src==="about:blank"){f.src=f.getAttribute("data-src");}}if(!("IntersectionObserver" in window)){go();return;}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();go();}},{rootMargin:"400px 0px"});o.observe(f);})();</script>
+{FOOTER_SUBSTACK}
 </div>
 <p>{E(BRAND)} &middot; <a href="/">therubberduck.net</a> &middot; <a href="https://x.com/TheRubberDuck79" rel="me">@TheRubberDuck79</a> &middot; <a href="https://x.com/TheRubberDuck78" rel="me">@TheRubberDuck78</a> &middot; <a href="https://rumble.com/user/TheRubberDuck78" rel="me">Rumble</a> &middot; <a href="/drops/">Q drops by month</a> &middot; <a href="/x/archive/">X posts by month</a> &middot; <a href="/library/">PDF library</a> &middot; <a href="/watch/">Videos</a> &middot; <a href="/listen/">Spaces and shows</a> &middot; <a href="mailto:therubberduk@gmail.com">therubberduk@gmail.com</a> &middot; <a href="https://therubberduck78.substack.com/subscribe" target="_blank" rel="noopener">email updates</a> &middot; <a href="/suggest.html">suggestion box</a></p></footer>
 <script src="/assets/trd/drop-view.js?v=20261112b" data-trd-keep></script>
@@ -381,6 +398,7 @@ def build_drops():
     global DROP_RANGE
     DROP_RANGE = (drops[0]['dt'], drops[-1]['dt'])
     body = ('<h1>Every Q Drop, by Month</h1><p class="lede">All %s numbered drops, #1 to #%d, as originally posted. Each month has its own page, and every drop has its own page. For search and filters, open <a href="/ledger.html">The Drop Ledger</a>; for how a drop was worked, read <a href="/process.html">The Process</a>.</p>' % (format(len(drops), ','), drops[-1]['n'])
+            + '<p class="dx-more">Read the drops by phrase in <a href="/phrases/">Well-Known Q Phrases</a>, every drop that uses lines like &ldquo;trust the plan&rdquo; and &ldquo;future proves past&rdquo;.</p>'
             + '<ul class="months">' + rows + '</ul>'
             + '<h2>Jump to a drop</h2><p class="jump">' + ' &middot; '.join('<a href="/drops/%d/">Q drop #%d</a>' % (k, k) for k in [1, 2, 3, 4, 34, 100, 500, 1000, 1061, 1500, 2000, 2500, 3000, 3500, 4000, 4500, drops[-1]['n']] if k <= drops[-1]['n']) + '</p>')
     g = [{'@type': 'CollectionPage', '@id': SITE + '/drops/#archive', 'name': 'Every Q drop, #1 to #%d' % drops[-1]['n'], 'url': SITE + '/drops/', 'about': 'Q drops'}]
@@ -389,6 +407,34 @@ def build_drops():
     return len(drops), len(mkeys)
 
 # ---------------------------------------------------------------- 2. X archive months
+
+def x_posting_ld(p, mk, permalink):
+    """SocialMediaPosting node for a month-page ItemList (same shape as tools/back-catalog-schema.py)."""
+    dt_et = datetime.datetime.fromisoformat(p['c'].replace('Z', '+00:00')).astimezone(ET)
+    if permalink:
+        url = SITE + '/x/status/%s/' % p['i']
+        nid = url + '#post'
+    else:
+        url = SITE + '/x/archive/%s/#p%s' % (mk, p['i'])
+        nid = url
+    obj = {
+        '@type': 'SocialMediaPosting',
+        '@id': nid,
+        'url': url,
+        'datePublished': dt_et.isoformat(),
+        'author': {'@type': 'Person', '@id': 'https://x.com/TheRubberDuck79'},
+        'isPartOf': {'@id': SITE_ID},
+        'identifier': p['i'],
+        'sharedContent': {'@type': 'SocialMediaPosting', 'url': 'https://x.com/TheRubberDuck79/status/%s' % p['i']},
+        'inLanguage': p.get('l') or 'en',
+    }
+    if p.get('m'):
+        imgs = [m[1] for m in p['m'] if len(m) > 1 and str(m[1]).startswith('http')]
+        if imgs:
+            obj['image'] = imgs
+    return obj
+
+
 def build_x():
     meta = json.load(open('x/data/meta.json', encoding='utf-8'))
     months = [m[0] for m in meta['months']]
@@ -436,8 +482,30 @@ def build_x():
         desc = clip(desc)
         body = ('<h1>@TheRubberDuck79 on X, %s</h1><p class="lede">%d original posts and quote posts from %s, oldest first. Replies and reposts are in the full, searchable <a href="/x/">X Archive</a>.</p>' % (mname, len(sel), mname)
                 + pn + ''.join(items) + pn)
-        g = [{'@type': 'CollectionPage', 'name': title, 'url': SITE + '/x/archive/%s/' % mk, 'about': {'@id': ORG_ID}, 'author': {'@id': ORG_ID}}]
-        write('x/archive/%s/index.html' % mk, page('/x/archive/%s/' % mk, title, desc, body, g, [('Home', '/'), ('X Archive', '/x/'), ('X posts by month', '/x/archive/'), (mname, '/x/archive/%s/' % mk)]))
+        # ItemList + CollectionPage dates/counts belong in the generator so a later
+        # month-page rebuild (or nightly sync) does not wipe the back-catalog SEO layer.
+        list_id = SITE + '/x/archive/%s/#post-list' % mk
+        itemlist = {
+            '@type': 'ItemList',
+            '@id': list_id,
+            'name': 'Original @TheRubberDuck79 posts, %s' % mk,
+            'numberOfItems': len(sel),
+            'itemListOrder': 'https://schema.org/ItemListOrderAscending',
+            'itemListElement': [
+                {'@type': 'ListItem', 'position': i, 'item': x_posting_ld(p, mk, os.path.isdir('x/status/%s' % p['i']))}
+                for i, p in enumerate(sel, 1)
+            ],
+        }
+        g = [{
+            '@type': 'CollectionPage', 'name': title, 'url': SITE + '/x/archive/%s/' % mk,
+            'about': {'@id': ORG_ID},
+            'author': {'@type': 'Person', 'name': 'The Rubber Duck', 'url': 'https://x.com/TheRubberDuck79'},
+            'mainEntity': {'@id': list_id},
+            'numberOfItems': len(sel),
+            'datePublished': dts[0].isoformat(),
+            'dateModified': dts[-1].isoformat(),
+        }]
+        write('x/archive/%s/index.html' % mk, page('/x/archive/%s/' % mk, title, desc, body, g, [('Home', '/'), ('X Archive', '/x/'), ('X posts by month', '/x/archive/'), (mname, '/x/archive/%s/' % mk)], tail_graph=[itemlist]))
         add_sm('x', '/x/archive/%s/' % mk, lm)
     rows = ''.join('<li><a href="/x/archive/%s/">%s</a> <span class="n">%s posts</span></li>' % (mk, datetime.date(int(mk[:4]), int(mk[5:]), 1).strftime('%B %Y'), format(counts[mk], ',')) for mk, _ in keep_months)
     total = sum(counts.values())
@@ -445,7 +513,8 @@ def build_x():
     desc = clip('Every original post by The Rubber Duck (@TheRubberDuck79) on X, %s to %s, by month with full text. %s posts in all, out of %s in the searchable archive.' % (
         datetime.date(int(keep_months[0][0][:4]), int(keep_months[0][0][5:]), 1).strftime('%B %Y'), datetime.date(int(keep_months[-1][0][:4]), int(keep_months[-1][0][5:]), 1).strftime('%B %Y'), format(total, ','), format(meta['n'], ',')))
     body = '<h1>The X Archive, by Month</h1><p class="lede">%s original posts and quote posts by @TheRubberDuck79, one page per month. Search all %s posts, including replies and reposts, in <a href="/x/">The X Archive</a>.</p><ul class="months">%s</ul>' % (format(total, ','), format(meta['n'], ','), rows)
-    write('x/archive/index.html', page('/x/archive/', title, desc, body, [], [('Home', '/'), ('X Archive', '/x/'), ('X posts by month', '/x/archive/')]))
+    write('x/archive/index.html', page('/x/archive/', title, desc, body, [], [('Home', '/'), ('X Archive', '/x/'), ('X posts by month', '/x/archive/')],
+                    extra_head='<link rel="alternate" type="application/atom+xml" title="The Rubber Duck X Archive" href="https://therubberduck.net/x/feed.xml">\n'))
     add_sm('x', '/x/archive/', lm)
     return total, len(keep_months)
 
@@ -521,7 +590,7 @@ def build_library():
         thumb_q = '/'.join(__import__('urllib.parse').parse.quote(x) for x in thumb.split('/')) if thumb else ''
         size = ('%d KB' % max(1, round(d['bytes'] / 1024))) if d['mb'] < 0.1 else '%.1f MB' % d['mb']
         title = '%s (PDF)' % d['title']
-        desc = clip('%s %s Free to read or download: %s pages, %s.' % (d['title'] + ('' if d['title'].endswith(('.', '?', '!')) else '.'), d.get('about') or d.get('desc', ''), d.get('pages', '?'), size), 158)
+        desc = clip('%s %s Read or download: %s pages, %s.' % (d['title'] + ('' if d['title'].endswith(('.', '?', '!')) else '.'), d.get('about') or d.get('desc', ''), d.get('pages', '?'), size), 158)
         # Resized WebP copies of the same first-page render (w240/ and w480/ beside the PNG) for the 240px thumb; the PNG stays for og:image and pdfs.html.
         _wq = lambda w: thumb_q.rsplit('/', 1)[0] + '/w%d/' % w + re.sub(r'\.png$', '.webp', thumb_q.rsplit('/', 1)[1])
         if thumb and thumb.endswith('.png') and os.path.exists(os.path.join(ROOT, thumb.lstrip('/').rsplit('/', 1)[0], 'w480', thumb.rsplit('/', 1)[1][:-4] + '.webp')):
@@ -538,7 +607,7 @@ def build_library():
             body += '<h2>More on %s</h2><ul class="list">%s</ul>' % (E(d.get('topic')), ''.join('<li><a href="/library/%s/">%s</a></li>' % (x['slug'], E(x['title'])) for x in rel))
         g = [{'@type': 'DigitalDocument', 'name': d['title'], 'description': d.get('about') or d.get('desc', ''), 'url': SITE + url, 'encodingFormat': 'application/pdf',
               **({'keywords': d['kw']} if d.get('kw') else {}),
-              'numberOfPages': d.get('pages'), 'contentSize': size, 'about': d.get('topic'), 'isAccessibleForFree': True,
+              'numberOfPages': d.get('pages'), 'contentSize': size, 'about': d.get('topic'),
               'provider': {'@id': ORG_ID},
               'associatedMedia': {'@type': 'MediaObject', 'contentUrl': pdf_abs, 'encodingFormat': 'application/pdf'},
               **({'thumbnailUrl': SITE + thumb_q, 'image': SITE + thumb_q} if thumb else {})}]
@@ -547,8 +616,8 @@ def build_library():
               og_image=(SITE + thumb_q) if thumb else SHARE, signup=True))
         add_sm('library', url, lm, images=[(SITE + thumb_q, d['title'])] if thumb else [])
     secs = ''.join('<h2>%s</h2><ul class="list">%s</ul>' % (E(t), ''.join('<li><a href="/library/%s/">%s</a> <span class="n">%s pages</span></li>' % (d['slug'], E(d['title']), d.get('pages', '?')) for d in ds)) for t, ds in topics.items())
-    title = 'SCI[F] Library: %d Free PDFs' % len(docs)
-    desc = clip('%d public documents and books to read or download free: PSYOP doctrine, Q drops, the Epstein files and more, grouped by topic, each with a summary.' % len(docs))
+    title = 'SCI[F] Library: %d PDFs' % len(docs)
+    desc = clip('%d public documents and books to read or download: PSYOP doctrine, Q drops, the Epstein files and more, grouped by topic, each with a summary.' % len(docs))
     body = '<h1>SCI[F] Library</h1><p class="lede">%d documents, grouped by topic. Each has its own page with a summary. Search and read them all in <a href="/pdfs.html">SCI[F]</a>.</p>%s' % (len(docs), secs)
     write('library/index.html', page('/library/', title, desc, body, [{'@type': 'CollectionPage', '@id': SITE + '/library/#collection', 'url': SITE + '/library/', 'name': title, 'description': desc, 'isPartOf': {'@id': SITE_ID}, 'inLanguage': 'en', 'breadcrumb': {'@id': SITE + '/library/#crumbs'}}], [('Home', '/'), ('SCI[F]', '/pdfs.html'), ('PDF library', '/library/')], signup=True))
     add_sm('library', '/library/', lm)
@@ -587,7 +656,7 @@ def build_videos():
         desc = clip('%s%s' % ((v['t'] + ': ') if not desc_full.startswith(v['t']) else '', desc_full))
         if desc_full.strip() == v['t'].strip():
             # No description beyond the title: give search a factual one built from the date and length (metadata only; page text unchanged).
-            desc = clip('%s%s Video%s%s in The Rubber Duck Drive-In archive. Watch free.' % (v['t'].strip(), '' if v['t'].strip().endswith(('.', '!', '?')) else '.', (' posted ' + when) if when else '', (' (' + v['dur'] + ')') if v.get('dur') else ''), 158)
+            desc = clip('%s%s Video%s%s in The Rubber Duck Drive-In archive.' % (v['t'].strip(), '' if v['t'].strip().endswith(('.', '!', '?')) else '.', (' posted ' + when) if when else '', (' (' + v['dur'] + ')') if v.get('dur') else ''), 158)
         th = v['th'] if v['th'].startswith('http') else SITE + v['th']
         if v.get('e'):
             player = '<div class="player"><iframe src="%s" title="%s" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' % (E(v['e']), E(v['t']))
@@ -640,6 +709,12 @@ def build_listen():
                 '<li><b>%s %s</b><p>%s</p></li>' % (E(t.get('at', '')), E(t.get('t', '')), E(t.get('x', ''))) for t in mn['tops']) + '</ol>'
             if mn.get('closing'): mins += '<p>%s</p>' % E(mn['closing'])
             if v.get('note'): mins += '<p class="meta">%s</p>' % E(v['note'])
+        if mn.get('bul'):
+            mins = '<h2>What to know</h2><ul>' + ''.join('<li>%s</li>' % E(b) for b in mn['bul']) + '</ul>' + mins
+        if v.get('clips'):
+            mins += '<h2>Clips from this Space</h2>' + ''.join(
+                '<figure><video controls preload="none" playsinline width="420" poster="%s" src="%s"></video><figcaption>%s (%s, starts at %s in the replay)</figcaption></figure>' % (
+                    E(c['p']), E(c['v']), E(c['t']), E(c['len']), E(c['at'])) for c in v['clips'])
         links = '<ul class="links"><li><a href="/listening-room.html#vol=%s">Take it down from the shelf in The Listening Room</a></li><li><a href="%s" rel="noopener" target="_blank">%s</a></li></ul>' % (
             E(v['id']), E(v['url']), 'Listen on Rumble' if v['src'] == 'rumble' else 'Open the Space on X')
         body = '<h1>%s</h1><p class="meta">%s</p>%s<p class="lede">%s</p>%s%s%s' % (E(v['t']), E(v.get('orig', '')), player, E(summ), facts, mins, links)
@@ -763,7 +838,7 @@ def build_shop():
                % (E(webp), E(img), E(it['alt'] or it['name']))) if not gal else ''
         body = ('<h1>%s</h1>%s<div class="doc%s%s">%s<div>'
                 '<p class="lede">%s%s</p>%s%s'
-                '<p class="meta">%s. Made to order and paid securely through Stripe. Every order helps keep therubberduck.net free.</p></div></div>'
+                '<p class="meta">%s. Made to order and paid securely through Stripe.</p></div></div>'
                 % (E(it['name']), gal, ' tg-doc' if gal else '', ' ho-doc' if hat else '', pic, E(it['name']), ', signed and numbered by hand out of 500.' if it['signed'] else ' from TRD Collectibles.',
                    sig_preview(it['slug']) + facts, order or '<p class="cta"><a class="btn" href="/merch.html">Choose color and size in the store</a> <a href="%s" rel="noopener">Buy now through Stripe</a></p>' % E(it['buy']),
                    E(it['shipin'] or 'Ships in 3 to 8 business days')))
@@ -813,14 +888,14 @@ ROOMS = OrderedDict([
                      'crumbs': [('Home', '/'), ('Video Room', '/videos.html')], 'img': '/assets/trd/img/share-videos.jpg'}),
     ('listening-room.html', {'path': '/listening-room.html', 'title': None, 'desc': None, 'crumbs': [('Home', '/'), ('Listening Room', '/listening-room.html')], 'img': '/assets/trd/img/share-listening.jpg'}),
     ('memes.html', {'path': '/memes.html', 'title': None, 'desc': None, 'crumbs': [('Home', '/'), ('The Meme Dump', '/memes.html')], 'img': None}),
-    ('pdfs.html', {'path': '/pdfs.html', 'title': 'SCI[F] | Free PDF Library on Q, PSYOP and Epstein | The Rubber Duck&trade;', 'desc': None,
+    ('pdfs.html', {'path': '/pdfs.html', 'title': 'SCI[F] | PDF Library on Q, PSYOP and Epstein | The Rubber Duck&trade;', 'desc': None,
                    'crumbs': [('Home', '/'), ('SCI[F]', '/pdfs.html')], 'img': None}),
     ('eo-library/index.html', {'path': '/eo-library/', 'title': None, 'desc': None, 'crumbs': [('Home', '/'), ('Executive Order Library', '/eo-library/')], 'img': '/eo-library/img/signing.jpg'}),
     ('scif/rooms/oss/index.html', {'path': '/scif/rooms/oss/', 'title': None, 'desc': None, 'crumbs': [('Home', '/'), ('SCI[F]', '/pdfs.html'), ('OSS Secret Room', '/scif/rooms/oss/')], 'img': None}),
     ('x/index.html', {'path': '/x/', 'title': 'The X Archive: Every @TheRubberDuck79 Post | The Rubber Duck&trade;', 'desc': None, 'crumbs': [('Home', '/'), ('X Archive', '/x/')], 'img': None}),
     ('album.html', {'path': '/album.html', 'title': None, 'desc': None, 'crumbs': [('Home', '/'), ('The Red Pill Album', '/album.html')], 'img': None}),
     ('merch.html', {'path': '/merch.html', 'title': 'TRD Collectibles | Signed Caps, Tees and Merch | The Rubber Duck&trade;',
-                    'desc': 'The Rubber Duck merch store: caps, tees, mugs, patches and stickers from $5, plus signed caps and tees numbered by hand out of 500. Every order keeps the site free.',
+                    'desc': 'The Rubber Duck merch store: caps, tees, mugs, patches and stickers from $5, plus signed caps and tees numbered by hand out of 500.',
                     'crumbs': [('Home', '/'), ('TRD Collectibles', '/merch.html')], 'img': None}),
     ('process.html', {'path': '/process.html', 'title': None, 'desc': None, 'crumbs': [('Home', '/'), ('The Process', '/process.html')], 'img': None}),
 ])
@@ -876,11 +951,11 @@ def room_extra(f, info, merch_items):
     if f == 'eo-library/index.html':
         g.append({'@type': 'Dataset', '@id': url + '#dataset', 'name': 'The Executive Order Library: President Donald J. Trump',
                   'description': '512 official Federal Register executive orders signed by President Donald J. Trump, first term (220) and second term (292), with short summaries.',
-                  'url': url, 'creator': {'@id': ORG_ID}, 'isAccessibleForFree': True, 'numberOfItems': 512,
+                  'url': url, 'creator': {'@id': ORG_ID}, 'numberOfItems': 512,
                   'about': {'@type': 'Person', 'name': 'Donald J. Trump'}})
     if f in ('ledger.html', 'Qdrops/index.html'):
         g.append({'@type': 'Dataset', 'name': 'The Drop Ledger: every numbered Q drop, #1 to #4,966', 'description': 'Every numbered Q drop from %s to %s, in order, with dates and full text.' % (DROP_RANGE[0].strftime('%B %Y'), DROP_RANGE[1].strftime('%B %Y')),
-                  'url': SITE + '/drops/', 'creator': {'@id': ORG_ID}, 'isAccessibleForFree': True, 'temporalCoverage': '%s/%s' % (DROP_RANGE[0].date().isoformat(), DROP_RANGE[1].date().isoformat()),
+                  'url': SITE + '/drops/', 'creator': {'@id': ORG_ID}, 'temporalCoverage': '%s/%s' % (DROP_RANGE[0].date().isoformat(), DROP_RANGE[1].date().isoformat()),
                   'distribution': {'@type': 'DataDownload', 'encodingFormat': 'application/javascript', 'contentUrl': SITE + '/data/drops.js'}})
     return g
 

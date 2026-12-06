@@ -1,6 +1,6 @@
 {
  "source": "The Book of Q Proofs v1.5",
- "tweets_retrieved": "X API, 2026-10-30",
+ "tweets_retrieved": "X API, 2026-10-30; deleted tweets from the Wayback Machine (twitter.com form), 2026-11-28",
  "proofs": [
   {
    "slug": "the-saudi-purge",
@@ -23,6 +23,48 @@
    "note": null
   },
   {
+   "slug": "alice-wonderland",
+   "title": "Alice & Wonderland",
+   "book_section": "ALICE & WONDERLAND",
+   "book_pages": "82-90",
+   "drops": [
+    83,
+    2049,
+    2053
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://foia.state.gov/searchapp/DOCUMENTS/Litigation_F-2016-07895_45/F-2016-07895/DOC_0C06166848/C06166848.pdf",
+    "date": "2018-08-29",
+    "outlet": "U.S. Department of State FOIA",
+    "headline": "Email to Hillary Clinton from Marty Torrey referring to her as Alice",
+    "key": "a0503187d4b4",
+    "page": 87
+   }
+  },
+  {
+   "slug": "trumps-twitter-account-disappears",
+   "title": "Trump's Twitter Account Disappears",
+   "book_section": "TRUMP’S TWITTER ACCOUNT DISAPPEARS",
+   "book_pages": "91-96",
+   "drops": [
+    61,
+    65,
+    73
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.theverge.com/2017/11/2/16600732/donald-trump-twitter-account-gone-realdonaldtrump",
+    "date": "2017-11-02",
+    "outlet": "The Verge",
+    "headline": "A rogue Twitter employee shut down Donald Trump’s account",
+    "key": "b1b23b8e4234",
+    "page": 92
+   }
+  },
+  {
    "slug": "having-an-impact",
    "title": "Having an Impact",
    "book_section": "HAVING AN IMPACT",
@@ -41,6 +83,27 @@
     }
    ],
    "note": null
+  },
+  {
+   "slug": "a-message-to-ldr",
+   "title": "A Message to LdR",
+   "book_section": "A MESSAGE TO LDR",
+   "book_pages": "105-112",
+   "drops": [
+    150,
+    155,
+    175
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "http://www.dailymail.co.uk/news/article-5093089/Helicopter-plane-crash-mid-air-collision.html",
+    "date": "2017-11-17",
+    "outlet": "Daily Mail",
+    "headline": "Horror in the skies leaves four dead: Light plane and helicopter take off from flight training school moments apart only to smash into each other 1,000ft above the Rothschild family's Buckinghamshire estate just 15 minutes later",
+    "key": "23a2ec775e48",
+    "page": 106
+   }
   },
   {
    "slug": "trump-met-kim-on-asia-trip",
@@ -62,6 +125,25 @@
     }
    ],
    "note": null
+  },
+  {
+   "slug": "highly-classified-meeting-after-election",
+   "title": "Highly Classified Meeting After the Election",
+   "book_section": "HIGHLY CLASSIFIED MEETING AFTER THE ELECTION",
+   "book_pages": "125-129",
+   "drops": [
+    153
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "http://www.foxnews.com/politics/2018/01/23/fbis-strzok-and-page-spoke-secret-society-after-trump-election-lawmakers-say.html",
+    "date": "2018-01-23",
+    "outlet": "Fox News",
+    "headline": "FBI's Strzok and Page spoke of 'secret society' after Trump election, lawmakers say",
+    "key": "d2bb70ec4e57",
+    "page": 126
+   }
   },
   {
    "slug": "beautiful-map",
@@ -144,6 +226,27 @@
    "note": null
   },
   {
+   "slug": "blunt-and-direct-time",
+   "title": "Blunt & Direct Time",
+   "book_section": "BLUNT & DIRECT TIME",
+   "book_pages": "143-148",
+   "drops": [
+    325,
+    326,
+    327
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.nytimes.com/2017/12/11/nyregion/explosion-times-square.html",
+    "date": "2017-12-11",
+    "outlet": "The New York Times",
+    "headline": "Bomber Strikes Near Times Square, Disrupting City but Killing None",
+    "key": "ee6fe9e6e781",
+    "page": 145
+   }
+  },
+  {
    "slug": "merry-christmas-happy-hanukkah",
    "title": "Merry Christmas and Happy Hanukkah",
    "book_section": "MERRY CHRISTMAS & HAPPY HANUKKAH",
@@ -163,6 +266,27 @@
     }
    ],
    "note": null
+  },
+  {
+   "slug": "atl-airport-power-outage",
+   "title": "ATL Airport Power Outage",
+   "book_section": "ATL AIRPORT POWER OUTAGE",
+   "book_pages": "152-160",
+   "drops": [
+    88,
+    364,
+    370
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "http://www.businessinsider.com/atlanta-airport-power-outage-2017-12",
+    "date": "2017-12-17",
+    "outlet": "Business Insider",
+    "headline": "The busiest airport in the world has been shut down by a catastrophic power outage",
+    "key": "6f0012951c82",
+    "page": 154
+   }
   },
   {
    "slug": "a-very-special-place",
@@ -186,6 +310,63 @@
    "note": null
   },
   {
+   "slug": "space-force",
+   "title": "Space Force",
+   "book_section": "SPACE FORCE",
+   "book_pages": "163-167",
+   "drops": [
+    438
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.cbsnews.com/news/trump-space-force-pentagon-create-military-space-force-national-space-council-meeting-2018-06-18/",
+    "date": "2018-06-18",
+    "outlet": "CBS News",
+    "headline": "Trump directs Pentagon to create military Space Force",
+    "key": "a68078612527",
+    "page": 167
+   }
+  },
+  {
+   "slug": "divert-att-cap-h",
+   "title": "Divert-ATT_CAP_H",
+   "book_section": "DIVERT-ATT_CAP_H",
+   "book_pages": "168-170",
+   "drops": [
+    397
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "http://about.att.com/story/att_tax_reform.html",
+    "date": "2017-12-20",
+    "outlet": "AT&T",
+    "headline": "With Tax Reform, AT&T Plans to Increase U.S. Capital Spending $1 Billion and Provide $1,000 Special Bonus to more than 200,000 U.S. Employees",
+    "key": "ea3d063916bc",
+    "page": 169
+   }
+  },
+  {
+   "slug": "22-wh-potus-press",
+   "title": "22 _WH_POTUS_PRESS",
+   "book_section": "22 _WH_POTUS_PRESS",
+   "book_pages": "171-176",
+   "drops": [
+    397
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://abcnews.go.com/Politics/president-trump-signs-tax-bill-law-leaving-holidays/story?id=51954035",
+    "date": "2017-12-22",
+    "outlet": "ABC News",
+    "headline": "President Trump signs tax bill into law",
+    "key": "89baa3356674",
+    "page": 174
+   }
+  },
+  {
    "slug": "number-2-in-the-fbi",
    "title": "#2 in the FBI",
    "book_section": "#2 IN THE FBI",
@@ -205,6 +386,25 @@
     }
    ],
    "note": null
+  },
+  {
+   "slug": "term-2-19-y",
+   "title": "Term_[#2]19_y",
+   "book_section": "TERM_[#2]19_Y",
+   "book_pages": "184-185",
+   "drops": [
+    373
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.usatoday.com/story/news/politics/2018/03/16/fbis-andrew-mccabe-fired-sessions-reports/434385002/",
+    "date": "2018-03-16",
+    "outlet": "USA Today",
+    "headline": "FBI's Andrew McCabe fired days before retirement; Trump applauds Sessions' move",
+    "key": "92afbcb79e2e",
+    "page": 185
+   }
   },
   {
    "slug": "rr-out",
@@ -257,6 +457,131 @@
    "note": "The Book of Q Proofs also links two earlier tweets (status 950190674661511168 and 950194495223730176). X returns them as not found, so their wording is not shown here; the tweets above are the versions that are still on X."
   },
   {
+   "slug": "2-q-chapters",
+   "title": "[2] Q Chapters",
+   "book_section": "[2] Q CHAPTERS",
+   "book_pages": "194-197",
+   "drops": [
+    499
+   ],
+   "tweets": [
+    {
+     "id": "950172955258032129",
+     "url": "https://x.com/wikileaks/status/950172955258032129",
+     "created_at": "2018-01-08T01:11:00.000Z",
+     "text_raw": "Full text of controversial book on Trump, \"Fire and Fury\", by Michael Wolff, leaks onto internet: https://t.co/sf7vj4IYAx",
+     "text": "Full text of controversial book on Trump, \"Fire and Fury\", by Michael Wolff, leaks onto internet: https://t.co/sf7vj4IYAx",
+     "has_media": false,
+     "user": "wikileaks",
+     "author": "WikiLeaks"
+    }
+   ],
+   "note": null
+  },
+  {
+   "slug": "defcon-1",
+   "title": "DEFCON 1",
+   "book_section": "DEFCON 1",
+   "book_pages": "198-205",
+   "drops": [
+    498,
+    500,
+    501
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.nytimes.com/2018/01/13/us/hawaii-missile.html",
+    "date": "2018-01-13",
+    "outlet": "The New York Times",
+    "headline": "Hawaii Panics After Alert About Incoming Missile Is Sent in Error",
+    "key": "3f6956f5bdf7",
+    "page": 201
+   }
+  },
+  {
+   "slug": "chain-of-command-q-mug",
+   "title": "Chain of Command & Q Mug",
+   "book_section": "CHAIN OF COMMAND & Q MUG",
+   "book_pages": "206-209",
+   "drops": [
+    521
+   ],
+   "tweets": [
+    {
+     "id": "953110814818480128",
+     "url": "https://x.com/pamela04Christ/status/953110814818480128",
+     "created_at": "2018-01-16T03:45:00.000Z",
+     "text_raw": "show chain of command on natgeo tonight..ended with commander using coffee cup with big \"Q\".....",
+     "text": "show chain of command on natgeo tonight..ended with commander using coffee cup with big \"Q\".....",
+     "has_media": false,
+     "user": "pamela04Christ",
+     "author": "pamela04Christ"
+    },
+    {
+     "id": "953433131826208769",
+     "url": "https://x.com/_GirlMaher_/status/953433131826208769",
+     "created_at": "2018-01-17T01:05:47.000Z",
+     "text_raw": "I'm going to get myself another cup of #QAnon and watch \"Chain of Command\", a propaganda documentary on National Geographic timed with the largest military police operation in US History, that the media doesn't want to talk about.",
+     "text": "I'm going to get myself another cup of #QAnon and watch \"Chain of Command\", a propaganda documentary on National Geographic timed with the largest military police operation in US History, that the media doesn't want to talk about.",
+     "has_media": true,
+     "user": "_GirlMaher_",
+     "author": "_GirlMaher_"
+    }
+   ],
+   "note": "Drop #521 was posted January 13, 2018, at 10:18 PM ET. About 49 hours later, on January 15, 2018, at 11:27:48 PM ET, Reddit user u/Banjama posted this photo of National Geographic's Chain of Command, episode 1 (By, With & Through), paused at 58:20. A white mug with a large letter Q sits on screen at the end of the episode.\n\nThe officer in that shot is Capt. Quincy Bahler of the 101st Airborne. National Geographic described this same espresso moment in a December 14, 2017 press release, a month before the drop. The Q on the mug is his first initial. This is a coincidence worth noting, not a proven connection.",
+   "answer": {
+    "url": "https://www.reddit.com/r/CBTS_Stream/comments/7qpu82/we_caught_this_while_watching_pt1_of_nat_geo/",
+    "date": "2018-01-15",
+    "outlet": "Reddit, r/CBTS_Stream, u/Banjama",
+    "headline": "We caught this while watching Pt1 of Nat. Geo. Chain of Command",
+    "key": "ad4fae52b7e5",
+    "what": "the Reddit post",
+    "saved": "https://memes.therubberduck.net/qproofs/media/ad4fae52b7e5-reddit-original.jpg"
+   }
+  },
+  {
+   "slug": "thank-you-for-visiting-the-white-house",
+   "title": "Thank You for Visiting the White House",
+   "book_section": "THANK YOU FOR VISITING THE WHITE HOUSE",
+   "book_pages": "210-213",
+   "drops": [
+    565,
+    584,
+    681
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.cnbc.com/2018/01/19/chuck-schumer-is-going-to-the-white-house-to-talk-to-trump-about-the-shutdown-nbc-news.html",
+    "date": "2018-01-19",
+    "outlet": "CNBC",
+    "headline": "As government shutdown deadline threatens, Congress looks no closer to a deal",
+    "key": "c85fadad7079",
+    "page": 210
+   }
+  },
+  {
+   "slug": "the-flood-is-coming",
+   "title": "The Flood Is Coming",
+   "book_section": "THE FLOOD IS COMING",
+   "book_pages": "214-216",
+   "drops": [
+    576,
+    578
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.zerohedge.com/news/2018-05-22/flood-coming-new-comey-mccabe-emails-suggest-cnn-and-fbi-coordination-over-steele",
+    "date": "2018-05-22",
+    "outlet": "ZeroHedge",
+    "headline": "\"Flood Is Coming\": New Comey-McCabe Emails Suggest CNN And FBI Coordination Over Steele Dossier",
+    "key": "b1be58805335",
+    "page": 215
+   }
+  },
+  {
    "slug": "john-perry-barlow",
    "title": "John Perry Barlow: Nobody Is Safe",
    "book_section": "JOHN PERRY BARLOW – NOBODY IS SAFE",
@@ -278,6 +603,66 @@
    "note": null
   },
   {
+   "slug": "truth-to-power",
+   "title": "Truth to Power",
+   "book_section": "TRUTH TO POWER",
+   "book_pages": "227-230",
+   "drops": [
+    712
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.nytimes.com/2018/02/11/obituaries/asma-jahangir-fearless-pakistani-rights-activist-dies-at-66.html",
+    "date": "2018-02-11",
+    "outlet": "The New York Times",
+    "headline": "Asma Jahangir, Fearless Pakistani Rights Activist, Dies at 66",
+    "key": "d7441e25b53b",
+    "page": 229
+   }
+  },
+  {
+   "slug": "suicide-weekend",
+   "title": "Suicide Weekend?",
+   "book_section": "SUICIDE WEEKEND?",
+   "book_pages": "231-234",
+   "drops": [
+    700,
+    840
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.cbs58.com/news/secret-service-possible-self-inflicted-shot-by-white-house",
+    "date": "2018-03-03",
+    "outlet": "CBS 58",
+    "headline": "Man commits suicide in front of White House Saturday",
+    "key": "4e174f9c03b9",
+    "page": 232
+   }
+  },
+  {
+   "slug": "protect-6-14-46",
+   "title": "Protect 6/14-46",
+   "book_section": "PROTECT 6/14-46",
+   "book_pages": "235-237",
+   "drops": [
+    791,
+    793,
+    798
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.reuters.com/article/us-usa-trump-driver-gun/driver-of-van-slated-to-be-in-trump-motorcade-detained-for-having-gun-idUSKCN1G31PP",
+    "date": "2018-02-19",
+    "outlet": "Reuters",
+    "headline": "Driver of van slated to be in Trump motorcade detained for having gun",
+    "key": "389bbb698b39",
+    "page": 236
+   }
+  },
+  {
    "slug": "just-the-tip",
    "title": "Just the Tip",
    "book_section": "JUST THE TIP",
@@ -296,6 +681,46 @@
     }
    ],
    "note": null
+  },
+  {
+   "slug": "phase-2",
+   "title": "Phase [2]",
+   "book_section": "PHASE [2]",
+   "book_pages": "240-241",
+   "drops": [
+    797
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.reuters.com/article/us-northkorea-missiles-trump/u-s-imposes-more-north-korea-sanctions-trump-warns-of-phase-two-idUSKCN1G71RD",
+    "date": "2018-02-23",
+    "outlet": "Reuters",
+    "headline": "U.S. imposes more North Korea sanctions, Trump warns of 'phase two'",
+    "key": "d034dcf85bcf",
+    "page": 240
+   }
+  },
+  {
+   "slug": "i-wont-use-his-name",
+   "title": "I Won't Use His Name",
+   "book_section": "I WON’T USE HIS NAME",
+   "book_pages": "242-252",
+   "drops": [
+    25,
+    524,
+    1022
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://abcnews.go.com/Politics/president-trump-sign-defense-authorization-bill-bearing-john/story?id=57135697",
+    "date": "2018-08-13",
+    "outlet": "ABC News",
+    "headline": "President Trump signs defense authorization bill, doesn't say John McCain's name",
+    "key": "2b78a8daa481",
+    "page": 249
+   }
   },
   {
    "slug": "58-spaces",
@@ -319,6 +744,25 @@
    "note": null
   },
   {
+   "slug": "thank-you-kim-iran-next",
+   "title": "Thank You Kim. Iran Next.",
+   "book_section": "THANK YOU KIM. IRAN NEXT.",
+   "book_pages": "262-263",
+   "drops": [
+    888
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "http://www.businessinsider.com/trump-wants-real-deal-with-iran-north-korea-2018-6",
+    "date": "2018-06-12",
+    "outlet": "Business Insider",
+    "headline": "Trump said he hopes to negotiate a 'real deal' with Iran following his summit with Kim",
+    "key": "103286aa3e13",
+    "page": 263
+   }
+  },
+  {
    "slug": "11-11",
    "title": "11-11",
    "book_section": "11-11",
@@ -337,6 +781,26 @@
     }
    ],
    "note": "The Book of Q Proofs also links an earlier version of this tweet (status 972492834073927680). X returns it as not found, so its wording is not shown here; the tweet above is the version that is still on X."
+  },
+  {
+   "slug": "free-flynn",
+   "title": "Free Flynn",
+   "book_section": "FREE FLYNN",
+   "book_pages": "268-271",
+   "drops": [
+    970,
+    1281
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "http://dailycaller.com/2018/04/27/house-intel-russia-report-flynn-fbi-did-not-detect-any-deception/",
+    "date": "2018-04-27",
+    "outlet": "The Daily Caller",
+    "headline": "House Intel Russia report: FBI agents 'did not detect any deception during Flynn's interview'",
+    "key": "2e47b07c66b6",
+    "page": 269
+   }
   },
   {
    "slug": "nk-china-guns",
@@ -377,6 +841,169 @@
    "note": null
   },
   {
+   "slug": "border-wall-military-start",
+   "title": "Border. Wall. Military Start.",
+   "book_section": "BORDER. WALL. MILITARY START.",
+   "book_pages": "274-275",
+   "drops": [
+    988
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.nytimes.com/2018/04/03/us/politics/trump-border-immigration-caravan.html",
+    "date": "2018-04-03",
+    "outlet": "The New York Times",
+    "headline": "Trump Plans to Send National Guard to the Mexican Border",
+    "key": "5dfa29615c40",
+    "page": 275
+   }
+  },
+  {
+   "slug": "chongqing-china",
+   "title": "Chongqing, China",
+   "book_section": "CHONGQING, CHINA",
+   "book_pages": "276-278",
+   "drops": [
+    1067,
+    1116,
+    1120
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "http://www.chicagotribune.com/business/ct-china-cut-auto-tariff-20180409-story.html",
+    "date": "2018-04-10",
+    "outlet": "Chicago Tribune (AP)",
+    "headline": "China's president offers U.S. possible trade concessions",
+    "key": "b25dff87c8f0",
+    "page": 276
+   }
+  },
+  {
+   "slug": "israel-strike-harmed-ability-to-prove-events",
+   "title": "Israel Strike Harmed Ability to Prove Events",
+   "book_section": "ISRAEL STRIKE HARMED ABILITY TO PROVE EVENTS",
+   "book_pages": "279-281",
+   "drops": [
+    1080,
+    1106,
+    1107
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.nytimes.com/2018/04/08/world/middleeast/syria-chemical-attack-ghouta.html",
+    "date": "2018-04-08",
+    "outlet": "The New York Times",
+    "headline": "Dozens Suffocate in Syria as Government Is Accused of Chemical Attack",
+    "key": "2eef7b586473",
+    "page": 279
+   }
+  },
+  {
+   "slug": "troop-unwind-to-still-occur",
+   "title": "Troop Unwind to Still Occur",
+   "book_section": "TROOP UNWIND TO STILL OCCUR",
+   "book_pages": "282-283",
+   "drops": [
+    1106
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.timesofisrael.com/white-house-insists-trump-still-planning-to-pull-us-troops-out-of-syria/",
+    "date": "2018-04-16",
+    "outlet": "The Times of Israel",
+    "headline": "White House insists Trump still planning to pull US troops out of Syria",
+    "key": "aee24c2edd66",
+    "page": 282
+   }
+  },
+  {
+   "slug": "april-showers",
+   "title": "April Showers",
+   "book_section": "APRIL SHOWERS",
+   "book_pages": "284-288",
+   "drops": [
+    1007,
+    1146
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.nytimes.com/2018/04/13/world/middleeast/trump-strikes-syria-attack.html",
+    "date": "2018-04-13",
+    "outlet": "The New York Times",
+    "headline": "U.S., Britain and France Strike Syria Over Suspected Chemical Weapons Attack",
+    "key": "4b569a9f537f",
+    "page": 286
+   }
+  },
+  {
+   "slug": "rr-problems",
+   "title": "RR Problems",
+   "book_section": "RR PROBLEMS",
+   "book_pages": "289-291",
+   "drops": [
+    988,
+    1142
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.cnn.com/2018/04/12/politics/rod-rosenstein-white-house-effort/index.html",
+    "date": "2018-04-12",
+    "outlet": "CNN",
+    "headline": "White House is prepping an effort to undermine Rosenstein",
+    "key": "a5e3304340a6",
+    "page": 290
+   }
+  },
+  {
+   "slug": "plane-17",
+   "title": "Plane. 17.",
+   "book_section": "PLANE. 17.",
+   "book_pages": "295-298",
+   "drops": [
+    1137,
+    1174
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.nytimes.com/2018/04/17/us/southwest-airlines-explosion.html",
+    "date": "2018-04-17",
+    "outlet": "The New York Times",
+    "headline": "Southwest Airlines Engine Explodes in Flight, Killing a Passenger",
+    "key": "3a53ebf7f00c",
+    "page": 296
+   }
+  },
+  {
+   "slug": "memembers",
+   "title": "Memembers",
+   "book_section": "MEMEMBERS",
+   "book_pages": "299-300",
+   "drops": [
+    1140,
+    1141
+   ],
+   "tweets": [
+    {
+     "id": "984479558765350912",
+     "url": "https://twitter.com/realDonaldTrump/status/984479558765350912",
+     "created_at": "2018-04-12T17:13:12.000Z",
+     "text_raw": "Just had an Agricultural Roundtable with memembers of Congress and Governors.\n\nI will be making remarks on the large scale TAX CUTS given to American families and workers at 1:45 P.M. from the Rose Garden. Join me live: https://t.co/XAchZ3zUSe",
+     "text": "Just had an Agricultural Roundtable with memembers of Congress and Governors.\n\nI will be making remarks on the large scale TAX CUTS given to American families and workers at 1:45 P.M. from the Rose Garden. Join me live: https://t.co/XAchZ3zUSe",
+     "has_media": true,
+     "source": "wayback",
+     "wayback": "https://web.archive.org/web/20180412171318/https://twitter.com/realDonaldTrump/status/984479558765350912"
+    }
+   ],
+   "note": "This tweet is no longer on X. Its words and time come from the Wayback Machine copy of the twitter.com page, captured April 12, 2018."
+  },
+  {
    "slug": "tarmac-meeting",
    "title": "Tarmac Meeting",
    "book_section": "TARMAC MEETING",
@@ -415,6 +1042,49 @@
      "text_raw": "Russia and China are playing the Currency Devaluation game as the U.S. keeps raising interest rates. Not acceptable!",
      "text": "Russia and China are playing the Currency Devaluation game as the U.S. keeps raising interest rates. Not acceptable!",
      "has_media": false
+    }
+   ],
+   "note": null
+  },
+  {
+   "slug": "armenia",
+   "title": "Armenia",
+   "book_section": "ARMENIA",
+   "book_pages": "316-327",
+   "drops": [
+    1160,
+    1243
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.cbsnews.com/news/armenian-leader-serzh-sargsyan-resigns-unexpectedly-2018-04-23/",
+    "date": "2018-04-23",
+    "outlet": "CBS News",
+    "headline": "\"I was wrong\": Armenian leader Serzh Sargsyan resigns unexpectedly",
+    "key": "ab7d83b1a21c",
+    "page": 321
+   }
+  },
+  {
+   "slug": "seth-rich-june-eta",
+   "title": "Seth Rich: Legal Rep on Family, June ETA",
+   "book_section": "SETH RICH – LEGAL REP ON FAMILY – JUNE ETA",
+   "book_pages": "328-335",
+   "drops": [
+    1195,
+    1626
+   ],
+   "tweets": [
+    {
+     "id": "1012446834760011779",
+     "url": "https://x.com/wikileaks/status/1012446834760011779",
+     "created_at": "2018-06-28T21:25:10.000Z",
+     "text_raw": "Democratic Senators who demanded today that @JulianAssange's asylum be revoked in violation of international law. Remember them. pic.twitter.com/L63Hy9L1wo",
+     "text": "Democratic Senators who demanded today that @JulianAssange's asylum be revoked in violation of international law. Remember them. pic.twitter.com/L63Hy9L1wo",
+     "has_media": false,
+     "user": "wikileaks",
+     "author": "WikiLeaks"
     }
    ],
    "note": null
@@ -490,6 +1160,26 @@
    "note": null
   },
   {
+   "slug": "jetblue-plane",
+   "title": "JetBlue Plane",
+   "book_section": "JETBLUE PLANE",
+   "book_pages": "367-388",
+   "drops": [
+    1588,
+    1589
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.clickondetroit.com/news/national/glitch-triggers-hijacking-alarm-on-jetblue-flight-at-jfk",
+    "date": "2018-06-26",
+    "outlet": "ClickOnDetroit (CNN)",
+    "headline": "Glitch triggers hijacking alarm on JetBlue flight at JFK",
+    "key": "d5c4097f03c5",
+    "page": 378
+   }
+  },
+  {
    "slug": "stay",
    "title": "STAY!",
    "book_section": "STAY!",
@@ -505,6 +1195,28 @@
      "text_raw": "The Senate should get funding done before the August break, or NOT GO HOME. Wall and Border Security should be included. Also waiting for approval of almost 300 nominations, worst in history. Democrats are doing everything possible to obstruct, all they know how to do. STAY!",
      "text": "The Senate should get funding done before the August break, or NOT GO HOME. Wall and Border Security should be included. Also waiting for approval of almost 300 nominations, worst in history. Democrats are doing everything possible to obstruct, all they know how to do. STAY!",
      "has_media": false
+    }
+   ],
+   "note": null
+  },
+  {
+   "slug": "fourth-pen-picture",
+   "title": "Fourth Pen Picture",
+   "book_section": "FOURTH PEN PICTURE",
+   "book_pages": "399-405",
+   "drops": [
+    1381
+   ],
+   "tweets": [
+    {
+     "id": "996821093146120192",
+     "url": "https://x.com/Jim_Jordan/status/996821093146120192",
+     "created_at": "2018-05-16T18:34:03.000Z",
+     "text_raw": "It’s high time for transparency. The DOJ and FBI have continually and repeatedly thwarted congressional oversight. We’re asking @realDonaldTrump to direct the Attorney General to give us the documents—because the American people deserve answers. pic.twitter.com/aigq97jm7A",
+     "text": "It’s high time for transparency. The DOJ and FBI have continually and repeatedly thwarted congressional oversight. We’re asking @realDonaldTrump to direct the Attorney General to give us the documents—because the American people deserve answers. pic.twitter.com/aigq97jm7A",
+     "has_media": false,
+     "user": "Jim_Jordan",
+     "author": "Rep. Jim Jordan"
     }
    ],
    "note": null
@@ -529,6 +1241,87 @@
     }
    ],
    "note": null
+  },
+  {
+   "slug": "2-nypd-detectives-murdered",
+   "title": "[2] NYPD Detectives Murdered Mid-2017",
+   "book_section": "[2] NYPD DETECTIVES MURDERED MID-2017",
+   "book_pages": "412-418",
+   "drops": [
+    1371,
+    1376
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://nypost.com/2018/05/15/trump-honors-slain-nypd-officer-during-dc-memorial-service/",
+    "date": "2018-05-15",
+    "outlet": "New York Post",
+    "headline": "Trump honors slain NYPD officer during DC memorial service",
+    "key": "ae91ff371d42",
+    "page": 417
+   }
+  },
+  {
+   "slug": "north-korea-we-took-control",
+   "title": "North Korea: We Took Control",
+   "book_section": "NORTH KOREA: WE TOOK CONTROL",
+   "book_pages": "419-424",
+   "drops": [
+    29,
+    430,
+    888
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.nytimes.com/2018/03/06/world/asia/north-korea-south-nuclear-weapons.html",
+    "date": "2018-03-06",
+    "outlet": "The New York Times",
+    "headline": "North Korea Signals Willingness to 'Denuclearize,' South Says",
+    "key": "dfdb54f2797e",
+    "page": 421
+   }
+  },
+  {
+   "slug": "north-korea-4-booms",
+   "title": "North Korea: 4 BOOMs",
+   "book_section": "NORTH KOREA: 4 BOOMS",
+   "book_pages": "425-427",
+   "drops": [
+    1440,
+    1468
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.cbsnews.com/news/north-korea-summit-agreement-trump-kim-jong-un-signed-meeting-singapore-today-2018-06-12/",
+    "date": "2018-06-12",
+    "outlet": "CBS News",
+    "headline": "Here is the agreement Trump and Kim signed",
+    "key": "70572ac0acc8",
+    "page": 426
+   }
+  },
+  {
+   "slug": "north-korea-dark-to-light",
+   "title": "North Korea: Dark to Light",
+   "book_section": "NORTH KOREA: DARK TO LIGHT",
+   "book_pages": "428-430",
+   "drops": [
+    1440,
+    1468
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "http://thehill.com/policy/international/391810-trump-showed-kim-movie-trailer-style-video-about-their-summit",
+    "date": "2018-06-12",
+    "outlet": "The Hill",
+    "headline": "Trump showed Kim movie trailer-style video about their summit",
+    "key": "5a924484db2e",
+    "page": 428
+   }
   },
   {
    "slug": "kim-jong-un-singapore",
@@ -602,6 +1395,52 @@
    "note": null
   },
   {
+   "slug": "happy-fathers-day",
+   "title": "Happy Father's Day!",
+   "book_section": "HAPPY FATHER’S DAY!",
+   "book_pages": "493-494",
+   "drops": [
+    1530,
+    1534
+   ],
+   "tweets": [
+    {
+     "id": "1008392634468093955",
+     "url": "https://x.com/realDonaldTrump/status/1008392634468093955",
+     "created_at": "2018-06-17T16:55:13.000Z",
+     "text_raw": "RT @WhiteHouse: Happy Father's Day! https://t.co/1Legof68lb",
+     "text": "RT @WhiteHouse: Happy Father's Day! https://t.co/1Legof68lb",
+     "has_media": true,
+     "user": "realDonaldTrump",
+     "author": "Donald J. Trump",
+     "wayback": "https://web.archive.org/web/20201109022230/https://twitter.com/realDonaldTrump/status/1008392634468093955"
+    }
+   ],
+   "note": null
+  },
+  {
+   "slug": "viva-vs-vive",
+   "title": "Viv[a] vs Viv[e]",
+   "book_section": "VIV[A] VS VIV[E]",
+   "book_pages": "495-498",
+   "drops": [
+    1559
+   ],
+   "tweets": [
+    {
+     "id": "1008561630861377536",
+     "url": "https://x.com/DevinNunes/status/1008561630861377536",
+     "created_at": "2018-06-18T04:06:45.000Z",
+     "text_raw": "Can anyone tell me who the DOJ lawyer is that speaks French via text in the IG report?  This will save a lot of time in the hearings this week so my colleagues won’t have to ask this question...",
+     "text": "Can anyone tell me who the DOJ lawyer is that speaks French via text in the IG report?  This will save a lot of time in the hearings this week so my colleagues won’t have to ask this question...",
+     "has_media": false,
+     "user": "DevinNunes",
+     "author": "Devin Nunes"
+    }
+   ],
+   "note": null
+  },
+  {
    "slug": "j-c",
    "title": "[J C]",
    "book_section": "[J C]",
@@ -622,6 +1461,197 @@
     }
    ],
    "note": null
+  },
+  {
+   "slug": "grab-the-popcorn",
+   "title": "Grab the Popcorn",
+   "book_section": "GRAB THE POPCORN",
+   "book_pages": "505-510",
+   "drops": [
+    1543,
+    1557
+   ],
+   "tweets": [
+    {
+     "id": "1008921517986537472",
+     "url": "https://x.com/devinnunes/status/1008921517986537472",
+     "created_at": "2018-06-19T03:56:49.000Z",
+     "text_raw": "Grab the 🍿... https://t.co/TUdma2zLuE",
+     "text": "Grab the 🍿... https://t.co/TUdma2zLuE",
+     "has_media": false,
+     "user": "devinnunes",
+     "author": "Devin Nunes"
+    }
+   ],
+   "note": null
+  },
+  {
+   "slug": "q-shirt-duluth-rally",
+   "title": "Q Shirt at the Duluth, Minnesota Rally",
+   "book_section": "Q SHIRT AT DULUTH, MINNESOTA RALLY",
+   "book_pages": "511-524",
+   "drops": [
+    1578,
+    1581
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.youtube.com/watch?v=PmfYB43lOGw",
+    "date": "2018-06-20",
+    "outlet": "PBS NewsHour",
+    "headline": "WATCH: President Trump holds rally in Duluth, MN",
+    "key": "3cac537f0d49",
+    "page": 513
+   }
+  },
+  {
+   "slug": "divide-they-try-fail-they-will",
+   "title": "Divide They Try. Fail They Will.",
+   "book_section": "DIVIDE THEY TRY. FAIL THEY WILL.",
+   "book_pages": "528-531",
+   "drops": [
+    1645,
+    1674
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.npr.org/2018/07/03/625581627/another-top-justice-department-lawyer-steps-down-following-earlier-departures",
+    "date": "2018-07-03",
+    "outlet": "NPR",
+    "headline": "Top Justice Department Lawyer Resigns, Latest To Step Down",
+    "key": "ce160b28e717",
+    "page": 530
+   }
+  },
+  {
+   "slug": "from-sea-to-shining-sea",
+   "title": "From Sea to Shining Sea",
+   "book_section": "FROM SEA TO SHINING SEA",
+   "book_pages": "532-540",
+   "drops": [
+    1682,
+    1692
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.youtube.com/watch?v=vpP67Mb4nT0",
+    "date": "2018-07-24",
+    "outlet": "NBC News",
+    "headline": "President Donald Trump Speaks At VFW Convention In Kansas City",
+    "key": "5b093318cd77",
+    "page": 533
+   }
+  },
+  {
+   "slug": "no-name-returning-to-headlines",
+   "title": "No Name Returning to Headlines",
+   "book_section": "NO NAME RETURNING TO HEADLINES",
+   "book_pages": "541-545",
+   "drops": [
+    1706
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.cbsnews.com/news/john-mccain-dead-81-arizona-maverick-senator-death-after-stopped-brain-cancer-treatment-live-updates/",
+    "date": "2018-08-25",
+    "outlet": "CBS News",
+    "headline": "John McCain, military hero and Senate \"maverick,\" has died at 81",
+    "key": "012ed5393f3f",
+    "page": 542
+   }
+  },
+  {
+   "slug": "eric-trump-washington-post",
+   "title": "Eric Trump & The Washington Post",
+   "book_section": "ERIC TRUMP & THE WASHINGTON POST",
+   "book_pages": "549-558",
+   "drops": [
+    1785,
+    1789,
+    1796
+   ],
+   "tweets": [
+    {
+     "id": "1025460455437987845",
+     "url": "https://x.com/EricTrump/status/1025460455437987845",
+     "created_at": "2018-08-03T19:16:39.000Z",
+     "text_raw": "The level of hatred and the willingness to disparage my family and our great company has never been so ugly and unrelenting as I have seen recently by the @WashingtonPost. It is clearly coming from the top with one motivation in mind. @JeffBezos",
+     "text": "The level of hatred and the willingness to disparage my family and our great company has never been so ugly and unrelenting as I have seen recently by the @WashingtonPost. It is clearly coming from the top with one motivation in mind. @JeffBezos",
+     "has_media": false,
+     "user": "EricTrump",
+     "author": "Eric Trump"
+    }
+   ],
+   "note": null
+  },
+  {
+   "slug": "wilkes-barre-rally-missiles",
+   "title": "Wilkes-Barre Rally: Missiles",
+   "book_section": "WILKES-BARRE RALLY: MISSILES",
+   "book_pages": "561-563",
+   "drops": [
+    1728,
+    1729
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.youtube.com/watch?v=AtzDobdv2os&t=1h13m",
+    "date": "2018-08-02",
+    "outlet": "Fox News",
+    "headline": "Trump holds 'Make America Great Again' rally in PA",
+    "key": "0ebfdeef3ad6",
+    "page": 563
+   }
+  },
+  {
+   "slug": "xbox-chat-logs",
+   "title": "Xbox Chat Logs",
+   "book_section": "XBOX CHAT LOGS",
+   "book_pages": "566-569",
+   "drops": [
+    1891,
+    1905
+   ],
+   "tweets": [
+    {
+     "id": "1029889232712527872",
+     "url": "https://x.com/XboxSupport/status/1029889232712527872",
+     "created_at": "2018-08-16T00:35:02.000Z",
+     "text_raw": "Running into error code: 0x800488FC when attempting to sign into your Xbox One console? No sweat, our teams are on it. We'll update here when we have more information to provide!",
+     "text": "Running into error code: 0x800488FC when attempting to sign into your Xbox One console? No sweat, our teams are on it. We'll update here when we have more information to provide!",
+     "has_media": false,
+     "user": "XboxSupport",
+     "author": "XBOX Support"
+    }
+   ],
+   "note": null
+  },
+  {
+   "slug": "missing-i",
+   "title": "Missing I",
+   "book_section": "MISSING I",
+   "book_pages": "570-571",
+   "drops": [
+    1884
+   ],
+   "tweets": [
+    {
+     "id": "1029908960265027585",
+     "url": "https://twitter.com/realDonaldTrump/status/1029908960265027585",
+     "created_at": "2018-08-16T01:53:25.000Z",
+     "text_raw": "“WE’RE NOT GONG TO MAKE AMERICA GREAT AGAIN, IT WAS NEVER THAT GREAT.”  Can you believe this is the Governor of the Highest Taxed State in the U.S., Andrew Cuomo, having a total meltdown!",
+     "text": "“WE’RE NOT GONG TO MAKE AMERICA GREAT AGAIN, IT WAS NEVER THAT GREAT.”  Can you believe this is the Governor of the Highest Taxed State in the U.S., Andrew Cuomo, having a total meltdown!",
+     "has_media": false,
+     "source": "wayback",
+     "wayback": "https://web.archive.org/web/20180816015331/https://twitter.com/realDonaldTrump/status/1029908960265027585"
+    }
+   ],
+   "note": "This tweet is no longer on X. Its words and time come from the Wayback Machine copy of the twitter.com page, captured August 16, 2018."
   },
   {
    "slug": "google-search",
@@ -645,6 +1675,25 @@
    "note": null
   },
   {
+   "slug": "indiana-rally-8-of-9-miners",
+   "title": "Indiana Rally: 8 of 9 Miners Crying",
+   "book_section": "INDIANA RALLY: 8 OF 9 MINERS CRYING",
+   "book_pages": "575-576",
+   "drops": [
+    2021
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.youtube.com/watch?v=tYJhJC9Sp2A&t=33m46s",
+    "date": "2018-08-30",
+    "outlet": "NBC News",
+    "headline": "President Donald Trump Speaks At Campaign Rally In Indiana",
+    "key": "f8446bd554f0",
+    "page": 576
+   }
+  },
+  {
    "slug": "polls",
    "title": "Polls",
    "book_section": "POLLS",
@@ -663,6 +1712,49 @@
     }
    ],
    "note": null
+  },
+  {
+   "slug": "red-carpet-event",
+   "title": "Red Carpet Event",
+   "book_section": "RED CARPET EVENT",
+   "book_pages": "579-588",
+   "drops": [
+    1304,
+    2188
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.whitehouse.gov/briefings-statements/statement-press-secretary-34/",
+    "date": "2018-09-17",
+    "outlet": "The White House",
+    "headline": "Statement from the Press Secretary",
+    "key": "318219879ed0",
+    "page": 586
+   }
+  },
+  {
+   "slug": "nunes-interview-1",
+   "title": "Nunes Interview [1]",
+   "book_section": "NUNES INTERVIEW – [1]",
+   "book_pages": "589-593",
+   "drops": [
+    2180,
+    2182
+   ],
+   "tweets": [
+    {
+     "id": "1041362405350141952",
+     "url": "https://twitter.com/realDonaldTrump/status/1041362405350141952",
+     "created_at": "2018-09-16T16:25:19.000Z",
+     "text_raw": "Just watched Sunday Morning Futures with @MariaBartiromo on @FoxNews. This show is MANDATORY watching if you want to understand the massive governmental corruption and the Russian Hoax. It will be rebroadcast this evening at 6:00 P.M. on @FoxBusiness. A must see!",
+     "text": "Just watched Sunday Morning Futures with @MariaBartiromo on @FoxNews. This show is MANDATORY watching if you want to understand the massive governmental corruption and the Russian Hoax. It will be rebroadcast this evening at 6:00 P.M. on @FoxBusiness. A must see!",
+     "has_media": false,
+     "source": "wayback",
+     "wayback": "https://web.archive.org/web/20180916162522/https://twitter.com/realDonaldTrump/status/1041362405350141952"
+    }
+   ],
+   "note": "This tweet is no longer on X. Its words and time come from the Wayback Machine copy of the twitter.com page, captured September 16, 2018."
   },
   {
    "slug": "new-playbook-needed",
@@ -747,6 +1839,27 @@
     }
    ],
    "note": null
+  },
+  {
+   "slug": "these-people-are-sick",
+   "title": "These People Are SICK",
+   "book_section": "THESE PEOPLE ARE SICK",
+   "book_pages": "604-608",
+   "drops": [
+    493,
+    1616,
+    2316
+   ],
+   "tweets": [],
+   "note": null,
+   "answer": {
+    "url": "https://www.youtube.com/watch?v=9PcUGy_6AV8&t=1h1m52s",
+    "date": "2018-10-06",
+    "outlet": "YouTube",
+    "headline": "LIVE: President Trump in Topeka, KS! GOP",
+    "key": "5bcd7385a811",
+    "page": 608
+   }
   }
  ],
  "left_off": [
@@ -755,16 +1868,48 @@
    "reason": "No Q drop is shown in this section (its pages hold only tweets, an image file name and a newspaper page), so no drop number can be verified."
   },
   {
-   "book_section": "MEMEMBERS",
-   "reason": "The linked tweet (status 984479558765350912) is no longer on X; its exact words cannot be retrieved."
+   "book_section": "PODESTA GROUP SET TO SHUT DOWN",
+   "reason": "No Q drop timestamp on the page and no Ledger text match for the questions shown; cannot verify a drop number."
   },
   {
-   "book_section": "MISSING I",
-   "reason": "The linked tweet (status 1029908960265027585) is no longer on X; its exact words cannot be retrieved."
+   "book_section": "THIRD PEN PICTURE",
+   "reason": "Image-only drop #604 and no outside link on the pages; nothing checkable to set beside it."
   },
   {
-   "book_section": "NUNES INTERVIEW – [1]",
-   "reason": "The linked tweet (status 1041362405350141952) is no longer on X; its exact words cannot be retrieved."
+   "book_section": "[SIG_5:5_READ]",
+   "reason": "The only link is a 'five by five' definition page; the Parkland note card the book points to has no link or date on the pages."
+  },
+  {
+   "book_section": "WE’VE REALLY SET THE STAGE",
+   "reason": "The answer is a ytcropper clip (site now errors); the clip's exact wording and time need checking against a full video."
+  },
+  {
+   "book_section": "Q SUN – ERIC TRUMP",
+   "reason": "No Q drop on the pages (Eric Trump tweet only)."
+  },
+  {
+   "book_section": "#2/S/P 302 MOD",
+   "reason": "No Q drop timestamp on the pages; '#2/S/P 302 mod' wording not found in a Ledger drop of that date."
+  },
+  {
+   "book_section": "WHITE HOUSE GARDEN – A CLOSER LOOK",
+   "reason": "No Q drop on the pages (three White House tweets only)."
+  },
+  {
+   "book_section": "VIPANON AT NORTH DAKOTA RALLY",
+   "reason": "No Q drop on the pages (a supporter's tweet and a rally video)."
+  },
+  {
+   "book_section": "“THE PEN” WITH DJT SIGNATURE",
+   "reason": "No outside link or dated answer on the pages; drop #1776 alone."
+  },
+  {
+   "book_section": "ERIC TRUMP LIKES TWEET SAYING “WWG1WGA”",
+   "reason": "No Q drop on the pages (Eric Trump's likes page)."
+  },
+  {
+   "book_section": "Q JUST WATCH",
+   "reason": "No Q drop on the pages; its videos are on mega.nz (not used)."
   }
  ]
 }

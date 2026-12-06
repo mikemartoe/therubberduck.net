@@ -12,14 +12,28 @@
   var W = window, D = document;
   if (W.trdNav) return;
   var on = function (t, ty, fn, o) { EventTarget.prototype.addEventListener.call(t, ty, fn, o); };
-  var IDX = '/assets/search/site-index.json?v=20261121e', data = null, loading = null, hay = null, sel = -1, last = '';
-  var RANK = [0, 6, 2, 3, 4, 1, 1, 7];   /* Room, Q drop, PDF, Video, Recording, Collectible, Book, Meme */
+  var IDX = '/assets/search/site-index.json?v=20261129q', data = null, loading = null, hay = null, sel = -1, last = '';
+  var RANK = [0, 6, 2, 3, 4, 1, 1, 7, 2, 1, 3];   /* Room, Q drop, PDF, Video, Recording, Collectible, Book, Meme, Duck Sauce, Q proof, Song */
   function $(id) { return D.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fold(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'"); }
+  /* search intents (assets/trd/search-intents.js): a whole-query question like "who is q" runs a better title search */
+  var INTENTS = '/assets/trd/search-intents.js?v=20261129q';
+  /* power syntax (assets/trd/search-syntax.js): quotes, OR, -word, dates and ranges, #10-20 lists; plain queries never touch it */
+  var SYNTAX = '/assets/trd/search-syntax.js?v=d1dcb13480';
+  /* The title index URL carries a content hash (?h=) read from a tiny pointer file, so the big file can be kept for a long time
+     and a new build (or a new meme from the Meme Desk) still shows up: a new hash is a new URL. IDX stays as the fallback. */
+  var IDXV = '/assets/search/site-index.v.json';
+  function idxUrl() {
+    return fetch(IDXV, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) { return j && /^[0-9a-f]{6,16}$/.test(j.h) ? '/assets/search/site-index.json?h=' + j.h : IDX; })
+      .catch(function () { return IDX; });
+  }
   function load() {
     if (data || loading) return loading;
-    loading = fetch(IDX).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+    if (!W.trdIntents && !$('trd-intents-js')) { var si = D.createElement('script'); si.id = 'trd-intents-js'; si.src = INTENTS; si.onload = function () { var q = $('tn-q'); if (q && q.value.trim() && data) run(q.value); }; (D.head || D.documentElement).appendChild(si); }
+    if (!W.trdSyntax && !$('trd-syntax-js')) { var sx = D.createElement('script'); sx.id = 'trd-syntax-js'; sx.src = SYNTAX; sx.onload = function () { var q = $('tn-q'); if (q && q.value.trim() && data) run(q.value); }; (D.head || D.documentElement).appendChild(sx); }
+    loading = idxUrl().then(function (u) { return fetch(u); }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
       data = j; hay = j.rows.map(function (r) { return fold(r[1] + ' ' + r[3]); });
       var q = $('tn-q'); if (q && q.value.trim()) run(q.value);
     }).catch(function () { loading = null; msg('Search could not load. Try again in a moment.'); });
@@ -39,10 +53,15 @@
     var q = String(raw || '').trim();
     var empty = { q: q, total: 0, items: [], xPosts: (data && data.xPosts) || 0, xHref: '/x/?q=' + encodeURIComponent(q), ready: !!data };
     if (q.length < 2 || !data || !hay) return empty;
-    var words = fold(q).split(/\s+/).filter(Boolean), num = /^#?\d{1,4}$/.test(q) ? q.replace('#', '') : null, found = [];
+    var P = W.trdSyntax && W.trdSyntax.parse(q);
+    if (P && P.power) return powerHits(q, P);
+    var words = fold(q).split(/\s+/).filter(Boolean);
+    /* a lone "q" (not beside drop/post/clearance/anon/proof) must be the word Q, not any q inside a word (Iraq, queen) */
+    var qw = words.length > 1 && words.indexOf('q') >= 0 && !words.some(function (w) { return /^(drops?|posts?|clearance|anons?|proofs?)$/.test(w); }) ? /(^|[^a-z0-9])q([^a-z0-9]|$)/ : null;
+    var num = /^#?\d{1,4}$/.test(q) ? q.replace('#', '') : null, found = [];
     for (var i = 0; i < hay.length && found.length < 4000; i++) {
       var h = hay[i], ok = true;
-      for (var k = 0; k < words.length; k++) if (h.indexOf(words[k]) < 0) { ok = false; break; }
+      for (var k = 0; k < words.length; k++) if (qw && words[k] === 'q' ? !qw.test(h) : h.indexOf(words[k]) < 0) { ok = false; break; }
       if (ok) found.push(i);
     }
     var rows = data.rows, fq = fold(q);
@@ -63,6 +82,64 @@
     });
     return { q: q, total: found.length, items: items, xPosts: data.xPosts || 0, xHref: '/x/?q=' + encodeURIComponent(q), ready: true };
   }
+  /* Power queries over the title index: OR groups of AND terms, -word, "phrases", and for drops a date range or a number list. */
+  var dayOf = [];
+  function powerHits(q, P) {
+    var S = W.trdSyntax, rows = data.rows, found = [], dropOnly = !!(P.nums || P.date), i, r, m;
+    var pos = []; P.groups.forEach(function (g) { g.forEach(function (t) { if (!t.neg) pos.push(t.w); }); });
+    for (i = 0; i < rows.length && found.length < 4000; i++) {
+      r = rows[i];
+      if (dropOnly && r[0] !== 1) continue;
+      if (P.nums) { m = /^\/drops\/(\d+)\/$/.exec(r[2]); if (!m || !S.inNums(+m[1], P.nums)) continue; }
+      if (P.date) { if (dayOf[i] === undefined) dayOf[i] = S.dropDay(r[1]); if (dayOf[i] < P.date.from || dayOf[i] > P.date.to) continue; }
+      if (!S.test(hay[i], P.groups)) continue;
+      found.push(i);
+    }
+    function score(i) {
+      if (dropOnly) return i;
+      var r = rows[i], t = fold(r[1]), s = RANK[r[0]] * 10;
+      pos.forEach(function (w) { if (t.indexOf(w) >= 0) s -= 10; });
+      return s * 100000 + i;
+    }
+    found.sort(function (a, b) { return score(a) - score(b); });
+    var show = [], per = {}, rest = [];
+    found.forEach(function (i) { var t = rows[i][0]; if (show.length < 10 && (dropOnly || (per[t] || 0) < 3)) { per[t] = (per[t] || 0) + 1; show.push(i); } else rest.push(i); });
+    for (var r2 = 0; show.length < 10 && r2 < rest.length; r2++) show.push(rest[r2]);
+    show.sort(function (a, b) { return score(a) - score(b); });
+    var items = show.map(function (i) { var r = rows[i]; return { typeId: r[0], type: data.types[r[0]], title: r[1], href: r[2], blurb: r[3] || '' }; });
+    return { q: q, total: found.length, items: items, xPosts: data.xPosts || 0, xHref: '/x/?q=' + encodeURIComponent(q), ready: true, power: P, dropOnly: dropOnly };
+  }
+  /* the Ledger has the full drop text and the same syntax: hand it the query (NOT x becomes -x, which it reads) */
+  function ledgerRow(q, P) {
+    var lq = q.replace(/\bNOT\s+("[^"]*"|\S+)/g, '-$1');
+    return '<a class="tn-lg" role="option" href="/ledger.html?q=' + encodeURIComponent(lq) + '"><span class="tn-k">Ledger</span><span class="tn-t">Every Q drop for ' + esc(W.trdSyntax.describe(P)) + ' \u203a</span><span class="tn-d">Full drop text, in the Drop Ledger</span></a>';
+  }
+  function tipsCss() {
+    if ($('tn-tips-css')) return;
+    var st = D.createElement('style'); st.id = 'tn-tips-css';
+    st.textContent = '.tn-res .tn-howto{display:block;width:100%;margin:2px 0 0;padding:7px 10px;border:0;background:none;color:#9a8f7a;font:600 11.5px/1.3 "TRN Courier","Courier New",monospace;letter-spacing:.06em;text-align:left;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}' +
+      '.tn-res .tn-howto:hover,.tn-res .tn-howto:focus-visible{color:#ffd77a}' +
+      '.tn-res .tn-tips{margin:4px 0 6px;padding:8px 10px;border:1px solid #3a2814;border-radius:6px;background:rgba(0,0,0,.35);color:#d8cfbd;font-size:12.5px;line-height:1.4}' +
+      '.tn-res .tn-tips-h{display:block;margin:0 0 4px;color:#e3a82b;font:700 10.5px/1.4 "TRN Courier","Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}' +
+      '.tn-res .tn-tips ul{list-style:none;margin:0;padding:0}.tn-res .tn-tips li{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding:3px 0}' +
+      '.tn-res .tn-tips .tn-try{padding:1px 6px;border:1px solid #5a4020;border-radius:4px;background:#140d05;color:#ffd77a;font:600 12px/1.5 "TRN Courier","Courier New",monospace;cursor:pointer}' +
+      '.tn-res .tn-tips p{margin:6px 0 0;color:#9a8f7a;font-size:11.5px}' +
+      '@media (max-width:820px){.tn-res .tn-howto{padding:12px 10px;font-size:12.5px}.tn-res .tn-tips{font-size:13.5px}.tn-res .tn-tips li{padding:5px 0}.tn-res .tn-tips .tn-try{font-size:13px;padding:4px 8px}}';
+    (D.head || D.documentElement).appendChild(st);
+  }
+  function howtoRow() { return W.trdSyntax ? '<button type="button" class="tn-howto" aria-expanded="false">' + esc(W.trdSyntax.linkLabel(D.documentElement.lang)) + '</button>' : ''; }
+  on(D, 'click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var hb = t.closest('.tn-res .tn-howto'), tr = t.closest('.tn-res .tn-try');
+    if (hb) {
+      var b = box(), old = b && b.querySelector('.tn-tips');
+      if (old) { old.remove(); hb.setAttribute('aria-expanded', 'false'); return; }
+      var w = D.createElement('div'); w.innerHTML = W.trdSyntax.tipsHtml(D.documentElement.lang);
+      hb.parentNode.insertBefore(w.firstChild, hb.nextSibling); hb.setAttribute('aria-expanded', 'true');
+      return;
+    }
+    if (tr) { var inp = $('tn-q'); if (inp) { inp.value = tr.getAttribute('data-try'); inp.focus(); run(inp.value); } }
+  });
   function ledgerReturnHref() {
     try {
       var p = new URLSearchParams(location.search);
@@ -85,17 +162,18 @@
   }
   /* Text inside the SCI[F] PDFs (assets/trd/scif-search.js, built by tools/scif-fulltext-build.py).
      Loaded only when someone types a search; adds up to 4 files, each with the page and a highlighted line, above the X row. */
-  var SCIF = '/assets/trd/scif-search.js?v=06a7f5ad06', scifP = null, dseq = 0;
+  var SCIF = '/assets/trd/scif-search.js?v=54cf398710', scifP = null, dseq = 0;
   function scifLoad() {
     if (W.scifSearch) return Promise.resolve(W.scifSearch);
     if (scifP) return scifP;
     scifP = new Promise(function (ok, no) { var s = D.createElement('script'); s.src = SCIF; s.onload = function () { ok(W.scifSearch); }; s.onerror = function () { scifP = null; no(); }; (D.head || D.documentElement).appendChild(s); });
     return scifP;
   }
-  function inDocs(q, b) {
+  function inDocs(q, b, sq) {
     var my = ++dseq;
-    if (fold(q).replace(/[^a-z0-9]/g, '').length < 3) return;
-    scifLoad().then(function (S) { return S.search(q).then(function (r) { return { S: S, r: r }; }); }).then(function (o) {
+    sq = sq || q;
+    if (fold(sq).replace(/[^a-z0-9]/g, '').length < 3) return;
+    scifLoad().then(function (S) { return S.search(sq).then(function (r) { return { S: S, r: r }; }); }).then(function (o) {
       var r = o.r, inp = $('tn-q');
       if (my !== dseq || !r.docs.length || b.hidden || !inp || inp.value.trim() !== q) return;
       var top = r.docs.slice(0, 4);
@@ -110,7 +188,7 @@
         });
         if (!n) return;
         var empty = b.querySelector('#tn-empty'); if (empty) empty.remove();
-        h += '<a role="option" href="/pdfs.html?find=' + encodeURIComponent(q) + '"><span class="tn-k">SCI[F]</span><span class="tn-t">' + (r.phrases.length ? 'Open the room to see every match' : r.total.toLocaleString('en-US') + (r.total === 1 ? ' file contains' : ' files contain') + ' \u201c' + esc(q) + '\u201d \u203a') + '</span></a></div>';
+        h += '<a role="option" href="/pdfs.html?find=' + encodeURIComponent(sq) + '"><span class="tn-k">SCI[F]</span><span class="tn-t">' + (r.phrases.length ? 'Open the room to see every match' : r.total.toLocaleString('en-US') + (r.total === 1 ? ' file contains' : ' files contain') + ' \u201c' + esc(sq) + '\u201d \u203a') + '</span></a></div>';
         if (!D.getElementById('tn-docs-css')) { var st = D.createElement('style'); st.id = 'tn-docs-css'; st.textContent = '.tn-res .tn-docs mark{background:#ffd54a;color:#000;padding:0 1px}.tn-res .tn-docs .tn-d{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}'; (D.head || D.documentElement).appendChild(st); }
         var old = b.querySelector('.tn-docs'); if (old) old.remove();
         var x = b.querySelector('.tn-x'), w = D.createElement('div'); w.innerHTML = h;
@@ -123,21 +201,32 @@
     if (!b) return;
     if (q.length < 2) { close(); return; }
     if (!data) { msg('Loading the archive index\u2026'); load(); return; }
-    var res = hits(q), html = ledgerBackRow();
+    var it = W.trdIntents && W.trdIntents.match(q), res = hits(it ? it.t : q), html = ledgerBackRow();
     if (html) ensureLedgerBackStyle();
+    var pw = !it && res.power;
+    if (pw && res.dropOnly) html += ledgerRow(q, pw);
     html += '<div class="tn-full-slot"></div>';
     res.items.forEach(function (r) {
       html += '<a role="option" href="' + esc(r.href) + '"><span class="tn-k">' + esc(r.type) + '</span><span class="tn-t">' + esc(r.title) + '</span>' + (r.blurb ? '<span class="tn-d">' + esc(r.blurb) + '</span>' : '') + '</a>';
     });
+    if (pw && !res.dropOnly) html += ledgerRow(q, pw);
     if (!res.items.length) html += '<div class="tn-msg" id="tn-empty">Nothing in the rooms, drops, PDFs, videos, recordings or memes for \u201c' + esc(q) + '\u201d.</div>';
     else if (res.total > res.items.length) html += '<div class="tn-msg">' + (res.total >= 4000 ? '4,000+' : res.total.toLocaleString('en-US')) + ' title matches; add a word to narrow it down.</div>';
-    html += xRow(q);
+    if (!pw || !res.dropOnly) html += xRow(q);
+    var tipsOpen = !!b.querySelector('.tn-tips');
+    html += howtoRow(); if (W.trdSyntax) tipsCss();
     b.innerHTML = html; b.hidden = false; sel = -1;
+    if (tipsOpen) { var hb = b.querySelector('.tn-howto'); if (hb) hb.click(); }
     if (inp) inp.setAttribute('aria-expanded', 'true');
-    inDocs(q, b);
-    fullText(q, b);
+    if (pw) {
+      if (pw.hasWords && !pw.nums) {
+        var g0 = (pw.groups[0] || []).filter(function (t) { return !t.neg; }).map(function (t) { return t.phrase ? '"' + t.w + '"' : t.w; }).join(' ');
+        if (g0) inDocs(q, b, g0);
+        fullText(q, b);
+      }
+    } else { inDocs(q, b); fullText(q, b); }
   }
-  var FULL = '/assets/trd/fulltext-search.js?v=9be000e789', fullP = null, fseq = 0;
+  var FULL = '/assets/trd/fulltext-search.js?v=1b37761543', fullP = null, fseq = 0;
   function fullLoad() {
     if (W.trdFulltext) return Promise.resolve(W.trdFulltext);
     if (fullP) return fullP;

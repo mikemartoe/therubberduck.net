@@ -1,0 +1,81 @@
+/* Shared copy of the 2026-11-28 stackable-tapes / press-play / lyric-line CSS from the English homepage.
+   The English index.html keeps its inline copy so its behavior is unchanged. Everything here is absolutely
+   placed or sits in free space; the 11 tapes, the Walkman, the shop and the suggestion card keep their sizes. */
+.tcase .spine{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.tcase .spine.stk-lift{z-index:6;box-shadow:0 2px 0 rgba(0,0,0,.55),0 16px 24px rgba(0,0,0,.6),0 0 0 2px var(--mustard),0 0 28px rgba(255,190,90,.4)}
+.tcase.stk-dragging .spine,.tcase.stk-dragging .spine *{cursor:grabbing}
+.tcase.stk-dragging .spine:not(.stk-lift){transition:transform .25s var(--ease),box-shadow .25s var(--ease),translate .16s ease}
+html.stk-drag #trd-face-portal{display:none!important}
+/* the little tab and the reset link live in the lid of the case */
+.stk-bar{position:absolute;z-index:4;top:calc(var(--D) + 1px);height:calc(var(--lid) - 2px);right:calc(var(--prot) + 8px);display:flex;gap:6px;align-items:stretch;pointer-events:none}
+.stk-bar button{pointer-events:auto;position:relative;appearance:none;-webkit-appearance:none;margin:0;padding:0 7px;border-radius:3px;border:1px solid rgba(227,168,43,.5);background:rgba(0,0,0,.4);color:#f3d48a;
+  font:700 9px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.stk-bar button::before{content:"";position:absolute;inset:-7px -4px}
+.stk-bar button:hover{border-color:var(--mustard);color:#fff1c7}
+.stk-bar button:focus-visible{outline:2px solid var(--mustard);outline-offset:2px}
+.stk-bar svg{width:9px;height:9px;flex:none}
+.stk-tab[aria-pressed="true"]{background:var(--mustard);color:#2a190e;border-color:var(--mustard)}
+.stk-tab .stk-long{display:none}
+.stk-bar.stk-hot .stk-short{display:none}.stk-bar.stk-hot .stk-long{display:inline}
+.stk-bar.stk-hot .stk-tab{border-color:var(--mustard);box-shadow:0 0 10px rgba(255,190,90,.55)}
+.stk-reset[hidden]{display:none}
+.stk-reset{border-color:rgba(243,212,138,.28)!important;color:#d9c08a!important}
+/* move up / move down buttons (the non-drag way), shown while the tab is on */
+.stk-ctl{position:absolute;inset:0;z-index:3;pointer-events:none;display:none}
+.tcase.stk-arr .stk-ctl{display:block}
+.tcase.stk-arr .sp-go{visibility:hidden}
+.stk-bg{position:absolute;right:21px;display:flex;gap:4px;align-items:stretch;pointer-events:auto}
+.stk-b{appearance:none;-webkit-appearance:none;width:30px;margin:0;padding:0;border:0;border-radius:4px;display:grid;place-items:center;cursor:pointer;color:#2a190e;
+  background:linear-gradient(180deg,#f2c04a,#c98a17);box-shadow:0 2px 0 #6e4a0c,0 3px 6px rgba(0,0,0,.4)}
+.stk-b svg{width:12px;height:12px}
+.stk-b:disabled{opacity:.3;cursor:default}
+.stk-b:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.stk-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* the welcome: one soft glow on the Walkman and a tape-label callout above PRESS PLAY (first visit only) */
+@keyframes stkGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,150,70,0)}50%{box-shadow:0 0 30px 8px rgba(255,150,70,.75),0 0 0 2px rgba(255,190,90,.8)}}
+.deck.stk-glow .deck-well{animation:stkGlow 2.4s ease-in-out 2}
+.stk-tip{position:absolute;z-index:6;left:9%;right:9%;box-sizing:border-box;padding:12px 32px 10px 12px;border-radius:3px;color:#3a2616;
+  background:linear-gradient(180deg,#c8302b 0 5px,#f4ead2 5px);box-shadow:0 10px 22px rgba(0,0,0,.55),0 0 0 2px #2e1f13;
+  opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.stk-tip[hidden]{display:none}
+.stk-tip.on{opacity:1;transform:none;pointer-events:auto}
+.stk-tip p{margin:0;font:700 13.5px/1.3 var(--body)}
+.stk-tip-k{display:block;margin:0 0 4px;font:700 9px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:#a3231c}
+.stk-tip-x{position:absolute;top:9px;right:5px;width:24px;height:24px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#6b4a2a;font:700 18px/1 var(--body);cursor:pointer}
+.stk-tip-x:hover{background:rgba(0,0,0,.08)}.stk-tip-x:focus-visible{outline:2px solid #a3231c}
+.stk-tip::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#f4ead2}
+/* the live lyric line under the deck */
+.stk-lyric{position:relative;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:5px;width:100%;height:70px;margin-top:10px;padding:8px 10px 9px;border-radius:5px;
+  background:linear-gradient(180deg,#140c06,#22150b);border:1px solid rgba(227,168,43,.55);box-shadow:inset 0 2px 8px rgba(0,0,0,.7),0 0 0 2px #2a190e}
+.stk-ly-k{display:flex;justify-content:space-between;gap:8px;font:700 10px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mustard);white-space:nowrap;overflow:hidden}
+.stk-ly-k b{overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.stk-ly-k i{flex:none;font-style:normal;opacity:.85}
+.stk-ly-k i::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:#6b5a3e;vertical-align:1px}
+.stk-lyric.is-on .stk-ly-k i::before{background:#ff3b33;box-shadow:0 0 6px #ff3b33}
+.stk-ly-a{display:flex;align-items:center;gap:10px;margin:0;color:#ffe3a6;text-decoration:none;font:700 15px/1.2 var(--body)}
+.stk-ly-a[hidden]{display:none}
+.stk-ly-t{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;animation:stkIn .35s ease}
+@keyframes stkIn{from{opacity:.15;transform:translateY(3px)}}
+.stk-ly-go{flex:none;display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:var(--mustard);color:#2a190e;font:700 10.5px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.stk-ly-go svg{width:11px;height:11px}
+a.stk-ly-a:hover .stk-ly-go,a.stk-ly-a:focus-visible .stk-ly-go{background:#ffc94d}
+a.stk-ly-a:focus-visible{outline:2px solid var(--mustard);outline-offset:3px;border-radius:3px}
+p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
+/* PC: the iPod player docks bottom-left and would sit on a strip under the Walkman, so on PC the lyric strip is the display between the plaque and the Walkman; on phones it is right under the deck */
+@media (min-width:900px){.stk-ly-a{font-size:14px}.stk-lyric{height:64px}.b-bay1 .stk-lyric{order:1;margin:0 0 10px;width:100%}.b-bay1 .deck{order:2}.b-bay1 .b-plaque{order:0}}
+@media (max-width:379px){.stk-ly-go{font-size:9.5px;padding:5px 7px}.stk-ly-a{font-size:14px;gap:8px}.stk-bar button{padding:0 5px;letter-spacing:.08em}}
+/* reels keep still, and every new motion stays off, for people who ask for reduced motion */
+@media (prefers-reduced-motion:reduce){
+  .deck.is-playing .reel b{animation:none}.key-play{animation:none}
+  .deck.stk-glow .deck-well{animation:none}.stk-tip{transition:none}.stk-ly-t{animation:none}
+}
+
+/* Longer locale tab copy stays inside the case lid (English keeps its own inline CSS). */
+.stk-bar{max-width:calc(100% - var(--prot) - var(--D) - 16px)}
+.stk-bar.stk-hot .stk-tab{max-width:100%;overflow:hidden}
+.stk-bar.stk-hot .stk-long{overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* after the album starts: a small hint on the Walkman that a second tap enters the Red Pill Room */
+.stk-enter{z-index:7;padding:8px 28px 8px 10px}
+.stk-enter p{margin:0;font:700 12.5px/1.3 var(--body)}
+.stk-enter .stk-tip-k{margin-bottom:2px}

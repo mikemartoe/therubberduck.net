@@ -58,14 +58,14 @@
         '<div class="trd-signup-copy">' +
           '<p class="trd-signup-k">The Rubber Duck&trade;</p>' +
           '<h2 class="trd-signup-h" id="trd-signup-title">WEEKLY SAUCE<br>DELIVERY</h2>' +
-          '<p class="trd-signup-s">the free weekly recap, in your inbox every sunday night.</p>' +
+          '<p class="trd-signup-s">the weekly recap, in your inbox every sunday night.</p>' +
           '<form class="trd-signup-form" action="' + SUB + '" method="get" target="_blank" novalidate>' +
             '<label class="visually-hidden" for="trd-signup-email" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Email</label>' +
             '<input class="trd-signup-email" id="trd-signup-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="your email address">' +
             '<button class="trd-signup-go" type="submit">Subscribe</button>' +
             '<p class="trd-signup-err" role="status" hidden></p>' +
           '</form>' +
-          '<p class="trd-signup-fine">free weekly recap. unsubscribe in one click. we never sell or share your email.</p>' +
+          '<p class="trd-signup-fine">unsubscribe in one click.</p>' +
           '<div class="trd-signup-ok" hidden role="status" aria-live="polite">' +
             '<p class="trd-signup-ok-h">almost there.</p>' +
             '<p class="trd-signup-ok-s">press <b>subscribe</b> on the substack tab that just opened, and the sunday recap starts coming.</p>' +

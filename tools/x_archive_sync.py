@@ -13,7 +13,7 @@ Run from the repo root. Three steps:
      Adds every post in the folder that is newer than the archive and not already in it (by post id):
      month shards (x/data/p), search postings (x/data/t), meta.json (count, months, ids, times, flags),
      facets.json, the per-year downloads (x/data/dl), the affected month pages under x/archive/ and the
-     month index (keeping hand fixes such as Wayback links), sitemaps/x.xml, sitemaps/all-urls.txt, the
+     month index (keeping the SEO layer and hand fixes such as Wayback links), sitemaps/x.xml, sitemaps/all-urls.txt, the
      sitemap index, and the post count / date range text in x/index.html and assets/search/site-index.json.
      Text is kept exactly as posted, except Wikipedia links, which become plain "(ref: Topic)" (Duck's rule).
      Re-running with the same folder adds nothing (idempotent).
@@ -204,11 +204,14 @@ def read_drop(folder):
     for f in files:
         j = load_page(f)
         if not j: continue
+        inc_tweets = j.get('includes', {}).get('tweets') or j.get('includes', {}).get('posts') or []
         inc = {'media': {m['media_key']: m for m in j.get('includes', {}).get('media', [])},
-               'tweets': {x['id']: x for x in j.get('includes', {}).get('tweets', [])},
+               'tweets': {x['id']: x for x in inc_tweets},
                'users': {u['id']: u['username'] for u in j.get('includes', {}).get('users', [])}}
         for t in j.get('data', []) or []:
             if t.get('author_id', MYID) != MYID: continue
+            if 'note_tweet' not in t and t.get('note_post'):
+                t = dict(t); t['note_tweet'] = t['note_post']
             if t['id'] not in posts: posts[t['id']] = to_record(t, inc)
     return files, list(posts.values())
 
@@ -276,16 +279,141 @@ def render_x(seo):
     seo.SITEMAPS.clear(); seo.build_x()
     return out
 HREF = re.compile(r'href="([^"]*)"')
+ASSET_VER = re.compile(r'((?:src|href)="(/assets/[^"]+\.(?:js|css))\?v=)([^"]+)(")')
 def hand_fixes(generated, committed):
     """Map of href changes made by hand after generation (e.g. dead links -> Wayback). None if anything else differs."""
     a, b = HREF.findall(generated), HREF.findall(committed)
     if len(a) != len(b): return None
     fx = {x: y for x, y in zip(a, b) if x != y}
     redo = HREF.sub(lambda m: 'href="%s"' % fx.get(m.group(1), m.group(1)), generated)
-    # Visible URL text (the link label) is often changed along with the href.
-    for old, newu in sorted(fx.items(), key=lambda kv: -len(kv[0])):
-        redo = redo.replace(old, newu)
+    if redo == committed:
+        return fx
+    # Visible URL text is sometimes changed along with the href (Wayback, etc.).
+    # Only rewrite the label when the live page no longer contains the old URL.
+    for oldu, newu in sorted(fx.items(), key=lambda kv: -len(kv[0])):
+        if oldu not in committed:
+            redo = redo.replace(oldu, newu)
     return fx if redo == committed else None
+
+def carry_asset_versions(generated, committed):
+    """Keep cache-buster stamps already on the live page so a rebuild does not churn them."""
+    committed_ver = {m.group(2): m.group(3) for m in ASSET_VER.finditer(committed)}
+    def repl(m):
+        path, ver = m.group(2), m.group(3)
+        if path in committed_ver and committed_ver[path] != ver:
+            return m.group(1) + committed_ver[path] + m.group(4)
+        return m.group(0)
+    return ASSET_VER.sub(repl, generated)
+
+def apply_href_fixes(text, fx):
+    if not fx:
+        return text
+    text = HREF.sub(lambda m: 'href="%s"' % fx.get(m.group(1), m.group(1)), text)
+    return text
+
+ARTICLE = re.compile(r'(<article class="item" id="p(\d+)">.*?</article>)', re.S)
+def splice_articles(generated, committed):
+    """Keep the live markup of posts that already exist (Wayback hrefs, (ref: ) wrappers); use generated HTML for new posts."""
+    have = {m.group(2): m.group(1) for m in ARTICLE.finditer(committed)}
+    return ARTICLE.sub(lambda m: have.get(m.group(2), m.group(1)), generated)
+
+def merge_month_page(generated, committed, generated_before=None):
+    """Fit new generated content onto the live page without dropping the SEO layer or hand hrefs.
+
+    Returns (html, how) or (None, reason). how is 'exact', 'stamps', 'hrefs', or a combo.
+    """
+    if generated == committed:
+        return generated, 'exact'
+    src = generated
+    how = []
+    stamped = carry_asset_versions(src, committed)
+    if stamped != src:
+        src = stamped
+        how.append('stamps')
+    if src == committed:
+        return src, '+'.join(how) or 'exact'
+    spliced = splice_articles(src, committed)
+    if spliced != src:
+        src = spliced
+        how.append('articles')
+    if src == committed:
+        return src, '+'.join(how) or 'exact'
+    # Validate against the pre-update page when we have it: splicing must recover the live SEO.
+    if generated_before is not None:
+        before = carry_asset_versions(generated_before, committed)
+        if splice_articles(before, committed) != committed and before != committed:
+            fx = hand_fixes(before, committed)
+            if fx is None:
+                return None, 'hand-edits this script cannot carry over'
+            src = apply_href_fixes(src, fx)
+            how.append('hrefs')
+            return src, '+'.join(how) or 'exact'
+        return src, '+'.join(how) or 'exact'
+    fx = hand_fixes(src, committed)
+    if fx is None:
+        return None, 'hand-edits this script cannot carry over'
+    if fx:
+        src = apply_href_fixes(src, fx)
+        how.append('hrefs')
+    return src, '+'.join(how) or 'exact'
+
+
+def add_status_and_feed(new_posts):
+    """Write /x/status permalinks for new month-visible originals, refresh the 50-post feed, append sitemaps."""
+    spec = importlib.util.spec_from_file_location('bcs', os.path.join(ROOT, 'tools', 'back-catalog-schema.py'))
+    bcs = importlib.util.module_from_spec(spec); spec.loader.exec_module(bcs)
+    packs, by_id, visible = bcs.load_packs()
+    new_ids = {p['id'] for p in new_posts}
+    new_vis = [p for p in visible if p['i'] in new_ids]
+    if not new_vis:
+        return {'status_pages': 0, 'neighbors_updated': [], 'sitemap_urls_added': 0, 'feed': 0}
+    all_vis = sorted(visible, key=lambda q: int(q['i']))
+    idx = {p['i']: i for i, p in enumerate(all_vis)}
+    for p in new_vis:
+        i = idx[p['i']]
+        prev_p = all_vis[i - 1] if i else None
+        next_p = all_vis[i + 1] if i + 1 < len(all_vis) else None
+        dest = os.path.join('x/status', p['i'], 'index.html')
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with open(dest, 'w', encoding='utf-8') as f:
+            f.write(bcs.status_page(p, *bcs.pn_links(prev_p, next_p)))
+    updated_neighbors = []
+    for p in new_vis:
+        i = idx[p['i']]
+        for nb in (all_vis[i - 1] if i else None, all_vis[i + 1] if i + 1 < len(all_vis) else None):
+            if not nb or nb['i'] in new_ids:
+                continue
+            j = idx[nb['i']]
+            prev_p = all_vis[j - 1] if j else None
+            next_p = all_vis[j + 1] if j + 1 < len(all_vis) else None
+            dest = os.path.join('x/status', nb['i'], 'index.html')
+            if not os.path.exists(dest):
+                continue
+            html = open(dest, encoding='utf-8').read()
+            new_nav = ''.join(bcs.pn_links(prev_p, next_p))
+            html2, nsub = re.subn(r'<nav class="pn">.*?</nav>\n?', new_nav, html, count=1, flags=re.S)
+            if nsub and html2 != html:
+                open(dest, 'w', encoding='utf-8').write(html2)
+                updated_neighbors.append(nb['i'])
+    feed_n = bcs.write_feed(visible)
+    sm_path = 'sitemaps/x-status.xml'
+    sm = open(sm_path, encoding='utf-8').read()
+    added_sm = 0
+    for p in sorted(new_vis, key=lambda x: x['c']):
+        u = SITE + '/x/status/%s/' % p['i']
+        if '<loc>%s</loc>' % u not in sm:
+            row = '  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (u, TODAY)
+            sm = sm.replace('</urlset>', row + '</urlset>')
+            added_sm += 1
+    if added_sm:
+        open(sm_path, 'w', encoding='utf-8').write(sm)
+        si_path = 'sitemap.xml'
+        si = open(si_path, encoding='utf-8').read()
+        si2 = re.sub(r'(<loc>%s/sitemaps/x-status\.xml</loc><lastmod>)[^<]*' % re.escape(SITE), r'\g<1>' + TODAY, si)
+        if si2 != si:
+            open(si_path, 'w', encoding='utf-8').write(si2)
+    bcs.append_all_urls(new_vis)
+    return {'status_pages': len(new_vis), 'neighbors_updated': updated_neighbors, 'sitemap_urls_added': added_sm, 'feed': feed_n}
 
 # ---------------------------------------------------------------- apply
 def apply(drop, dry=False):
@@ -415,21 +543,41 @@ def apply(drop, dry=False):
     files_json.sort(key=lambda r: r[0])
     with open(D + 'dl/files.json', 'w') as f: json.dump(files_json, f)
 
-    # 5. month pages + month index (only the pages whose content changed; hand fixes carried over)
+    # Status dirs for new month-visible posts must exist before pages are rendered, so permalink links are emitted.
+    for p in new:
+        if p['type'] != 'original':
+            continue
+        text = p['_clean']['full_text_expanded']
+        if len(re.sub(r'https?://\S+', '', text).strip()) < 3:
+            continue
+        if getattr(seo, 'PII', None) and seo.PII.search(text):
+            continue
+        os.makedirs(os.path.join('x/status', p['id']), exist_ok=True)
+
+    # 5. month pages + month index (only the pages whose content changed; SEO layer and hand hrefs kept)
     after = render_x(seo)
-    changed_pages = []
+    planned = []
     for path, text in sorted(after.items()):
         if before.get(path) == text: continue
+        how = 'new'
         if os.path.exists(path):
             cur = open(path, encoding='utf-8').read()
-            fx = {} if before.get(path) == cur else hand_fixes(before.get(path, ''), cur)
-            if fx is None:
-                raise SystemExit('STOP: %s was edited by hand in a way this script cannot carry over. Nothing else in it was changed; '
-                                 'data files are already updated, so fix the page by hand or run git checkout to undo.' % path)
-            text = HREF.sub(lambda m: 'href="%s"' % fx.get(m.group(1), m.group(1)), text)
+            # If today's generator already matches the live page (after carrying stamps), only the new posts change.
+            merged, how = merge_month_page(text, cur, generated_before=before.get(path, ''))
+            if merged is None:
+                import subprocess
+                subprocess.check_call(['git', 'checkout', '--', 'x/data'])
+                raise SystemExit('STOP: %s was edited by hand in a way this script cannot carry over. '
+                                 'x/data was restored; no pages were written. %s' % (path, how))
+            text = merged
+        planned.append((path, text, how))
+    changed_pages = []
+    page_how = {}
+    for path, text, how in planned:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'w', encoding='utf-8') as f: f.write(text)
         changed_pages.append(path)
+        page_how[path] = how
 
     # 6. sitemaps
     month_urls = [SITE + '/' + p[:-len('index.html')] for p in sorted(after) if re.match(r'x/archive/\d{4}-\d{2}/index\.html$', p)]
@@ -472,8 +620,10 @@ def apply(drop, dry=False):
             si = re.sub(r'(<loc>%s/sitemaps/pages\.xml</loc><lastmod>)[^<]*' % re.escape(SITE), r'\g<1>' + TODAY, si)
     open('sitemap.xml', 'w', encoding='utf-8').write(si)
 
+    perm = add_status_and_feed(new)
     rep.update({'n_before': n0, 'n': meta['n'], 'first_new': [new[0]['id'], new[0]['created_at']], 'last_new': [new[-1]['id'], new[-1]['created_at']],
-                'months_touched': sorted(touched_months), 'pages_written': changed_pages,
+                'months_touched': sorted(touched_months), 'pages_written': changed_pages, 'page_merge': page_how,
+                'permalinks': perm,
                 'by_type': dict(collections.Counter(p['type'] for p in new)), 'q': dict(collections.Counter(p['_q'] for p in new))})
     print(json.dumps(rep, indent=1))
     return rep

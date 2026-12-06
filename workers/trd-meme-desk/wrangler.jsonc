@@ -1,0 +1,25 @@
+{
+  "name": "trd-meme-desk",
+  "account_id": "f9ca8f8f2451aa7df4283c538be2a0f3",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-29",
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  },
+  "routes": [
+    { "pattern": "therubberduck.net/desk/*", "zone_name": "therubberduck.net" },
+    { "pattern": "therubberduck.net/memes/data/memes.json*", "zone_name": "therubberduck.net" },
+    { "pattern": "therubberduck.net/assets/search/site-index.json*", "zone_name": "therubberduck.net" }
+  ],
+  "r2_buckets": [
+    { "binding": "MEMES", "bucket_name": "trd-memes" }
+  ],
+  "ai": { "binding": "AI" },
+  "rules": [
+    { "type": "Text", "globs": ["**/*.html"] }
+  ],
+  "vars": {
+    "GITHUB_REPO": "mikemartoe/therubberduck.net"
+  }
+}

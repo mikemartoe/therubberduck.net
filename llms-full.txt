@@ -6,7 +6,7 @@ therubberduck.net is The Rubber Duck's open archive of the Q era. The homepage d
 
 The site presents source material and leaves interpretation to the reader. Q drop pages reproduce the posted text; the drop ledger links each drop to its original post on the 4plebs archive and to the original anon research thread. Library documents are public records, papers and books as published by their authors; a library page's summary describes the document, it does not endorse it. Executive orders are official Federal Register documents. DUCK SAUCE pages are commentary, opinion and X threads by The Rubber Duck, distinct from the primary-source archive rooms. Everything in the archive is free to read.
 
-This file is a plain-text map of the main rooms, with each room's own URL and the short description published on that page. There is no paywall on the archive itself.
+This file is a plain-text map of the main rooms, with each room's own URL and the short description published on that page.
 
 ## Q drops
 
@@ -14,7 +14,7 @@ This file is a plain-text map of the main rooms, with each room's own URL and th
 - https://therubberduck.net/drops/ — All 4,966 numbered Q drops, October 2017 to November 2022, by month and by number, with full text and dates. Individual drops live at /drops/1/ through /drops/4966/.
 - https://therubberduck.net/process.html — Dough, crumbs, bakers, bread and dissemination: how a drop was worked, explained in plain words. It shows the process and leaves the answers to you.
 - https://therubberduck.net/deltas/ — Q drop deltas, day by day: every Q drop posted on each calendar date from 2017 to 2022, on 319 date pages.
-- https://therubberduck.net/q-proofs/ — Q proofs: Q drops confirmed publicly by Donald Trump. 34 proofs with the drop and the tweet side by side, all 35 drops signed Q+, and the Book of Q Proofs.
+- https://therubberduck.net/q-proofs/ — Q proofs: Q drops set beside the public record that answered them. 81 proofs with the drop and the public record side by side, all 35 drops signed Q+, and the Book of Q Proofs.
 
 ## Library
 
@@ -41,6 +41,7 @@ This file is a plain-text map of the main rooms, with each room's own URL and th
 
 - https://therubberduck.net/memes.html — The Rubber Duck's meme archive, shuffled fresh every visit. Filter by type, look or the words inside a meme, then download or share what you find. Individual share pages live at /memes/share/{id}.html and open the meme in the dump.
 - https://therubberduck.net/newsroom.html — DUCK SAUCE, The Rubber Duck Newsroom: original news, commentary and X Articles by The Rubber Duck (@TheRubberDuck79).
+- https://therubberduck.net/newsroom/nasas-project-blue-beam/ — The Rubber Duck Presents: 1994 NWO Plans For Tesla Project Blue Beam [FOILED]: Serge Monast's four steps (fake discoveries, a holographic sky show, artificial thought, staged supernatural events) rewritten for DUCK SAUCE by The Rubber Duck, with his cited sources. Video and photo included.
 - https://therubberduck.net/newsroom/feed.xml — RSS feed of every DUCK SAUCE story, newest first, with dates and permalinks.
 - https://therubberduck.net/out-of-babylon/ — Out of Babylon, in memory of David Lester Straight (April 20, 1963 – April 1, 2025). Watch the eight-part seminar and download all 94 accompanying forms and study documents.
 

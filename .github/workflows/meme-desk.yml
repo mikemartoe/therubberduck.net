@@ -1,0 +1,89 @@
+name: Meme Desk persist
+
+# Writes pending Meme Desk uploads into memes.json, a share page and the
+# header search index. Images already live on R2. Runs every 5 minutes and
+# can be started by hand. Needs the INTAKE_PULL_SECRET repo secret.
+#
+# No on.push: this workflow's own commits to main must not retrigger it.
+# Persist commits are ordinary (non-merge) commits and do not use [skip ci],
+# so the IndexNow Action can still diff HEAD~1 and ping the new share pages.
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: meme-desk
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  persist:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Persist pending uploads
+        env:
+          INTAKE_PULL_SECRET: ${{ secrets.INTAKE_PULL_SECRET }}
+        run: python3 tools/meme-desk-commit.py --no-ack
+      - name: Commit as The Rubber Duck
+        run: |
+          set -e
+          if git diff --quiet -- memes/data/memes.json memes/share assets/search/site-index.json assets/search/site-index.v.json; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git config user.name "The Rubber Duck"
+          git config user.email "noreply@therubberduck.net"
+          git add memes/data/memes.json memes/share assets/search/site-index.json assets/search/site-index.v.json
+          git commit -m "Meme Dump: persist desk upload(s)"
+          n=0
+          while true; do
+            git fetch origin main
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              echo "pushed to main"
+              exit 0
+            fi
+            n=$((n + 1))
+            if [ "$n" -ge 5 ]; then
+              echo "push rejected after 5 rebase retries" >&2
+              exit 1
+            fi
+            echo "push rejected, rebase retry $n"
+            sleep $((n * 5))
+          done
+      - name: Ack the desk
+        if: success()
+        env:
+          INTAKE_PULL_SECRET: ${{ secrets.INTAKE_PULL_SECRET }}
+        shell: python
+        run: |
+          import os, json, urllib.request
+          # Re-read pending and ack ids that are now in memes.json
+          root = os.getcwd()
+          ids = {it["id"] for it in json.load(open(os.path.join(root, "memes/data/memes.json")))["items"]}
+          secret = os.environ["INTAKE_PULL_SECRET"]
+          def call(method, path, body=None):
+              data = None if body is None else json.dumps(body).encode()
+              r = urllib.request.Request(
+                  "https://therubberduck.net/desk/m/api" + path,
+                  data=data, method=method,
+                  headers={"Authorization": "Bearer " + secret, "Accept": "application/json", "Content-Type": "application/json", "User-Agent": "trd-meme-desk-ack"},
+              )
+              with urllib.request.urlopen(r, timeout=60) as res:
+                  return json.load(res)
+          pending = call("GET", "/pending").get("items") or []
+          done = [it["id"] for it in pending if it.get("id") in ids]
+          if done:
+              call("POST", "/ack", {"ids": done})
+              print("acked", done)
+          else:
+              print("nothing to ack")

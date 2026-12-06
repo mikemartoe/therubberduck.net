@@ -76,7 +76,7 @@ def rss(items):
     <title>DUCK SAUCE | The Rubber Duck</title>
     <link>{SITE}/newsroom.html</link>
     <atom:link href="{SITE}/newsroom/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>original news, commentary and dispatches by the rubber duck. free to read, always.</description>
+    <description>original news, commentary and dispatches by the rubber duck.</description>
     <language>en-us</language>
     <lastBuildDate>{format_datetime(now)}</lastBuildDate>
     <image><url>{SITE}/favicon-192.png</url><title>DUCK SAUCE | The Rubber Duck</title><link>{SITE}/newsroom.html</link></image>

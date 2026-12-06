@@ -1,0 +1,168 @@
+/* Daily Evening Scripture signup + homepage callout.
+   New rules only. Existing signup, support, and footer styles are untouched.
+   Desktop and mobile are split so one width cannot shift the other. */
+
+/* ----- checkbox form (scripture.html and join.html) ----- */
+.es-choices{
+  list-style:none;margin:14px auto 12px;padding:0;max-width:520px;
+  text-align:left;display:grid;gap:10px;
+}
+.es-choices li{
+  background:#110e09;border:1px solid #2e261a;border-radius:8px;padding:0;
+}
+.es-choices label{
+  display:flex;gap:12px;align-items:flex-start;padding:12px 14px;cursor:pointer;
+  color:#f3ead6;
+}
+.es-choices input[type="checkbox"]{
+  flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:#e3a82b;
+}
+.es-choices b{display:block;color:#e3a82b;font-size:16px;font-weight:800;line-height:1.3}
+.es-choices span{display:block;color:#b9a985;font-size:14px;line-height:1.45;font-weight:400;margin-top:2px}
+.es-form-col{display:block}
+.es-form-col .signup-form{display:flex;gap:8px;max-width:520px;margin:0 auto}
+.es-sample{
+  max-width:420px;margin:0 auto 22px;border:1px solid #2e261a;border-radius:10px;
+  overflow:hidden;background:#110e09;
+}
+.es-sample img{display:block;width:100%;height:auto}
+.es-sample figcaption{
+  padding:12px 16px 16px;text-align:center;color:#b9a985;font-size:14px;line-height:1.45;
+}
+.es-sample figcaption b{display:block;color:#f3ead6;font-style:italic;font-weight:400;font-size:17px;margin-bottom:6px}
+.es-preview-note{
+  margin:0 auto 16px;max-width:620px;padding:8px 12px;border:1px dashed #5a1010;
+  background:#1a0c0c;color:#f3ead6;font-size:13px;text-align:center;border-radius:6px;
+}
+
+@media (max-width:480px){
+  .es-form-col .signup-form{flex-direction:column}
+  .es-form-col .signup-form button{width:100%}
+  .es-choices label{padding:12px}
+}
+
+/* ----- homepage callout: own block, does not alter .support or .sup-grid ----- */
+.es-callout{
+  background:#110e09;border-top:1px solid #2e261a;border-bottom:1px solid #2e261a;
+  position:relative;z-index:5;isolation:isolate;overflow:hidden;
+}
+.es-callout-in{
+  max-width:760px;margin:0 auto;padding:28px 22px;text-align:center;
+}
+.es-callout .es-k{
+  margin:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#e3a82b;font-weight:700;
+}
+.es-callout .es-h{
+  margin:8px 0 0;font-size:28px;line-height:1.2;color:#f3ead6;font-weight:800;
+}
+.es-callout .es-s{
+  margin:10px auto 0;max-width:560px;font-size:16px;line-height:1.5;color:#c9c0a8;
+}
+.es-callout .es-go{
+  display:inline-block;margin-top:16px;background:#e3a82b;color:#140e05;font-weight:800;
+  text-decoration:none;padding:12px 20px;border-radius:6px;
+}
+.es-callout .es-go:hover{background:#ffcc5a;color:#140e05}
+
+@media (max-width:699px){
+  .es-callout-in{padding:22px 18px}
+  .es-callout .es-h{font-size:24px}
+  .es-callout .es-s{font-size:15px}
+  .es-callout .es-go{width:100%;max-width:360px;box-sizing:border-box}
+}
+
+/* Official MailerLite embed, restyled to match the Evening Scripture preview.
+   Recaptcha stays visible. Do not hide .ml-form-recaptcha or .g-recaptcha. */
+.es-ml{margin:0 auto;max-width:520px}
+.es-ml .ml-form-embedContent,
+.es-ml .ml-form-embedContent h4,
+.es-ml .ml-form-embedContent p,
+.es-ml .ml-form-successContent h4{display:none}
+.es-ml .ml-form-embedWrapper,
+.es-ml .ml-form-embedContainer,
+.es-ml .ml-form-align-center,
+.es-ml .ml-form-formContent,
+.es-ml .ml-form-fieldRow,
+.es-ml .ml-field-group,
+.es-ml .ml-form-embedSubmit,
+.es-ml .ml-block-form{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
+.es-ml .ml-form-embedBody{padding:0!important}
+.es-ml input[type="email"],
+.es-ml input.form-control{
+  width:100%!important;box-sizing:border-box!important;
+  font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;
+  padding:12px 16px!important;border-radius:6px!important;
+  border:1px solid #4a3716!important;background:#0d0b08!important;color:#f3ead6!important;
+}
+.es-ml input[type="email"]:focus{outline:2px solid #e3a82b!important;outline-offset:1px}
+.es-ml button.primary,
+.es-ml .ml-form-embedSubmit button[type="submit"]{
+  width:auto!important;min-width:140px;font:800 17px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;
+  background:#e3a82b!important;color:#140e05!important;border:0!important;border-radius:6px!important;
+  padding:12px 16px!important;cursor:pointer!important;margin:10px 0 0!important;
+}
+.es-ml button.primary:hover{background:#ffcc5a!important}
+.es-ml .ml-form-embedSubmit{text-align:center!important}
+.es-ml .ml-form-formContent + .ml-form-embedSubmit,
+.es-ml form{display:block}
+.es-ml .g-recaptcha,
+.es-ml .ml-form-recaptcha,
+.es-ml [data-recaptcha],
+.es-ml iframe[src*="recaptcha"]{display:block!important;visibility:visible!important;margin:12px auto 0!important}
+.es-ml .ml-form-successBody,
+.es-ml .ml-form-successContent{display:block;padding:8px 0 0;color:#38ff6e;font-weight:700;text-align:center}
+.es-ml .ml-form-successContent p{display:block;color:#38ff6e}
+.es-ml .ml-form-embedAccount{margin-top:8px;text-align:center;font-size:11px;color:#8a7e62}
+@media (min-width:481px){
+  .es-ml form.ml-block-form,
+  .es-ml .ml-block-form{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+  .es-ml .ml-form-formContent{flex:1;min-width:0}
+  .es-ml .ml-form-embedSubmit{flex:none;margin:0!important}
+  .es-ml button.primary,
+  .es-ml .ml-form-embedSubmit button[type="submit"]{margin:0!important;height:46px}
+  .es-ml .g-recaptcha,
+  .es-ml .ml-form-recaptcha{flex:1 0 100%}
+}
+@media (max-width:480px){
+  .es-ml button.primary,
+  .es-ml .ml-form-embedSubmit button[type="submit"]{width:100%!important}
+}
+
+/* Beat MailerLite's own #mlb2-49512985 !important theme rules. Recaptcha stays visible. */
+.es-ml #mlb2-49512985.ml-form-embedContainer .ml-form-embedWrapper,
+.es-ml #mlb2-49512985.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody,
+.es-ml #mlb2-49512985.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent{
+  background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;
+}
+.es-ml #mlb2-49512985.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent,
+.es-ml #mlb2-49512985.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent h4,
+.es-ml #mlb2-49512985.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent p{
+  display:none!important;
+}
+.es-ml #mlb2-49512985.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input{
+  background:#0d0b08!important;color:#f3ead6!important;border:1px solid #4a3716!important;
+  border-radius:6px!important;padding:12px 16px!important;font-size:16px!important;
+  width:100%!important;box-sizing:border-box!important;
+}
+.es-ml #mlb2-49512985.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button{
+  background:#e3a82b!important;color:#140e05!important;border:0!important;border-radius:6px!important;
+  font-weight:800!important;padding:12px 16px!important;cursor:pointer!important;
+}
+.es-ml #mlb2-49512985.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button:hover{
+  background:#ffcc5a!important;
+}
+.es-ml #mlb2-49512985.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-recaptcha{
+  float:none!important;margin:12px auto 8px!important;width:auto!important;
+  display:flex!important;justify-content:center!important;
+}
+@media (min-width:481px){
+  .es-ml #mlb2-49512985.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-block-form{
+    display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:flex-start!important;
+  }
+  .es-ml #mlb2-49512985.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-formContent{flex:1!important;min-width:0!important;}
+  .es-ml #mlb2-49512985.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit{flex:none!important;margin:0!important;}
+  .es-ml #mlb2-49512985.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-recaptcha{flex:1 0 100%!important;}
+}
+@media (max-width:480px){
+  .es-ml #mlb2-49512985.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button{width:100%!important;}
+}

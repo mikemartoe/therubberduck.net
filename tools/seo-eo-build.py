@@ -324,7 +324,7 @@ def build_eo_page(r: dict, raw_text: str, prev_r: dict | None, next_r: dict | No
 <link rel="stylesheet" href="/assets/trd/support-strip.css?v=20261120a">
 <link rel="stylesheet" href="/eo-library/eo-library.css?v=779d94d30a">
 <link rel="stylesheet" href="/eo-library/eo-page.css?v=20261121a">
-<script>window.trdNav||(function(){{var s=document.createElement('script');s.src='/assets/trd/sitenav.js?v=6ecf81cc49';s.setAttribute('data-trd-keep','');document.head.appendChild(s);}})();</script>
+<script>window.trdNav||(function(){{var s=document.createElement('script');s.src='/assets/trd/sitenav.js?v=1b79ce5aac';s.setAttribute('data-trd-keep','');document.head.appendChild(s);}})();</script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@graph":{ld}}}</script>
 <script data-goatcounter="https://therubberduck.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="/assets/trd/analytics.js?v=20261121a" data-trd-keep></script>
@@ -390,7 +390,6 @@ def build_eo_page(r: dict, raw_text: str, prev_r: dict | None, next_r: dict | No
 <aside class="eol-ss-wrap">
   <aside class="trd-ss" id="trdSupportStrip" data-ss-kind="eol" data-ss-id="eol" aria-label="Support the library">
     <div class="trd-ss-in">
-      <p class="trd-ss-line">&#x203C;&#xFE0F; this library stays free.</p>
       <div class="trd-ss-acts">
         <a class="trd-ss-b" href="/merch.html">&#x1F449;&#x1F3FC; Grab a shirt in the store</a>
         <span class="trd-ss-dot" aria-hidden="true">&middot;</span>

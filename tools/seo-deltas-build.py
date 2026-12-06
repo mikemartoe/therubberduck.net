@@ -101,7 +101,7 @@ DEF_HTML = ('<dl class="dx-def">'
             '<dt>Drop</dt><dd>A post by the Q team.</dd>'
             '<dt>Delta</dt><dd>A drop&rsquo;s anniversary. Each day, anons read the drops posted on the same date in past years, 2017 to 2022, to see how they read today.</dd>'
             '<dt>Delta proof</dt><dd>A delta becomes a proof when the past drop proves true on its anniversary date.</dd>'
-            '<dt>Q proof</dt><dd>A Q drop confirmed publicly by Donald Trump. Drops signed Q+ are attributed to President Trump.</dd>'
+            '<dt>Q proof</dt><dd>A Q drop set beside the public record that answered it: a tweet from President Trump or another public account, a news report, or an official release, with the time between them. Drops signed Q+ are attributed to President Trump.</dd>'
             '</dl>')
 
 
@@ -295,32 +295,32 @@ def build_hub():
 # ---------------------------------------------------------------- 3. q proofs
 def build_proofs():
     rows = ''.join(drop_row_full(d) for d in QPLUS)
-    pdfs = [('book-of-q-proofs-v1-5', 'Book of Q Proofs, version 1.5')] + [('book-of-q-proofs-v1-5-%s' % s, 'Book of Q Proofs, version 1.5, edition %s' % s) for s in ('2', '29', '30', '31')]
+    pdfs = [('book-of-q-proofs', 'The Book of Q Proofs, version 1.5 (609 pages)')]
     pdfs = [(s, t) for s, t in pdfs if os.path.exists('library/%s/index.html' % s)]
     pp = [p for p in XPOSTS if p['proof']]
     ctx = [(225, 'Trump&rsquo;s &ldquo;calm before the storm&rdquo; remark of October 5, 2017, set beside the drop'), (4948, 'context and sources set beside the drop')]
     ctx = [(n, t) for n, t in ctx if os.path.exists('tools/witness-blocks/%d.html' % n)]
-    title = 'Q Proofs: Q Drops Confirmed by Donald Trump, and Q+ Drops'
-    desc = clip('Q proofs: Q drops confirmed publicly by Donald Trump. %d proofs with the drop and the tweet side by side, all %d drops signed Q+, the Book of Q Proofs PDFs, and delta proofs from The Rubber Duck.' % (len(PROOFS), len(QPLUS)))
+    title = 'Q Proofs: Q Drops Set Beside the Public Record'
+    desc = clip('Q proofs: Q drops set beside the public record that answered them. %d proofs with the drop and the public record side by side, all %d drops signed Q+, and the Book of Q Proofs.' % (len(PROOFS), len(QPLUS)))
     body = ('<h1>Q Proofs</h1>'
-            '<p class="lede">A Q proof is a Q drop confirmed publicly by Donald Trump. '
+            '<p class="lede">A Q proof is a Q drop set beside the public record that answered it: a tweet from President Trump or another public account, a news report, or an official release, with the time between them. '
             'Drops signed Q+ are attributed to President Trump himself. A delta proof is a drop that proves true on its anniversary date; see <a href="/deltas/">Deltas</a>.</p>' + DEF_HTML +
             proofs_index_html() +
             '<h2>Drops signed Q+</h2><p class="dx-note">%d drops carry the Q+ signature, oldest first.</p><ol class="dx-list">%s</ol>' % (len(QPLUS), rows) +
             (('<h2>Drops shown with their public record</h2><ul class="links">%s</ul>' % ''.join('<li><a href="/drops/%d/">Q drop #%d</a>: %s</li>' % (n, n, t) for n, t in ctx)) if ctx else '') +
-            (('<h2>The Book of Q Proofs</h2><p>Proof collections in SCI[F], each with its own page and PDF.</p><ul class="links">%s</ul>' % ''.join('<li><a href="/library/%s/">%s</a></li>' % (s, t) for s, t in pdfs)) if pdfs else '') +
+            (('<h2>The Book of Q Proofs</h2><p>The full book in SCI[F], with every one of its 99 sections linked to its page in the book and, where it has one, to its proof page.</p><ul class="links">%s</ul>' % ''.join('<li><a href="/library/%s/">%s</a></li>' % (s, t) for s, t in pdfs)) if pdfs else '') +
             (('<h2>Q proofs posted by The Rubber Duck</h2><ul class="dx-xl">%s</ul><p class="dx-more">More in <a href="/x/archive/">the X archive by month</a>.</p>' % ''.join(xpost_li(p) for p in pp[:25])) if pp else '') +
             '<p class="dx-more">Search every drop in <a href="/ledger.html">The Drop Ledger</a>, or browse <a href="/drops/">every Q drop by month</a>.</p>')
     items = [{'@type': 'ListItem', 'position': j + 1, 'url': SITE + '/drops/%d/' % d['n'], 'name': 'Q drop #%d, signed Q+' % d['n']} for j, d in enumerate(QPLUS)]
     g = [{'@type': 'CollectionPage', '@id': SITE + '/q-proofs/#c', 'name': title, 'url': SITE + '/q-proofs/', 'description': desc,
-          'about': [{'@type': 'DefinedTerm', 'name': 'Q proof', 'description': 'A Q drop confirmed publicly by Donald Trump.'},
+          'about': [{'@type': 'DefinedTerm', 'name': 'Q proof', 'description': 'A Q drop set beside the public record that answered it: a tweet from President Trump or another public account, a news report, or an official release, with the time between them.'},
                     {'@type': 'DefinedTerm', 'name': 'Q+', 'description': 'The signature on drops attributed to President Trump.'},
                     {'@type': 'Person', 'name': 'Donald J. Trump'}],
           'hasPart': {'@type': 'ItemList', 'name': 'Q proofs, one by one', 'numberOfItems': len(PROOFS), 'itemListElement': [{'@type': 'ListItem', 'position': j + 1, 'url': SITE + '/q-proofs/%s/' % p['slug'], 'name': 'Q Proof: ' + p['title']} for j, p in enumerate(PROOFS)]},
           'mainEntity': {'@type': 'ItemList', 'name': 'Q drops signed Q+', 'numberOfItems': len(QPLUS), 'itemListElement': items}}]
     S.write('q-proofs/index.html', page('/q-proofs/', title, desc, body, g, [('Home', '/'), ('Q Drops', '/drops/'), ('Q Proofs', '/q-proofs/')],
-                                      og_image=SITE + '/images/brand/social-q-proofs-20261030.png',
-                                      extra_head=og_size('Q Proofs: explore the drops and public record. The Rubber Duck.') + DX_CSS + QP_CSS + PWA_HEAD + APPBAR))
+                                      og_image=SITE + '/images/brand/room-q-proofs-20261128.jpg?v=20261128',
+                                      extra_head=og_size('The Q Proofs room on The Rubber Duck: a Q proof is a Q drop set beside the public record that answered it. %d proofs.' % len(PROOFS)) + DX_CSS + QP_CSS + PWA_HEAD + APPBAR))
     SM.insert(1, ('/q-proofs/', TODAY))
 
 def drop_row_full(d):
