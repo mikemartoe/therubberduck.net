@@ -6,8 +6,18 @@
     <atom:link href="https://therubberduck.net/newsroom/feed.xml" rel="self" type="application/rss+xml"/>
     <description>original news, commentary and dispatches by the rubber duck.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 28 Nov 2026 17:14:00 -0500</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 13:08:00 -0500</lastBuildDate>
     <image><url>https://therubberduck.net/favicon-192.png</url><title>DUCK SAUCE | The Rubber Duck</title><link>https://therubberduck.net/newsroom.html</link></image>
+    <item>
+      <title>two tankers hit, one jet down, and the front pages looked away</title>
+      <link>https://therubberduck.net/newsroom/two-tankers-hit-one-jet-down/</link>
+      <guid isPermaLink="true">https://therubberduck.net/newsroom/two-tankers-hit-one-jet-down/</guid>
+      <pubDate>Sun, 06 Dec 2026 13:08:00 -0500</pubDate>
+      <dc:creator>The Rubber Duck</dc:creator>
+      <category>news</category>
+      <description>a war was moving in the water this morning. the front pages were not. two tankers reported hit, one F-16 down, and the investigation still open.</description>
+      <enclosure url="https://therubberduck.net/images/newsroom/og/two-tankers-hit-one-jet-down.jpg" type="image/jpeg" length="76209"/>
+    </item>
     <item>
       <title>The Rubber Duck Presents: 1994 NWO Plans For Tesla Project Blue Beam [FOILED]</title>
       <link>https://therubberduck.net/newsroom/nasas-project-blue-beam/</link>
@@ -19,16 +29,6 @@
       <enclosure url="https://therubberduck.net/images/newsroom/og/nasas-project-blue-beam.jpg" type="image/jpeg" length="71020"/>
     </item>
     <item>
-      <title>🇮🇱NEW ISRAELI LEADERSHIP🇮🇱WILL INVESTIGATE Failures That Allowed October 7 Hamas Attack!</title>
-      <link>https://therubberduck.net/newsroom/new-israeli-leadership-will-investigate-failures-that-allowed-october-7-hamas-attack/</link>
-      <guid isPermaLink="true">https://therubberduck.net/newsroom/new-israeli-leadership-will-investigate-failures-that-allowed-october-7-hamas-attack/</guid>
-      <pubDate>Tue, 10 Nov 2026 00:00:00 -0500</pubDate>
-      <dc:creator>The Rubber Duck</dc:creator>
-      <category>news</category>
-      <description>👉🏼 Eisenkot's Yashar party, under authority of the new parliament sworn in on today, also said it will MASS REPEAL Netanyahu's overhaul of the judiciary they tried to investigate him for crimes against humanity.</description>
-      <enclosure url="https://therubberduck.net/images/newsroom/og/new-israeli-leadership-will-investigate-failures-that-allowed-october-7-hamas-attack.jpg" type="image/jpeg" length="120037"/>
-    </item>
-    <item>
       <title>DONALD TRUMP SPOTLIGHT STRIKES AGAIN</title>
       <link>https://therubberduck.net/newsroom/donald-trump-spotlight-strikes-again/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/donald-trump-spotlight-strikes-again/</guid>
@@ -37,6 +37,16 @@
       <category>news</category>
       <description>‼️DONALD TRUMP SPOTLIGHT STRIKES AGAIN‼️ while lobbying Trump for Nvidia chip sales to China - Jensen Huang got rolled up in a BEIJING BANG BANG HONEY🍯TRAP!</description>
       <enclosure url="https://therubberduck.net/images/newsroom/og/donald-trump-spotlight-strikes-again.jpg" type="image/jpeg" length="194738"/>
+    </item>
+    <item>
+      <title>🇮🇱NEW ISRAELI LEADERSHIP🇮🇱WILL INVESTIGATE Failures That Allowed October 7 Hamas Attack!</title>
+      <link>https://therubberduck.net/newsroom/new-israeli-leadership-will-investigate-failures-that-allowed-october-7-hamas-attack/</link>
+      <guid isPermaLink="true">https://therubberduck.net/newsroom/new-israeli-leadership-will-investigate-failures-that-allowed-october-7-hamas-attack/</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 -0500</pubDate>
+      <dc:creator>The Rubber Duck</dc:creator>
+      <category>news</category>
+      <description>👉🏼 Eisenkot's Yashar party, under authority of the new parliament sworn in on today, also said it will MASS REPEAL Netanyahu's overhaul of the judiciary they tried to investigate him for crimes against humanity.</description>
+      <enclosure url="https://therubberduck.net/images/newsroom/og/new-israeli-leadership-will-investigate-failures-that-allowed-october-7-hamas-attack.jpg" type="image/jpeg" length="120037"/>
     </item>
     <item>
       <title>BREAK THE TV SPELL</title>
