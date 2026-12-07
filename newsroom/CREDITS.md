@@ -25,3 +25,9 @@ Older public-domain newsroom-desk photos under `images/newsroom/pd/` are leftove
 ## Text and media
 
 All article and commentary text, and the photos and videos inside the pages, are The Rubber Duck™'s own X posts and X Articles (@TheRubberDuck79), copied from the archive export. Article 1 is an excerpt of a 2016 Daily Mail article (Martin Gould and Jose Lambiet), shown with a link to the original.
+
+## Story media: two-tankers-hit-one-jet-down (Dec 6, 2026)
+
+- `images/newsroom/media/two-tankers-hit-one-jet-down-f16-file-photo.webp`: U.S. Air Force photo by Senior Airman Heidi Goodsell, F-16 Fighting Falcon, 31st Fighter Wing, Aviano Air Base, Italy, July 1, 2019. Public domain (U.S. government work). Via Wikimedia Commons, `File:F-16 Fighting Falcon prepares for flight (5546333).jpg`. File photo only; it is not the aircraft from the Dec 4 incident. Resized and converted to WebP.
+- `images/newsroom/media/two-tankers-hit-one-jet-down-hormuz-map.webp`: CIA, "Iran Country Profile Map (Wall Map) 2004", Strait of Hormuz detail. Public domain. Via Wikimedia Commons, `File:Strait of Hormuz 2004.png`. Converted to WebP; geography only.
+- Embedded posts (X, via the official embed script, nothing copied): @BRICSinfo, @AJEnglish (two posts), @CENTCOM. Each stays the property of its publisher.
