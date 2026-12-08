@@ -412,6 +412,20 @@ body.jfk .folio-share{--border:rgba(201,166,92,.5);--text:#F3EBD7;--accent:var(-
 .fr-note{margin:10px 0 0;padding:8px 10px;background:rgba(44,117,112,.08);border-left:3px solid #2C7570;font-size:12.5px;line-height:1.5;color:#3E3524}
 .fr-foot{margin-top:22px;padding-top:8px;border-top:1px solid #2A2419;font-size:12px;line-height:1.5;color:#5A4C33}
 
+
+/* Period photo in the hero (desktop preview; phone layout unchanged: photo hidden at 900px and below) */
+body.jfk .eol-photo{display:none}
+@media (min-width:901px){
+  body.jfk .eol-hero-in{grid-template-columns:auto minmax(0,1fr) minmax(300px,36%)}
+  body.jfk .eol-hero-in>*{grid-column:2}
+  body.jfk .eol-seal{grid-column:1}
+  body.jfk .eol-photo{display:block;grid-column:3;grid-row:1 / span 7;margin:0;padding:12px 12px 10px;background:#F1E7CF;border:1px solid #B79B60;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.25);transform:rotate(1.2deg);align-self:center}
+  body.jfk .eol-photo picture,body.jfk .eol-photo img{display:block;width:100%;height:auto}
+  body.jfk .eol-photo img{filter:sepia(.28) contrast(1.02);border:1px solid rgba(31,26,19,.55)}
+  body.jfk .eol-photo figcaption{margin:9px 2px 0;font-family:var(--font-type);font-size:12.5px;line-height:1.4;color:#1F1A13}
+  body.jfk .eol-photo figcaption span{display:block;margin-top:5px;font-size:10.5px;line-height:1.4;color:#5A4C33}
+  body.jfk .eol-photo figcaption a{color:#2C7570;text-decoration:underline}
+}
 @media (min-width:901px){body.jfk .folio-text{padding-top:58px}}
 @media (max-width:900px){
   body.jfk .eol-hero-in{grid-template-columns:1fr;padding:40px 18px 30px}
