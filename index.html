@@ -1369,6 +1369,46 @@ button.spine{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;
  .mk-b .b-bay3 .shop-step-go{font-size:12.5px}
 }
 
+@font-face{font-family:'TRD Monoton';src:url('/assets/trd/fonts/Monoton-TRD-latin.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+/* ===== PREVIEW pc5 (desktop only, 900px and up, 2026-12-07): right-bay TRD Collectibles as an 80s neon sign.
+   Dark navy panel with a thin gold trim (like the header signs), hot-pink neon-tube "TRD Collectibles" (Monoton, subset),
+   cyan neon "The Rubber Duck presents", the shop photo as a framed print in a cream mat with gold trim, a small flicker-free OPEN neon,
+   and a cyan neon-tube "Tap to enter". Glow is text-shadow/box-shadow only; no animation. Brick, awning, door, shelf and walk are hidden here.
+   Phone (<900px) untouched. Revert: git tag preview-pc3-store. ===== */
+@media (min-width:900px){
+ .mk-b .b-bay3 .shop{
+   display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;
+   grid-template-areas:"sign sign" "photo photo" "cta cta";
+   row-gap:0;padding:5px 9px 6px;box-sizing:border-box;border-radius:8px;
+   background:radial-gradient(80% 60% at 50% 18%,rgba(255,47,146,.13),rgba(0,0,0,0) 70%),radial-gradient(70% 50% at 50% 100%,rgba(40,220,255,.08),rgba(0,0,0,0) 70%),linear-gradient(180deg,#141a33,#0a0d1c);
+   box-shadow:0 0 0 1px #1d120a,0 0 0 3px #D0AF6C,0 0 0 4px #1d120a,0 16px 34px rgba(0,0,0,.6),inset 0 0 26px rgba(0,0,0,.55)}
+ .mk-b .b-bay3 .shop-cornice,.mk-b .b-bay3 .shop-awning,.mk-b .b-bay3 .shop-walk,.mk-b .b-bay3 .shop-door,.mk-b .b-bay3 .shop-cards,.mk-b .b-bay3 .shop-shelf{display:none}
+ .mk-b .b-bay3 .shop-sign{grid-area:sign;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+   margin:0;padding:0 4px 1px;background:none;border:0;box-shadow:none;text-align:center}
+ .mk-b .b-bay3 .shop-sign-pre{font-family:var(--script);font-size:clamp(12px,5.6cqh,16px);line-height:1.05;color:#d8fbff;white-space:nowrap;
+   text-shadow:0 0 2px #bff8ff,0 0 6px #2fe0ff,0 0 14px #00c8ff,0 0 26px rgba(0,190,255,.7)}
+ .mk-b .b-bay3 .shop-sign-name{margin:0;white-space:nowrap;font-family:'TRD Monoton',var(--retro);font-weight:400;font-size:clamp(19px,10.5cqh,33px);line-height:1.12;letter-spacing:.05em;text-transform:uppercase;
+   color:#ffe3f3;
+   text-shadow:0 0 2px #fff,0 0 6px #ff7ac4,0 0 13px #ff2f92,0 0 26px #ff2f92,0 0 44px rgba(255,47,146,.7)}
+ .mk-b .b-bay3 .shop-front{grid-area:photo;display:flex;align-items:center;justify-content:center;min-height:0;margin:0;padding:8px 9px;box-sizing:border-box;background:none;box-shadow:none;border-radius:0;overflow:visible}
+ .mk-b .b-bay3 .shop-window{position:relative;flex:none;height:100%;width:auto;max-width:100%;aspect-ratio:2.45/1;border-radius:3px;overflow:hidden;background:#0a0d1c;
+   box-shadow:0 0 0 5px #EFE4C8,0 0 0 6px #8a6a2a,0 0 0 8px #C9A85C,0 0 0 9px #1a1408,0 6px 18px rgba(0,0,0,.75),0 0 24px rgba(255,79,176,.16)}
+ .mk-b .b-bay3 .shop-window::after{box-shadow:inset 0 0 0 1px rgba(60,40,10,.55);background:linear-gradient(115deg,rgba(255,255,255,.16) 0 7%,transparent 7% 20%,rgba(255,255,255,.07) 20% 23%,transparent 23%)}
+ .mk-b .b-bay3 .shop-in{object-fit:cover;object-position:50% 47%}
+ .mk-b .b-bay3 .shop-neon{top:5px;left:auto;right:7px;transform:none;padding:1px 7px 0;border:1.5px solid #ff9fd0;border-radius:8px;
+   font-size:clamp(10px,4.4cqh,14px);letter-spacing:.12em;color:#fff;background:rgba(20,6,16,.35);animation:none;
+   text-shadow:0 0 2px #fff,0 0 6px #ff5aa8,0 0 12px #ff2f92;
+   box-shadow:0 0 6px rgba(255,79,168,.8),inset 0 0 6px rgba(255,79,168,.6)}
+ .mk-b .b-bay3 .shop-step{grid-area:cta;display:flex;justify-content:center;margin:0;padding:3px 4px 0;background:none;border:0;border-radius:0}
+ .mk-b .b-bay3 .shop-step-go{padding:4px 12px 3px 14px;border-radius:999px;background:rgba(4,20,28,.55);border:1.5px solid #7ff0ff;color:#e8fdff;
+   font:700 clamp(11px,4.6cqh,13.5px)/1 var(--body);letter-spacing:.1em;text-transform:uppercase;
+   text-shadow:0 0 2px #fff,0 0 6px #2fe0ff,0 0 12px #00c8ff;
+   box-shadow:0 0 6px rgba(47,224,255,.75),0 0 16px rgba(0,200,255,.35),inset 0 0 7px rgba(47,224,255,.55)}
+ .mk-b .b-bay3 .shop-step-go svg{width:14px;height:14px}
+ .mk-b .b-bay3 .shop:hover,.mk-b .b-bay3 .shop:focus-visible{box-shadow:0 0 0 1px #1d120a,0 0 0 3px #E4C98A,0 0 0 4px #1d120a,0 22px 44px rgba(0,0,0,.65),inset 0 0 26px rgba(0,0,0,.5),0 0 28px rgba(255,79,176,.25)}
+ .mk-b .b-bay3 .shop:hover .shop-step-go,.mk-b .b-bay3 .shop:focus-visible .shop-step-go{background:rgba(6,34,44,.7);box-shadow:0 0 9px rgba(47,224,255,.95),0 0 22px rgba(0,200,255,.5),inset 0 0 9px rgba(47,224,255,.7)}
+}
+
 </style>
 <style id="stk-css">
 /* ===== PREVIEW 2026-11-28: stackable tapes + press-play welcome + live lyric line. Everything here is absolutely
