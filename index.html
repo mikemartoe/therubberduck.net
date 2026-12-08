@@ -1492,6 +1492,23 @@ button.spine{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;
  .mk-b .b-bay3 .shop-step{position:absolute;left:0;right:0;bottom:5%;z-index:5;margin:0;padding:0;grid-area:auto;align-self:auto}
  .mk-b .b-bay3 .shop-step-go{box-shadow:inset 0 0 0 3px rgba(14,18,36,.9),inset 0 0 0 4px rgba(208,175,108,.25),0 4px 12px rgba(0,0,0,.75)}
 }
+/* ===== PREVIEW 2026-12-08 (phone/tablet <900px ONLY, NOT live): right-bay TRD Collectibles phone card with the three items:
+   left-to-right the Red Pill tee, the black/white trucker hat in the middle, the white hoodie. The items fill the whole card and
+   "The Rubber Duck presents / TRD Collectibles" and "Tap to enter" sit on top of the images with a dark drop shadow, same navy
+   panel and gold trim as before. Desktop (900px+) is not touched by this block. ===== */
+@media (max-width:899px){
+ .mk-b .b-bay3 .shop{display:block;position:relative;padding:0;overflow:hidden}
+ .mk-b .b-bay3 .shop-goods{position:absolute;inset:0;z-index:0}
+ .mk-b .b-bay3 .shop-goods img.shop-goods-tee{display:block;left:30%;top:51%;transform:translate(-50%,-50%) rotate(-5deg);height:min(50cqh,66cqw);z-index:1}
+ .mk-b .b-bay3 .shop-goods img.shop-goods-hoodie{left:71%;top:51%;transform:translate(-50%,-50%);height:min(54cqh,70cqw);z-index:2}
+ .mk-b .b-bay3 .shop-goods img.shop-goods-hat{left:50%;top:61%;transform:translate(-50%,-50%) rotate(-12deg);height:min(36cqh,72cqw);z-index:3}
+ .mk-b .b-bay3 .shop::after{content:"";position:absolute;left:0;right:0;top:0;height:34%;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(8,11,26,.62) 0%,rgba(8,11,26,.3) 55%,rgba(8,11,26,0) 100%)}
+ .mk-b .b-bay3 .shop-sign{position:absolute;left:0;right:0;top:4%;z-index:5;margin:0;padding:0;pointer-events:none}
+ .mk-b .b-bay3 .shop-sign-pre{color:#EBD497;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.75)}
+ .mk-b .b-bay3 .shop-sign-name{color:#F3DFA2;text-shadow:0 2px 3px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.9),0 0 24px rgba(0,0,0,.8)}
+ .mk-b .b-bay3 .shop-step{position:absolute;left:0;right:0;bottom:4%;z-index:5;margin:0;padding:0}
+ .mk-b .b-bay3 .shop-step-go{box-shadow:inset 0 0 0 3px rgba(14,18,36,.9),inset 0 0 0 4px rgba(208,175,108,.25),0 4px 12px rgba(0,0,0,.75)}
+}
 </style>
 <style id="stk-css">
 /* ===== PREVIEW 2026-11-28: stackable tapes + press-play welcome + live lyric line. Everything here is absolutely
