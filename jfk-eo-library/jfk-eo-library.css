@@ -446,3 +446,15 @@ body.jfk .eol-photo{display:none}
   body.jfk .binder-badge{font-size:8px;padding:1px 4px;border-width:1.5px}
   .fr-run{flex-wrap:wrap}.fr-run span{flex:1 1 40%}.fr-run b{order:-1;flex:1 1 100%;text-align:center}
 }
+
+/* PREVIEW 2026-12-08 (phone/tablet <=900px): the JFK signing photo (desktop hero, right column) now also shows on phones and tablets,
+   stacked under the hero stats in the same cream mat with a slight tilt. Desktop (>=901px) is not touched by this block. */
+@media (max-width:900px){
+  body.jfk .eol-photo{display:block;grid-column:1;margin:26px auto 0;width:100%;max-width:520px;box-sizing:border-box;padding:9px 9px 8px;background:#F1E7CF;border:1px solid #B79B60;
+    box-shadow:0 14px 32px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.25);transform:rotate(1.2deg)}
+  body.jfk .eol-photo picture,body.jfk .eol-photo img{display:block;width:100%;height:auto}
+  body.jfk .eol-photo img{filter:sepia(.28) contrast(1.02);border:1px solid rgba(31,26,19,.55)}
+  body.jfk .eol-photo figcaption{margin:8px 2px 0;font-family:var(--font-type);font-size:12.5px;line-height:1.4;color:#1F1A13}
+  body.jfk .eol-photo figcaption span{display:block;margin-top:4px;font-size:10.5px;line-height:1.4;color:#5A4C33}
+  body.jfk .eol-photo figcaption a{color:#2C7570;text-decoration:underline}
+}
