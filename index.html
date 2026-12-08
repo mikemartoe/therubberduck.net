@@ -1409,6 +1409,40 @@ button.spine{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;
  .mk-b .b-bay3 .shop:hover .shop-step-go,.mk-b .b-bay3 .shop:focus-visible .shop-step-go{background:rgba(6,34,44,.7);box-shadow:0 0 9px rgba(47,224,255,.95),0 0 22px rgba(0,200,255,.5),inset 0 0 9px rgba(47,224,255,.7)}
 }
 
+/* ===== PREVIEW pc6 (desktop only, 900px and up, 2026-12-07): right-bay TRD Collectibles without the storefront scene.
+   Navy panel with thin gold trim (like the header signs). Left column: "The Rubber Duck presents" and "TRD COLLECTIBLES" in the
+   homepage's Cinzel gold serif, with a gold-outlined "Tap to enter" like the header signs. Right: a real white Rubber Duck hoodie
+   (Printful ghost mockup, transparent background) with a real black/white trucker hat (cut out from the store product photo)
+   tilted and leaning on it, with soft drop shadows. The illustrated shop window, OPEN neon, door, awning and shelves are hidden here.
+   Phone (<900px) untouched. Revert: git tag preview-pc5-neon-store (neon) or preview-pc3-store. ===== */
+.shop-goods{display:none}
+@media (min-width:900px){
+ .mk-b .b-bay3 .shop{
+   display:grid;grid-template-columns:minmax(0,40%) minmax(0,60%);grid-template-rows:minmax(0,1fr) auto;
+   grid-template-areas:"sign goods" "cta goods";
+   padding:8px 10px;box-sizing:border-box;border-radius:8px;
+   background:radial-gradient(60% 70% at 70% 55%,rgba(228,201,138,.10),rgba(0,0,0,0) 70%),linear-gradient(160deg,#1C2448 0%,#151B33 50%,#0E1224 100%);
+   box-shadow:inset 0 0 0 1px rgba(208,175,108,.55),0 0 0 1px #0a0d1c,0 14px 30px rgba(0,0,0,.55)}
+ .mk-b .b-bay3 .shop-cornice,.mk-b .b-bay3 .shop-awning,.mk-b .b-bay3 .shop-walk,.mk-b .b-bay3 .shop-front,.mk-b .b-bay3 .shop-door{display:none}
+ .mk-b .b-bay3 .shop-sign{grid-area:sign;align-self:end;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;
+   margin:0;padding:0 2px 7px;background:none;border:0;box-shadow:none;text-align:center}
+ .mk-b .b-bay3 .shop-sign-pre{font-family:'Cinzel','Times New Roman',Times,serif;font-weight:600;font-size:min(clamp(9px,4.4cqh,12px),7.4cqw);line-height:1.25;letter-spacing:.12em;text-transform:uppercase;color:#D0AF6C;white-space:normal;text-shadow:none}
+ .mk-b .b-bay3 .shop-sign-name{margin:0;white-space:normal;font-family:'Cinzel','Times New Roman',Times,serif;font-weight:700;font-size:4.1cqw;line-height:1.08;letter-spacing:.03em;text-transform:uppercase;
+   color:#E4C98A;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+ .mk-b .b-bay3 .shop-goods{grid-area:goods;display:block;position:relative;min-height:0;container-type:size}
+ .mk-b .b-bay3 .shop-goods img{position:absolute;display:block;width:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+ .mk-b .b-bay3 .shop-goods img.shop-goods-hoodie{left:31%;top:50%;transform:translate(-50%,-50%);height:min(92cqh,60cqw);z-index:1}
+ .mk-b .b-bay3 .shop-goods img.shop-goods-hat{left:69%;top:62%;transform:translate(-50%,-50%) rotate(-12deg);height:min(66cqh,56cqw);z-index:2}
+ .mk-b .b-bay3 .shop-goods-floor{display:none}
+ .mk-b .b-bay3 .shop-step{grid-area:cta;align-self:start;display:flex;justify-content:center;margin:0;padding:7px 2px 0;background:none;border:0;border-radius:0}
+ .mk-b .b-bay3 .shop-step-go{position:relative;padding:5px 10px 4px 11px;border-radius:4px;background:linear-gradient(160deg,#1C2448 0%,#151B33 55%,#0E1224 100%);
+   border:1px solid rgba(208,175,108,.85);color:#E4C98A;
+   font-family:'Cinzel','Times New Roman',Times,serif;font-weight:700;font-size:min(clamp(10px,4.6cqh,12.5px),8cqw);line-height:1;letter-spacing:.12em;text-transform:uppercase;
+   text-shadow:none;box-shadow:inset 0 0 0 3px rgba(14,18,36,.9),inset 0 0 0 4px rgba(208,175,108,.25),0 3px 8px rgba(0,0,0,.45)}
+ .mk-b .b-bay3 .shop-step-go svg{width:13px;height:13px}
+ .mk-b .b-bay3 .shop:hover,.mk-b .b-bay3 .shop:focus-visible{box-shadow:inset 0 0 0 1px rgba(228,201,138,.85),0 0 0 1px #0a0d1c,0 20px 40px rgba(0,0,0,.6)}
+ .mk-b .b-bay3 .shop:hover .shop-step-go,.mk-b .b-bay3 .shop:focus-visible .shop-step-go{background:linear-gradient(160deg,#232c55 0%,#1a2140 55%,#11162c 100%);color:#F1DDA6;box-shadow:inset 0 0 0 3px rgba(14,18,36,.9),inset 0 0 0 4px rgba(228,201,138,.45),0 3px 8px rgba(0,0,0,.45)}
+}
 </style>
 <style id="stk-css">
 /* ===== PREVIEW 2026-11-28: stackable tapes + press-play welcome + live lyric line. Everything here is absolutely
@@ -1628,6 +1662,7 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
       </span>
       <span class="shop-door"><span class="shop-door-glass"><span class="shop-hang">Come in</span></span><span class="shop-door-panel"></span><span class="shop-knob"></span></span>
     </span>
+    <span class="shop-goods" aria-hidden="true"><img class="shop-goods-hoodie" src="/assets/trd/img/collectibles/hoodie-white-front.webp" width="600" height="776" alt="" loading="lazy" decoding="async"><img class="shop-goods-hat" src="/assets/trd/img/collectibles/trucker-black-white-front.webp" width="600" height="553" alt="" loading="lazy" decoding="async"></span>
     <span class="shop-step"><span class="shop-step-l">Caps, tees, signed pieces</span><span class="shop-step-go">Tap to enter <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
     <span class="shop-walk" aria-hidden="true"></span>
   </a><button class="mk-sugc" type="button" data-sug><img decoding="async" loading="lazy" src="/assets/trd/img/suggestion-box-trd.webp" srcset="/assets/trd/img/suggestion-box-trd.webp 1x, /assets/trd/img/suggestion-box-trd@2x.webp 2x" width="176" height="240" alt=""><b>Got an idea for the site?</b><span class="s">Drop a card in the suggestion box</span><span class="mk-chip">Tap to enter <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div><section class="tcase-wrap tcase-wrap-b" aria-label="More rooms"><div class="tcase tcase-b"><span class="tc-shell" aria-hidden="true"><span class="tc-side"></span><span class="tc-top"></span><span class="tc-front"></span><span class="tc-bay"></span><span class="tc-hl"></span><span class="tc-hl2"></span><span class="tc-hl3"></span></span><nav class="tc-tapes" aria-label="More rooms"><a class="spine t6" href="/x/"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-006</span><img loading="lazy" class="sp-ic" src="/assets/trd/img/duck-banner.webp" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Twitter / X Archive</span><span class="sp-s">Past posts, all in one place</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-x-400.webp" data-srcset="/assets/trd/img/cassettes/face-x-200.webp 200w, /assets/trd/img/cassettes/face-x-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-006 Twitter / X Archive" decoding="async"></span></a>
