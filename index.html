@@ -1314,11 +1314,9 @@ button.spine{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;
   .b-bay3{padding-top:18px}
   .b-bay3 .b-pair{order:0;flex:1 1 0;min-height:0;width:100%;height:auto;container-type:size;display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:12px;grid-template-columns:none}
   .b-bay3 .tcase-wrap-b{order:1;flex:none;width:100%;margin:12px 0 25px}
-  .mk-b .b-bay3 .shop{flex:none;width:268px;height:424px;min-height:424px;max-height:none;zoom:var(--shop-k,.55);margin:0}
-  .mk-b .b-bay3 .shop-sign-pre{font-size:20px}
-  .mk-b .b-bay3 .shop-sign-name{font-size:24px;white-space:nowrap}
-  .mk-b .b-bay3 .shop-awning{height:36px}
-  .mk-b .b-bay3 .mk-sugc{flex:0 1 auto;width:auto;max-width:190px;min-width:0;height:100%;max-height:100%;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:12px 10px 10px;gap:6px}
+  .mk-b .b-bay3 .shop{flex:none;width:100%;height:100%;min-height:0;zoom:1;margin:0;container-type:size}
+
+  .mk-b .b-bay3 .mk-sugc{display:none}
   .mk-b .b-bay3 .mk-sugc img{width:70px}
   .mk-b .b-bay3 .mk-sugc{flex-wrap:nowrap;box-sizing:border-box}
   .mk-b .b-bay3 .mk-sugc b{flex:none;min-width:0;max-width:100%;font-size:22px;line-height:1;text-wrap:balance}
@@ -1344,6 +1342,37 @@ button.spine{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;
   .mk-b .tcase .sp-ic{width:32px;height:32px}
   .mk-b .tcase .spine{padding-top:1px;padding-bottom:1px}
 }
+/* Store expands to fill the space above the 4-stack (desktop only, 2026-12-07). The right-bay suggestion card is hidden there; the bottom-of-page suggestion box stays. */
+@media (min-width:900px){
+ .b-bay3 .b-pair{align-items:stretch}
+ .mk-b .b-bay3 .shop-cornice{height:6px}
+ .mk-b .b-bay3 .shop-sign{margin:4px 12px 0;padding:2px 10px 3px}
+ .mk-b .b-bay3 .shop-sign-pre{font-size:13px}
+ .mk-b .b-bay3 .shop-sign-name{font-size:clamp(17px,10cqh,30px);margin-top:1px}
+ .mk-b .b-bay3 .shop-awning{height:clamp(12px,9cqh,28px);margin-top:4px}
+ .mk-b .b-bay3 .shop-awning::after{height:6px;background-size:14px 6px}
+ .mk-b .b-bay3 .shop-front{margin:7px 12px 0;padding:4px;gap:8px}
+ .mk-b .b-bay3 .shop-step{margin:0 6px;padding:3px 12px}
+ .mk-b .b-bay3 .shop-step-go{padding:4px 12px 4px 14px;font-size:13.5px}
+ .mk-b .b-bay3 .shop-walk{height:5px}
+ .mk-b .b-bay3 .shop-neon{font-size:15px;padding:1px 8px 0}
+ .mk-b .b-bay3 .shop-cards{display:flex}
+}
+@media (min-width:900px){
+ .mk-b .b-bay3 .shop-in{object-position:50% 56%}
+}
+@media (min-width:900px) and (max-height:850px){
+ .mk-b .b-bay3 .shop-sign{margin-top:3px;padding-top:1px;padding-bottom:2px}
+ .mk-b .b-bay3 .shop-sign-pre{font-size:11px}
+ .mk-b .b-bay3 .shop-sign-name{font-size:18px}
+ .mk-b .b-bay3 .shop-awning{height:12px;margin-top:3px}
+ .mk-b .b-bay3 .shop-front{margin-top:6px;padding:3px;overflow:hidden}
+ .mk-b .b-bay3 .shop-hang{font-size:9px;padding:2px 5px 1px}
+ .mk-b .b-bay3 .shop-hang::before{width:18px;height:8px;margin-left:-9px}
+ .mk-b .b-bay3 .shop-step{padding-top:2px;padding-bottom:2px}
+ .mk-b .b-bay3 .shop-step-go{padding-top:3px;padding-bottom:3px;font-size:12.5px}
+}
+
 </style>
 <style id="stk-css">
 /* ===== PREVIEW 2026-11-28: stackable tapes + press-play welcome + live lyric line. Everything here is absolutely
@@ -2420,7 +2449,7 @@ lists.forEach(function(l,i){l.forEach(function(k){if(m[k])N[i].appendChild(m[k])
     function fit(){
       if(busy)return;busy=true;
       if(!mq.matches){bay.style.removeProperty('--shop-k');busy=false;return;}
-      var h=pair.clientHeight,w=pair.clientWidth,sw=sg?Math.min(190,sg.scrollWidth||190):0;
+      var h=pair.clientHeight,w=pair.clientWidth,sw=0;
       if(h<40||w<40){busy=false;return;}
       var k=Math.min(1,(h-2)/424,(w-(sg?sw+12:0)-2)/268);
       k=Math.max(.3,Math.floor(k*1000)/1000);
