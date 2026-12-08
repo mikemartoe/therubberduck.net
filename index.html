@@ -1342,35 +1342,31 @@ button.spine{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;
   .mk-b .tcase .sp-ic{width:32px;height:32px}
   .mk-b .tcase .spine{padding-top:1px;padding-bottom:1px}
 }
-/* Store expands to fill the space above the 4-stack (desktop only, 2026-12-07). The right-bay suggestion card is hidden there; the bottom-of-page suggestion box stays. */
+/* Store expands to fill the space above the 4-stack (desktop only, 2026-12-07). The right-bay suggestion card is hidden there; the bottom-of-page suggestion box stays.
+   Crop fix: the sign board is one line, the bands are trimmed and the right bay's top padding matches the middle bay, so the window is tall enough for all three faces;
+   the window photo is positioned at 45% and the OPEN neon sits in the top-right corner over the mug shelf. */
 @media (min-width:900px){
+ .b-bay3{padding-top:6px}
  .b-bay3 .b-pair{align-items:stretch}
- .mk-b .b-bay3 .shop-cornice{height:6px}
- .mk-b .b-bay3 .shop-sign{margin:4px 12px 0;padding:2px 10px 3px}
- .mk-b .b-bay3 .shop-sign-pre{font-size:13px}
- .mk-b .b-bay3 .shop-sign-name{font-size:clamp(17px,10cqh,30px);margin-top:1px}
- .mk-b .b-bay3 .shop-awning{height:clamp(12px,9cqh,28px);margin-top:4px}
- .mk-b .b-bay3 .shop-awning::after{height:6px;background-size:14px 6px}
- .mk-b .b-bay3 .shop-front{margin:7px 12px 0;padding:4px;gap:8px}
- .mk-b .b-bay3 .shop-step{margin:0 6px;padding:3px 12px}
- .mk-b .b-bay3 .shop-step-go{padding:4px 12px 4px 14px;font-size:13.5px}
- .mk-b .b-bay3 .shop-walk{height:5px}
- .mk-b .b-bay3 .shop-neon{font-size:15px;padding:1px 8px 0}
- .mk-b .b-bay3 .shop-cards{display:flex}
-}
-@media (min-width:900px){
- .mk-b .b-bay3 .shop-in{object-position:50% 56%}
+ .mk-b .b-bay3 .shop-cornice{height:4px}
+ .mk-b .b-bay3 .shop-sign{display:flex;align-items:baseline;justify-content:center;flex-wrap:nowrap;gap:10px;margin:1px 10px 0;padding:1px 10px 2px;border-width:2px}
+ .mk-b .b-bay3 .shop-sign-pre{font-size:13px;white-space:nowrap}
+ .mk-b .b-bay3 .shop-sign-name{font-size:clamp(17px,9cqh,28px);margin-top:0}
+ .mk-b .b-bay3 .shop-awning{height:10px;margin-top:2px}
+ .mk-b .b-bay3 .shop-awning::after{height:4px;background-size:12px 4px}
+ .mk-b .b-bay3 .shop-front{margin:5px 8px 0;padding:3px;gap:6px}
+ .mk-b .b-bay3 .shop-step{margin:0 6px;padding:1px 12px;border-top-width:2px}
+ .mk-b .b-bay3 .shop-step-go{padding:3px 12px 3px 14px;font-size:13px}
+ .mk-b .b-bay3 .shop-walk{height:3px}
+ .mk-b .b-bay3 .shop-neon{top:4px;left:auto;right:6px;transform:none;font-size:13px;padding:1px 6px 0}
+ .mk-b .b-bay3 .shop-cards{display:none}
+ .mk-b .b-bay3 .shop-in{object-position:50% 45%}
 }
 @media (min-width:900px) and (max-height:850px){
- .mk-b .b-bay3 .shop-sign{margin-top:3px;padding-top:1px;padding-bottom:2px}
- .mk-b .b-bay3 .shop-sign-pre{font-size:11px}
- .mk-b .b-bay3 .shop-sign-name{font-size:18px}
- .mk-b .b-bay3 .shop-awning{height:12px;margin-top:3px}
- .mk-b .b-bay3 .shop-front{margin-top:6px;padding:3px;overflow:hidden}
+ .mk-b .b-bay3 .shop-front{overflow:hidden}
  .mk-b .b-bay3 .shop-hang{font-size:9px;padding:2px 5px 1px}
  .mk-b .b-bay3 .shop-hang::before{width:18px;height:8px;margin-left:-9px}
- .mk-b .b-bay3 .shop-step{padding-top:2px;padding-bottom:2px}
- .mk-b .b-bay3 .shop-step-go{padding-top:3px;padding-bottom:3px;font-size:12.5px}
+ .mk-b .b-bay3 .shop-step-go{font-size:12.5px}
 }
 
 </style>
