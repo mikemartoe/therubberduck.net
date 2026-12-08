@@ -1147,18 +1147,6 @@ button.spine{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;
 /* ===== TRD-011 Q PROOFS (/q-proofs/): gunmetal shell, gold type, live proof count (from data/q-proofs.json). Preview 2026-11-28 ===== */
 .tc-tapes .spine:nth-child(11){--off:-8px}
 /* ===== TRD-012 JFK Executive Order Library (/jfk-eo-library/): cream manila spine, navy type, teal and mustard, typewriter catalog mark. Desktop preview 2026-12-07 ===== */
-.tc-tapes .spine.t4{--off:-6px}
-.tc-tapes .spine.t11{--off:-3px}
-.tc-tapes .spine.t8{--off:-13px}
-.tc-tapes .spine.t10{--off:-1px}
-.tc-tapes .spine.t5{--off:-10px}
-.tc-tapes .spine.t1{--off:0px}
-.tc-tapes .spine.t3{--off:-7px}
-.tc-tapes .spine.t6{--off:-4px}
-.tc-tapes .spine.t2{--off:-9px}
-.tc-tapes .spine.t7{--off:-5px}
-.tc-tapes .spine.t9{--off:-8px}
-.tc-tapes .spine.t12{--off:-2px}
 .t12 .sp{background:linear-gradient(180deg,#F4ECD6,#E9DCBC 58%,#DCC99A);color:#1C2A4A;padding-left:16px;box-shadow:inset 0 0 0 1.5px rgba(140,109,51,.7)}
 .t12 .sp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(180deg,#F3EBD7 0 24%,#D2A12C 24% 40%,#2C7570 40% 70%,#1C2A4A 70% 100%)}
 .t12 .sp-n{font-family:var(--display);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1C2A4A}
@@ -1310,21 +1298,51 @@ button.spine{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;
   .b-bay3 .mk-sugc{padding:6px 10px;gap:6px}
   .b-bay3 .mk-sugc b{font-size:clamp(15px,1.9vw,18px)}
 }
-
-/* 12 tapes (2026-12-07, JFK EO Library): PC only. Trim each spine a few px so all twelve spines still sit in the same first view as the eleven did. Phone/tablet (<900px) untouched. */
+/* the second stack exists only on desktop; on phone/tablet its tapes are moved into the single stack (script) */
+.tcase-wrap-b{display:none}
+@media (min-width:900px){.tcase-wrap-b{display:block}}
+/* ===== TWO STACKS (2026-12-07, desktop only): 8 tapes in the middle bay, 4 in the right bay under the store.
+   Fewer tapes per stack means every spine gets its natural, thicker height again (no squeezing), and each stack is a little
+   shorter in length. Phone/tablet (<900px) is not touched by anything in this block. ===== */
 @media (min-width:900px){
-  .mk-b .tcase{--sh:47px;--gap:3px}
-  .mk-b .tcase .sp-ic{width:34px;height:34px}
+  .b-unit{grid-template-columns:1fr .94fr .94fr}
+  .mk-b .tcase{max-width:none;--sh:62px;--gap:5px}
+  .mk-b .tcase .sp-ic{width:42px;height:42px}
+  .b-bay2,.b-bay3{justify-content:flex-start}
+  html.stk-drag .mk-b .tcase{isolation:auto}
+  html.stk-drag .mk-b .tcase::after{display:none}
+  .b-bay3{padding-top:18px}
+  .b-bay3 .b-pair{order:0;flex:1 1 0;min-height:0;width:100%;height:auto;container-type:size;display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:12px;grid-template-columns:none}
+  .b-bay3 .tcase-wrap-b{order:1;flex:none;width:100%;margin:12px 0 25px}
+  .mk-b .b-bay3 .shop{flex:none;width:268px;height:424px;min-height:424px;max-height:none;zoom:var(--shop-k,.55);margin:0}
+  .mk-b .b-bay3 .shop-sign-pre{font-size:20px}
+  .mk-b .b-bay3 .shop-sign-name{font-size:24px;white-space:nowrap}
+  .mk-b .b-bay3 .shop-awning{height:36px}
+  .mk-b .b-bay3 .mk-sugc{flex:0 1 auto;width:auto;max-width:190px;min-width:0;height:100%;max-height:100%;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:12px 10px 10px;gap:6px}
+  .mk-b .b-bay3 .mk-sugc img{width:70px}
+  .mk-b .b-bay3 .mk-sugc{flex-wrap:nowrap;box-sizing:border-box}
+  .mk-b .b-bay3 .mk-sugc b{flex:none;min-width:0;max-width:100%;font-size:22px;line-height:1;text-wrap:balance}
+  .mk-b .b-bay3 .mk-sugc span.s{display:block;font-size:12.5px;line-height:1.2}
+  .mk-b .b-bay3 .mk-sugc .mk-chip{align-self:center;margin:0}
 }
 @media (min-width:900px) and (max-height:979px){
-  .mk-b .tcase{--sh:40px;--gap:2px}
-  .mk-b .tcase .spine{padding-top:1px;padding-bottom:1px}
-  .mk-b .tcase .sp-ic{width:30px;height:30px}
+  .mk-b .tcase{--sh:56px;--gap:5px}
+  .mk-b .tcase .sp-ic{width:42px;height:42px}
 }
-@media (min-width:900px) and (max-height:820px){
-  .mk-b .tcase{--sh:35px;--gap:2px}
-  .mk-b .tcase .spine{padding-top:0;padding-bottom:0}
-  .mk-b .tcase .sp-ic{width:26px;height:26px}
+@media (min-width:900px) and (max-height:850px){
+  .mk-b .tcase{--sh:48px;--gap:3px}
+  .mk-b .tcase .sp-ic{width:36px;height:36px}
+  .mk-b .tcase .spine{padding-top:2px;padding-bottom:2px}
+  .mk-b .tcase .sp{padding-top:0;padding-bottom:0}
+  .mk-b .b-bay3 .mk-sugc{padding:8px 8px 8px;gap:4px}
+  .mk-b .b-bay3 .mk-sugc img{width:52px}
+  .mk-b .b-bay3 .mk-sugc b{font-size:18px}
+  .mk-b .b-bay3 .mk-sugc span.s{display:none}
+}
+@media (min-width:900px) and (max-height:790px){
+  .mk-b .tcase{--sh:44px;--gap:3px}
+  .mk-b .tcase .sp-ic{width:32px;height:32px}
+  .mk-b .tcase .spine{padding-top:1px;padding-bottom:1px}
 }
 </style>
 <style id="stk-css">
@@ -1525,12 +1543,11 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
       </a><div class="stk-lyric" id="stk-lyric" role="group" aria-label="Lyrics from the album. Each line links to the Q drop it quotes."><div class="stk-ly-k"><b>the red pill album</b><i>22 tracks</i></div><a class="stk-ly-a" href="/ledger.html" hidden><span class="stk-ly-t"></span><span class="stk-ly-go"><span>Q drop</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><p class="stk-ly-a"><span class="stk-ly-t">lyrics show here as the music plays. every line is a Q drop.</span></p></div><div class="stk-tip" id="stk-tip" role="note" hidden><span class="stk-tip-k">TRD &middot; side A</span><p>press play. the music follows you page to page. the lyrics are the drops.</p><button type="button" class="stk-tip-x" aria-label="Dismiss this tip">&times;</button></div><div class="stk-tip stk-enter" id="stk-enter" role="note" hidden><span class="stk-tip-k">TRD &middot; side A</span><p>tap again to enter the red pill room</p><button type="button" class="stk-tip-x" aria-label="Dismiss this tip">&times;</button></div></div><div class="b-bay b-bay2"><section class="tcase-wrap " aria-label="The rooms"><div class="tcase"><span class="tc-shell" aria-hidden="true"><span class="tc-side"></span><span class="tc-top"></span><span class="tc-front"></span><span class="tc-bay"></span><span class="tc-hl"></span><span class="tc-hl2"></span><span class="tc-hl3"></span></span><nav class="tc-tapes" aria-label="Rooms"><a class="spine t4" href="ledger.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-004</span><img loading="lazy" class="sp-ic" src="images/icons/drop-ledger-84.webp" srcset="images/icons/drop-ledger-84.webp 84w, images/icons/drop-ledger.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">The Drop Ledger</span><span class="sp-s">Every post, dated, searchable</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-ledger-400.webp" data-srcset="/assets/trd/img/cassettes/face-ledger-200.webp 200w, /assets/trd/img/cassettes/face-ledger-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-004 The Drop Ledger" decoding="async"></span></a>
 <a class="spine t11" href="/q-proofs/" aria-label="Q PROOFS: 81 proofs, each Q drop set beside its proof" data-qp-count-label><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-011</span><img loading="lazy" class="sp-ic" src="/images/icons/q-proofs-84.webp" srcset="/images/icons/q-proofs-84.webp 84w, /images/icons/q-proofs.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Q PROOFS <b class="qp-num" data-qp-count>81</b></span><span class="sp-s">Drop and proof, side by side</span></span><span class="sp-end"><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-qproofs-400.webp" data-srcset="/assets/trd/img/cassettes/face-qproofs-200.webp 200w, /assets/trd/img/cassettes/face-qproofs-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-011 Q PROOFS" decoding="async"></span></a>
 <a class="spine t8" href="/eo-library/"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-008</span><img loading="lazy" class="sp-ic" src="images/icons/eo-library-84.webp" srcset="images/icons/eo-library-84.webp 84w, images/icons/eo-library.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Executive Order Library</span><span class="sp-s">Signed orders, both terms</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-eo-library-400.webp" data-srcset="/assets/trd/img/cassettes/face-eo-library-200.webp 200w, /assets/trd/img/cassettes/face-eo-library-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-008 Executive Order Library" decoding="async"></span></a>
-<a class="spine t12" href="/jfk-eo-library/"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-012</span><img loading="lazy" class="sp-ic" src="images/icons/jfk-eo-library-84.webp" srcset="images/icons/jfk-eo-library-84.webp 84w, images/icons/jfk-eo-library.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">JFK Executive Order Library</span><span class="sp-s">Signed orders, 1961 to 1963</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-jfk-eo-library-400.webp" data-srcset="/assets/trd/img/cassettes/face-jfk-eo-library-200.webp 200w, /assets/trd/img/cassettes/face-jfk-eo-library-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-012 JFK Executive Order Library" decoding="async"></span></a><a class="spine t10" href="/out-of-babylon/" data-face-wide aria-label="Out of Babylon, in memory of David Lester Straight. Seminar and 94 documents"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-010</span><img loading="lazy" class="sp-ic" src="/images/videos/out-of-babylon-banner-160.webp" srcset="/images/videos/out-of-babylon-banner-160.webp 160w, /images/videos/out-of-babylon-banner-336.webp 336w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Out of Babylon</span><span class="sp-s">David Straight &middot; 94 docs</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/images/videos/out-of-babylon-banner-560.webp" data-srcset="/images/videos/out-of-babylon-banner-560.webp 560w, /images/videos/out-of-babylon-banner-840.webp 840w" sizes="280px" width="1672" height="941" alt="Out of Babylon with David Straight" decoding="async"></span></a>
+<a class="spine t12" href="/jfk-eo-library/"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-012</span><img loading="lazy" class="sp-ic" src="images/icons/jfk-eo-library-84.webp" srcset="images/icons/jfk-eo-library-84.webp 84w, images/icons/jfk-eo-library.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">JFK Executive Order Library</span><span class="sp-s">Signed orders, 1961 to 1963</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-jfk-eo-library-400.webp" data-srcset="/assets/trd/img/cassettes/face-jfk-eo-library-200.webp 200w, /assets/trd/img/cassettes/face-jfk-eo-library-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-012 JFK Executive Order Library" decoding="async"></span></a>
+<a class="spine t10" href="/out-of-babylon/" data-face-wide aria-label="Out of Babylon, in memory of David Lester Straight. Seminar and 94 documents"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-010</span><img loading="lazy" class="sp-ic" src="/images/videos/out-of-babylon-banner-160.webp" srcset="/images/videos/out-of-babylon-banner-160.webp 160w, /images/videos/out-of-babylon-banner-336.webp 336w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Out of Babylon</span><span class="sp-s">David Straight &middot; 94 docs</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/images/videos/out-of-babylon-banner-560.webp" data-srcset="/images/videos/out-of-babylon-banner-560.webp 560w, /images/videos/out-of-babylon-banner-840.webp 840w" sizes="280px" width="1672" height="941" alt="Out of Babylon with David Straight" decoding="async"></span></a>
 <a class="spine t5" href="memes.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-005</span><img loading="lazy" class="sp-ic" src="images/icons/meme-dump-84.webp" srcset="images/icons/meme-dump-84.webp 84w, images/icons/meme-dump.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">The Meme Dump</span><span class="sp-s">Images and memes, catalogued</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Stereo</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-memes-400.webp" data-srcset="/assets/trd/img/cassettes/face-memes-200.webp 200w, /assets/trd/img/cassettes/face-memes-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-005 The Meme Dump" decoding="async"></span></a>
 <a class="spine t1" href="videos.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-001</span><img loading="lazy" class="sp-ic" src="images/icons/videos-84.webp" srcset="images/icons/videos-84.webp 84w, images/icons/videos.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Private Theater</span><span class="sp-s">Red pill clips, movies, shows</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Stereo</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-private-theater-400.webp" data-srcset="/assets/trd/img/cassettes/face-private-theater-200.webp 200w, /assets/trd/img/cassettes/face-private-theater-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-001 Private Theater" decoding="async"></span></a>
-<a class="spine t3" href="/pdfs.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-003</span><img loading="lazy" class="sp-ic" src="images/icons/scif-84.webp" srcset="images/icons/scif-84.webp 84w, images/icons/scif.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">SCI[F]</span><span class="sp-s">The document library (PDFs)</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Stereo</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-scif-400.webp" data-srcset="/assets/trd/img/cassettes/face-scif-200.webp 200w, /assets/trd/img/cassettes/face-scif-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-003 SCI[F]" decoding="async"></span></a>
-<a class="spine t6" href="/x/"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-006</span><img loading="lazy" class="sp-ic" src="/assets/trd/img/duck-banner.webp" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Twitter / X Archive</span><span class="sp-s">Past posts, all in one place</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-x-400.webp" data-srcset="/assets/trd/img/cassettes/face-x-200.webp 200w, /assets/trd/img/cassettes/face-x-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-006 Twitter / X Archive" decoding="async"></span></a><a class="spine t2" href="listening-room.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-002</span><img loading="lazy" class="sp-ic" src="images/icons/listening-room-84.webp" srcset="images/icons/listening-room-84.webp 84w, images/icons/listening-room.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">The Listening Room</span><span class="sp-s">Recordings, with summaries</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-listening-400.webp" data-srcset="/assets/trd/img/cassettes/face-listening-200.webp 200w, /assets/trd/img/cassettes/face-listening-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-002 The Listening Room" decoding="async"></span></a>
-<a class="spine t7" href="/newsroom.html" aria-label="DUCK SAUCE, The Rubber Duck Newsroom. Original articles and breaking news, live dispatches"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-007</span><img loading="lazy" class="sp-ic" src="/images/icons/ducksauce-84.webp" srcset="/images/icons/ducksauce-84.webp 84w, /images/icons/ducksauce.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">DUCK SAUCE</span><span class="sp-s">ORIGINAL&nbsp;ARTICLES&nbsp;&bull; BREAKING&nbsp;NEWS</span></span><span class="sp-end"><span class="ds-tags" aria-hidden="true"><span class="ds-tally"><i></i>On air</span><span class="ds-stamp">Classified</span></span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-ducksauce-400.webp" data-srcset="/assets/trd/img/cassettes/face-ducksauce-200.webp 200w, /assets/trd/img/cassettes/face-ducksauce-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-007 DUCK SAUCE, The Rubber Duck Newsroom" decoding="async"></span></a><a class="spine t9" href="album.html" aria-label="Red Pill Room. The Red Pill Album, 22 tracks"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-009</span><img loading="lazy" class="sp-ic" src="images/icons/red-pill-album.webp" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Red Pill Room</span><span class="sp-s">22 tracks</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-redpill-400.webp" data-srcset="/assets/trd/img/cassettes/face-redpill-200.webp 200w, /assets/trd/img/cassettes/face-redpill-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-009 Red Pill Room" decoding="async"></span></a></nav><script>/* saved tape order (this browser only): applied before first paint so tapes never visibly jump */(function(){try{var n=document.querySelector('.tc-tapes');if(!n)return;var a=[].slice.call(n.children),id=function(e){var m=/\bt(\d+)\b/.exec(e.className);return m?'t'+m[1]:''};n.setAttribute('data-stk-default',a.map(id).join(','));var o=JSON.parse(localStorage.getItem('trd.stack.v1')||'null');if(!Array.isArray(o))return;var m={};a.forEach(function(e){m[id(e)]=e});var s=[];o.forEach(function(k){if(m[k]){s.push(m[k]);delete m[k]}});a.forEach(function(e){if(m[id(e)])s.push(e)});s.forEach(function(e){n.appendChild(e)})}catch(e){}})();</script></div><p class="tc-cap"><i></i><span>Twelve rooms &middot; Tap a tape to enter</span><i></i></p></section></div><div class="b-bay b-bay3 mini"><div class="b-pair"><a class="shop" href="merch.html" aria-label="TRD Collectibles. Caps, tees and signed pieces. Step inside the store">
+<a class="spine t3" href="/pdfs.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-003</span><img loading="lazy" class="sp-ic" src="images/icons/scif-84.webp" srcset="images/icons/scif-84.webp 84w, images/icons/scif.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">SCI[F]</span><span class="sp-s">The document library (PDFs)</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Stereo</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-scif-400.webp" data-srcset="/assets/trd/img/cassettes/face-scif-200.webp 200w, /assets/trd/img/cassettes/face-scif-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-003 SCI[F]" decoding="async"></span></a></nav></div><p class="tc-cap"><i></i><span>Twelve rooms &middot; Tap a tape to enter</span><i></i></p></section></div><div class="b-bay b-bay3 mini"><div class="b-pair"><a class="shop" href="merch.html" aria-label="TRD Collectibles. Caps, tees and signed pieces. Step inside the store">
     <span class="shop-cornice" aria-hidden="true"></span>
     <span class="shop-sign" aria-hidden="true"><span class="shop-sign-pre">The Rubber Duck&trade; presents</span><span class="shop-sign-name">TRD Collectibles</span></span>
     <span class="shop-awning" aria-hidden="true"></span>
@@ -1548,7 +1565,15 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
     </span>
     <span class="shop-step"><span class="shop-step-l">Caps, tees, signed pieces</span><span class="shop-step-go">Tap to enter <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
     <span class="shop-walk" aria-hidden="true"></span>
-  </a><button class="mk-sugc" type="button" data-sug><img decoding="async" loading="lazy" src="/assets/trd/img/suggestion-box-trd.webp" srcset="/assets/trd/img/suggestion-box-trd.webp 1x, /assets/trd/img/suggestion-box-trd@2x.webp 2x" width="176" height="240" alt=""><b>Got an idea for the site?</b><span class="s">Drop a card in the suggestion box</span><span class="mk-chip">Tap to enter <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div></div></div></main>
+  </a><button class="mk-sugc" type="button" data-sug><img decoding="async" loading="lazy" src="/assets/trd/img/suggestion-box-trd.webp" srcset="/assets/trd/img/suggestion-box-trd.webp 1x, /assets/trd/img/suggestion-box-trd@2x.webp 2x" width="176" height="240" alt=""><b>Got an idea for the site?</b><span class="s">Drop a card in the suggestion box</span><span class="mk-chip">Tap to enter <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div><section class="tcase-wrap tcase-wrap-b" aria-label="More rooms"><div class="tcase tcase-b"><span class="tc-shell" aria-hidden="true"><span class="tc-side"></span><span class="tc-top"></span><span class="tc-front"></span><span class="tc-bay"></span><span class="tc-hl"></span><span class="tc-hl2"></span><span class="tc-hl3"></span></span><nav class="tc-tapes" aria-label="More rooms"><a class="spine t6" href="/x/"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-006</span><img loading="lazy" class="sp-ic" src="/assets/trd/img/duck-banner.webp" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Twitter / X Archive</span><span class="sp-s">Past posts, all in one place</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-x-400.webp" data-srcset="/assets/trd/img/cassettes/face-x-200.webp 200w, /assets/trd/img/cassettes/face-x-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-006 Twitter / X Archive" decoding="async"></span></a>
+<a class="spine t2" href="listening-room.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-002</span><img loading="lazy" class="sp-ic" src="images/icons/listening-room-84.webp" srcset="images/icons/listening-room-84.webp 84w, images/icons/listening-room.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">The Listening Room</span><span class="sp-s">Recordings, with summaries</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-listening-400.webp" data-srcset="/assets/trd/img/cassettes/face-listening-200.webp 200w, /assets/trd/img/cassettes/face-listening-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-002 The Listening Room" decoding="async"></span></a>
+<a class="spine t7" href="/newsroom.html" aria-label="DUCK SAUCE, The Rubber Duck Newsroom. Original articles and breaking news, live dispatches"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-007</span><img loading="lazy" class="sp-ic" src="/images/icons/ducksauce-84.webp" srcset="/images/icons/ducksauce-84.webp 84w, /images/icons/ducksauce.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">DUCK SAUCE</span><span class="sp-s">ORIGINAL&nbsp;ARTICLES&nbsp;&bull; BREAKING&nbsp;NEWS</span></span><span class="sp-end"><span class="ds-tags" aria-hidden="true"><span class="ds-tally"><i></i>On air</span><span class="ds-stamp">Classified</span></span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-ducksauce-400.webp" data-srcset="/assets/trd/img/cassettes/face-ducksauce-200.webp 200w, /assets/trd/img/cassettes/face-ducksauce-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-007 DUCK SAUCE, The Rubber Duck Newsroom" decoding="async"></span></a>
+<a class="spine t9" href="album.html" aria-label="Red Pill Room. The Red Pill Album, 22 tracks"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-009</span><img loading="lazy" class="sp-ic" src="images/icons/red-pill-album.webp" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Red Pill Room</span><span class="sp-s">22 tracks</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-redpill-400.webp" data-srcset="/assets/trd/img/cassettes/face-redpill-200.webp 200w, /assets/trd/img/cassettes/face-redpill-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-009 Red Pill Room" decoding="async"></span></a></nav><script>/* saved tape order (this browser only): applied before first paint so tapes never visibly jump. v2 = two stacks; a v1 (single stack) order is carried over. Under 900px all tapes sit in the first (single) stack */(function(){try{var N=[].slice.call(document.querySelectorAll('.tc-tapes'));if(N.length<2)return;var id=function(e){var m=/\bt(\d+)\b/.exec(e.className);return m?'t'+m[1]:''};var cur=N.map(function(n){return [].slice.call(n.children).filter(function(e){return e.classList&&e.classList.contains('spine')})});N.forEach(function(n,i){n.setAttribute('data-stk-default',cur[i].map(id).join(','))});var m={},sizes=cur.map(function(c){return c.length}),flat=[];cur.forEach(function(c){c.forEach(function(e){m[id(e)]=e;flat.push(id(e))})});var desk=window.matchMedia&&window.matchMedia('(min-width:900px)').matches;var lists=null,o=null;try{o=JSON.parse(localStorage.getItem('trd.stack.v2')||'null')}catch(e){}
+if(o&&Array.isArray(o.s)){var f=[];o.s.forEach(function(l){(l||[]).forEach(function(k){if(m[k]&&f.indexOf(k)<0)f.push(k)})});flat.forEach(function(k){if(f.indexOf(k)<0)f.push(k)});lists=[];var p=0;sizes.forEach(function(n){lists.push(f.slice(p,p+n));p+=n})}
+else{var v1=null;try{v1=JSON.parse(localStorage.getItem('trd.stack.v1')||'null')}catch(e){}if(Array.isArray(v1)){var g=v1.filter(function(k){return m[k]&&k!=='t12'});if(g.join()!=='t4,t11,t8,t10,t5,t1,t3,t6,t2,t7,t9'){flat.forEach(function(k){if(g.indexOf(k)<0){if(k==='t12'&&g.indexOf('t8')>=0)g.splice(g.indexOf('t8')+1,0,k);else g.push(k)}});lists=[];var q=0;sizes.forEach(function(n){lists.push(g.slice(q,q+n));q+=n})}}}
+if(!lists){if(desk)return;lists=cur.map(function(c){return c.map(id)})}
+if(!desk)lists=[[].concat.apply([],lists)].concat(lists.slice(1).map(function(){return []}));
+lists.forEach(function(l,i){l.forEach(function(k){if(m[k])N[i].appendChild(m[k])})})}catch(e){}})();</script></div></section></div></div></main>
 
 <section class="support" id="support" aria-labelledby="support-h">
   <div class="sup-in">
@@ -2136,7 +2161,7 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
 <script>
 /* PREVIEW 2026-11-28: stackable tapes, press-play welcome, live lyric line.
    Anonymous aggregate counts only (GoatCounter events through window.trdTrack): no ids, no cookies, nothing per person.
-   The saved order lives only in this browser's localStorage (trd.stack.v1). */
+   The saved order lives only in this browser's localStorage (trd.stack.v2; a v1 order is carried over). */
 (function(){
   var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function track(p,t){try{if(window.trdTrack)window.trdTrack(p,t);}catch(e){}}
@@ -2144,22 +2169,28 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
   function lsSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}
   function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
 
-  /* ---------- 1. stackable tapes ---------- */
+  /* ---------- 1. stackable tapes: two stacks (8 + 4), drag inside a stack or across to the other one ---------- */
   (function(){
-    var nav=document.querySelector('.tc-tapes'),tcase=nav&&nav.closest('.tcase');
-    if(!nav||!tcase||nav.__stk)return; nav.__stk=1;
-    var KEY='trd.stack.v1',NUDGE='trd.stk.nudge';
-    var DEF=(nav.getAttribute('data-stk-default')||'').split(',').filter(Boolean);
+    var navs=[].slice.call(document.querySelectorAll('.tc-tapes'));
+    var tcase=navs[0]&&navs[0].closest('.tcase');
+    if(!navs.length||!tcase||navs[0].__stk)return; navs[0].__stk=1;
+    var KEY='trd.stack.v2',NUDGE='trd.stk.nudge';
+    var cases=navs.map(function(n){return n.closest('.tcase');});
+    var bays=cases.map(function(c){return c.closest('.b-bay');});
+    var DEFS=navs.map(function(n){return (n.getAttribute('data-stk-default')||'').split(',').filter(Boolean);});
     function id(a){var m=/\bt(\d+)\b/.exec(a.className);return m?'t'+m[1]:'';}
-    function list(){return [].filter.call(nav.children,function(e){return e.classList&&e.classList.contains('spine');});}
-    function order(){return list().map(id);}
-    if(!DEF.length)DEF=order();
+    function list(n){return [].filter.call(n.children,function(e){return e.classList&&e.classList.contains('spine');});}
+    function all(){return [].concat.apply([],navs.map(list));}
+    function order(){return navs.map(function(n){return list(n).map(id);});}
+    function okey(o){return [].concat.apply([],o).join();}
+    var DEFK=okey(DEFS);
+    function stackOf(a){return navs.indexOf(a.parentNode);}
     function name(a){var n=a.querySelector('.sp-n');return n?n.textContent.replace(/\s+\d+\s*$/,'').replace(/\s+/g,' ').trim():id(a);}
     function slug(a){var h=a.getAttribute('href')||'',s=h.replace(/[?#].*$/,'').split('/').filter(Boolean),r=s.length?s[s.length-1].replace(/\.html?$/i,''):'home';return String(r).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'unknown';}
-    list().forEach(function(a){a.setAttribute('draggable','false');[].forEach.call(a.querySelectorAll('img'),function(i){i.setAttribute('draggable','false');});});
-    nav.addEventListener('dragstart',function(e){e.preventDefault();});
+    all().forEach(function(a){a.setAttribute('draggable','false');[].forEach.call(a.querySelectorAll('img'),function(i){i.setAttribute('draggable','false');});});
+    navs.forEach(function(n){n.addEventListener('dragstart',function(e){e.preventDefault();});});
 
-    /* live region + the two small controls in the lid */
+    /* live region + the two small controls in the lid of the first case */
     var live=document.createElement('p');live.className='stk-sr';live.setAttribute('aria-live','polite');live.setAttribute('role','status');tcase.appendChild(live);
     function say(m){live.textContent='';setTimeout(function(){live.textContent=m;},30);}
     var bar=document.createElement('div');bar.className='stk-bar';
@@ -2168,64 +2199,92 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
       '<button type="button" class="stk-tab" aria-pressed="false" aria-label="Stack your tapes. Show move up and move down buttons on each tape">'+ICON+'<span class="stk-short">stack your tapes</span><span class="stk-long">stack your tapes. drag them into your own order.</span></button>';
     tcase.appendChild(bar);
     var tab=bar.querySelector('.stk-tab'),reset=bar.querySelector('.stk-reset');
-    var ctl=document.createElement('div');ctl.className='stk-ctl';nav.appendChild(ctl);
+    var ctls=navs.map(function(n){var c=document.createElement('div');c.className='stk-ctl';n.appendChild(c);return c;});
     var UP='<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg>',
         DN='<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg>';
     var groups={};
-    list().forEach(function(a){
+    all().forEach(function(a){
       var g=document.createElement('span');g.className='stk-bg';
       g.innerHTML='<button type="button" class="stk-b up">'+UP+'</button><button type="button" class="stk-b dn">'+DN+'</button>';
-      g.setAttribute('data-k',id(a));ctl.appendChild(g);groups[id(a)]=g;
+      g.setAttribute('data-k',id(a));ctls[stackOf(a)].appendChild(g);groups[id(a)]=g;
     });
     function arranging(){return tcase.classList.contains('stk-arr');}
     function paintCtl(){
-      var L=list(),n=L.length;
-      L.forEach(function(a,i){
-        var g=groups[id(a)];if(!g)return;ctl.appendChild(g);
-        g.style.top=(a.offsetTop+2)+'px';g.style.height=(a.offsetHeight-4)+'px';
-        var up=g.querySelector('.up'),dn=g.querySelector('.dn'),nm=name(a);
-        up.setAttribute('aria-label','Move '+nm+' up. Now tape '+(i+1)+' of '+n);
-        dn.setAttribute('aria-label','Move '+nm+' down. Now tape '+(i+1)+' of '+n);
-        up.disabled=i===0;dn.disabled=i===n-1;
+      var total=navs.length;
+      navs.forEach(function(n,si){
+        var L=list(n),cnt=L.length;
+        L.forEach(function(a,i){
+          var g=groups[id(a)];if(!g)return;ctls[si].appendChild(g);
+          g.style.top=(a.offsetTop+2)+'px';g.style.height=(a.offsetHeight-4)+'px';
+          var up=g.querySelector('.up'),dn=g.querySelector('.dn'),nm=name(a),where='tape '+(i+1)+' of '+cnt+(total>1?' in stack '+(si+1)+' of '+total:'');
+          up.setAttribute('aria-label','Move '+nm+' up. Now '+where);
+          dn.setAttribute('aria-label','Move '+nm+' down. Now '+where);
+          up.disabled=(si===0&&i===0);dn.disabled=(si===total-1&&i===cnt-1);
+        });
       });
-      var custom=order().join()!==DEF.join();reset.hidden=!custom;
+      reset.hidden=okey(order())===DEFK;
     }
-    function persist(){var o=order();if(o.join()===DEF.join())lsDel(KEY);else lsSet(KEY,JSON.stringify(o));}
+    function persist(){var o=order();if(okey(o)===DEFK){lsDel(KEY);lsDel('trd.stack.v1');}else{lsSet(KEY,JSON.stringify({v:2,s:o}));lsDel('trd.stack.v1');}}
 
-    /* move one tape to a new place (everything else slides, never jumps) */
-    function place(a,to,animate){
-      var L=list(),from=L.indexOf(a);if(to<0||to>=L.length||to===from)return false;
-      var before=new Map();L.forEach(function(e){if(e!==a)before.set(e,e.getBoundingClientRect().top);});
-      var ref=L.filter(function(e){return e!==a;})[to]||null;
-      if(ref)nav.insertBefore(a,ref);else nav.insertBefore(a,ctl);
-      if(animate&&!RM&&a.animate)before.forEach(function(top,e){var d=top-e.getBoundingClientRect().top;if(d)e.animate({translate:['0 '+d+'px','0 0']},{duration:170,easing:'ease'});});
-      return true;
+    /* snapshot of where every tape is on screen, then glide each changed tape from there to its new place */
+    function snap(){var m=new Map();all().forEach(function(e){var r=e.getBoundingClientRect();m.set(e,{l:r.left,t:r.top});});return m;}
+    function glide(before,skip,ms){
+      if(RM)return;
+      all().forEach(function(e){
+        if(e===skip&&!ms)return;var b=before.get(e);if(!b||!e.animate)return;
+        var r=e.getBoundingClientRect(),dx=b.l-r.left,dy=b.t-r.top;
+        if(Math.abs(dx)>0.5||Math.abs(dy)>0.5)e.animate({translate:[dx+'px '+dy+'px','0 0']},{duration:ms||170,easing:'ease'});
+      });
     }
-    function commit(a,startOrder){
-      var o=order();if(o.join()===startOrder.join())return;
+    function swapEls(a,b){var m=document.createComment('');a.parentNode.insertBefore(m,a);b.parentNode.insertBefore(a,b);m.parentNode.insertBefore(b,m);m.parentNode.removeChild(m);}
+    /* one step up or down; at the end of a stack it swaps with the neighbouring stack so both keep their size */
+    function step(a,dir){
+      var si=stackOf(a),L=list(navs[si]),i=L.indexOf(a),before=snap();
+      if(dir<0){
+        if(i>0)navs[si].insertBefore(a,L[i-1]);
+        else if(si>0){var P=list(navs[si-1]);swapEls(a,P[P.length-1]);}
+        else return false;
+      }else{
+        if(i<L.length-1)navs[si].insertBefore(L[i+1],a);
+        else if(si<navs.length-1){var Q=list(navs[si+1]);swapEls(a,Q[0]);}
+        else return false;
+      }
+      glide(before,null);return true;
+    }
+    function commit(a,start){
+      if(okey(order())===okey(start))return;
       persist();paintCtl();
-      var pos=o.indexOf(id(a)),s=slug(a);
-      say(name(a)+' moved to '+(pos+1)+' of '+o.length);
-      track('stack/place/'+s+'/'+(pos+1),'Stack: '+s+' placed at '+(pos+1));
-      if(pos===0)track('stack/top/'+s,'Stack: '+s+' moved to the top');
+      var si=stackOf(a),pos=list(navs[si]).indexOf(a),flat=all().indexOf(a)+1,s=slug(a),tot=all().length;
+      say(name(a)+' moved to '+(pos+1)+' of '+list(navs[si]).length+(navs.length>1?' in stack '+(si+1):''));
+      track('stack/place/'+s+'/'+flat,'Stack: '+s+' placed at '+flat);
+      if(flat===1)track('stack/top/'+s,'Stack: '+s+' moved to the top');
       nudged=true;
     }
 
-    /* drag: mouse after a 5px pull, touch after a short press-and-hold (so normal scrolling and taps still work).
-       While dragging, only transforms move (the DOM order changes once, on drop), so the browser keeps tracking the finger. */
-    var drag=null,suppress=0,clientY=0,raf=0,root=document.documentElement;
+    /* drag: mouse after a 5px pull, touch after a short press-and-hold. While dragging only transforms move
+       (the DOM order changes once, on drop). Inside a stack the others slide; dropped on the other stack the
+       tape swaps places with the one it lands on, so each stack keeps its size. */
+    var drag=null,suppress=0,clientX=0,clientY=0,raf=0,root=document.documentElement;
     function pageY(){return clientY+(window.scrollY||window.pageYOffset||0);}
     function apply(){
-      if(!drag||!drag.on)return;var d=drag,dy=pageY()-d.py0;
-      d.a.style.transform='translateX(calc(var(--off) + 12px)) translateY('+dy+'px) scale(1.03)';
-      var c=d.tops[d.i0]+d.hs[d.i0]/2+dy,v=0,best=1e9,k;
-      for(k=0;k<d.tops.length;k++){var m=Math.abs(d.tops[k]+d.hs[k]/2-c);if(m<best){best=m;v=k;}}
-      if(v===d.v)return;d.v=v;
-      d.L.forEach(function(e,j){
-        if(j===d.i0)return;
-        var ni=j;if(d.i0<v&&j>d.i0&&j<=v)ni=j-1;else if(v<d.i0&&j>=v&&j<d.i0)ni=j+1;
-        var delta=d.tops[ni]-d.tops[j];e.style.translate=delta?('0 '+delta+'px'):'';
-      });
+      if(!drag||!drag.on)return;var d=drag,dx=clientX-d.x0,dy=pageY()-d.py0;
+      d.a.style.transform='translateX(calc(var(--off) + 12px + '+dx+'px)) translateY('+dy+'px) scale(1.03)';
+      var s=d.s0,c=d.slots[s][d.i0],cx=c.x+dx,cy=c.y+dy,t=s,best=1e9,k;
+      for(k=0;k<d.nx.length;k++){var m=Math.abs(d.nx[k]-cx);if(m<best){best=m;t=k;}}
+      var v=0;best=1e9;
+      d.slots[t].forEach(function(q,j){var m=Math.abs(q.y-cy);if(m<best){best=m;v=j;}});
+      if(t===d.t&&v===d.v)return;d.t=t;d.v=v;
+      all().forEach(function(e){if(e!==d.a)e.style.translate='';});
+      if(t===s){
+        d.slots[s].forEach(function(q,j){
+          if(j===d.i0)return;
+          var ni=j;if(d.i0<v&&j>d.i0&&j<=v)ni=j-1;else if(v<d.i0&&j>=v&&j<d.i0)ni=j+1;
+          var dl=d.slots[s][ni].y-q.y;q.e.style.translate=dl?('0 '+dl+'px'):'';
+        });
+      }else{
+        var o=d.slots[t][v],h=d.slots[s][d.i0];
+        o.e.style.translate=(h.x-o.x)+'px '+(h.y-o.y)+'px';
+      }
     }
     function loop(){
       if(!drag||!drag.on){raf=0;return;}
@@ -2234,10 +2293,14 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
       raf=requestAnimationFrame(loop);
     }
     function begin(){
-      var d=drag,a=d.a;d.on=true;d.L=list();d.i0=d.L.indexOf(a);d.v=d.i0;
-      d.tops=d.L.map(function(e){return e.offsetTop;});d.hs=d.L.map(function(e){return e.offsetHeight;});d.py0=pageY();
+      var d=drag,a=d.a;d.on=true;d.s0=stackOf(a);
+      d.slots=navs.map(function(n,si){return list(n).map(function(e){var r=e.getBoundingClientRect();return {e:e,x:r.left+r.width/2,y:r.top+r.height/2+(window.scrollY||0)};});});
+      d.i0=list(navs[d.s0]).indexOf(a);d.t=d.s0;d.v=d.i0;
+      d.nx=navs.map(function(n,si){var r=n.getBoundingClientRect();return (!n.offsetParent||!d.slots[si].length)?1e9:r.left+r.width/2;});
+      d.x0=clientX;d.py0=pageY();
       try{a.setPointerCapture(d.id);}catch(e){}
-      a.style.transition='none';a.classList.add('stk-lift');tcase.classList.add('stk-dragging');root.classList.add('stk-drag');
+      a.style.transition='none';a.classList.add('stk-lift');
+      cases.forEach(function(c){c.classList.add('stk-dragging');});bays.forEach(function(b){b.classList.add('stk-hold');});root.classList.add('stk-drag');
       if(navigator.vibrate&&d.type!=='mouse')try{navigator.vibrate(12);}catch(e){}
       if(!raf)raf=requestAnimationFrame(loop);
       apply();
@@ -2246,89 +2309,99 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
       if(!drag)return;var d=drag;drag=null;clearTimeout(d.timer);
       if(!d.on)return;
       var a=d.a;try{a.releasePointerCapture(d.id);}catch(e){}
-      /* the one real reorder: remember where everything is on screen, set the DOM order, then glide each tape from there */
-      var vis=d.L.map(function(e){return e.getBoundingClientRect().top;});
-      var rest=d.L.filter(function(e){return e!==a;});rest.splice(d.v,0,a);
-      d.L.forEach(function(e){e.style.translate='';});
+      var before=snap();
+      all().forEach(function(e){e.style.translate='';});
       a.style.transform='';a.style.transition='none';
-      rest.forEach(function(e){nav.insertBefore(e,ctl);});
-      var ai=d.L.indexOf(a),aTop=a.getBoundingClientRect().top;
-      d.L.forEach(function(e,j){
-        if(e===a)return;var dl=vis[j]-e.getBoundingClientRect().top;
-        if(dl&&!RM&&e.animate)e.animate({translate:['0 '+dl+'px','0 0']},{duration:180,easing:'ease'});
-      });
-      var off=vis[ai]-aTop;
-      if(!RM&&off){a.style.transform='translateX(calc(var(--off) + 12px)) translateY('+off+'px) scale(1.03)';void a.offsetWidth;}
-      a.style.transition='';a.style.transform='';a.classList.remove('stk-lift');
-      tcase.classList.remove('stk-dragging');root.classList.remove('stk-drag');
+      var s=d.s0,t=d.t,v=d.v;
+      if(t===s){
+        var rest=list(navs[s]).filter(function(e){return e!==a;});rest.splice(v,0,a);
+        rest.forEach(function(e){navs[s].insertBefore(e,ctls[s]);});
+      }else{
+        swapEls(a,d.slots[t][v].e);
+      }
+      glide(before,null,180);
+      a.classList.remove('stk-lift');
+      cases.forEach(function(c){c.classList.remove('stk-dragging');});bays.forEach(function(b){b.classList.remove('stk-hold');});root.classList.remove('stk-drag');
+      setTimeout(function(){a.style.transition='';},0);
       suppress=Date.now()+450;commit(a,d.start);
     }
-    nav.addEventListener('pointerdown',function(e){
-      if(e.pointerType==='mouse'&&e.button!==0)return;
-      var a=e.target.closest&&e.target.closest('.spine');if(!a||a.parentNode!==nav||drag)return;
-      clientY=e.clientY;
-      drag={a:a,id:e.pointerId,x:e.clientX,y:e.clientY,type:e.pointerType,on:false,start:order(),timer:0};
-      if(e.pointerType!=='mouse')drag.timer=setTimeout(function(){if(drag&&!drag.on)begin();},380);
-    });
-    nav.addEventListener('pointermove',function(e){
-      if(!drag||e.pointerId!==drag.id)return;clientY=e.clientY;
-      if(!drag.on){
-        var dist=Math.max(Math.abs(e.clientX-drag.x),Math.abs(e.clientY-drag.y));
-        if(drag.type==='mouse'){if(dist>5)begin();}
-        else if(dist>9){clearTimeout(drag.timer);drag=null;}
-        return;
-      }
-      e.preventDefault();apply();
-    });
-    nav.addEventListener('pointerup',function(e){if(drag&&e.pointerId===drag.id)finish();});
-    nav.addEventListener('pointercancel',function(e){if(drag&&e.pointerId===drag.id)finish();});
-    nav.addEventListener('lostpointercapture',function(){if(drag&&drag.on)finish();});
-    nav.addEventListener('touchmove',function(e){if(drag&&drag.on&&e.cancelable)e.preventDefault();},{passive:false});
-    nav.addEventListener('contextmenu',function(e){if(drag&&(drag.on||drag.type!=='mouse'))e.preventDefault();});
-    nav.addEventListener('click',function(e){
-      if(Date.now()<suppress||(arranging()&&e.target.closest&&e.target.closest('.spine'))){e.preventDefault();e.stopPropagation();}
-    },true);
-
-    /* keyboard: Alt + Up / Down on a focused tape moves it */
-    nav.addEventListener('keydown',function(e){
-      if(!e.altKey||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;
-      var a=e.target.closest&&e.target.closest('.spine');if(!a||a.parentNode!==nav)return;
-      e.preventDefault();var start=order();
-      if(place(a,list().indexOf(a)+(e.key==='ArrowUp'?-1:1),true)){commit(a,start);a.focus();}
+    navs.forEach(function(nav){
+      nav.addEventListener('pointerdown',function(e){
+        if(e.pointerType==='mouse'&&e.button!==0)return;
+        var a=e.target.closest&&e.target.closest('.spine');if(!a||a.parentNode!==nav||drag)return;
+        clientX=e.clientX;clientY=e.clientY;
+        drag={a:a,id:e.pointerId,x:e.clientX,y:e.clientY,type:e.pointerType,on:false,start:order(),timer:0};
+        if(e.pointerType!=='mouse')drag.timer=setTimeout(function(){if(drag&&!drag.on)begin();},380);
+      });
+      nav.addEventListener('pointermove',function(e){
+        if(!drag||e.pointerId!==drag.id)return;clientX=e.clientX;clientY=e.clientY;
+        if(!drag.on){
+          var dist=Math.max(Math.abs(e.clientX-drag.x),Math.abs(e.clientY-drag.y));
+          if(drag.type==='mouse'){if(dist>5)begin();}
+          else if(dist>9){clearTimeout(drag.timer);drag=null;}
+          return;
+        }
+        e.preventDefault();apply();
+      });
+      nav.addEventListener('pointerup',function(e){if(drag&&e.pointerId===drag.id)finish();});
+      nav.addEventListener('pointercancel',function(e){if(drag&&e.pointerId===drag.id)finish();});
+      nav.addEventListener('lostpointercapture',function(){if(drag&&drag.on)finish();});
+      nav.addEventListener('touchmove',function(e){if(drag&&drag.on&&e.cancelable)e.preventDefault();},{passive:false});
+      nav.addEventListener('contextmenu',function(e){if(drag&&(drag.on||drag.type!=='mouse'))e.preventDefault();});
+      nav.addEventListener('click',function(e){
+        if(Date.now()<suppress||(arranging()&&e.target.closest&&e.target.closest('.spine'))){e.preventDefault();e.stopPropagation();}
+      },true);
+      /* keyboard: Alt + Up / Down on a focused tape moves it */
+      nav.addEventListener('keydown',function(e){
+        if(!e.altKey||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;
+        var a=e.target.closest&&e.target.closest('.spine');if(!a||a.parentNode!==nav)return;
+        e.preventDefault();var start=order();
+        if(step(a,e.key==='ArrowUp'?-1:1)){commit(a,start);a.focus();}
+      });
     });
     /* the buttons */
-    ctl.addEventListener('click',function(e){
-      var b=e.target.closest&&e.target.closest('.stk-b');if(!b||b.disabled)return;
-      var k=b.parentNode.getAttribute('data-k'),a=list().filter(function(x){return id(x)===k;})[0];if(!a)return;
-      var up=b.classList.contains('up'),start=order();
-      if(place(a,list().indexOf(a)+(up?-1:1),true)){
-        commit(a,start);
-        var g=groups[k],t=g.querySelector(up?'.up':'.dn');if(t.disabled)t=g.querySelector(up?'.dn':'.up');t.focus();
-      }
+    ctls.forEach(function(ctl){
+      ctl.addEventListener('click',function(e){
+        var b=e.target.closest&&e.target.closest('.stk-b');if(!b||b.disabled)return;
+        var k=b.parentNode.getAttribute('data-k'),a=all().filter(function(x){return id(x)===k;})[0];if(!a)return;
+        var up=b.classList.contains('up'),start=order();
+        if(step(a,up?-1:1)){
+          commit(a,start);
+          var g=groups[k],t=g.querySelector(up?'.up':'.dn');if(t.disabled)t=g.querySelector(up?'.dn':'.up');t.focus();
+        }
+      });
     });
     tab.addEventListener('click',function(){
-      var on=!arranging();tcase.classList.toggle('stk-arr',on);tab.setAttribute('aria-pressed',on?'true':'false');
+      var on=!arranging();cases.forEach(function(c){c.classList.toggle('stk-arr',on);});tab.setAttribute('aria-pressed',on?'true':'false');
       bar.classList.remove('stk-hot');
       if(on){paintCtl();track('stack/tab-open','Stack: tab opened (move buttons on)');say('Move buttons on. Use up and down on each tape.');}
       else say('Move buttons off.');
       nudged=true;
     });
     reset.addEventListener('click',function(){
-      var by={};list().forEach(function(a){by[id(a)]=a;});
-      var before=new Map();list().forEach(function(e){before.set(e,e.getBoundingClientRect().top);});
-      DEF.forEach(function(k){if(by[k])nav.insertBefore(by[k],ctl);});
-      if(!RM&&nav.animate)before.forEach(function(top,e){var d=top-e.getBoundingClientRect().top;if(d&&e.animate)e.animate({translate:['0 '+d+'px','0 0']},{duration:200,easing:'ease'});});
+      var by={};all().forEach(function(a){by[id(a)]=a;});
+      var before=snap();
+      DEFS.forEach(function(D,si){D.forEach(function(k){if(by[k])navs[si].insertBefore(by[k],ctls[si]);});});
+      glide(before,null,200);
       persist();paintCtl();say('Tapes back in the original order.');track('stack/reset','Stack: order reset');
     });
+    /* phone/tablet (<900px) keeps the one single stack of twelve; desktop splits it 8 + 4 */
+    var mq=window.matchMedia('(min-width:900px)');
+    function regroup(){
+      var flat=all(),n0=mq.matches?DEFS[0].length:flat.length;
+      flat.forEach(function(e,i){var k=i<n0?0:1;if(e.parentNode!==navs[k]||true)navs[k].insertBefore(e,ctls[k]);});
+      paintCtl();
+    }
+    if(mq.addEventListener)mq.addEventListener('change',regroup);else if(mq.addListener)mq.addListener(regroup);
     paintCtl();
-    if(window.ResizeObserver){try{new ResizeObserver(function(){paintCtl();}).observe(nav);}catch(e){}}
+    if(window.ResizeObserver){try{var ro=new ResizeObserver(function(){paintCtl();});navs.forEach(function(n){ro.observe(n);});}catch(e){}}
     else window.addEventListener('resize',paintCtl);
 
     /* first visit: the first tape nudges and settles, and the tab says what it is for */
     var nudged=false;
     function nudge(){
       if(nudged||lsGet(NUDGE))return;if(!lsSet(NUDGE,'1'))return;
-      var a=list()[0];if(!a)return;
+      var a=list(navs[0])[0];if(!a)return;
       bar.classList.add('stk-hot');track('hint/stack-shown','Hint: stack your tapes (nudge + tab)');
       if(!RM&&a.animate)a.animate([
         {translate:'0 0',scale:'1'},{translate:'16px -7px',scale:'1.03',offset:.28},{translate:'16px 5px',scale:'1.03',offset:.62},{translate:'-3px 0',scale:'1',offset:.84},{translate:'0 0',scale:'1'}
@@ -2336,6 +2409,28 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
       setTimeout(function(){bar.classList.remove('stk-hot');},8000);
     }
     if(!lsGet(NUDGE))setTimeout(nudge,3600);
+    window.__trdStk={order:order,step:step};
+  })();
+
+  /* ---------- 1b. desktop: the store scales to the space above the 4-stack ---------- */
+  (function(){
+    var bay=document.querySelector('.b-bay3'),pair=bay&&bay.querySelector('.b-pair'),shop=pair&&pair.querySelector('.shop'),sg=pair&&pair.querySelector('.mk-sugc');
+    if(!pair||!shop)return;
+    var mq=window.matchMedia('(min-width:900px)'),busy=false;
+    function fit(){
+      if(busy)return;busy=true;
+      if(!mq.matches){bay.style.removeProperty('--shop-k');busy=false;return;}
+      var h=pair.clientHeight,w=pair.clientWidth,sw=sg?Math.min(190,sg.scrollWidth||190):0;
+      if(h<40||w<40){busy=false;return;}
+      var k=Math.min(1,(h-2)/424,(w-(sg?sw+12:0)-2)/268);
+      k=Math.max(.3,Math.floor(k*1000)/1000);
+      if(bay.style.getPropertyValue('--shop-k')!==String(k))bay.style.setProperty('--shop-k',String(k));
+      busy=false;
+    }
+    fit();window.addEventListener('resize',fit);
+    if(window.ResizeObserver){try{new ResizeObserver(fit).observe(pair);}catch(e){}}
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+    window.addEventListener('load',fit);
   })();
 
   /* ---------- 2. press-play welcome (first visit only, never autoplays) ---------- */
