@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://therubberduck.net/newsroom/two-tankers-hit-one-jet-down/</loc>
+    <loc>https://therubberduck.net/newsroom/trump-wrote-the-fed-board-directly/</loc>
     <news:news>
       <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
-      <news:publication_date>2026-12-06T13:08:00-05:00</news:publication_date>
-      <news:title>two tankers hit, one jet down, and the front pages looked away</news:title>
+      <news:publication_date>2026-12-09T12:43:00-05:00</news:publication_date>
+      <news:title>Trump wrote the Fed's board directly the night before its rate decision</news:title>
     </news:news>
   </url>
 </urlset>
