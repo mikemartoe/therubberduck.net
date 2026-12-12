@@ -250,7 +250,7 @@ def build_eo_page(r: dict, raw_text: str, prev_r: dict | None, next_r: dict | No
     )
 
     actions = [
-        f'<a class="eo-btn eo-btn-pri" href="{E(R2_PDF + str(n) + ".pdf")}" target="_blank" rel="noopener">Signed Federal Register PDF</a>'
+        f'<a class="eo-btn eo-btn-pri" href="{E(R2_PDF + str(n) + ".pdf")}#page=1" target="_blank" rel="noopener">Signed Federal Register PDF</a>'
     ]
     if r.get("frUrl"):
         actions.append(
@@ -258,7 +258,7 @@ def build_eo_page(r: dict, raw_text: str, prev_r: dict | None, next_r: dict | No
         )
     if r.get("pdfUrl"):
         actions.append(
-            f'<a class="eo-btn" href="{E(r["pdfUrl"])}" target="_blank" rel="noopener">govinfo.gov official file</a>'
+            f'<a class="eo-btn" href="{E(r["pdfUrl"])}#page=1" target="_blank" rel="noopener">govinfo.gov official file</a>'
         )
     actions.append(f'<a class="eo-btn" href="/eo-library/#eo-{n}">Open binder in library</a>')
 

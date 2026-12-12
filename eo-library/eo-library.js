@@ -387,9 +387,9 @@ async function openBinder(n){
   $('folioStatus').textContent = r.statusNote ? ((r.status==='revoked'?'Revoked. ':r.status==='amended'?'Amended. ':r.status==='superseded'?'Superseded. ':'')+r.statusNote) : (r.status==='active'?'In force.':'');
   $('folioSum').innerHTML = highlight(esc(r.summary), toks(state.q));
   const links = [];
-  links.push('<a href="'+R2_PDF+r.n+'.pdf" target="_blank" rel="noopener">Signed Federal Register PDF</a>');
+  links.push('<a href="'+R2_PDF+r.n+'.pdf#page=1" target="_blank" rel="noopener">Signed Federal Register PDF</a>');
   if (r.frUrl) links.push('<a href="'+esc(r.frUrl)+'" target="_blank" rel="noopener">Federal Register page</a>');
-  if (r.pdfUrl) links.push('<a href="'+esc(r.pdfUrl)+'" target="_blank" rel="noopener">govinfo.gov official file</a>');
+  if (r.pdfUrl) links.push('<a href="'+esc(r.pdfUrl)+'#page=1" target="_blank" rel="noopener">govinfo.gov official file</a>');
   $('folioLinks').innerHTML = links.join('');
   const shareHost = $('folioShare');
   if (shareHost){
@@ -454,11 +454,13 @@ async function showDocument(r){
   $('folioPrev').disabled = true;
   $('folioNext').disabled = true;
   $('folioPage').textContent = '';
+  pdfPage = 1;
+  toTop();
   if (pdfDoc){ try{ pdfDoc.destroy(); }catch(e){} pdfDoc=null; }
 
   const r2 = R2_PDF+r.n+'.pdf';
   const local = '/eo-library/pdfs/eo-'+r.n+'.pdf';
-  const urls = [r2, local];
+  const urls = [r2, r2, local]; // R2 twice: one failed fetch should not drop the reader to plain text
   if (r.pdfUrl) urls.push(r.pdfUrl);
 
   for (const url of urls){
@@ -477,10 +479,16 @@ async function showDocument(r){
   const raw = (TEXTS && (TEXTS[r.n] || TEXTS[String(r.n)])) || (r.title+'\n\n'+r.summary);
   textEl.hidden = false;
   textEl.textContent = raw;
-  const pdfLink = r.pdfUrl || (R2_PDF+r.n+'.pdf');
+  const pdfLink = (r.pdfUrl || (R2_PDF+r.n+'.pdf'))+'#page=1';
   msg.innerHTML = r.hasPdf
     ? 'The official signed Federal Register PDF could not be drawn in this window. <a href="'+esc(pdfLink)+'" target="_blank" rel="noopener">Open the official signed PDF</a>. The full text of the order is below.'
     : 'No Federal Register PDF is on file for this order. The full text is below.';
+}
+
+// Always show the top of the page: no leftover scroll from a previous order or page.
+function toTop(){
+  const box = $('folioPdf'); if (box) box.scrollTop = 0;
+  const st = $('eolStage'); if (st) st.scrollTop = 0;
 }
 
 async function drawPage(){
@@ -497,6 +505,7 @@ async function drawPage(){
   canvas.height = vp.height;
   canvas.hidden = false;
   await page.render({ canvasContext: ctx, viewport: vp }).promise;
+  toTop();
   $('folioPage').textContent = 'Page '+pdfPage+' of '+pdfDoc.numPages;
   $('folioPrev').disabled = pdfPage<=1;
   $('folioNext').disabled = pdfPage>=pdfDoc.numPages;
