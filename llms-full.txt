@@ -15,6 +15,7 @@ This file is a plain-text map of the main rooms, with each room's own URL and th
 - https://therubberduck.net/process.html — Dough, crumbs, bakers, bread and dissemination: how a drop was worked, explained in plain words. It shows the process and leaves the answers to you.
 - https://therubberduck.net/deltas/ — Q drop deltas, day by day: every Q drop posted on each calendar date from 2017 to 2022, on 319 date pages.
 - https://therubberduck.net/q-proofs/ — Q proofs: Q drops set beside the public record that answered them. 81 proofs with the drop and the public record side by side, all 35 drops signed Q+, and the Book of Q Proofs.
+- https://therubberduck.net/app/ — The Rubber Duck Web App: the whole site as an installable web app for Windows PC, Mac, iPhone, iPad and Android. Free, installs from the browser with no app store. Search the Drop Ledger, open Today's Deltas, read the 515 executive orders and the Q Proofs, browse all 16 rooms in a stackable cassette rack, and turn on push alerts for new drops and the daily Deltas.
 
 ## Library
 
