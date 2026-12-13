@@ -81,18 +81,172 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .fcard .go{position:absolute;right:16px;top:18px;width:26px;height:26px;color:var(--gold-leaf);opacity:.7}
 .fcard:hover .go{opacity:1}
 
-/* rooms grid */
-.rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.room{display:flex;align-items:center;gap:14px;min-height:84px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(165deg,#1A2244,#131931);transition:transform .15s,border-color .15s,background .15s}
-.room:hover,.room:focus-visible{transform:translateY(-2px);border-color:var(--gold-bright);background:linear-gradient(165deg,#222C58,#171E3B)}
-.room .ico{position:relative;width:58px;height:58px;flex:none;border-radius:10px;background:var(--navy-deep);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.room .ico img{width:100%;height:100%;object-fit:cover}
-.room .ico img.duck{width:78%;height:auto;object-fit:contain}
-.room .ico svg{width:30px;height:30px;color:var(--gold-bright)}
-.room .ico em{position:absolute;left:0;right:0;bottom:0;background:var(--red);color:var(--white);font:700 8px/1 var(--display);letter-spacing:.12em;text-align:center;padding:3px 0;font-style:normal}
-.room .t{min-width:0}
-.room b{display:block;font:700 14.5px/1.15 var(--display);letter-spacing:.02em;color:var(--white)}
-.room span.s{display:block;margin-top:3px;font-size:16px;line-height:1.2;color:var(--muted)}
+/* ---------- the tape rack: every room is a cassette spine in its clear case, stacked in a matte black case ---------- */
+@font-face{font-family:'Steelfish';src:url('/assets/trd/fonts/Steelfish-Bd.woff2') format('woff2'),url('/assets/trd/fonts/Steelfish-Bd.otf') format('opentype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Roboto';src:url('/fonts/Roboto-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Roboto';src:url('/fonts/Roboto-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Roboto';src:url('/fonts/Roboto-Black.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:'Bungee';src:url('/assets/trd/fonts/Bungee-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'TRD Courier';src:url('/assets/trd/fonts/CourierPrime-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+.tower{--mustard:#e3a82b;--tape-body:'Roboto','Helvetica Neue',Arial,sans-serif;--tape-display:'Steelfish','Arial Narrow',Impact,sans-serif;--tape-retro:'Bungee','Arial Black',Impact,sans-serif;--ease:cubic-bezier(.16,1,.3,1);
+  position:relative;border-radius:12px;background:linear-gradient(180deg,#1d1e23 0,#0e0f12 18%,#08090b 100%);border:1px solid #30323a;
+  box-shadow:0 20px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 4px #0a0a0c}
+.tower *{box-sizing:border-box}
+.lid{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 14px;margin:4px 4px 0;padding:10px 16px;border-radius:8px 8px 0 0;border-bottom:1px solid #2b2d33;background:linear-gradient(180deg,#2a2c32,#17181c)}
+.lid-tag{font:700 11px/1 var(--tape-body);letter-spacing:.2em;text-transform:uppercase;color:#cfc4a0}
+.lid-tag i{font-style:normal;color:var(--mustard)}
+.lid-btns{display:flex;flex-wrap:wrap;gap:8px}
+.lid-btns button{appearance:none;-webkit-appearance:none;margin:0;min-height:36px;padding:0 13px;border-radius:4px;border:1px solid rgba(227,168,43,.55);background:rgba(0,0,0,.45);color:#f3d48a;font:700 11px/1 var(--tape-body);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.lid-btns button:hover{border-color:var(--mustard);color:#fff1c7}
+.lid-btns button:focus-visible{outline:2px solid var(--mustard);outline-offset:2px}
+.lid-btns svg{width:12px;height:12px;flex:none}
+.lid-btns .stk-tab[aria-pressed="true"]{background:var(--mustard);color:#2a190e;border-color:var(--mustard)}
+.lid-btns .stk-reset{border-color:rgba(243,212,138,.3);color:#d9c08a}
+.lid-btns .stk-reset[hidden]{display:none}
+.hint{margin:0;padding:9px 20px 0;font:400 13px/1.35 var(--tape-body);letter-spacing:.02em;color:#cfc4a0}
+.hint[hidden]{display:none}
+.rack{display:grid;grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(8,auto);gap:12px 40px;padding:22px 32px 28px;position:relative}
+.tape{--off:0px;--rot:0deg;--lift:0px;position:relative;min-width:0;transform:translateX(var(--off)) translateY(var(--lift)) rotate(var(--rot));transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.tape:hover,.tape:focus-within{transform:translateX(calc(var(--off) + 10px)) translateY(var(--lift)) rotate(calc(var(--rot) * .35))}
+.tape.lift,.tape.lift:hover{z-index:6;transition:none;scale:1.03;transform:translateX(calc(var(--off) + 6px)) translateY(var(--lift)) rotate(0deg)}
+.tape.lift .spine{box-shadow:0 2px 0 rgba(0,0,0,.55),0 16px 24px rgba(0,0,0,.6),0 0 0 2px var(--mustard),0 0 28px rgba(255,190,90,.4)}
+.rack.dragging,.rack.dragging *{cursor:grabbing}
+.rack.dragging .tape:not(.lift){transition:none}
+.rack .tape:nth-child(8n+1){--off:4px;--rot:-.5deg;--lift:2px}
+.rack .tape:nth-child(8n+2){--off:10px;--rot:.6deg;--lift:-3px}
+.rack .tape:nth-child(8n+3){--off:-6px;--rot:-.4deg;--lift:2px}
+.rack .tape:nth-child(8n+4){--off:8px;--rot:.45deg;--lift:-2px}
+.rack .tape:nth-child(8n+5){--off:-8px;--rot:-.6deg;--lift:3px}
+.rack .tape:nth-child(8n+6){--off:6px;--rot:.5deg;--lift:-3px}
+.rack .tape:nth-child(8n+7){--off:-4px;--rot:-.35deg;--lift:2px}
+.rack .tape:nth-child(8n){--off:9px;--rot:.55deg;--lift:-2px}
+.spine{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;position:relative;display:block;min-width:0;min-height:68px;padding:4px 5px;border-radius:3px;color:inherit;text-decoration:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.62) 0,rgba(255,255,255,.2) 3px,rgba(210,220,230,.10) 50%,rgba(255,255,255,.2) calc(100% - 3px),rgba(255,255,255,.55) 100%);
+  border:1px solid rgba(255,255,255,.38);box-shadow:0 3px 0 rgba(0,0,0,.35),0 8px 16px rgba(0,0,0,.42);transition:box-shadow .25s var(--ease)}
+.spine::after{content:"";position:absolute;left:5px;right:5px;top:4px;height:30%;pointer-events:none;border-radius:1px;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));z-index:2}
+.tape:hover .spine,.spine:focus-visible{box-shadow:0 3px 0 rgba(0,0,0,.35),0 12px 24px rgba(0,0,0,.5),0 0 0 2px var(--mustard),0 0 26px rgba(255,190,90,.3);outline:none}
+.sp{position:relative;display:flex;align-items:center;gap:12px;min-height:58px;padding:4px 12px 4px 18px;border-radius:1px;overflow:hidden;background:#222;color:#fff}
+.sp-cat{flex:none;writing-mode:vertical-rl;transform:rotate(180deg);font:700 9.5px/1 var(--tape-body);letter-spacing:.12em;opacity:.9;white-space:nowrap}
+.sp-ic{flex:none;position:relative;width:42px;height:42px;border-radius:5px;object-fit:cover;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 0 2px currentColor,0 2px 5px rgba(0,0,0,.4);background:#2e1f13}
+.sp-ic svg{width:26px;height:26px}
+.sp-ic img{width:100%;height:100%;object-fit:cover}
+.sp-ic img.duck{width:80%;height:auto;object-fit:contain}
+.sp-ic em{position:absolute;left:0;right:0;bottom:0;padding:2px 0 1px;background:#c8302b;color:#fff;font:700 6.5px/1 var(--tape-body);letter-spacing:.1em;text-align:center;font-style:normal}
+.sp-t{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.sp-n{font-size:21px;line-height:1.05;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.sp-s{font:400 14px/1.2 var(--tape-body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sp-end{flex:none;display:flex;align-items:center;gap:9px}
+.sp-mk{display:flex;flex-direction:column;align-items:center;gap:2px;font:700 7.5px/1 var(--tape-body);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.sp-mk img{width:26px;height:22px;object-fit:contain;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.sp-go{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;transition:transform .2s var(--ease)}
+.sp-go svg{width:16px;height:16px}
+.tape:hover .sp-go,.spine:focus-visible .sp-go{transform:translateX(3px)}
+/* move up / down: shown while "stack your tapes" is on (the non-drag way) */
+.mv{position:absolute;z-index:4;right:14px;top:50%;transform:translateY(-50%);display:none;gap:5px}
+.tower.arr .mv{display:flex}
+.tower.arr .sp-go,.tower.arr .sp-mk{display:none}
+.tower.arr .sp{padding-right:96px}
+.mv button{appearance:none;-webkit-appearance:none;width:34px;height:40px;margin:0;padding:0;border:0;border-radius:4px;display:grid;place-items:center;cursor:pointer;color:#2a190e;background:linear-gradient(180deg,#f2c04a,#c98a17);box-shadow:0 2px 0 #6e4a0c,0 3px 6px rgba(0,0,0,.4)}
+.mv svg{width:14px;height:14px}
+.mv button:disabled{opacity:.3;cursor:default}
+.mv button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.stk-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* 1 Video Room: brushed chrome, heavy black italic, red pinstripes */
+.t1 .sp{background:linear-gradient(180deg,#f4f4f2,#c9c8c4 55%,#e2e1dd);color:#141414}
+.t1 .sp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(90deg,#c8302b 0 2px,transparent 2px 4px,#c8302b 4px 6px)}
+.t1 .sp-n{font-family:var(--tape-body);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.02em}
+.t1 .sp-s{color:#3a3a3a}.t1 .sp-go{background:#141414;color:#fff}
+/* 2 Listening Room: cream with red blocky letters */
+.t2 .sp{background:linear-gradient(180deg,#fbf4e3,#efe2c2);color:#c8202b}
+.t2 .sp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:#c8202b}
+.t2 .sp-n{font-family:var(--tape-retro);font-size:17px;letter-spacing:.01em}
+.t2 .sp-s{color:#5a3a22}.t2 .sp-go{background:#c8202b;color:#fff}
+/* 3 SCI[F]: an 80s sunset rainbow */
+.t3 .sp{background:linear-gradient(90deg,#3c1f63 0%,#8d2a77 28%,#d9483f 55%,#f08a2c 78%,#f6c945 100%);color:#fff}
+.t3 .sp-n{font-family:var(--tape-body);font-weight:900;font-style:italic;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.t3 .sp-s{color:#fff3df;text-shadow:0 1px 2px rgba(0,0,0,.45)}.t3 .sp-go{background:rgba(255,255,255,.92);color:#5a1f4f}
+/* 5 Meme Dump: neon pink on midnight blue, cyan echo */
+.t5 .sp{background:linear-gradient(180deg,#1d2266,#121548);color:#ff5fae}
+.t5 .sp::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(84,220,255,.08) 0 1px,transparent 1px 16px)}
+.t5 .sp-n{font-family:var(--tape-retro);font-size:17px;text-shadow:2px 2px 0 #23c3e6}
+.t5 .sp-s{color:#bfeeff}.t5 .sp-go{background:#ff5fae;color:#fff}
+/* 6 X Archive: white with tall blue letters and a red-blue double stripe */
+.t6 .sp{background:linear-gradient(180deg,#ffffff,#e9e6de);color:#1f4fa0}
+.t6 .sp::before{content:"";position:absolute;right:0;top:0;bottom:0;width:7px;background:linear-gradient(90deg,#c8302b 0 3px,#fff 3px 4px,#1f4fa0 4px 7px)}
+.t6 .sp-n{font-family:var(--tape-display);font-weight:700;font-size:25px;letter-spacing:.03em}
+.t6 .sp-s{color:#3d4656}.t6 .sp-go{background:#1f4fa0;color:#fff}
+.t6 .sp-ic{background:#14203f}
+/* 7 DUCK SAUCE: olive drab, hazard stripe */
+.t7 .sp{background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 5px),linear-gradient(180deg,#4b5232,#353b22 55%,#2a2f1b);color:#f1e6c4;box-shadow:inset 0 0 0 1.5px #c9a54a,inset 0 0 0 3px rgba(0,0,0,.35)}
+.t7 .sp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:11px;background:repeating-linear-gradient(135deg,#c8302b 0 5px,#9c9a92 5px 10px);box-shadow:inset -1px 0 0 rgba(0,0,0,.45)}
+.t7 .sp-cat{color:#e4c76a}
+.t7 .sp-ic{box-shadow:0 0 0 1.5px #d6b252,0 1px 3px rgba(0,0,0,.5)}
+.t7 .sp-n{font-family:var(--tape-display);font-weight:700;font-size:25px;letter-spacing:.04em;text-transform:uppercase;color:#f6ecd0;text-shadow:0 1px 0 rgba(0,0,0,.55)}
+.t7 .sp-s{font-family:'TRD Courier','Courier New',monospace;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:11.5px;color:#e4d6ae}
+.t7 .sp-go{background:linear-gradient(180deg,#e3c26a,#c69a35);color:#1f2213}
+/* 9 Red Pill Room: black with a red edge */
+.t9 .sp{background:linear-gradient(180deg,#1a1a1a,#0d0d0d 55%,#050505);color:#fff}
+.t9 .sp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:#e2322b}
+.t9 .sp-n{font-family:var(--tape-body);font-weight:400;letter-spacing:.02em;color:#fff}
+.t9 .sp-s{color:#d8d8d8}.t9 .sp-go{background:#e2322b;color:#fff}
+.t9 .sp-ic{box-shadow:0 0 0 1.5px #e2322b,0 1px 3px rgba(0,0,0,.5)}.t9 .sp-cat{color:#e2322b}
+/* 10 Out of Babylon: oxblood and gold */
+.t10 .sp{background:linear-gradient(180deg,#30131e,#1a1428 55%,#0c1020);color:#F6F1E4;box-shadow:inset 0 0 0 1px rgba(228,201,138,.45)}
+.t10 .sp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:repeating-linear-gradient(90deg,#F6F1E4 0 2px,#8B142E 2px 4px)}
+.t10 .sp-n{font-family:var(--tape-display);font-weight:700;font-size:25px;letter-spacing:.05em;text-transform:uppercase;color:#F6F1E4}
+.t10 .sp-s{color:#E4C98A}.t10 .sp-go{background:#8B142E;color:#fff}
+.t10 .sp-ic{box-shadow:0 0 0 1.5px #D0AF6C,0 1px 3px rgba(0,0,0,.5)}.t10 .sp-cat{color:#E4C98A}
+/* 12 Kennedy EO Library: aged cream, navy and teal */
+.t12 .sp{background:linear-gradient(180deg,#F4ECD6,#E9DCBC 58%,#DCC99A);color:#1C2A4A;box-shadow:inset 0 0 0 1.5px rgba(140,109,51,.7)}
+.t12 .sp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(180deg,#F3EBD7 0 24%,#D2A12C 24% 40%,#2C7570 40% 70%,#1C2A4A 70% 100%)}
+.t12 .sp-n{font-family:var(--tape-display);font-weight:700;font-size:25px;letter-spacing:.04em;text-transform:uppercase;color:#1C2A4A}
+.t12 .sp-s{color:#5A4C33}.t12 .sp-go{background:#2C7570;color:#F3EBD7}
+.t12 .sp-ic{box-shadow:0 0 0 1.5px #8C6D33,0 1px 3px rgba(0,0,0,.5)}.t12 .sp-cat{color:#8C6D33}.t12 .sp-mk{color:#1C2A4A}
+/* new spines in the same idiom: Q Map, Great Awakening, Photo Search, Scripture, Sponsorships, The Book, Newsletter */
+.t13 .sp{background:repeating-linear-gradient(0deg,rgba(26,42,74,.10) 0 1px,transparent 1px 12px),repeating-linear-gradient(90deg,rgba(26,42,74,.10) 0 1px,transparent 1px 12px),linear-gradient(180deg,#f3ecd8,#e4d9b9);color:#1a2a4a}
+.t13 .sp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(180deg,#c8302b 0 50%,#1a2a4a 50% 100%)}
+.t13 .sp-n{font-family:var(--tape-display);font-weight:700;font-size:25px;letter-spacing:.04em;text-transform:uppercase}
+.t13 .sp-s{color:#3a3f4f}.t13 .sp-go{background:#c8302b;color:#fff}
+.t14 .sp{background:radial-gradient(1.2px 1.2px at 12% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 38% 70%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 63% 24%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 86% 62%,#fff 50%,transparent 51%),linear-gradient(180deg,#0e1a3d,#070d22);color:#e4c98a}
+.t14 .sp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#e4c98a,#b8892a)}
+.t14 .sp-n{font-family:var(--tape-display);font-weight:700;font-size:25px;letter-spacing:.05em;text-transform:uppercase;color:#f1dba0}
+.t14 .sp-s{color:#dfe6ff}.t14 .sp-go{background:#e4c98a;color:#0b1330}
+.t15 .sp{background:linear-gradient(180deg,#34363c,#1e1f23 55%,#121316);color:#ff8a3d}
+.t15 .sp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:repeating-linear-gradient(180deg,#ff8a3d 0 6px,#111 6px 9px)}
+.t15 .sp-n{font-family:var(--tape-retro);font-size:17px;color:#ffb27a;letter-spacing:.01em}
+.t15 .sp-s{color:#ece6da}.t15 .sp-go{background:#ff8a3d;color:#1a1005}
+.t16 .sp{background:linear-gradient(180deg,#5a1423,#3f0e19 55%,#2a0a12);color:#f3e3b6;box-shadow:inset 0 0 0 1px rgba(228,201,138,.5)}
+.t16 .sp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#e4c98a,#a47c2a)}
+.t16 .sp-n{font-family:'Cinzel','Times New Roman',serif;font-weight:700;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#f6e7bb}
+.t16 .sp-s{font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:16px;color:#ecd9a6}.t16 .sp-go{background:#e4c98a;color:#3f0e19}
+.t17 .sp{background:linear-gradient(180deg,#0f5a3a,#0a3f29 55%,#062a1b);color:#f0d27a;box-shadow:inset 0 0 0 1.5px rgba(240,210,122,.6),inset 0 0 0 3px rgba(0,0,0,.25)}
+.t17 .sp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:repeating-linear-gradient(180deg,#f0d27a 0 3px,transparent 3px 6px)}
+.t17 .sp-n{font-family:var(--tape-display);font-weight:700;font-size:25px;letter-spacing:.06em;text-transform:uppercase;color:#f7de93}
+.t17 .sp-s{color:#e6f2e9}.t17 .sp-go{background:#f0d27a;color:#0a3f29}
+.t18 .sp{background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 5px),linear-gradient(180deg,#d8bc86,#c3a468 60%,#b08f55);color:#1b1308}
+.t18 .sp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:#1b1308}
+.t18 .sp-n{font-family:'TRD Courier','Courier New',monospace;font-weight:700;font-size:18px;letter-spacing:.04em;text-transform:uppercase}
+.t18 .sp-s{color:#2e2210;font-weight:700}.t18 .sp-go{background:#1b1308;color:#e9d4a2}
+.t18 .sp-ic{background:#1b1308;box-shadow:0 0 0 1.5px #1b1308,0 1px 3px rgba(0,0,0,.4)}
+.t19 .sp{background:linear-gradient(180deg,#fbfaf5,#ecebe3);color:#14110d}
+.t19 .sp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:#c8302b}
+.t19 .sp-n{font-family:var(--tape-display);font-weight:700;font-size:25px;letter-spacing:.04em;text-transform:uppercase}
+.t19 .sp-s{color:#44423b}.t19 .sp-go{background:#c8302b;color:#fff}
+.t19 .sp-ic{background:#14110d;box-shadow:0 0 0 1.5px #14110d,0 1px 3px rgba(0,0,0,.4)}.t19 .sp-ic svg{color:#f4f1e6}
+/* tower layout: one column on phones, two stacks side by side from 700px up */
+@media (max-width:1100px){.rack{gap:12px 28px;padding:20px 24px 26px}}
+@media (max-width:760px){
+  .rack{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:11px;padding:16px 14px 22px}
+  .lid{margin:3px 3px 0;padding:10px 12px}
+  .lid-btns{width:100%}.lid-btns button{min-height:44px;flex:1 1 auto;justify-content:center}
+  .hint{padding:10px 14px 0}
+  .sp{gap:10px;padding:4px 10px 4px 16px}
+  .sp-n{font-size:19px}.t6 .sp-n,.t7 .sp-n,.t10 .sp-n,.t12 .sp-n,.t13 .sp-n,.t14 .sp-n,.t17 .sp-n,.t19 .sp-n{font-size:23px}
+  .t2 .sp-n,.t5 .sp-n,.t15 .sp-n{font-size:14px}.t16 .sp-n{font-size:17px}.t18 .sp-n{font-size:16px}
+  .sp-mk{display:none}
+}
+@media (max-width:360px){.sp-ic{width:38px;height:38px}.sp{gap:8px}.sp-cat{display:none}.t7 .sp-s{letter-spacing:.03em;font-size:10.5px}}
+@media (prefers-reduced-motion:reduce){.tape,.spine,.sp-go{transition:none!important}}
 
 /* support row */
 .shopcard{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:88px;padding:16px 28px;border-radius:10px;background:linear-gradient(135deg,var(--red),#6d0f24);border:1px solid var(--red-hi);box-shadow:0 12px 26px rgba(0,0,0,.4);transition:transform .15s,background .15s}
@@ -130,7 +284,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 
 /* responsive */
 @media (max-width:1100px){
-  .feat,.rooms,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feat,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
     .btn .lbl-sm{display:none}
 }
 @media (max-width:900px){
@@ -144,7 +298,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   .install{padding:22px 16px}
 }
 @media (max-width:620px){
-  .feat,.rooms,.steps{grid-template-columns:minmax(0,1fr)}
+  .feat,.steps{grid-template-columns:minmax(0,1fr)}
   .btn.alerts .lbl{display:none}.btn.alerts{padding:0 12px}
   .fcard{min-height:0}
   .notice{flex-direction:column;align-items:flex-start}
@@ -197,23 +351,24 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 </div></section>
 
 <section class="sec" aria-labelledby="h-rooms"><h2 id="h-rooms">All rooms</h2>
-<div class="rooms">
-<a class="room" href="/videos.html"><span class="ico"><img src="/images/icons/videos-84.webp" width="84" height="84" alt=""></span><span class="t"><b>Video Room</b><span class="s">Clips, movies, shows</span></span></a>
-<a class="room" href="/listening-room.html"><span class="ico"><img src="/images/icons/listening-room-84.webp" width="84" height="84" alt=""></span><span class="t"><b>Listening Room</b><span class="s">Recordings, with summaries</span></span></a>
-<a class="room" href="/pdfs.html"><span class="ico"><img src="/images/icons/scif-84.webp" width="84" height="84" alt=""></span><span class="t"><b>SCI[F] Docs</b><span class="s">Documents and PDFs</span></span></a>
-<a class="room" href="/memes.html"><span class="ico"><img src="/images/icons/meme-dump-84.webp" width="84" height="84" alt=""></span><span class="t"><b>Meme Dump</b><span class="s">Images and memes</span></span></a>
-<a class="room" href="/x/"><span class="ico"><img class="duck" src="/assets/trd/img/duck-banner-128.webp" width="128" height="110" alt=""></span><span class="t"><b>X Archive</b><span class="s">Past posts, all in one place</span></span></a>
-<a class="room" href="/ledger.html#hires=MAP_final"><span class="ico"><picture><source type="image/webp" srcset="https://memes.therubberduck.net/ledger-hires/MAP_final/thumb.webp"><img src="https://memes.therubberduck.net/ledger-hires/MAP_final/thumb.jpg" width="400" height="429" loading="lazy" decoding="async" alt=""></picture><em>HI-RES</em></span><span class="t"><b>Q Map [the key]</b><span class="s">Zoom, save, share</span></span></a>
-<a class="room" href="/ledger.html#hires=Great_Awakening"><span class="ico"><picture><source type="image/webp" srcset="https://memes.therubberduck.net/ledger-hires/Great_Awakening/thumb.webp"><img src="https://memes.therubberduck.net/ledger-hires/Great_Awakening/thumb.jpg" width="400" height="510" loading="lazy" decoding="async" alt=""></picture><em>HI-RES</em></span><span class="t"><b>The Great Awakening</b><span class="s">Zoom, save, share</span></span></a>
-<a class="room" href="/ledger.html?view=photos"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg></span><span class="t"><b>Photo Search</b><span class="s">Find drops by their images</span></span></a>
-<a class="room" href="/newsroom.html"><span class="ico"><img src="/images/icons/ducksauce-84.webp" width="84" height="84" alt=""></span><span class="t"><b>DUCK SAUCE</b><span class="s">Original articles and news</span></span></a>
-<a class="room" href="/jfk-eo-library/"><span class="ico"><img src="/images/icons/jfk-eo-library-84.webp" width="84" height="84" alt=""></span><span class="t"><b>Kennedy EO Library</b><span class="s">Signed orders, 1961 to 1963</span></span></a>
-<a class="room" href="/out-of-babylon/"><span class="ico"><img src="/images/videos/out-of-babylon-banner-160.webp" width="160" height="160" alt=""></span><span class="t"><b>Out of Babylon</b><span class="s">David Straight &middot; 94 docs</span></span></a>
-<a class="room" href="/album.html"><span class="ico"><img src="/images/icons/red-pill-album.webp" width="160" height="160" alt=""></span><span class="t"><b>Red Pill Room</b><span class="s">The album, 22 tracks</span></span></a>
-<a class="room" href="/scripture.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.3 8 4.8 4.5 5v13c3.5-.2 5.8.3 7.5 1.5 1.7-1.2 4-1.7 7.5-1.5V5c-3.5-.2-5.8.3-7.5 1.5zM12 6.5v13"/></svg></span><span class="t"><b>Evening Scripture</b><span class="s">A verse to close the day</span></span></a>
-<a class="room" href="/sponsor.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></span><span class="t"><b>Sponsorships</b><span class="s">Sponsor the site</span></span></a>
-<a class="room" href="/merch.html#anon-mission"><span class="ico"><img src="/assets/trd/img/anon-mission-cover.webp" width="120" height="160" alt=""></span><span class="t"><b>The Book</b><span class="s">The Anon Mission</span></span></a>
-<a class="room" href="https://therubberduck78.substack.com/" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.8 7.5 8.2 6 8.2-6"/></svg></span><span class="t"><b>Newsletter</b><span class="s">Subscribe on Substack</span></span></a>
+<div class="tower arr-off" id="tower"><div class="lid"><span class="lid-tag">The tape rack <i>&middot;</i> 16 tapes</span><span class="lid-btns"><button type="button" class="stk-reset" id="stkReset" hidden aria-label="Reset the tapes to the original order">Reset order</button><button type="button" class="stk-tab" id="stkTab" aria-pressed="false" aria-label="Stack your tapes. Show move up and move down buttons on each tape"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10V2M1 4.5l2.5-2.5L6 4.5M8.5 2v8M6 7.5l2.5 2.5L11 7.5"/></svg>Stack your tapes</button></span></div><p class="hint" id="stkHint" hidden>Drag a tape up or down, or tap its arrows. Your order is saved on this device.</p><div class="rack" id="rack">
+<div class="tape t1" data-id="video-room"><a class="spine" href="/videos.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-001</span><span class="sp-ic"><img src="/images/icons/videos-84.webp" width="84" height="84" alt=""></span><span class="sp-t"><span class="sp-n">Video Room</span><span class="sp-s">Clips, movies, shows</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" loading="lazy" decoding="async">Stereo</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
+<div class="tape t2" data-id="listening-room"><a class="spine" href="/listening-room.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-002</span><span class="sp-ic"><img src="/images/icons/listening-room-84.webp" width="84" height="84" alt=""></span><span class="sp-t"><span class="sp-n">Listening Room</span><span class="sp-s">Recordings, with summaries</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" loading="lazy" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
+<div class="tape t3" data-id="scif-docs"><a class="spine" href="/pdfs.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-003</span><span class="sp-ic"><img src="/images/icons/scif-84.webp" width="84" height="84" alt=""></span><span class="sp-t"><span class="sp-n">SCI[F] Docs</span><span class="sp-s">Documents and PDFs</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" loading="lazy" decoding="async">Stereo</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
+<div class="tape t5" data-id="meme-dump"><a class="spine" href="/memes.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-005</span><span class="sp-ic"><img src="/images/icons/meme-dump-84.webp" width="84" height="84" alt=""></span><span class="sp-t"><span class="sp-n">Meme Dump</span><span class="sp-s">Images and memes</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" loading="lazy" decoding="async">Stereo</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
+<div class="tape t6" data-id="x-archive"><a class="spine" href="/x/"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-006</span><span class="sp-ic"><img class="duck" src="/assets/trd/img/duck-banner-128.webp" width="128" height="110" alt=""></span><span class="sp-t"><span class="sp-n">X Archive</span><span class="sp-s">Past posts, all in one place</span></span><span class="sp-end"><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
+<div class="tape t13" data-id="q-map"><a class="spine" href="/ledger.html#hires=MAP_final"><span class="sp"><span class="sp-cat" aria-hidden="true">HI-RES</span><span class="sp-ic"><picture><source type="image/webp" srcset="https://memes.therubberduck.net/ledger-hires/MAP_final/thumb.webp"><img src="https://memes.therubberduck.net/ledger-hires/MAP_final/thumb.jpg" width="400" height="429" loading="lazy" decoding="async" alt=""></picture><em>HI-RES</em></span><span class="sp-t"><span class="sp-n">Q Map [the key]</span><span class="sp-s">Zoom, save, share</span></span><span class="sp-end"><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
+<div class="tape t14" data-id="great-awakening"><a class="spine" href="/ledger.html#hires=Great_Awakening"><span class="sp"><span class="sp-cat" aria-hidden="true">HI-RES</span><span class="sp-ic"><picture><source type="image/webp" srcset="https://memes.therubberduck.net/ledger-hires/Great_Awakening/thumb.webp"><img src="https://memes.therubberduck.net/ledger-hires/Great_Awakening/thumb.jpg" width="400" height="510" loading="lazy" decoding="async" alt=""></picture><em>HI-RES</em></span><span class="sp-t"><span class="sp-n">The Great Awakening</span><span class="sp-s">Zoom, save, share</span></span><span class="sp-end"><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
+<div class="tape t15" data-id="photo-search"><a class="spine" href="/ledger.html?view=photos"><span class="sp"><span class="sp-cat" aria-hidden="true">PHOTOS</span><span class="sp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg></span><span class="sp-t"><span class="sp-n">Photo Search</span><span class="sp-s">Find drops by their images</span></span><span class="sp-end"><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
+<div class="tape t7" data-id="duck-sauce"><a class="spine" href="/newsroom.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-007</span><span class="sp-ic"><img src="/images/icons/ducksauce-84.webp" width="84" height="84" alt=""></span><span class="sp-t"><span class="sp-n">DUCK SAUCE</span><span class="sp-s">Original articles and news</span></span><span class="sp-end"><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
+<div class="tape t12" data-id="kennedy-eo-library"><a class="spine" href="/jfk-eo-library/"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-012</span><span class="sp-ic"><img src="/images/icons/jfk-eo-library-84.webp" width="84" height="84" alt=""></span><span class="sp-t"><span class="sp-n">Kennedy EO Library</span><span class="sp-s">Signed orders, 1961 to 1963</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" loading="lazy" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
+<div class="tape t10" data-id="out-of-babylon"><a class="spine" href="/out-of-babylon/"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-010</span><span class="sp-ic"><img src="/images/videos/out-of-babylon-banner-160.webp" width="160" height="160" alt=""></span><span class="sp-t"><span class="sp-n">Out of Babylon</span><span class="sp-s">David Straight &middot; 94 docs</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" loading="lazy" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
+<div class="tape t9" data-id="red-pill-room"><a class="spine" href="/album.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-009</span><span class="sp-ic"><img src="/images/icons/red-pill-album.webp" width="160" height="160" alt=""></span><span class="sp-t"><span class="sp-n">Red Pill Room</span><span class="sp-s">The album, 22 tracks</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" loading="lazy" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
+<div class="tape t16" data-id="evening-scripture"><a class="spine" href="/scripture.html"><span class="sp"><span class="sp-cat" aria-hidden="true">VERSE</span><span class="sp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.3 8 4.8 4.5 5v13c3.5-.2 5.8.3 7.5 1.5 1.7-1.2 4-1.7 7.5-1.5V5c-3.5-.2-5.8.3-7.5 1.5zM12 6.5v13"/></svg></span><span class="sp-t"><span class="sp-n">Evening Scripture</span><span class="sp-s">A verse to close the day</span></span><span class="sp-end"><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
+<div class="tape t17" data-id="sponsorships"><a class="spine" href="/sponsor.html"><span class="sp"><span class="sp-cat" aria-hidden="true">SPONSOR</span><span class="sp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></span><span class="sp-t"><span class="sp-n">Sponsorships</span><span class="sp-s">Sponsor the site</span></span><span class="sp-end"><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
+<div class="tape t18" data-id="the-book"><a class="spine" href="/merch.html#anon-mission"><span class="sp"><span class="sp-cat" aria-hidden="true">BOOK</span><span class="sp-ic"><img src="/assets/trd/img/anon-mission-cover.webp" width="120" height="160" alt=""></span><span class="sp-t"><span class="sp-n">The Book</span><span class="sp-s">The Anon Mission</span></span><span class="sp-end"><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
+<div class="tape t19" data-id="newsletter"><a class="spine" href="https://therubberduck78.substack.com/" target="_blank" rel="noopener"><span class="sp"><span class="sp-cat" aria-hidden="true">NEWS</span><span class="sp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.8 7.5 8.2 6 8.2-6"/></svg></span><span class="sp-t"><span class="sp-n">Newsletter</span><span class="sp-s">Subscribe on Substack</span></span><span class="sp-end"><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
+</div><p class="stk-sr" id="stkLive" role="status" aria-live="polite"></p></div>
 </div></section>
 
 <section class="sec" aria-labelledby="h-support"><h2 id="h-support">Support the mission</h2>
@@ -288,6 +443,144 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     track('install-help');
   }
   btns.forEach(function(b){b.addEventListener('click',install);});
+})();
+</script>
+<script>
+(function(){var $=function(id){return document.getElementById(id);};
+/* The tape rack: drag a tape (mouse: pull; touch: press and hold) or use "stack your tapes" arrows. Order is saved in this browser only. */
+(function(){
+  var tower=$('tower'),rack=$('rack');if(!tower||!rack)return;
+  var KEY='trd.app.tapes.v1',RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tab=$('stkTab'),reset=$('stkReset'),hint=$('stkHint'),live=$('stkLive');
+  function tapes(){return [].filter.call(rack.children,function(e){return e.classList&&e.classList.contains('tape');});}
+  function id(t){return t.getAttribute('data-id');}
+  function name(t){var n=t.querySelector('.sp-n');return n?n.textContent.replace(/\s+/g,' ').trim():id(t);}
+  function order(){return tapes().map(id);}
+  var DEF=order();
+  function say(m){live.textContent='';setTimeout(function(){live.textContent=m;},30);}
+  function save(){var o=order();try{if(o.join()===DEF.join())localStorage.removeItem(KEY);else localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}reset.hidden=o.join()===DEF.join();}
+  /* restore a saved order */
+  try{
+    var saved=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(Array.isArray(saved)){var map={},seen={};tapes().forEach(function(t){map[id(t)]=t;});
+      saved.forEach(function(k){if(map[k]&&!seen[k]){seen[k]=1;rack.appendChild(map[k]);}});
+      DEF.forEach(function(k){if(!seen[k])rack.appendChild(map[k]);});}
+  }catch(e){}
+  function paint(){
+    var L=tapes(),n=L.length;
+    L.forEach(function(t,i){
+      var up=t.querySelector('.up'),dn=t.querySelector('.dn'),nm=name(t);
+      up.setAttribute('aria-label','Move '+nm+' up. Now tape '+(i+1)+' of '+n);
+      dn.setAttribute('aria-label','Move '+nm+' down. Now tape '+(i+1)+' of '+n);
+      up.disabled=i===0;dn.disabled=i===n-1;
+    });
+    reset.hidden=order().join()===DEF.join();
+  }
+  paint();
+  /* glide: after the DOM order changes, every other tape slides from where it was */
+  function flip(before,skip){
+    if(RM)return;
+    tapes().forEach(function(e){
+      if(e===skip||!before.has(e)||!e.animate)return;
+      var a=before.get(e),b=e.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;
+      if(dx||dy)e.animate({translate:[dx+'px '+dy+'px','0 0']},{duration:180,easing:'ease'});
+    });
+  }
+  function snap(){var m=new Map();tapes().forEach(function(e){m.set(e,e.getBoundingClientRect());});return m;}
+  function moveBy(t,d,btn){
+    var L=tapes(),i=L.indexOf(t),j=i+d;if(j<0||j>=L.length)return;
+    var before=snap(),ref=d<0?L[j]:L[j].nextSibling;rack.insertBefore(t,ref);
+    flip(before,null);paint();save();
+    say(name(t)+' moved to '+(j+1)+' of '+L.length);
+    var b=btn&&!btn.disabled?btn:t.querySelector(d<0?'.dn':'.up');
+    if(b&&!b.disabled)b.focus({preventScroll:true});else{var o=t.querySelector('.mv button:not(:disabled)');if(o)o.focus({preventScroll:true});}
+  }
+  rack.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.mv button');
+    if(b){e.preventDefault();moveBy(b.closest('.tape'),b.classList.contains('up')?-1:1,b);}
+  });
+  rack.addEventListener('keydown',function(e){
+    if(!e.altKey||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;
+    var t=e.target.closest&&e.target.closest('.tape');if(!t)return;
+    e.preventDefault();var a=t.querySelector('.spine');moveBy(t,e.key==='ArrowUp'?-1:1,null);if(a)a.focus({preventScroll:true});
+  });
+  tab.addEventListener('click',function(){
+    var on=!tower.classList.contains('arr');tower.classList.toggle('arr',on);
+    tab.setAttribute('aria-pressed',on?'true':'false');hint.hidden=!on;
+    say(on?'Move buttons on. Use up and down on each tape.':'Move buttons off.');
+  });
+  reset.addEventListener('click',function(){
+    var before=snap();DEF.forEach(function(k){var t=tapes().filter(function(e){return id(e)===k;})[0];rack.appendChild(t);});
+    flip(before,null);paint();save();say('Tapes back in the original order.');
+  });
+  /* drag */
+  var drag=null,suppress=0,raf=0,root=document.documentElement;
+  function lay(){
+    var d=drag;if(!d||!d.on)return;
+    var r=d.t.getBoundingClientRect(),nx=r.left-d.tx,ny=r.top-d.ty;
+    d.tx=d.cx-d.gx-nx;d.ty=d.cy-d.gy-ny;d.t.style.translate=d.tx+'px '+d.ty+'px';
+  }
+  function over(){
+    var d=drag;if(!d||!d.on||performance.now()<d.lock)return;
+    var el=document.elementFromPoint(d.cx,d.cy),tg=el&&el.closest&&el.closest('.tape');
+    if(!tg||tg===d.t||tg.parentNode!==rack)return;
+    var L=tapes(),before=snap();
+    if(L.indexOf(tg)<L.indexOf(d.t))rack.insertBefore(d.t,tg);else rack.insertBefore(d.t,tg.nextSibling);
+    d.lock=performance.now()+230;lay();flip(before,d.t);
+  }
+  function loop(){
+    if(!drag||!drag.on){raf=0;return;}
+    var h=window.innerHeight,s=0;if(drag.cy<70)s=-12;else if(drag.cy>h-70)s=12;
+    if(s){window.scrollBy(0,s);}
+    lay();over();raf=requestAnimationFrame(loop);
+  }
+  function begin(){
+    var d=drag,t=d.t,r=t.getBoundingClientRect();d.on=true;d.gx=d.cx-r.left;d.gy=d.cy-r.top;d.tx=0;d.ty=0;d.lock=0;
+    try{rack.setPointerCapture(d.id);}catch(e){}
+    t.classList.add('lift');t.style.pointerEvents='none';rack.classList.add('dragging');
+    if(navigator.vibrate&&d.type!=='mouse')try{navigator.vibrate(12);}catch(e){}
+    lay();if(!raf)raf=requestAnimationFrame(loop);
+  }
+  function finish(){
+    if(!drag)return;var d=drag;drag=null;clearTimeout(d.timer);
+    if(!d.on)return;
+    var t=d.t;try{rack.releasePointerCapture(d.id);}catch(e){}
+    var vis=t.getBoundingClientRect();t.style.translate='';t.classList.remove('lift');t.style.pointerEvents='';rack.classList.remove('dragging');
+    var nat=t.getBoundingClientRect();
+    if(!RM&&t.animate)t.animate({translate:[(vis.left-nat.left)+'px '+(vis.top-nat.top)+'px','0 0']},{duration:180,easing:'ease'});
+    suppress=Date.now()+450;
+    if(order().join()!==d.start.join()){paint();save();say(name(t)+' moved to '+(order().indexOf(id(t))+1)+' of '+DEF.length);}
+  }
+  rack.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    if(e.target.closest&&e.target.closest('.mv'))return;
+    var t=e.target.closest&&e.target.closest('.tape');if(!t||t.parentNode!==rack||drag)return;
+    drag={t:t,id:e.pointerId,x:e.clientX,y:e.clientY,cx:e.clientX,cy:e.clientY,type:e.pointerType,on:false,start:order(),timer:0};
+    if(e.pointerType!=='mouse')drag.timer=setTimeout(function(){if(drag&&!drag.on)begin();},380);
+  });
+  rack.addEventListener('pointermove',function(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    drag.cx=e.clientX;drag.cy=e.clientY;
+    if(!drag.on){
+      var dist=Math.max(Math.abs(e.clientX-drag.x),Math.abs(e.clientY-drag.y));
+      if(drag.type==='mouse'){if(dist>5)begin();}
+      else if(dist>9){clearTimeout(drag.timer);drag=null;}
+      return;
+    }
+    e.preventDefault();lay();over();
+  });
+  rack.addEventListener('pointerup',function(e){if(drag&&e.pointerId===drag.id){if(!drag.on){clearTimeout(drag.timer);drag=null;}else finish();}});
+  rack.addEventListener('pointercancel',function(e){if(drag&&e.pointerId===drag.id){if(!drag.on){clearTimeout(drag.timer);drag=null;}else finish();}});
+  rack.addEventListener('lostpointercapture',function(){if(drag&&drag.on)finish();});
+  rack.addEventListener('touchmove',function(e){if(drag&&drag.on&&e.cancelable)e.preventDefault();},{passive:false});
+  rack.addEventListener('contextmenu',function(e){if(drag&&(drag.on||drag.type!=='mouse'))e.preventDefault();});
+  rack.addEventListener('dragstart',function(e){e.preventDefault();});
+  /* a drop or a drag never opens the room; neither does a tap while the move buttons are on */
+  rack.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('.spine');
+    if(a&&(Date.now()<suppress||tower.classList.contains('arr'))){e.preventDefault();e.stopPropagation();}
+  },true);
+})();
 })();
 </script>
 </body></html>
