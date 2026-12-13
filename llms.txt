@@ -34,6 +34,12 @@ The site presents source material and leaves interpretation to the reader. Q dro
 
 - [Videos and livestreams](https://therubberduck.net/watch/): 84 features, each with a summary and a link to Rumble
 - [X Spaces and shows](https://therubberduck.net/listen/): 81 Listening Room volumes, each with a written summary
+- [The Rubber Duck™ Podcast (RSS feed)](https://therubberduck.net/podcast.xml): X Spaces hosted by The Rubber Duck as a podcast feed with 5 episodes, in his own words; show notes, minutes and topics for each are linked from the Listening Room hub at /listen/
+  - [Military vs Civilian](https://therubberduck.net/listen/1XyedygoPKjPMm/): Dec 5, 2026, 2:06:48
+  - [Day 10. Zero Delta.](https://therubberduck.net/listen/1yNGabwNNLjJj/): Oct 10, 2025, 2:47:41
+  - [Duck Space](https://therubberduck.net/listen/1vOxwrYBVbVJB/): Oct 21, 2024, 4:15:58
+  - [There Is No Spoon](https://therubberduck.net/listen/1yoKMwBqgwjJQ/): Mar 28, 2024, 1:15:09
+  - [The Rubber Duck: Tore Maras Updates](https://therubberduck.net/listen/1ypKdkLvmAgxW/): Mar 16, 2024, 4:12:38
 - [The Red Pill Album](https://therubberduck.net/album.html): 22 tracks by The Rubber Duck
 - [The Meme Dump](https://therubberduck.net/memes.html): the site's meme, GIF and clip archive
 

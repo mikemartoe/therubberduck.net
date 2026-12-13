@@ -35,6 +35,12 @@ This file is a plain-text map of the main rooms, with each room's own URL and th
 - https://therubberduck.net/videos.html — Private Theater: Ring of Power: Empire of the City, restored, all four parts, plus red pill clips, movies, shows and livestreams at a 70s-style drive-in.
 - https://therubberduck.net/listen/ — Every X Space and Rumble show with The Rubber Duck in The Listening Room: 81 volumes by series, each with a written summary and minutes.
 - https://therubberduck.net/listening-room.html — X Spaces and Rumble conversations with The Rubber Duck, shelved by series, each with a summary. Take down a volume, read about it and listen.
+- https://therubberduck.net/podcast.xml — The Rubber Duck™ Podcast RSS feed: X Spaces hosted by The Rubber Duck, in his own words, 5 episodes at launch (show notes, minutes and topics for each are linked from /listen/). Cover art: https://therubberduck.net/podcast-cover-3000.jpg
+  - https://therubberduck.net/listen/1XyedygoPKjPMm/ — Military vs Civilian, Dec 5, 2026 (2:06:48)
+  - https://therubberduck.net/listen/1yNGabwNNLjJj/ — Day 10. Zero Delta., Oct 10, 2025 (2:47:41)
+  - https://therubberduck.net/listen/1vOxwrYBVbVJB/ — Duck Space, Oct 21, 2024 (4:15:58)
+  - https://therubberduck.net/listen/1yoKMwBqgwjJQ/ — There Is No Spoon, Mar 28, 2024 (1:15:09)
+  - https://therubberduck.net/listen/1ypKdkLvmAgxW/ — The Rubber Duck: Tore Maras Updates, Mar 16, 2024 (4:12:38)
 - https://therubberduck.net/album.html — The Red Pill Album by The Rubber Duck, 22 tracks released 30 April 2026. Play the whole record here, buy it on Apple Music or stream it on Spotify.
 
 ## Memes and commentary
