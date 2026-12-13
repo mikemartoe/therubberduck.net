@@ -2,7 +2,7 @@
   "id": "/",
   "name": "The Rubber Duck",
   "short_name": "The Rubber Duck",
-  "description": "Every Q drop, today's Deltas, Q Proofs, videos, recordings and the X archive.",
+  "description": "Every Q drop, today's Deltas, the EO Library, Q Proofs, videos, recordings, documents and the X archive.",
   "start_url": "/app/?source=pwa",
   "scope": "/",
   "display": "standalone",

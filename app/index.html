@@ -2,173 +2,272 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Rubber Duck | Q Drops, Dates, Research</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Search every Q drop, read today's Deltas and the Q Proofs, then the videos, recordings, documents and X archive.">
-<meta name="theme-color" content="#0C1020"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon-duck-white.ico" sizes="any"><link rel="apple-touch-icon" href="/images/app/apple-touch-icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="The Rubber Duck"><link rel="stylesheet" href="/assets/trd/pwa.css?v=20261030a" data-trd-keep><script src="/assets/trd/pwa.js?v=20261112b" defer data-trd-keep></script>
+<meta name="description" content="Open every room of The Rubber Duck: the Drop Ledger, today's Deltas, the EO Library, Q Proofs, videos, recordings, documents and the X archive.">
+<meta name="theme-color" content="#0C1020"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon-duck-white.ico" sizes="any"><link rel="apple-touch-icon" href="/images/app/apple-touch-icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="The Rubber Duck">
+<script>window.TRD_PWA_CONFIG={noBanner:true};</script>
+<link rel="preload" href="/assets/trd/fonts/Cinzel-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/trd/fonts/EBGaramond-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/trd/pwa.css?v=20261030a" data-trd-keep><script src="/assets/trd/pwa.js?v=20261112b" defer data-trd-keep></script>
 <style>
 @font-face{font-family:'Cinzel';src:url('/assets/trd/fonts/Cinzel-var.woff2') format('woff2'),url('/assets/trd/fonts/Cinzel-var.ttf') format('truetype');font-weight:400 900;font-display:swap}
 @font-face{font-family:'EB Garamond';src:url('/assets/trd/fonts/EBGaramond-var.woff2') format('woff2'),url('/assets/trd/fonts/EBGaramond-var.ttf') format('truetype');font-weight:400 800;font-display:swap}
 :root{
-  --af1-navy:#151B33;
-  --af1-navy-deep:#0C1020;
-  --af1-navy-mid:#1C2444;
-  --af1-red:#8B142E;
-  --af1-gold:#6F5A33;
-  --af1-gold-leaf:#D0AF6C;
-  --af1-gold-bright:#E4C98A;
-  --af1-white:#FFFFFF;
-  --cream:#F6F1E4;
-  --muted:#C9C0A8;
-  --yellow:#F5FF00;
-  --font-display:'Cinzel','Times New Roman',Times,serif;
-  --font-body:'EB Garamond',Georgia,'Times New Roman',Times,serif;
-  --line:rgba(208,175,108,.35);
+  --navy:#151B33;--navy-deep:#0C1020;--navy-mid:#1C2444;--navy-hi:#252F59;
+  --red:#8B142E;--red-hi:#a61938;
+  --gold:#6F5A33;--gold-leaf:#D0AF6C;--gold-bright:#E4C98A;
+  --white:#FFFFFF;--cream:#F6F1E4;--muted:#C9C0A8;--yellow:#F5FF00;
+  --display:'Cinzel','Times New Roman',Times,serif;
+  --body:'EB Garamond',Georgia,'Times New Roman',Times,serif;
+  --line:rgba(208,175,108,.30);--line-hi:rgba(228,201,138,.75);
 }
 *{box-sizing:border-box}
-html{overflow-x:hidden}
-html,body{margin:0;background:var(--af1-navy-deep);color:var(--af1-white)}
-body{
-  font:18px/1.45 var(--font-body);
-  -webkit-text-size-adjust:100%;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-  background:
-    radial-gradient(120% 60% at 50% 0%, rgba(208,175,108,.14), transparent 52%),
-    var(--af1-navy-deep);
-}
-a{color:inherit}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px calc(24px + env(safe-area-inset-bottom,0px))}
-.top{display:flex;align-items:center;justify-content:space-between;height:64px;box-sizing:content-box;gap:12px;margin:0 -16px;padding:env(safe-area-inset-top,0px) 16px 0;background:var(--af1-navy-deep);border-bottom:1px solid var(--af1-gold);box-shadow:0 1px 0 rgba(208,175,108,.22),0 8px 24px rgba(0,0,0,.55);position:relative;z-index:5}
-.top::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(90deg,var(--af1-white) 0 28%,var(--af1-gold-leaf) 28% 40%,var(--af1-red) 40% 62%,var(--af1-navy) 62% 100%);box-shadow:0 0 0 1px rgba(208,175,108,.25);pointer-events:none}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 17px/1.05 var(--font-display);letter-spacing:.06em;color:var(--af1-white);text-transform:uppercase}
-.brand img{width:44px;height:auto}
-.menu{position:relative}
-.menu summary{list-style:none;min-height:48px;min-width:84px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(208,175,108,.55);background:rgba(12,16,32,.75);border-radius:4px;cursor:pointer;font:12px/1 var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--af1-gold-bright)}
-.menu summary::-webkit-details-marker{display:none}
-.menu nav{position:absolute;right:0;top:72px;z-index:20;width:240px;background:var(--af1-navy);border:1px solid rgba(208,175,108,.45);border-radius:6px;padding:8px 0;box-shadow:0 16px 40px rgba(0,0,0,.45)}
-.menu nav{max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain}
-.menu nav a{display:flex;align-items:center;min-height:48px;padding:0 16px;text-decoration:none;font-family:var(--font-display);font-size:14px;letter-spacing:.04em;color:var(--cream)}
-.menu nav a:hover,.menu nav a:focus{background:var(--af1-navy-mid);color:var(--af1-gold-bright)}
-.stack{display:grid;gap:10px;padding-top:10px}
-.hero{display:flex;align-items:center;justify-content:center;text-align:center;min-height:0;padding:22px 16px 20px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(160deg,#1C2448 0%,#151B33 48%,#0E1224 100%);box-shadow:0 10px 28px rgba(0,0,0,.35),inset 0 0 0 1px rgba(208,175,108,.14)}
-.hero h1{margin:0;color:var(--af1-white);font-family:var(--font-display);font-weight:700;font-size:clamp(24px,7.6vw,36px);line-height:1.12;letter-spacing:.04em}
-.hero h1::after{content:"";display:block;width:140px;height:6px;margin:16px auto 0;background:linear-gradient(90deg,var(--af1-white) 0 28%,var(--af1-gold-leaf) 28% 40%,var(--af1-red) 40% 62%,var(--af1-navy) 62% 100%);box-shadow:0 0 0 1px rgba(208,175,108,.25)}
-.search{display:flex;height:56px;border:2.5px solid var(--yellow);background:#0E1326;border-radius:6px;box-shadow:0 0 0 1px rgba(245,255,0,.12),0 10px 24px rgba(0,0,0,.3)}
-.search input{flex:1;min-width:0;width:100%;height:100%;border:0;background:transparent;color:var(--af1-white);font:18px/1.2 var(--font-display);padding:0 16px;outline:none;caret-color:var(--yellow)}
-.search input::placeholder{color:#d9d089}
-.search button{width:56px;flex:0 0 56px;border:0;border-left:1px solid var(--yellow);background:transparent;color:var(--yellow);cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:0 4px 4px 0}
-.search:focus-within{box-shadow:0 0 0 3px rgba(245,255,0,.28),0 10px 24px rgba(0,0,0,.3)}
+html{overflow-x:hidden;scroll-behavior:smooth;scroll-padding-top:96px}
+html,body{margin:0;background:var(--navy-deep);color:var(--white)}
+body{font:18px/1.45 var(--body);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-height:100vh;
+  background:radial-gradient(90% 40% at 50% 0%,rgba(208,175,108,.13),transparent 60%),var(--navy-deep)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
+
+/* ---------- app bar ---------- */
+.bar{position:sticky;top:0;z-index:30;background:rgba(12,16,32,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.5);padding-top:env(safe-area-inset-top,0px)}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:5px;background:linear-gradient(90deg,var(--white) 0 28%,var(--gold-leaf) 28% 40%,var(--red) 40% 62%,var(--navy) 62% 100%);pointer-events:none}
+.bar-in{max-width:1200px;margin:0 auto;padding:0 24px;height:76px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.brand img{width:60px;height:auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.brand b{font:700 20px/1 var(--display);letter-spacing:.09em;color:var(--white);white-space:nowrap}
+.brand b sup{font-size:.5em;vertical-align:top;color:var(--gold-leaf);margin-left:2px}
+.search{flex:1 1 360px;min-width:0;max-width:560px;margin:0 auto;display:flex;height:48px;border:2px solid var(--yellow);background:#0E1326;border-radius:8px;box-shadow:0 0 0 1px rgba(245,255,0,.1)}
+.search:focus-within{box-shadow:0 0 0 3px rgba(245,255,0,.28)}
 .app-search-wrap{position:relative;flex:1;min-width:0;height:100%;display:flex;align-items:center}
-.search .arc-ph{position:absolute;left:16px;right:8px;top:0;bottom:0;overflow:hidden;pointer-events:none;display:flex;align-items:center;color:#d9d089;font:18px/1.2 var(--font-display)}
+.search input[type=search]{flex:1;min-width:0;width:100%;height:100%;border:0;background:transparent;color:var(--white);font:17px/1.2 var(--display);padding:0 16px;outline:none!important;caret-color:var(--yellow);-webkit-appearance:none;appearance:none}
+.search .arc-ph{position:absolute;left:16px;right:8px;top:0;bottom:0;overflow:hidden;pointer-events:none;display:flex;align-items:center;color:#d9d089;font:17px/1.2 var(--display);white-space:nowrap}
 .search:focus-within .arc-ph,.search.has-value .arc-ph,.search .arc-ph.is-off{opacity:0;visibility:hidden}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:104px;padding:16px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(160deg,#1C2448 0%,#151B33 48%,#0E1224 100%);text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.32),inset 0 0 0 1px rgba(208,175,108,.12)}
-.card b{font-family:var(--font-display);font-weight:700;font-size:clamp(18px,5.4vw,24px);line-height:1.12;letter-spacing:.04em;color:var(--af1-white)}
-.card span{font-size:16px;color:var(--muted);line-height:1.35}
-.card.feat{border-left:4px solid var(--af1-gold-leaf)}.card.feat b{color:var(--af1-gold-bright)}
-.pair.tall .card{min-height:128px}
-.card:hover,.card:focus-visible{border-color:var(--af1-gold-bright);outline:none}
-.card.art{justify-content:flex-start;padding:10px 10px 14px}
-.art-im{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--line);background:var(--af1-navy-mid);border-radius:3px}
-.art-im img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
-.art-im i{position:absolute;left:0;bottom:0;padding:4px 8px;background:var(--af1-red);color:var(--af1-white);font-family:var(--font-display);font-size:11px;font-weight:700;line-height:1.2;font-style:normal;letter-spacing:.1em}
-.card.art b{text-transform:uppercase;padding:0 4px;margin-top:4px}.card.art span.art-s{padding:0 4px;margin-top:auto}
-.shop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:80px;padding:16px;background:var(--af1-red);color:var(--af1-white);text-decoration:none;text-align:center;border-radius:6px;border:1px solid var(--af1-red);box-shadow:0 10px 24px rgba(0,0,0,.35)}
-.shop b{font-family:var(--font-display);font-size:22px;letter-spacing:.08em;line-height:1.1;font-weight:700}.shop span{font-size:16px;color:#F3EFE4}
-.shop:hover,.shop:focus-visible{background:#a61938;border-color:#a61938}
-.foot{text-align:center;color:var(--muted);font-family:var(--font-display);font-size:13px;letter-spacing:.08em;padding:14px 0 0}
-@media (max-width:340px){.pair{grid-template-columns:1fr}}
-@media (min-width:720px){.stack,.pair{gap:12px}.card{min-height:108px}.pair.tall .card{min-height:132px}}
-/* xmaspush-app:begin (Christmas order-by banner for the home-screen app; same banner as merch.html; remove this block and the aside to roll back) */
-@font-face{font-family:'Bungee';src:url('/assets/trd/fonts/Bungee-Regular.woff2') format('woff2'),url('/assets/trd/fonts/Bungee-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:'Courier Prime';src:url('/assets/trd/fonts/CourierPrime-Bold.woff2') format('woff2'),url('/assets/trd/fonts/CourierPrime-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
-.xmas-push{background:linear-gradient(180deg,#143a28,#0a1e16);color:#faf4e6;border:1px solid var(--line);border-bottom:3px solid #c8202b;border-radius:6px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.32)}
-.xmas-push-in{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px;color:inherit;text-decoration:none}
-.xmas-push-copy{min-width:0}
-.xmas-push-k{margin:0;color:#ecbe5a;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;font-family:Arial,Helvetica,sans-serif}
-.xmas-push-h{margin:2px 0 0;font-family:'Bungee',Impact,sans-serif;font-weight:400;font-size:clamp(1.05rem,2.4vw,1.45rem);line-height:1.15;color:#faf4e6}
-.xmas-push-s{margin:4px 0 0;font-family:'Courier Prime',monospace;font-weight:700;font-size:.82rem;letter-spacing:.02em;color:#e9dcc0}
-.xmas-push-cta{display:block;text-align:center;background:#c8202b;color:#fff;font-weight:800;font-size:.95rem;padding:10px 16px;border-radius:9px;font-family:Arial,Helvetica,sans-serif}
-.xmas-push-in:hover .xmas-push-cta,.xmas-push-in:focus-visible .xmas-push-cta{background:#e63a33}
-@media (min-width:761px){.xmas-push-in{flex-direction:row;align-items:center;justify-content:space-between;gap:14px 20px;padding:10px 16px}.xmas-push-cta{flex:none;white-space:nowrap}}
-.beanie-push{background:linear-gradient(180deg,#1c1c22,#0c0c10);color:#faf4e6;border:1px solid var(--line);border-bottom:3px solid #c8202b;border-radius:6px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.32)}
-.beanie-push-in{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px;color:inherit;text-decoration:none}
-.beanie-push-copy{min-width:0}
-.beanie-push-k{margin:0;color:#ecbe5a;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;font-family:Arial,Helvetica,sans-serif}
-.beanie-push-h{margin:2px 0 0;font-family:'Bungee',Impact,sans-serif;font-weight:400;font-size:clamp(1.05rem,2.4vw,1.45rem);line-height:1.15;color:#faf4e6}
-.beanie-push-s{margin:4px 0 0;font-family:'Courier Prime',monospace;font-weight:700;font-size:.82rem;letter-spacing:.02em;color:#e9dcc0}
-.beanie-push-cta{display:block;text-align:center;background:#c8202b;color:#fff;font-weight:800;font-size:.95rem;padding:10px 16px;border-radius:9px;font-family:Arial,Helvetica,sans-serif}
-.beanie-push-in:hover .beanie-push-cta,.beanie-push-in:focus-visible .beanie-push-cta{background:#e63a33}
-@media (min-width:761px){.beanie-push-in{flex-direction:row;align-items:center;justify-content:space-between;gap:14px 20px;padding:10px 16px}.beanie-push-cta{flex:none;white-space:nowrap}}
-/* xmaspush-app:end */
+.search button{width:52px;flex:0 0 52px;border:0;border-left:1px solid var(--yellow);background:transparent;color:var(--yellow);cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:0 6px 6px 0}
+.search button:hover{background:rgba(245,255,0,.1)}
+.acts{display:flex;align-items:center;gap:10px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;font:700 13px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(208,175,108,.55);background:rgba(28,36,68,.7);color:var(--gold-bright);cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.btn:hover{background:var(--navy-hi);border-color:var(--gold-bright)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.gold{background:linear-gradient(180deg,var(--gold-bright),var(--gold-leaf));color:#1a1405;border-color:var(--gold-bright);box-shadow:0 4px 14px rgba(208,175,108,.25)}
+.btn.gold:hover{background:linear-gradient(180deg,#f0d9a2,var(--gold-bright));transform:translateY(-1px)}
+.btn .dot{width:8px;height:8px;border-radius:50%;background:#35d07f;display:none}
+.btn.on .dot{display:inline-block}
+.btn[hidden]{display:none}
+
+/* ---------- page ---------- */
+.page{max-width:1200px;margin:0 auto;padding:34px 24px calc(40px + env(safe-area-inset-bottom,0px))}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 26px}
+.head h1{margin:0;font:700 clamp(26px,3.4vw,38px)/1.1 var(--display);letter-spacing:.05em}
+.head h1::after{content:"";display:block;width:150px;height:6px;margin-top:14px;background:linear-gradient(90deg,var(--white) 0 28%,var(--gold-leaf) 28% 40%,var(--red) 40% 62%,var(--navy) 62% 100%);box-shadow:0 0 0 1px rgba(208,175,108,.25)}
+.head p{margin:0;font:600 13px/1.2 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-leaf);white-space:nowrap}
+.sec{margin:0 0 40px}
+.sec>h2{display:flex;align-items:center;gap:14px;margin:0 0 16px;font:700 14px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-bright)}
+.sec>h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+/* featured / daily row */
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.fcard{position:relative;display:flex;flex-direction:column;gap:6px;min-height:206px;padding:20px 20px 18px;border:1px solid var(--line);border-top:3px solid var(--gold-leaf);border-radius:10px;background:linear-gradient(165deg,#1E2750 0%,#151B33 55%,#0E1224 100%);box-shadow:0 12px 28px rgba(0,0,0,.35),inset 0 0 0 1px rgba(208,175,108,.08);transition:transform .15s,border-color .15s,box-shadow .15s}
+.fcard:hover,.fcard:focus-visible{transform:translateY(-3px);border-color:var(--gold-bright);box-shadow:0 18px 36px rgba(0,0,0,.45),0 0 0 1px rgba(228,201,138,.25)}
+.fcard .ico{width:60px;height:60px;border-radius:12px;background:var(--navy-deep);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:8px}
+.fcard .ico img{width:100%;height:100%;object-fit:cover}
+.fcard .ico svg{width:34px;height:34px;color:var(--gold-bright)}
+.fcard .kick{font:600 11px/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-leaf)}
+.fcard b{font:700 22px/1.12 var(--display);letter-spacing:.04em;color:var(--white)}
+.fcard .sub{font-size:17px;line-height:1.3;color:var(--muted)}
+.fcard .stat{margin-top:auto;padding-top:8px;font:700 13px/1 var(--display);letter-spacing:.08em;color:var(--gold-bright)}
+.fcard .stat i{font-style:normal;color:var(--white)}
+.fcard .go{position:absolute;right:16px;top:18px;width:26px;height:26px;color:var(--gold-leaf);opacity:.7}
+.fcard:hover .go{opacity:1}
+
+/* rooms grid */
+.rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.room{display:flex;align-items:center;gap:14px;min-height:84px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(165deg,#1A2244,#131931);transition:transform .15s,border-color .15s,background .15s}
+.room:hover,.room:focus-visible{transform:translateY(-2px);border-color:var(--gold-bright);background:linear-gradient(165deg,#222C58,#171E3B)}
+.room .ico{position:relative;width:58px;height:58px;flex:none;border-radius:10px;background:var(--navy-deep);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.room .ico img{width:100%;height:100%;object-fit:cover}
+.room .ico img.duck{width:78%;height:auto;object-fit:contain}
+.room .ico svg{width:30px;height:30px;color:var(--gold-bright)}
+.room .ico em{position:absolute;left:0;right:0;bottom:0;background:var(--red);color:var(--white);font:700 8px/1 var(--display);letter-spacing:.12em;text-align:center;padding:3px 0;font-style:normal}
+.room .t{min-width:0}
+.room b{display:block;font:700 14.5px/1.15 var(--display);letter-spacing:.02em;color:var(--white)}
+.room span.s{display:block;margin-top:3px;font-size:16px;line-height:1.2;color:var(--muted)}
+
+/* support row */
+.shopcard{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:88px;padding:16px 28px;border-radius:10px;background:linear-gradient(135deg,var(--red),#6d0f24);border:1px solid var(--red-hi);box-shadow:0 12px 26px rgba(0,0,0,.4);transition:transform .15s,background .15s}
+.shopcard:hover{transform:translateY(-2px);background:linear-gradient(135deg,var(--red-hi),#7d1129)}
+.shopcard b{font:700 24px/1.1 var(--display);letter-spacing:.1em}
+.shopcard span{font-size:17px;color:#F3EFE4}
+.notice{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 34px;padding:10px 16px;border:1px solid var(--line);border-left:4px solid #c8202b;border-radius:8px;background:linear-gradient(90deg,rgba(20,58,40,.8),rgba(10,30,22,.8))}
+.notice p{margin:0;font-size:17px;color:var(--cream)}.notice p b{font:700 12px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:#ecbe5a;margin-right:10px}
+.notice a.btn{min-height:36px;padding:0 14px;font-size:12px;background:#c8202b;border-color:#c8202b;color:#fff;white-space:nowrap}
+.notice a.btn:hover{background:#e63a33}
+
+/* install */
+.install{border:1px solid var(--line);border-radius:14px;background:linear-gradient(165deg,#1C2448 0%,#141A32 60%,#0E1224 100%);box-shadow:0 14px 34px rgba(0,0,0,.4);padding:30px;scroll-margin-top:100px}
+.inst-top{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin:0 0 24px}
+.inst-top h3{margin:0 0 6px;font:700 clamp(21px,2.4vw,28px)/1.15 var(--display);letter-spacing:.05em}
+.inst-top p{margin:0;font-size:19px;color:var(--muted);max-width:720px}
+.inst-top .msg{margin-top:10px;font-size:17px;color:var(--gold-bright);min-height:1.3em}
+.inst-top .btn.gold{min-height:54px;padding:0 30px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.dev{min-width:0;overflow-wrap:break-word;position:relative;display:flex;flex-direction:column;gap:10px;padding:20px 18px 18px;border:1px solid var(--line);border-radius:10px;background:rgba(12,16,32,.7)}
+.dev.me{border-color:var(--gold-bright);box-shadow:0 0 0 1px var(--gold-bright),0 0 26px rgba(228,201,138,.18);background:rgba(28,36,68,.85)}
+.dev.me::before{content:"YOUR DEVICE";position:absolute;right:12px;top:-10px;padding:4px 9px;border-radius:4px;background:var(--gold-bright);color:#1a1405;font:700 10px/1 var(--display);letter-spacing:.14em}
+.dev .dh{display:flex;align-items:center;gap:12px}
+.dev .dh svg{width:30px;height:30px;flex:none;color:var(--gold-bright)}
+.dev h4{margin:0;font:700 16px/1.15 var(--display);letter-spacing:.05em}
+.dev h4 small{display:block;margin-top:3px;font:600 11px/1 var(--display);letter-spacing:.12em;color:var(--gold-leaf);text-transform:uppercase}
+.dev ol{margin:0;padding:0 0 0 22px;font-size:18px;line-height:1.4;color:var(--cream)}
+.dev li{margin:0 0 6px}.dev li b{color:var(--gold-bright);font-weight:700}
+.dev .alt{margin:auto 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:16px;line-height:1.35;color:var(--muted)}
+.inst-note{margin:20px 0 0;font-size:17px;color:var(--muted)}
+.inst-note a{color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px}
+
+.foot{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font:600 12px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.foot nav{display:flex;gap:22px;flex-wrap:wrap}.foot a:hover{color:var(--gold-bright)}
+
+/* responsive */
+@media (max-width:1100px){
+  .feat,.rooms,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .btn .lbl-sm{display:none}
+}
+@media (max-width:900px){
+  .bar-in{height:auto;flex-wrap:wrap;padding:10px 16px;gap:10px 12px}
+  .brand img{width:46px}.brand b{font-size:16px}
+  .acts{margin-left:auto}
+  .search{order:3;flex:1 1 100%;max-width:none;margin:0}
+  .page{padding:26px 16px 40px}
+  .head{flex-direction:column;align-items:flex-start;gap:10px}
+  .inst-top{grid-template-columns:1fr}
+  .install{padding:22px 16px}
+}
+@media (max-width:620px){
+  .feat,.rooms,.steps{grid-template-columns:minmax(0,1fr)}
+  .btn.alerts .lbl{display:none}.btn.alerts{padding:0 12px}
+  .fcard{min-height:0}
+  .notice{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script src="/assets/trd/analytics.js?v=20261117b" data-trd-keep></script>
 </head>
 <body>
-<div class="wrap">
-<header class="top">
-<a class="brand" href="/"><img src="/images/app/duck-white.svg" alt="" width="44" height="38"><span>THE RUBBER<br>DUCK</span></a>
-<details class="menu"><summary>MENU</summary><nav aria-label="Main">
-<a href="/">Home</a><a href="/ledger.html">Drop Ledger</a><a href="/ledger.html#hires=MAP_final">Q Map [the key]</a><a href="/ledger.html#hires=Great_Awakening">The Great Awakening</a><a href="/deltas/">Deltas</a><a href="/q-proofs/">Q Proofs</a><a href="/videos.html">Videos</a><a href="/listening-room.html">Audio</a><a href="/pdfs.html">Docs</a><a href="/x/">X Archive</a><a href="/alerts/">Get alerts</a><a href="/merch.html">Shop</a>
-</nav></details>
-</header>
-<main class="stack">
-<!-- xmaspush-app:begin -->
-<aside class="xmas-push" id="xmas-push" aria-label="Christmas order-by">
-  <a class="xmas-push-in" href="/christmas/">
-    <div class="xmas-push-copy">
-      <p class="xmas-push-k">Christmas 2026 &middot; shipping included</p>
-      <p class="xmas-push-h">Last chance: order by Tuesday, December 15</p>
-      <p class="xmas-push-s">Lower 48 only &middot; $79, $129, $179 &middot; support the mission</p>
-    </div>
-    <span class="xmas-push-cta">See the bundles</span>
-  </a>
-</aside>
-<aside class="beanie-push" id="beanie-push" aria-label="New: cuffed beanie">
-  <a class="beanie-push-in" href="/shop/duck-beanie/">
-    <div class="beanie-push-copy">
-      <p class="beanie-push-k">New merch &middot; $29.50</p>
-      <p class="beanie-push-h">The TRD Red Pill Hat - Cuffed Beanie</p>
-      <p class="beanie-push-s">Black, Navy, or Gold. Support the mission.</p>
-    </div>
-    <span class="beanie-push-cta">See the beanie</span>
-  </a>
-</aside>
-<!-- xmaspush-app:end -->
-<section class="hero"><h1>Q DROPS. DATES. RESEARCH.</h1></section>
-<form class="search" id="appSearch" action="/ledger.html" method="get" role="search"><label for="q" class="sr" style="position:absolute;left:-9999px">Search the drops</label><div class="app-search-wrap" id="appSearchWrap" data-trd-ticker data-trd-ticker-input="q" data-trd-ticker-id="appPhTick" data-trd-ticker-label="Search the drops"><input id="q" name="q" type="search" placeholder="Search the Q drops" autocomplete="off" enterkeyhint="search"></div><input type="hidden" name="from" value="app"><button type="submit" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></form>
-<div class="pair tall">
-<a class="card feat" id="today" href="/deltas/"><b>TODAY'S DELTAS</b><span>Read this date's drops</span></a>
-<a class="card feat" href="/q-proofs/"><b>Q PROOFS</b><span>Explore the public record</span></a>
+<header class="bar"><div class="bar-in">
+<a class="brand" href="/" aria-label="The Rubber Duck, home"><img src="/assets/trd/img/duck-banner.webp" width="268" height="230" alt=""><b>THE RUBBER DUCK<sup>&trade;</sup></b></a>
+<form class="search" id="appSearch" action="/ledger.html" method="get" role="search"><label for="q" class="sr">Search the Q drops</label><div class="app-search-wrap" id="appSearchWrap" data-trd-ticker data-trd-ticker-input="q" data-trd-ticker-id="appPhTick" data-trd-ticker-label="Search the drops"><input id="q" name="q" type="search" placeholder="Search the Q drops" autocomplete="off" enterkeyhint="search"></div><input type="hidden" name="from" value="app"><button type="submit" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></form>
+<div class="acts">
+<a class="btn alerts" id="alertsBtn" href="/alerts/" aria-label="Alerts and push notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg><span class="lbl">Alerts</span><i class="dot" aria-hidden="true"></i></a>
+<button class="btn gold" id="installTop" type="button" aria-label="Install App"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg><span class="lbl-sm">Install App</span></button>
 </div>
-<a class="card feat" href="/ledger.html"><b>DROP LEDGER</b><span>Search the complete archive</span></a>
-<div class="pair">
-<a class="card art" href="/ledger.html#hires=MAP_final"><span class="art-im"><picture><source type="image/webp" srcset="https://memes.therubberduck.net/ledger-hires/MAP_final/thumb.webp"><img src="https://memes.therubberduck.net/ledger-hires/MAP_final/thumb.jpg" width="400" height="429" loading="lazy" decoding="async" alt="Q Map [the key] thumbnail: tall columns of pale pink text boxes with a few inset photos"></picture><i>HI-RES</i></span><b>Q Map<br>[the key]</b><span class="art-s">Zoom, save, share</span></a>
-<a class="card art" href="/ledger.html#hires=Great_Awakening"><span class="art-im"><picture><source type="image/webp" srcset="https://memes.therubberduck.net/ledger-hires/Great_Awakening/thumb.webp"><img src="https://memes.therubberduck.net/ledger-hires/Great_Awakening/thumb.jpg" width="400" height="510" loading="lazy" decoding="async" alt="The Great Awakening thumbnail: a dense labelled poster over a starfield with planets and the Earth"></picture><i>HI-RES</i></span><b>The Great<br>Awakening</b><span class="art-s">Zoom, save, share</span></a>
+</div></header>
+
+<main class="page">
+<div class="head"><h1>Q DROPS. DATES. RESEARCH.</h1><p id="dateLine"></p></div>
+
+<aside class="notice" id="xmas" aria-label="Christmas order-by" hidden><p><b>Christmas 2026</b>Order by Tuesday, December 15 &middot; shipping included &middot; lower 48 only</p><a class="btn" href="/christmas/">See the bundles</a></aside>
+
+<section class="sec" aria-labelledby="h-daily"><h2 id="h-daily">Daily</h2>
+<div class="feat">
+<a class="fcard" href="/ledger.html"><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="ico"><img src="/images/icons/drop-ledger.webp" width="160" height="160" alt=""></span><span class="kick">Search</span><b>DROP LEDGER</b><span class="sub">Every post, dated and searchable</span><span class="stat">Complete archive</span></a>
+<a class="fcard" id="today" href="/deltas/"><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 12.6 15.4 18H8.6z" fill="currentColor" stroke="none"/></svg></span><span class="kick" id="todayKick">Today</span><b>TODAY&rsquo;S DELTAS</b><span class="sub">Read what was posted on this date</span><span class="stat" id="todayStat">Open today&rsquo;s page</span></a>
+<a class="fcard" href="/eo-library/"><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="ico"><img src="/images/icons/eo-library.webp" width="160" height="160" alt=""></span><span class="kick">Library</span><b>EO LIBRARY</b><span class="sub">Signed orders, both terms</span><span class="stat"><i id="eoCount">515</i> executive orders</span></a>
+<a class="fcard" href="/q-proofs/"><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="ico"><img src="/images/icons/q-proofs.webp" width="160" height="160" alt=""></span><span class="kick">Public record</span><b>Q PROOFS</b><span class="sub">Each drop set beside its proof</span><span class="stat"><i id="qpCount">87</i> proofs</span></a>
+</div></section>
+
+<section class="sec" aria-labelledby="h-rooms"><h2 id="h-rooms">All rooms</h2>
+<div class="rooms">
+<a class="room" href="/videos.html"><span class="ico"><img src="/images/icons/videos-84.webp" width="84" height="84" alt=""></span><span class="t"><b>Video Room</b><span class="s">Clips, movies, shows</span></span></a>
+<a class="room" href="/listening-room.html"><span class="ico"><img src="/images/icons/listening-room-84.webp" width="84" height="84" alt=""></span><span class="t"><b>Listening Room</b><span class="s">Recordings, with summaries</span></span></a>
+<a class="room" href="/pdfs.html"><span class="ico"><img src="/images/icons/scif-84.webp" width="84" height="84" alt=""></span><span class="t"><b>SCI[F] Docs</b><span class="s">Documents and PDFs</span></span></a>
+<a class="room" href="/memes.html"><span class="ico"><img src="/images/icons/meme-dump-84.webp" width="84" height="84" alt=""></span><span class="t"><b>Meme Dump</b><span class="s">Images and memes</span></span></a>
+<a class="room" href="/x/"><span class="ico"><img class="duck" src="/assets/trd/img/duck-banner-128.webp" width="128" height="110" alt=""></span><span class="t"><b>X Archive</b><span class="s">Past posts, all in one place</span></span></a>
+<a class="room" href="/ledger.html#hires=MAP_final"><span class="ico"><picture><source type="image/webp" srcset="https://memes.therubberduck.net/ledger-hires/MAP_final/thumb.webp"><img src="https://memes.therubberduck.net/ledger-hires/MAP_final/thumb.jpg" width="400" height="429" loading="lazy" decoding="async" alt=""></picture><em>HI-RES</em></span><span class="t"><b>Q Map [the key]</b><span class="s">Zoom, save, share</span></span></a>
+<a class="room" href="/ledger.html#hires=Great_Awakening"><span class="ico"><picture><source type="image/webp" srcset="https://memes.therubberduck.net/ledger-hires/Great_Awakening/thumb.webp"><img src="https://memes.therubberduck.net/ledger-hires/Great_Awakening/thumb.jpg" width="400" height="510" loading="lazy" decoding="async" alt=""></picture><em>HI-RES</em></span><span class="t"><b>The Great Awakening</b><span class="s">Zoom, save, share</span></span></a>
+<a class="room" href="/ledger.html?view=photos"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg></span><span class="t"><b>Photo Search</b><span class="s">Find drops by their images</span></span></a>
+<a class="room" href="/newsroom.html"><span class="ico"><img src="/images/icons/ducksauce-84.webp" width="84" height="84" alt=""></span><span class="t"><b>DUCK SAUCE</b><span class="s">Original articles and news</span></span></a>
+<a class="room" href="/jfk-eo-library/"><span class="ico"><img src="/images/icons/jfk-eo-library-84.webp" width="84" height="84" alt=""></span><span class="t"><b>Kennedy EO Library</b><span class="s">Signed orders, 1961 to 1963</span></span></a>
+<a class="room" href="/out-of-babylon/"><span class="ico"><img src="/images/videos/out-of-babylon-banner-160.webp" width="160" height="160" alt=""></span><span class="t"><b>Out of Babylon</b><span class="s">David Straight &middot; 94 docs</span></span></a>
+<a class="room" href="/album.html"><span class="ico"><img src="/images/icons/red-pill-album.webp" width="160" height="160" alt=""></span><span class="t"><b>Red Pill Room</b><span class="s">The album, 22 tracks</span></span></a>
+<a class="room" href="/scripture.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.3 8 4.8 4.5 5v13c3.5-.2 5.8.3 7.5 1.5 1.7-1.2 4-1.7 7.5-1.5V5c-3.5-.2-5.8.3-7.5 1.5zM12 6.5v13"/></svg></span><span class="t"><b>Evening Scripture</b><span class="s">A verse to close the day</span></span></a>
+<a class="room" href="/sponsor.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></span><span class="t"><b>Sponsorships</b><span class="s">Sponsor the site</span></span></a>
+<a class="room" href="/merch.html#anon-mission"><span class="ico"><img src="/assets/trd/img/anon-mission-cover.webp" width="120" height="160" alt=""></span><span class="t"><b>The Book</b><span class="s">The Anon Mission</span></span></a>
+<a class="room" href="https://therubberduck78.substack.com/" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.8 7.5 8.2 6 8.2-6"/></svg></span><span class="t"><b>Newsletter</b><span class="s">Subscribe on Substack</span></span></a>
+</div></section>
+
+<section class="sec" aria-labelledby="h-support"><h2 id="h-support">Support the mission</h2>
+<a class="shopcard" href="/merch.html"><b>SHOP &amp; MERCH</b><span>TRD Collectibles &middot; support the mission</span></a>
+</section>
+
+<section class="sec" aria-labelledby="h-install"><h2 id="h-install">Get the app</h2>
+<div class="install" id="install">
+<div class="inst-top"><div><h3 id="instTitle">Install The Rubber Duck on your device</h3><p>Opens in its own window with its own icon, loads fast, and lets you turn on alerts for new drops and the daily Deltas. Free, and nothing to download from a store.</p><p class="msg" id="instMsg" role="status" aria-live="polite"></p></div>
+<button class="btn gold" id="installMain" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>Install App</button></div>
+<div class="steps">
+<div class="dev" id="dev-win"><div class="dh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.8"/><path d="M8 20h8M12 16v4"/></svg><h4>Windows PC<small>Chrome or Edge</small></h4></div>
+<ol><li>Open <b>therubberduck.net</b> in Chrome or Edge.</li><li>Click the <b>Install</b> icon at the right end of the address bar.</li><li>Press <b>Install</b>. The duck lands on your desktop and taskbar.</li></ol><p class="alt">No icon? Open the browser menu and choose <b>Install The Rubber Duck</b>. Firefox can&rsquo;t install web apps.</p></div>
+<div class="dev" id="dev-mac"><div class="dh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="5" width="15" height="10.5" rx="1.6"/><path d="M2.5 19h19l-1.6-3.5H4.1z"/></svg><h4>MacBook<small>Safari</small></h4></div>
+<ol><li>Open <b>therubberduck.net</b> in Safari.</li><li>In the top menu bar, click <b>File</b>.</li><li>Choose <b>Add to Dock</b>, then <b>Add</b>.</li></ol><p class="alt">Needs macOS Sonoma or newer. On Chrome or Edge, click the <b>Install</b> icon in the address bar instead.</p></div>
+<div class="dev" id="dev-ios"><div class="dh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M10.5 18.5h3"/></svg><h4>iPhone &amp; iPad<small>Safari</small></h4></div>
+<ol><li>Open <b>therubberduck.net</b> in Safari.</li><li>Tap the <b>Share</b> button (the square with the arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol><p class="alt">To get alerts on iPhone, open the app from your Home Screen first (iOS 16.4 or newer).</p></div>
+<div class="dev" id="dev-and"><div class="dh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><circle cx="12" cy="18.5" r=".6" fill="currentColor"/></svg><h4>Android<small>Chrome</small></h4></div>
+<ol><li>Open <b>therubberduck.net</b> in Chrome.</li><li>Tap the menu <b>&#8942;</b> (three dots), top right.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>), then <b>Install</b>.</li></ol><p class="alt">You may also see an install prompt at the bottom of the screen. Tap it.</p></div>
 </div>
-<div class="pair">
-<a class="card" href="/videos.html"><b>VIDEOS</b><span>Watch the archive</span></a>
-<a class="card" href="/listening-room.html"><b>AUDIO</b><span>Shows and recordings</span></a>
-</div>
-<div class="pair">
-<a class="card" href="/pdfs.html"><b>DOCS</b><span>Browse the reading room</span></a>
-<a class="card" href="/x/"><b>X ARCHIVE</b><span>Search past posts</span></a>
-</div>
-<a class="shop" href="/merch.html"><b>SHOP &amp; SUPPORT</b><span>support the mission</span></a>
+<p class="inst-note">After you install, tap <a href="/alerts/">Alerts</a> to choose new-drop and daily Deltas notifications.</p>
+</div></section>
+
+<footer class="foot"><span>therubberduck.net</span><nav aria-label="Footer"><a href="/">Full site</a><a href="/alerts/">Get alerts</a><a href="/sponsor.html">Sponsor</a><a href="/merch.html">Shop</a></nav></footer>
 </main>
-<p class="foot">therubberduck.net</p>
-</div>
+
 <script src="/assets/trd/search-ticker.js?v=20261121c" data-trd-keep></script>
-<script>/* Today's Deltas: today's date in New York time, linked to its date page when that date has drops */
-(function(){var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),m,d;p.forEach(function(x){if(x.type==='month')m=x.value;if(x.type==='day')d=x.value;});var k=m+'-'+d,a=document.getElementById('today');
-fetch('/data/deltas-index.json').then(function(r){return r.json();}).then(function(j){if(j[k]){a.href='/deltas/'+k+'/';}}).catch(function(){});})();
-/* Prefill from ?q= so Back from the Ledger still shows the typed query. Remember it in the app URL before submit. */
-(function(){var input=document.getElementById('q'); if(!input) return;
-var q=new URLSearchParams(location.search).get('q');
-if(q && !input.value) input.value=q;
-var form=document.getElementById('appSearch');
-if(form) form.addEventListener('submit',function(){
-  var v=input.value||'', u=new URL(location.href);
-  if(v) u.searchParams.set('q',v); else u.searchParams.delete('q');
-  try{history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}
-});})();</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  /* New York date: header line, Today's Deltas link, Christmas strip window */
+  var now=new Date(),parts={};
+  new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'long',month:'long',day:'numeric',year:'numeric',hour:'2-digit',hourCycle:'h23'}).formatToParts(now).forEach(function(x){parts[x.type]=x.value;});
+  $('dateLine').textContent=parts.weekday+', '+parts.month+' '+parts.day;
+  var mm=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'2-digit'}).format(now),dd=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',day:'2-digit'}).format(now),k=mm+'-'+dd,a=$('today');
+  $('todayKick').textContent='Today \u00b7 '+parts.month.slice(0,3)+' '+parts.day;
+  fetch('/data/deltas-index.json').then(function(r){return r.json();}).then(function(j){if(j[k]){a.href='/deltas/'+k+'/';var n=j[k].n,y=(j[k].years||[]).length;$('todayStat').innerHTML='<i>'+n+'</i> drop'+(n===1?'':'s')+' across '+y+' year'+(y===1?'':'s');}}).catch(function(){});
+  /* Christmas order-by strip: shows through Dec 15, 2026 (New York time) */
+  var ymd=+(new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(now).replace(/-/g,''));
+  if(ymd>=20261101&&ymd<=20261215)$('xmas').hidden=false;
+  /* Running counts */
+  fetch('/data/q-proofs.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){if(d&&d.proofs)$('qpCount').textContent=d.proofs.length;}).catch(function(){});
+  (function(){var ac=window.AbortController?new AbortController():null;fetch('/eo-library/data/eos.js',ac?{signal:ac.signal}:{}).then(function(r){var rd=r.body&&r.body.getReader?r.body.getReader():null;if(!rd)return r.text().then(function(t){return t.slice(0,600);});return rd.read().then(function(c){if(ac)ac.abort();return new TextDecoder().decode(c.value||new Uint8Array());});}).then(function(t){var m=/"count":(\d+)/.exec(t);if(m)$('eoCount').textContent=m[1];}).catch(function(){});})();
+  /* Alerts indicator */
+  try{if(localStorage.getItem('trd-push-topics'))$('alertsBtn').classList.add('on');}catch(e){}
+  /* Search: prefill from ?q= and keep it in the app URL */
+  var input=$('q'),form=$('appSearch'),q0=new URLSearchParams(location.search).get('q');
+  if(q0&&!input.value)input.value=q0;
+  form.addEventListener('submit',function(){var v=input.value||'',u=new URL(location.href);if(v)u.searchParams.set('q',v);else u.searchParams.delete('q');try{history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}});
+  /* Install: native prompt when the browser offers it, otherwise show the right steps */
+  var ua=navigator.userAgent||'',touch=navigator.maxTouchPoints>1;
+  var isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&touch);
+  var isAnd=/Android/.test(ua),isMac=!isIOS&&/Macintosh|Mac OS X/.test(ua),isWin=/Windows/.test(ua);
+  var dev=isIOS?'dev-ios':isAnd?'dev-and':isMac?'dev-mac':isWin?'dev-win':'';
+  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  var bip=null,btns=[$('installTop'),$('installMain')],msg=$('instMsg');
+  if(dev&&$(dev))$(dev).classList.add('me');
+  function say(t){msg.textContent=t;}
+  function track(n){try{if(window.trdTrack)window.trdTrack('event/pwa/'+n,'PWA: '+n,0);}catch(e){}}
+  if(standalone){btns.forEach(function(b){b.hidden=true;});$('instTitle').textContent='You\u2019re using The Rubber Duck app';say('Installed and running. Use Alerts at the top to choose your notifications.');}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();bip=e;say('Ready: press Install App and your browser will do the rest.');});
+  window.addEventListener('appinstalled',function(){bip=null;btns.forEach(function(b){b.hidden=true;});say('Installed. Look for The Rubber Duck on your desktop, Dock or Home Screen.');track('installed');});
+  function install(){
+    if(bip){var p=bip;bip=null;p.prompt();p.userChoice.then(function(c){track('prompt-'+c.outcome);say(c.outcome==='accepted'?'Installing\u2026':'No problem. You can install any time from this page.');}).catch(function(){});return;}
+    $('install').scrollIntoView({behavior:'smooth',block:'start'});
+    var d=dev&&$(dev);
+    if(isIOS)say('On iPhone and iPad: tap Share, then Add to Home Screen.');
+    else if(isMac&&!/Chrome|Edg/.test(ua))say('On a MacBook in Safari: click File, then Add to Dock.');
+    else if(isAnd)say('On Android: tap the menu \u22ee, then Install app.');
+    else say('Look for the Install icon at the right end of your address bar, or follow the steps for your device below.');
+    if(d){d.animate([{transform:'scale(1)'},{transform:'scale(1.02)'},{transform:'scale(1)'}],{duration:500});}
+    track('install-help');
+  }
+  btns.forEach(function(b){b.addEventListener('click',install);});
+})();
+</script>
 </body></html>
