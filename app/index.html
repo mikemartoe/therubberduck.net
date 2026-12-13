@@ -150,6 +150,26 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   .notice{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* phone: keep brand, Alerts and Install App on one row; search full width below */
+@media (max-width:620px){
+  .bar-in{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 10px}
+  .brand{min-width:0;gap:8px;grid-column:1;grid-row:1}
+  .brand img{width:40px;flex:none}
+  .brand b{font-size:13px;letter-spacing:.05em;line-height:1.2;white-space:normal}
+  .acts{margin-left:0;grid-column:2;grid-row:1}
+  .acts .btn{min-height:44px}
+  .btn .lbl-sm{display:inline}
+  .btn.gold{padding:0 12px;gap:6px}
+  .search{order:0;grid-column:1/-1;grid-row:2}
+  .shopcard{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:16px 20px}
+}
+@media (max-width:340px){
+  .brand img{width:34px}
+  .brand b{font-size:11px;letter-spacing:.03em}
+  .acts{gap:8px}
+  .btn.gold{padding:0 10px}
+}
 </style>
 <script src="/assets/trd/analytics.js?v=20261117b" data-trd-keep></script>
 </head>
