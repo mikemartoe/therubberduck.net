@@ -9,8 +9,8 @@ var SHELL = [
   '/offline.html',
   '/assets/trd/pwa.css?v=20261030a',
   '/assets/trd/pwa.js?v=20261112b',
-  '/images/app/app-icon-192.png',
-  '/images/app/app-icon-maskable-192.png',
+  '/images/app/app-icon-192.png?v=20261213a',
+  '/images/app/app-icon-maskable-192.png?v=20261213a',
   '/images/app/duck-white.svg'
 ];
 function fetchRetry(req, n) {
@@ -53,8 +53,8 @@ self.addEventListener('push', function (e) {
   var title = d.title || 'The Rubber Duck';
   e.waitUntil(self.registration.showNotification(title, {
     body: d.body || '',
-    icon: '/images/app/app-icon-192.png',
-    badge: '/images/app/app-icon-maskable-192.png',
+    icon: '/images/app/app-icon-192.png?v=20261213a',
+    badge: '/images/app/app-icon-maskable-192.png?v=20261213a',
     tag: d.tag || 'trd',
     data: { url: d.url || '/' }
   }));
