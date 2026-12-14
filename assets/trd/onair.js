@@ -5,7 +5,7 @@
    Rule (Duck, Dec 14, 2026): the sign lights ONLY when The Rubber Duck sends a link and says to turn it on,
    i.e. when live.json has live === true with a liveUrl  ->  click opens liveUrl.
    Before "liveStart" the sign is lit with "Live today 2:20 PM ET" (mode "soon"); from liveStart to "liveEnd"
-   (or while live with no end time) "Live now on X" (mode "live"); after liveEnd it goes dim by itself.
+   (or while live with no end time) liveLabel or "Live now" (mode "live"); after liveEnd it goes dim by itself.
    There is no replay mode and no automatic NEW DISPATCH lighting from latestArticle (latestArticle is kept
    in live.json only for the newsroom tooling). With live:false the sign is always dim.
    While a live link is upcoming or live, a small ON AIR pop-up (Join / Set reminder) shows in the
@@ -136,7 +136,7 @@
       state = win.mode === 'soon'
         ? { lit: true, mode: 'soon', href: data.liveUrl, external: ext, label: win.when,
             aria: 'On air: The Rubber Duck goes live ' + win.when.toLowerCase().replace(/^live /, '') + (data.liveLabel ? ', ' + data.liveLabel : '') + '. Open the broadcast' }
-        : { lit: true, mode: 'live', href: data.liveUrl, external: ext, label: win.start ? 'Live now on X' : (data.liveLabel || 'Live now'),
+        : { lit: true, mode: 'live', href: data.liveUrl, external: ext, label: data.liveLabel || 'Live now',
             aria: 'On air: The Rubber Duck is live now' + (data.liveLabel ? ', ' + data.liveLabel : '') + '. Open the broadcast' };
       state.when = win.when; state.start = win.start;
       // flip at the start / end time without another deploy or reload
@@ -169,7 +169,9 @@
     var key = on ? POPK + ':' + state.href + ':' + state.mode : '';
     if (!on || lsGet(key)) { if (pop) { pop.parentNode && pop.parentNode.removeChild(pop); pop = null; } return; }
     // never on top of the Christmas bundle pop-up: wait until it is closed
-    var line = state.mode === 'live' ? 'The Rubber Duck is live on X Spaces now' : state.when.replace(/^Live (today|\w+) /, 'Live $1 at ') + ' on X Spaces';
+    var onX = /^https?:\/\/(www\.)?(x|twitter)\.com\//i.test(state.href || '');
+    var line = state.mode === 'live' ? (onX ? 'The Rubber Duck is live on X Spaces now' : (data.liveLabel || 'The Rubber Duck is live now'))
+      : state.when.replace(/^Live (today|\w+) /, 'Live $1 at ') + (onX ? ' on X Spaces' : (data.liveLabel ? ': ' + data.liveLabel : ''));
     var go = state.mode === 'live' ? 'Join \u203a' : 'Set reminder \u203a';
     if (!pop) {
       pop = document.createElement('div'); pop.className = 'trd-oap oap-hide'; pop.setAttribute('role', 'status');

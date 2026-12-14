@@ -11,7 +11,7 @@ Listening Room, SCI[F] + OSS room, Drop Ledger, Meme Dump, Twitter/X Archive, DU
 header bar. Phones: inside the header bar, right of the logo.
 
 - Script: `/assets/trd/onair.js` (CSS is inside it). Include on a page with
-  `<script src="/assets/trd/onair.js?v=20261214b" defer data-trd-keep></script>`.
+  `<script src="/assets/trd/onair.js?v=20261214c" defer data-trd-keep></script>`.
 - Data: `/live.json`, fetched on load and every 2 minutes while the tab is open.
 
 ```json
@@ -34,7 +34,8 @@ Only do this when The Rubber Duck sends a link and says to turn the light on. `r
 are no longer used (the replay mode was removed on Dec 14, 2026); leave them empty.
 Leave `latestArticle` alone. `liveStart` / `liveEnd` are ISO times with the offset (-05:00 in winter, -04:00 in summer).
 - Before `liveStart`: sign lit, label **LIVE TODAY 11:55 PM ET** (or **LIVE TUE 11:55 PM ET** on an earlier day), click opens the link.
-- `liveStart` .. `liveEnd`: label **LIVE NOW ON X**, click opens the link. Flips by itself at the start time, no deploy.
+- `liveStart` .. `liveEnd`: label = `liveLabel` (or **LIVE NOW** if empty), click opens the link. Flips by itself at the start time, no deploy.
+  The pop-up says "on X Spaces" only when the link is on x.com / twitter.com; for other links (e.g. Rumble) it uses `liveLabel` (changed Dec 14, 2026).
 - After `liveEnd`: the sign goes dim by itself (there is no replay mode any more, since Dec 14, 2026). Set `live` back to false later with `--off`.
 - Without `liveStart`/`liveEnd` it behaves like before (lit "live now" until `live` is set false).
 - While upcoming/live, a small ON AIR pop-up shows bottom-left with one line and **Join** / **Set reminder**
