@@ -1,0 +1,49 @@
+/* The Reading Room (/bookstore/) — DESKTOP ONLY (900px and up; linked with media="(min-width:900px)").
+   Phone/tablet rules live ONLY in reading-room.css. Change one without touching the other.
+   PREVIEW 2026-12-14, branch preview/reading-room. */
+.rr-main{padding:22px 28px 56px}
+.rr-crumbs{font-size:14px;margin-bottom:16px}
+.rr-hero{padding:46px 40px 42px;border-radius:12px}
+.rr-kicker{font-size:13px;margin-bottom:16px}
+.rr-presents{font-size:15px}
+.rr-title{font-size:76px;letter-spacing:.06em;margin:10px 0 12px}
+.rr-tag{font-size:27px}
+.rr-sub{font-size:13px;margin-top:14px}
+.rr-hero-go{margin-top:22px;padding:11px 24px;font-size:15px}
+.rr-hero-go:hover{background:rgba(185,155,98,.18)}
+
+.rr-shelf{margin-top:40px}
+.rr-shelf-head h2{font-size:30px}
+.rr-shelf-head p{font-size:13px}
+/* four books standing on a walnut shelf */
+.rr-grid{grid-template-columns:repeat(2,1fr);gap:24px 26px;align-items:start;padding:22px 18px 26px;border-radius:10px;
+  background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.35)),repeating-linear-gradient(90deg,#4f3624 0 60px,#432d1d 60px 63px,#553a26 63px 124px);
+  border:1px solid rgba(185,155,98,.45);box-shadow:inset 0 0 50px rgba(0,0,0,.45),0 18px 30px rgba(0,0,0,.4);
+  border-bottom:10px solid #3a2618}
+.rr-card{transition:transform .25s ease,box-shadow .25s ease}
+.rr-card:hover{transform:translateY(-4px);box-shadow:0 16px 28px rgba(0,0,0,.55)}
+/* desktop card: cover on the left, text on the right; two books per shelf row so an opened catalog card stays wide and easy to read */
+.rr-sum{grid-template-columns:150px 1fr;align-items:center;gap:22px;padding:20px 22px;text-align:left}
+.rr-cover{width:150px}
+.cv-t{font-size:20px}
+.cv-s{font-size:14px}
+.cv-cat{font-size:10px}
+.rr-meta{align-items:flex-start;gap:5px}
+.rr-cat{font-size:14px}
+.rr-name{font-size:26px}
+.rr-by{font-size:18px}
+.rr-price{font-size:26px}
+.rr-badge{font-size:12px}
+.rr-more{align-self:flex-start;margin-top:10px;font-size:13px;padding:7px 14px}
+.rr-sum:hover .rr-more{background:rgba(185,155,98,.14)}
+.rr-detail{margin:0 16px 16px;padding:20px 24px 18px;text-align:left}
+.rr-detail h3 small{font-size:18px}
+.rr-detail p{font-size:19px}
+.rr-facts{font-size:18px}
+.rr-detail h3{font-size:20px}
+
+.rr-philo{margin-top:44px;padding:38px 48px 30px}
+.rr-philo h2{font-size:36px}
+.rr-philo p{font-size:20px}
+.rr-trust{margin-top:34px;font-size:13px;gap:10px 34px}
+@media (prefers-reduced-motion:reduce){.rr-card{transition:none}.rr-card:hover{transform:none}}

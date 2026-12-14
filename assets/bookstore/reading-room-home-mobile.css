@@ -1,0 +1,25 @@
+/* Homepage entrance to The Reading Room — PHONES/TABLETS ONLY (under 900px; linked with media="(max-width:899px)").
+   Desktop rules live ONLY in reading-room-home-desktop.css. PREVIEW 2026-12-14, branch preview/reading-room. */
+.rr-entry{max-width:560px;margin:26px auto 6px;padding:0 14px}
+.rr-entry-a{position:relative;display:grid;grid-template-columns:44% 1fr;align-items:center;gap:10px;min-height:190px;padding:16px 14px 16px 12px;border-radius:14px;text-decoration:none;overflow:hidden;color:#eee1c5;
+  background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.5)),repeating-linear-gradient(90deg,#4f3624 0 40px,#432d1d 40px 43px,#553a26 43px 84px,#3f2a1b 84px 87px);
+  border:2px solid #b99b62;box-shadow:0 0 0 4px #0b0a08,0 0 0 5px rgba(185,155,98,.5),0 14px 28px rgba(0,0,0,.5),inset 0 0 40px rgba(0,0,0,.4)}
+.rr-entry-a:focus-visible{outline:3px solid #e3cd97;outline-offset:3px}
+.rr-entry-books{position:relative;display:flex;align-items:flex-end;justify-content:center;height:160px;padding-bottom:8px;
+  border-bottom:7px solid #3a2618;box-shadow:0 3px 0 rgba(185,155,98,.35)}
+.rr-bk{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:58px;height:92px;border-radius:2px 4px 4px 2px;overflow:hidden;
+  box-shadow:inset 3px 0 0 rgba(0,0,0,.28),2px 3px 8px rgba(0,0,0,.55)}
+.rr-bk i{font:400 7px/1 'Courier Prime','Courier New',monospace;letter-spacing:.08em;font-style:normal;opacity:.85;margin-bottom:5px}
+.rr-bk b{font:700 10px/1.08 'Cinzel','Times New Roman',serif;letter-spacing:.02em;text-transform:uppercase}
+.rr-bk.b1{background:linear-gradient(160deg,#f3e8cf,#dcc9a2);color:#2a1d12;border:1px solid #c9b283;transform:rotate(-5deg);z-index:1}
+.rr-bk.b2{width:66px;height:104px;margin:0 -6px;z-index:3;background:#0b0b0b}
+.rr-bk.b2 i{display:none}
+.rr-bk.b2 img{display:block;width:100%;height:100%;object-fit:cover}
+.rr-bk.b3{background:linear-gradient(160deg,#5a2a26,#812b2b 55%,#4a211e);color:#f1e3c4;border:1px solid #9c7a4a;transform:rotate(5deg);z-index:2}
+.rr-entry-copy{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.rr-entry-pre{font:500 11px/1.2 'Cinzel','Times New Roman',serif;letter-spacing:.16em;text-transform:uppercase;color:#d9c79c}
+.rr-entry-h{font:600 27px/1.02 'Cinzel','Times New Roman',serif;letter-spacing:.03em;text-transform:uppercase;color:#eee1c5;text-shadow:0 2px 0 #1b120b}
+.rr-entry-s{font:400 10px/1.3 'Courier Prime','Courier New',monospace;letter-spacing:.1em;text-transform:uppercase;color:#b99b62}
+.rr-entry-go{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:7px 12px;border:1px solid #d8bd7e;border-radius:7px;font:600 12px/1 'Cinzel','Times New Roman',serif;letter-spacing:.12em;text-transform:uppercase;color:#f1ddb0;background:rgba(8,12,26,.55)}
+.rr-entry-go svg{width:14px;height:14px}
+@media (max-width:359px){.rr-entry-h{font-size:23px}.rr-bk{width:50px}.rr-bk.b2{width:58px}}

@@ -1638,6 +1638,8 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
 }
 </style>
 <script src="/assets/trd/analytics.js?v=20261121a" defer data-trd-keep></script>
+<link rel="stylesheet" href="/assets/bookstore/reading-room-home-mobile.css?v=1" media="(max-width:899px)">
+<link rel="stylesheet" href="/assets/bookstore/reading-room-home-desktop.css?v=1" media="(min-width:900px)">
 <link rel="stylesheet" href="/assets/trd/i18n.css?v=20261127bt" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/trd/i18n.css?v=20261127bt"></noscript>
 </head>
 <body class="eol-home">
@@ -1771,6 +1773,24 @@ else{var v1=null;try{v1=JSON.parse(localStorage.getItem('trd.stack.v1')||'null')
 if(!lists){if(desk)return;lists=cur.map(function(c){return c.map(id)})}
 if(!desk)lists=[[].concat.apply([],lists)].concat(lists.slice(1).map(function(){return []}));
 lists.forEach(function(l,i){l.forEach(function(k){if(m[k])N[i].appendChild(m[k])})})}catch(e){}})();</script></div></section></div></div></main>
+
+<!-- reading-room-entrance:begin (PREVIEW 2026-12-14, branch preview/reading-room: homepage entrance to /bookstore/. Remove this block and the two reading-room-home CSS links to roll back.) -->
+<section class="rr-entry" id="reading-room" aria-labelledby="rr-entry-h">
+  <a class="rr-entry-a" href="/bookstore/" aria-label="The Reading Room. Books, publications and collections. Tap to enter">
+    <span class="rr-entry-books" aria-hidden="true">
+      <span class="rr-bk b1"><i>TRD &middot; 001</i><b>Citizens<br>Rule<br>Book</b></span>
+      <span class="rr-bk b2"><i>TRD &middot; 004</i><img src="/assets/trd/img/anon-mission-book-face.webp" width="560" height="872" alt="" loading="lazy" decoding="async"></span>
+      <span class="rr-bk b3"><i>TRD &middot; 002</i><b>The<br>Enemy<br>Unmasked</b></span>
+    </span>
+    <span class="rr-entry-copy">
+      <span class="rr-entry-pre">The Rubber Duck&trade; presents</span>
+      <span class="rr-entry-h" id="rr-entry-h">The Reading Room</span>
+      <span class="rr-entry-s">Books &middot; Publications &middot; Collections</span>
+      <span class="rr-entry-go">Tap to enter <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </span>
+  </a>
+</section>
+<!-- reading-room-entrance:end -->
 
 <section class="support" id="support" aria-labelledby="support-h">
   <div class="sup-in">
