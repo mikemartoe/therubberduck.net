@@ -122,13 +122,13 @@
     var sub = el.querySelector('.oa-sub'), lbl = el.querySelector('.oa-lbl');
     el.classList.toggle('is-lit', state.lit); el.classList.toggle('is-replay', state.lit && state.mode === 'replay'); el.classList.toggle('is-dim', !state.lit);
     if (state.lit) {
-      el.href = state.href; el.removeAttribute('aria-disabled'); el.tabIndex = 0;
+      el.href = state.href; el.removeAttribute('role'); el.removeAttribute('aria-disabled'); el.tabIndex = 0;
       if (state.external) { el.target = '_blank'; el.rel = 'noopener'; } else { el.removeAttribute('target'); el.removeAttribute('rel'); }
       lbl.innerHTML = state.label + '<i>&rsaquo;</i>';
       sub.textContent = el.classList.contains('compact') ? (state.mode === 'live' ? 'Live now' : state.mode === 'soon' ? 'Today' : state.mode === 'replay' ? 'Replay' : 'New post') : 'Live';
       el.setAttribute('aria-label', 'ON AIR ' + sub.textContent + '. ' + state.aria); el.title = 'ON AIR ' + sub.textContent + '. ' + state.aria;
     } else {
-      el.removeAttribute('href'); el.setAttribute('aria-disabled', 'true'); el.tabIndex = -1; el.removeAttribute('title');
+      el.removeAttribute('href'); el.setAttribute('role', 'link'); el.setAttribute('aria-disabled', 'true'); el.tabIndex = -1; el.removeAttribute('title');
       sub.textContent = 'Live';
       el.setAttribute('aria-label', 'ON AIR Live. On air sign: nothing live right now');
     }

@@ -6,7 +6,7 @@ Listening Room, SCI[F] + OSS room, Drop Ledger, Meme Dump, Twitter/X Archive, DU
 header bar. Phones: inside the header bar, right of the logo.
 
 - Script: `/assets/trd/onair.js` (CSS is inside it). Include on a page with
-  `<script src="/assets/trd/onair.js?v=20261117r" defer data-trd-keep></script>`.
+  `<script src="/assets/trd/onair.js?v=20261214a" defer data-trd-keep></script>`.
 - Data: `/live.json`, fetched on load and every 2 minutes while the tab is open.
 
 ```json
