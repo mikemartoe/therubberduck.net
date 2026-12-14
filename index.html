@@ -2721,5 +2721,213 @@ lists.forEach(function(l,i){l.forEach(function(k){if(m[k])N[i].appendChild(m[k])
   })();
 })();
 </script>
+
+<!-- PREVIEW ONLY 2026-12-13: sponsor pop-up on the landing page. Not for main until Duck approves. -->
+<style id="trd-sponsor-pop-css">
+.tsp{padding:0;border:0;background:transparent;color:#1A1610;overflow:visible;
+  width:min(880px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);margin:auto}
+.tsp::backdrop{background:rgba(8,10,22,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.tsp[open]{animation:tspIn .32s cubic-bezier(.16,1,.3,1) both}
+@keyframes tspIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.tsp-card{position:relative;box-sizing:border-box;max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;
+  border-radius:18px;background:#F6EFDC;color:#1A1610;text-align:left;font-family:'Roboto','Helvetica Neue',Arial,sans-serif;
+  box-shadow:0 0 0 1px rgba(208,175,108,.9),0 30px 80px rgba(0,0,0,.7)}
+.tsp-card *{box-sizing:border-box}
+.tsp-x{-webkit-appearance:none;appearance:none;position:absolute;top:12px;right:12px;z-index:5;
+  width:56px;height:56px;margin:0;padding:0;border:3px solid #F6EFDC;border-radius:50%;cursor:pointer;
+  background:#A61938;color:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.tsp-x svg{width:28px;height:28px;display:block}
+.tsp-x:hover{background:#8B142E;transform:scale(1.05)}
+.tsp-x:focus-visible{outline:3px solid #E4C98A;outline-offset:3px}
+.tsp-head{position:relative;padding:26px 84px 22px 30px;border-radius:18px 18px 0 0;color:#F6EFDC;
+  background:radial-gradient(120% 140% at 0% 0%,#1C2448 0%,#151B33 55%,#0E1224 100%);
+  border-bottom:3px solid #D0AF6C;display:flex;align-items:center;gap:20px}
+.tsp-duck{flex:0 0 auto;width:104px;height:auto;filter:drop-shadow(0 8px 12px rgba(0,0,0,.55))}
+.tsp-kicker{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#E4C98A}
+.tsp-h{margin:0;font-family:'Bungee','Arial Black',Impact,sans-serif;font-weight:400;font-size:clamp(26px,3.4vw,40px);
+  line-height:1.05;color:#FAF4E3;letter-spacing:.01em}
+.tsp-h:focus{outline:none}
+.tsp-sub{margin:8px 0 0;font-size:15px;line-height:1.45;color:#E6D9B9;max-width:60ch}
+.tsp-body{padding:20px 26px 24px}
+.tsp-lead{margin:0 0 14px;font-size:15px;line-height:1.45;color:#3E3626;text-align:center}
+.tsp-lead b{color:#1A1610}
+.tsp-tiers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tsp-tier{position:relative;display:flex;flex-direction:column;padding:14px 12px 14px;border-radius:12px;
+  background:#FAF4E3;border:1px solid #D9CCA9;box-shadow:0 2px 0 rgba(111,90,51,.12)}
+.tsp-tier-name{margin:0 0 4px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#2F4BB5;text-align:center}
+.tsp-price{margin:0;text-align:center;font-weight:900;font-size:40px;line-height:1;color:#1C2448}
+.tsp-per{margin:4px 0 10px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6F5A33}
+.tsp-tier ul{list-style:none;margin:0;padding:0}
+.tsp-tier li{position:relative;padding:0 0 6px 14px;font-size:13px;line-height:1.35;color:#3E3626}
+.tsp-tier li:before{content:"";position:absolute;left:0;top:.45em;width:7px;height:7px;background:#A61938;transform:rotate(45deg)}
+.tsp-tier.is-year{background:linear-gradient(160deg,#F6E3A1 0%,#E4C98A 55%,#D0AF6C 100%);border-color:#C89B3C;
+  box-shadow:0 6px 18px rgba(138,100,32,.28)}
+.tsp-tier.is-year .tsp-tier-name{color:#6F4E12}
+.tsp-tier.is-year li{color:#24160b}
+.tsp-tier.is-year li:before{background:#1C2448}
+.tsp-note{margin:12px 0 0;font-size:12.5px;line-height:1.45;color:#5A5240;text-align:center}
+.tsp-gets{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:#EFE4C6;border:1px solid #D9CCA9;
+  font-size:13.5px;line-height:1.45;color:#3E3626;text-align:center}
+.tsp-gets b{color:#1C2448}
+.tsp-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;margin-top:18px}
+.tsp-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 30px;border-radius:10px;
+  background:linear-gradient(#B81F42,#8B142E);color:#fff !important;text-decoration:none;font-weight:700;font-size:17px;
+  box-shadow:0 4px 0 #5E0D1F,0 8px 18px rgba(139,20,46,.3)}
+.tsp-btn:hover{filter:brightness(1.08)}
+.tsp-btn:focus-visible{outline:3px solid #1C2448;outline-offset:3px}
+.tsp-later{-webkit-appearance:none;appearance:none;background:none;border:0;padding:8px 6px;min-height:44px;cursor:pointer;
+  font:400 14px/1.2 'Roboto',Arial,sans-serif;color:#5A5240;text-decoration:underline}
+.tsp-later:hover{color:#1A1610}
+@media (max-width:760px){
+  .tsp{width:calc(100vw - 16px);max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px)}
+  .tsp-card{max-height:calc(100dvh - 16px);border-radius:14px}
+  .tsp-x{top:8px;right:8px;width:52px;height:52px;border-width:2px}
+  .tsp-x svg{width:26px;height:26px}
+  .tsp-head{padding:16px 68px 14px 16px;gap:12px;border-radius:14px 14px 0 0}
+  .tsp-duck{width:62px}
+  .tsp-kicker{font-size:10px;letter-spacing:.18em;margin-bottom:4px}
+  .tsp-h{font-size:24px}
+  .tsp-sub{font-size:13px;margin-top:6px}
+  .tsp-body{padding:14px 12px 16px}
+  .tsp-lead{font-size:13.5px;margin-bottom:10px}
+  .tsp-tiers{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .tsp-tier{padding:10px 10px 6px}
+  .tsp-price{font-size:32px}
+  .tsp-per{margin-bottom:8px}
+  .tsp-tier li{font-size:12px;padding-bottom:5px}
+  .tsp-note,.tsp-gets{font-size:12px}
+  .tsp-cta{margin-top:14px;gap:4px 12px}
+  .tsp-btn{width:100%;font-size:16px}
+}
+@media (max-width:760px){
+  .tsp-tier ul{display:none}
+  .tsp-tier{padding:10px 8px}
+  .tsp-tier-name{font-size:10px;letter-spacing:.12em}
+  .tsp-sub{display:none}
+  .tsp-head{align-items:center;padding-top:14px;padding-bottom:14px}
+  .tsp-duck{width:70px}
+  .tsp-h{font-size:26px}
+  .tsp-lead{font-size:13px}
+  .tsp-note{margin-top:10px}
+  .tsp-gets{margin-top:10px;padding:8px 10px}
+  .tsp-cta{position:sticky;bottom:0;margin:12px -12px -16px;padding:10px 12px 12px;
+    background:linear-gradient(rgba(246,239,220,0),#F6EFDC 22%);}
+}
+@media (prefers-reduced-motion:reduce){.tsp[open]{animation:none}}
+</style>
+<dialog class="tsp" id="trd-sponsor-pop" aria-labelledby="tsp-title" aria-describedby="tsp-lead">
+  <div class="tsp-card">
+    <button type="button" class="tsp-x" aria-label="Close" title="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
+    </button>
+    <div class="tsp-head">
+      <img class="tsp-duck" src="/assets/trd/img/duck-banner.png" width="268" height="230" alt="" decoding="async">
+      <div>
+        <p class="tsp-kicker">New &middot; Sponsorship opportunities</p>
+        <h2 class="tsp-h" id="tsp-title" tabindex="-1">Sponsor the Site</h2>
+        <p class="tsp-sub">Business-card ads &middot; from $50 a month. All you do is pay. We write it, design it and put it up, and it runs only after you approve it.</p>
+      </div>
+    </div>
+    <div class="tsp-body">
+      <p class="tsp-lead" id="tsp-lead"><b>One ad. Four ways to pay.</b> Sponsors get a 2 x 3 inch digital ad, the size of a business card, on the Sponsors page, with a link to your business.</p>
+      <ul class="tsp-tiers">
+        <li class="tsp-tier">
+          <p class="tsp-tier-name">Month to month</p>
+          <p class="tsp-price">$50</p>
+          <p class="tsp-per">a month</p>
+          <ul>
+            <li>Your 2 x 3 in ad on the Sponsors page</li>
+            <li>We write and design it for you</li>
+            <li>It runs after you approve it</li>
+            <li>Renews monthly; stop any time with a note</li>
+          </ul>
+        </li>
+        <li class="tsp-tier">
+          <p class="tsp-tier-name">Three months</p>
+          <p class="tsp-price">$100</p>
+          <p class="tsp-per">for 3 months</p>
+          <ul>
+            <li>Your 2 x 3 in ad for 3 months</li>
+            <li>We write and design it for you</li>
+            <li>It runs after you approve it</li>
+            <li>One payment; saves $50 over monthly</li>
+          </ul>
+        </li>
+        <li class="tsp-tier">
+          <p class="tsp-tier-name">Six months</p>
+          <p class="tsp-price">$175</p>
+          <p class="tsp-per">for 6 months</p>
+          <ul>
+            <li>Your 2 x 3 in ad for 6 months</li>
+            <li>We write and design it for you</li>
+            <li>It runs after you approve it</li>
+            <li>One payment; saves $125 over monthly</li>
+          </ul>
+        </li>
+        <li class="tsp-tier is-year">
+          <p class="tsp-tier-name">One-year commitment</p>
+          <p class="tsp-price">$500</p>
+          <p class="tsp-per">for 12 months</p>
+          <ul>
+            <li>Your 2 x 3 in ad for a full year</li>
+            <li>We write and design it for you</li>
+            <li>It runs after you approve it</li>
+            <li>One payment; saves $100 over monthly</li>
+          </ul>
+        </li>
+      </ul>
+      <p class="tsp-note">Monthly ads renew each month until you stop them. The 3-month, 6-month and one-year ads are single payments of $100, $175 and $500 that cover 3, 6 or 12 months, and nothing renews.</p>
+      <p class="tsp-gets"><b>What sponsors get:</b> your ad spot, ad copy written for you, artwork designed for you from your logo, a link to your business, and your approval first.</p>
+      <div class="tsp-cta">
+        <a class="tsp-btn" href="https://therubberduck.net/sponsor.html">See sponsorship options</a>
+        <button type="button" class="tsp-later">No thanks, keep browsing</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script>
+/* PREVIEW 2026-12-13 sponsor pop-up: once per browser session (sessionStorage), ~1.5 s after load.
+   Closes with the big X, Esc, clicking the backdrop, or "No thanks". If another dialog is already
+   open (e.g. the mission pop-up), it waits and does not stack. Preview hook: ?sponsor_pop=1 forces it. */
+(function(){
+  var dlg=document.getElementById('trd-sponsor-pop');
+  if(!dlg)return;
+  var KEY='trd_sponsor_pop_seen';
+  var force=false;
+  try{ force=new URLSearchParams(location.search).get('sponsor_pop')==='1'; }catch(e){}
+  function seen(){ try{ return sessionStorage.getItem(KEY)==='1'; }catch(e){ return false; } }
+  function mark(){ try{ sessionStorage.setItem(KEY,'1'); }catch(e){} }
+  if(!force && seen()) return;
+  var prevFocus=null;
+  function open(){
+    if(!force && seen()) return;
+    if(document.querySelector('dialog[open]')){ setTimeout(open,1500); return; }
+    mark();
+    prevFocus=document.activeElement;
+    if(typeof dlg.showModal==='function') dlg.showModal(); else dlg.setAttribute('open','');
+    var t=document.getElementById('tsp-title');
+    if(t){ try{ t.focus({preventScroll:true}); }catch(e){ try{t.focus();}catch(_){} } }
+  }
+  function close(){
+    mark();
+    if(typeof dlg.close==='function' && dlg.open) dlg.close(); else dlg.removeAttribute('open');
+    if(prevFocus && typeof prevFocus.focus==='function'){ try{ prevFocus.focus({preventScroll:true}); }catch(e){} }
+  }
+  dlg.querySelector('.tsp-x').addEventListener('click',function(e){ e.preventDefault(); close(); });
+  dlg.querySelector('.tsp-later').addEventListener('click',function(e){ e.preventDefault(); close(); });
+  dlg.querySelector('.tsp-btn').addEventListener('click',mark);
+  dlg.addEventListener('click',function(e){
+    if(e.target!==dlg) return;
+    var r=dlg.querySelector('.tsp-card').getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) close();
+  });
+  dlg.addEventListener('cancel',function(){ mark(); });
+  dlg.addEventListener('close',mark);
+  function start(){ setTimeout(open,1500); }
+  if(document.readyState==='complete') start(); else window.addEventListener('load',start);
+})();
+</script>
+<!-- END PREVIEW sponsor pop-up -->
 </body>
 </html>
