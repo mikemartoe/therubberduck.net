@@ -1,20 +1,20 @@
 /* ON AIR · LIVE light-box sign (therubberduck.net). One shared file on every room landing page.
    Reads /live.json:
-     { "live": false, "liveUrl": "", "liveLabel": "",
-       "latestArticle": { "slug": "", "title": "", "url": "", "publishedAt": "YYYY-MM-DD or ISO" } }
-   Lights up when (a) live === true  ->  click opens liveUrl, label = liveLabel || "LIVE NOW"
-               or (b) the newest DUCK SAUCE article is unseen by this visitor and was published
-                   within the last 24h, or is newer than the last article this visitor saw (localStorage)
-                   -> click opens the article, label "NEW DISPATCH".
-   Optional "liveStart" / "liveEnd" (ISO with offset): before start the sign is lit with "Live today 2:20 PM ET",
-   between them "Live now on X", after liveEnd it goes back to normal on its own. While a live link is
-   upcoming or live (or in the optional replay window: "replayUntil" / "replayLabel" -> calm lit sign,
-   "Listen to the replay", same liveUrl), a small ON AIR pop-up also shows in the bottom-left corner (close is remembered per link).
+     { "live": false, "liveUrl": "", "liveLabel": "", "liveStart": "", "liveEnd": "",
+       "latestArticle": { ... } }
+   Rule (Duck, Dec 14, 2026): the sign lights ONLY when The Rubber Duck sends a link and says to turn it on,
+   i.e. when live.json has live === true with a liveUrl  ->  click opens liveUrl.
+   Before "liveStart" the sign is lit with "Live today 2:20 PM ET" (mode "soon"); from liveStart to "liveEnd"
+   (or while live with no end time) "Live now on X" (mode "live"); after liveEnd it goes dim by itself.
+   There is no replay mode and no automatic NEW DISPATCH lighting from latestArticle (latestArticle is kept
+   in live.json only for the newsroom tooling). With live:false the sign is always dim.
+   While a live link is upcoming or live, a small ON AIR pop-up (Join / Set reminder) shows in the
+   bottom-left corner (close is remembered per link).
    Dim otherwise. Re-checks every 2 minutes while the tab is visible. See README-LIVE.md. */
 (function () {
   'use strict';
   if (window.__trdOnAir) return; window.__trdOnAir = 1;
-  var SEEN = 'trd-onair-seen', DAY = 864e5, POLL = 12e4;
+  var POLL = 12e4;
   var css = ''
   + '.trd-onair{position:fixed;z-index:1001;left:14px;top:62px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:opacity .3s ease,transform .3s ease}'
   + '.trd-onair .oa-box{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;width:96px;height:40px;padding:3px 6px 2px;border-radius:5px;'
@@ -37,9 +37,6 @@
   + '.trd-onair:focus-visible{outline:3px solid #ffd77a;outline-offset:3px;border-radius:6px}'
   + '.trd-onair.is-away.is-dim{opacity:0;pointer-events:none;transform:translateY(-6px)}'
   + '@media (prefers-reduced-motion:no-preference){.trd-onair.is-lit .oa-box{animation:oaGlow 5s ease-in-out infinite}.trd-onair.is-lit .oa-on{animation:oaFlick 7s linear infinite}}'
-  /* replay: lit but calm (no flicker, no pulse, softer glow) */
-  + '.trd-onair.is-lit.is-replay .oa-box,.trd-onair.is-lit.is-replay .oa-on{animation:none!important}'
-  + '.trd-onair.is-lit.is-replay .oa-box{box-shadow:0 0 0 1px #000,inset 0 1px 0 rgba(255,255,255,.12),0 4px 10px rgba(0,0,0,.6),0 0 10px 2px rgba(255,214,150,.35)}'
   + '@keyframes oaGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.08)}}'
   + '@keyframes oaFlick{0%,61%,63.5%,66%,100%{opacity:1}62%{opacity:.55}64.5%{opacity:.75}}'
   /* compact sign: phones (in the header bar, right of the logo), small laptops, and the top strip on pages without the header */
@@ -68,14 +65,12 @@
   + '.trd-oap .oap-x{position:absolute;top:4px;right:4px;width:24px;height:24px;border:0;border-radius:4px;background:transparent;color:#bfb29a;font:400 18px/24px system-ui,sans-serif;cursor:pointer;padding:0}'
   + '.trd-oap .oap-x:hover,.trd-oap .oap-x:focus-visible{color:#fff;background:rgba(255,255,255,.08)}'
   + '@media (prefers-reduced-motion:no-preference){.trd-oap .oap-sign{animation:oaGlow 5s ease-in-out infinite}.trd-oap .oap-on{animation:oaFlick 7s linear infinite}}'
-  + '.trd-oap.is-replay .oap-sign,.trd-oap.is-replay .oap-on{animation:none!important}'
   + '@media print{.trd-onair,.trd-oap{display:none}}';
 
   var st = document.createElement('style'); st.id = 'trd-onair-css'; st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
 
   var el, state = { lit: false, href: '', mode: '' }, data = null;
-  var onNewsroom = /^\/newsroom(\.html|\/)?/.test(location.pathname);
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   // test hook: ?onair-now=2026-11-17T14:25:00-05:00 pretends it is that time (nothing is stored)
@@ -91,7 +86,6 @@
     el.innerHTML = '<span class="oa-box" aria-hidden="true"><span class="oa-on">ON AIR</span><span class="oa-sub">Live</span></span><span class="oa-lbl" aria-hidden="true"></span>';
     el.addEventListener('click', function (e) {
       if (!state.lit) { e.preventDefault(); return; }
-      if (state.mode === 'new' && data && data.latestArticle) lsSet(SEEN, data.latestArticle.slug || '');
     });
     place();
   }
@@ -120,12 +114,12 @@
   }
   function render() {
     var sub = el.querySelector('.oa-sub'), lbl = el.querySelector('.oa-lbl');
-    el.classList.toggle('is-lit', state.lit); el.classList.toggle('is-replay', state.lit && state.mode === 'replay'); el.classList.toggle('is-dim', !state.lit);
+    el.classList.toggle('is-lit', state.lit); el.classList.toggle('is-dim', !state.lit);
     if (state.lit) {
       el.href = state.href; el.removeAttribute('role'); el.removeAttribute('aria-disabled'); el.tabIndex = 0;
       if (state.external) { el.target = '_blank'; el.rel = 'noopener'; } else { el.removeAttribute('target'); el.removeAttribute('rel'); }
       lbl.innerHTML = state.label + '<i>&rsaquo;</i>';
-      sub.textContent = el.classList.contains('compact') ? (state.mode === 'live' ? 'Live now' : state.mode === 'soon' ? 'Today' : state.mode === 'replay' ? 'Replay' : 'New post') : 'Live';
+      sub.textContent = el.classList.contains('compact') ? (state.mode === 'live' ? 'Live now' : 'Today') : 'Live';
       el.setAttribute('aria-label', 'ON AIR ' + sub.textContent + '. ' + state.aria); el.title = 'ON AIR ' + sub.textContent + '. ' + state.aria;
     } else {
       el.removeAttribute('href'); el.setAttribute('role', 'link'); el.setAttribute('aria-disabled', 'true'); el.tabIndex = -1; el.removeAttribute('title');
@@ -134,44 +128,28 @@
     }
   }
   function decide(d) {
-    data = d || {}; var a = data.latestArticle || {};
+    data = d || {};
     timers.forEach(clearTimeout); timers = [];
     var win = liveWindow(data);
     if (win) {
       var ext = /^https?:/i.test(data.liveUrl) && data.liveUrl.indexOf(location.host) < 0;
-      state = win.mode === 'replay'
-        ? { lit: true, mode: 'replay', href: data.liveUrl, external: ext, label: data.replayLabel || 'Listen to the replay',
-            aria: 'On air: listen to the replay' + (data.liveLabel ? ', ' + data.liveLabel : '') + '. Opens the recording' }
-        : win.mode === 'soon'
+      state = win.mode === 'soon'
         ? { lit: true, mode: 'soon', href: data.liveUrl, external: ext, label: win.when,
             aria: 'On air: The Rubber Duck goes live ' + win.when.toLowerCase().replace(/^live /, '') + (data.liveLabel ? ', ' + data.liveLabel : '') + '. Open the broadcast' }
         : { lit: true, mode: 'live', href: data.liveUrl, external: ext, label: win.start ? 'Live now on X' : (data.liveLabel || 'Live now'),
             aria: 'On air: The Rubber Duck is live now' + (data.liveLabel ? ', ' + data.liveLabel : '') + '. Open the broadcast' };
       state.when = win.when; state.start = win.start;
       // flip at the start / end time without another deploy or reload
-      [win.start, win.end, win.replay].forEach(function (t) { if (t && t > now() && t - now() < 864e5) timers.push(setTimeout(function () { decide(data); }, t - now() + 500)); });
-    } else if (a.slug && a.url) {
-      var seen = lsGet(SEEN), t = ts(a.publishedAt), fresh = !isNaN(t) && Date.now() - t < DAY;
-      if (onNewsroom) { lsSet(SEEN, a.slug); seen = a.slug; }
-      var unseen = seen !== a.slug;
-      var lit = unseen && (fresh || (seen !== null && seen !== ''));
-      if (seen === null && !fresh) lsSet(SEEN, a.slug); // first visit, nothing new: remember the baseline
-      state = lit ? { lit: true, mode: 'new', href: a.url, label: 'New dispatch',
-        aria: 'On air: new DUCK SAUCE dispatch, ' + (a.title || 'read the newest article') } : { lit: false };
+      [win.start, win.end].forEach(function (t) { if (t && t > now() && t - now() < 864e5) timers.push(setTimeout(function () { decide(data); }, t - now() + 500)); });
     } else state = { lit: false };
     render(); popup();
   }
-  // live: true + liveUrl, optional liveStart / liveEnd (ISO with offset). Before start = 'soon', start..end = 'live', after end = off.
+  // live: true + liveUrl, optional liveStart / liveEnd (ISO with offset). Before start = 'soon', start..end = 'live', after end = off (dim).
   function liveWindow(d) {
     if (!(d.live === true && d.liveUrl)) return null;
     var s = ts(d.liveStart), e = ts(d.liveEnd), n = now();
-    var rp = ts(d.replayUntil);
-    var w = { start: isNaN(s) ? 0 : s, end: isNaN(e) ? 0 : e, replay: isNaN(rp) ? 0 : rp, when: '' };
-    if (!isNaN(e) && n >= e) {
-      // after the live window: optional replay state until replayUntil, then back to normal
-      if (w.replay && n < w.replay) { w.mode = 'replay'; return w; }
-      return null;
-    }
+    var w = { start: isNaN(s) ? 0 : s, end: isNaN(e) ? 0 : e, when: '' };
+    if (!isNaN(e) && n >= e) return null; // after the live window: dim
     if (w.start) w.when = whenLabel(w.start);
     w.mode = (w.start && n < w.start) ? 'soon' : 'live';
     return w;
@@ -187,13 +165,12 @@
     return (sameDay ? 'Live today ' : 'Live ' + (a.weekday || '') + ' ') + tm;
   }
   function popup() {
-    var on = state.lit && (state.mode === 'live' || state.mode === 'soon' || state.mode === 'replay');
+    var on = state.lit && (state.mode === 'live' || state.mode === 'soon');
     var key = on ? POPK + ':' + state.href + ':' + state.mode : '';
     if (!on || lsGet(key)) { if (pop) { pop.parentNode && pop.parentNode.removeChild(pop); pop = null; } return; }
     // never on top of the Christmas bundle pop-up: wait until it is closed
     var line = state.mode === 'live' ? 'The Rubber Duck is live on X Spaces now' : state.when.replace(/^Live (today|\w+) /, 'Live $1 at ') + ' on X Spaces';
     var go = state.mode === 'live' ? 'Join \u203a' : 'Set reminder \u203a';
-    if (state.mode === 'replay') { line = 'Missed it? Listen to the replay'; go = 'Listen \u203a'; }
     if (!pop) {
       pop = document.createElement('div'); pop.className = 'trd-oap oap-hide'; pop.setAttribute('role', 'status');
       pop.innerHTML = '<a class="oap-sign" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span class="oap-on">ON AIR</span><span class="oap-sub">Live</span></a>'
@@ -209,8 +186,7 @@
     pop.querySelector('.oap-line').textContent = line;
     var g = pop.querySelector('.oap-go'); g.textContent = go; g.href = state.href;
     pop.querySelector('.oap-sign').href = state.href;
-    pop.querySelector('.oap-sub').textContent = state.mode === 'live' ? 'Live now' : state.mode === 'replay' ? 'Replay' : 'Today';
-    pop.classList.toggle('is-replay', state.mode === 'replay');
+    pop.querySelector('.oap-sub').textContent = state.mode === 'live' ? 'Live now' : 'Today';
     lift();
   }
   // keep the pop-up above other bottom-fixed bars (Ledger support button / phone nav pill, Listening Room player)
