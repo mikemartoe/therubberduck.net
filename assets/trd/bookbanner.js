@@ -81,11 +81,11 @@
     placeSign(head);
   }
 
-  /* ---- TRD Collectibles: one small shop sign in the header of every page (not on the store itself) ---- */
+  /* ---- Rubber Duck Gear & Swap Shop: one small shop sign in the header of every page (not on the store itself) ---- */
   var sign = D.createElement('a');
   sign.className = 'trd-shopsign'; sign.href = CONFIG.STORE_URL;
-  sign.setAttribute('aria-label', 'Visit TRD Collectibles, the store');
-  sign.innerHTML = '<span class="trd-shopsign-k" aria-hidden="true">Visit</span><span class="trd-shopsign-n" aria-hidden="true">TRD Collectibles</span>';
+  sign.setAttribute('aria-label', 'Visit Rubber Duck Gear & Swap Shop, the store');
+  sign.innerHTML = '<span class="trd-shopsign-k" aria-hidden="true">Visit</span><span class="trd-shopsign-n" aria-hidden="true">Rubber Duck Gear & Swap Shop</span>';
   function placeSign(head) {
     var inn = head && head.querySelector('.banner-in');
     var off = !CONFIG.STORE_URL || (CONFIG.STORE_OFF && CONFIG.STORE_OFF.test(location.pathname));

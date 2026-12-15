@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta name="google-site-verification" content="8a6ehKPZe7hekWevfNPr4EMw4DCTyvcX33ZrPpgtDI4" />
-<!-- e3:plan-override: This page is not the Drop Ledger (ledger.html keeps that plan). The homepage is a one-screen front room by explicit request: a welcome line, two stacks of cassette doors, the album as a cassette deck and the TRD Collectibles shop entrance, with no scroll on a laptop or PC. -->
+<!-- e3:plan-override: This page is not the Drop Ledger (ledger.html keeps that plan). The homepage is a one-screen front room by explicit request: a welcome line, two stacks of cassette doors, the album as a cassette deck and the Rubber Duck Gear & Swap Shop shop entrance, with no scroll on a laptop or PC. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" as="image" href="/images/brand/duck-hero-soft.webp" type="image/webp" fetchpriority="high">
@@ -739,30 +739,30 @@ button.spine{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;
 <script src="/assets/trd/track.js" data-trd-keep></script>
 <script src="/assets/trd/visit.js?v=20261025s1" data-trd-keep></script>
 <!-- SEO and share preview -->
-<meta name="description" content="Welcome, curious minds. The Rubber Duck&#x27;s open archive of the Q era: every Q drop, videos, X Spaces, PDFs, memes and 100,000+ Twitter/X posts, plus TRD Collectibles and the book anon mission.">
+<meta name="description" content="Welcome, curious minds. The Rubber Duck&#x27;s open archive of the Q era: every Q drop, videos, X Spaces, PDFs, memes and 100,000+ Twitter/X posts, plus Rubber Duck Gear & Swap Shop and the book anon mission.">
 <link rel="canonical" href="https://therubberduck.net/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Rubber Duck&trade;">
 <meta property="og:title" content="The Rubber Duck&trade; | Q Drops Archive, Videos, X Spaces, Merch and Books">
-<meta property="og:description" content="Welcome, curious minds. The Rubber Duck&#x27;s open archive of the Q era: every Q drop, videos, X Spaces, PDFs, memes and 100,000+ Twitter/X posts, plus TRD Collectibles and the book anon mission.">
+<meta property="og:description" content="Welcome, curious minds. The Rubber Duck&#x27;s open archive of the Q era: every Q drop, videos, X Spaces, PDFs, memes and 100,000+ Twitter/X posts, plus Rubber Duck Gear & Swap Shop and the book anon mission.">
 <meta property="og:url" content="https://therubberduck.net/">
 <meta property="og:image" content="https://therubberduck.net/images/brand/social-home-20261030.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Rubber Duck homepage: Red Pill Album player, Drop Ledger, Private Theater, Listening Room, Meme Dump, Twitter/X Archive and TRD Collectibles.">
+<meta property="og:image:alt" content="The Rubber Duck homepage: Red Pill Album player, Drop Ledger, Private Theater, Listening Room, Meme Dump, Twitter/X Archive and Rubber Duck Gear & Swap Shop.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@TheRubberDuck79">
 <meta name="twitter:creator" content="@TheRubberDuck79">
 <meta name="twitter:title" content="The Rubber Duck&trade; | Q Drops Archive, Videos, X Spaces, Merch and Books">
-<meta name="twitter:description" content="Welcome, curious minds. The Rubber Duck&#x27;s open archive of the Q era: every Q drop, videos, X Spaces, PDFs, memes and 100,000+ Twitter/X posts, plus TRD Collectibles and the book anon mission.">
+<meta name="twitter:description" content="Welcome, curious minds. The Rubber Duck&#x27;s open archive of the Q era: every Q drop, videos, X Spaces, PDFs, memes and 100,000+ Twitter/X posts, plus Rubber Duck Gear & Swap Shop and the book anon mission.">
 <meta name="twitter:image" content="https://therubberduck.net/images/brand/social-home-20261030.jpg">
-<meta name="twitter:image:alt" content="The Rubber Duck homepage: Red Pill Album player, Drop Ledger, Private Theater, Listening Room, Meme Dump, Twitter/X Archive and TRD Collectibles.">
+<meta name="twitter:image:alt" content="The Rubber Duck homepage: Red Pill Album player, Drop Ledger, Private Theater, Listening Room, Meme Dump, Twitter/X Archive and Rubber Duck Gear & Swap Shop.">
 <!-- seo:begin -->
 <link rel="preconnect" href="https://therubberduck.goatcounter.com" crossorigin>
 <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://therubberduck.net/#org","name":"The Rubber Duck","alternateName":["TRD","The Rubber Duck™","TRD Collectibles"],"url":"https://therubberduck.net/","logo":{"@type":"ImageObject","url":"https://therubberduck.net/favicon-192.png","width":192,"height":192},"image":"https://therubberduck.net/images/brand/trd-share-home-20261029.jpg","description":"An open archive of Trump and Q-era research: every Q drop, videos, X Spaces, PDFs, memes and the X archive, plus TRD Collectibles and the book anon mission.","sameAs":["https://x.com/TheRubberDuck79","https://x.com/TheRubberDuck78","https://rumble.com/user/TheRubberDuck78","https://rubberduck41.gumroad.com/","https://open.spotify.com/album/2zxmpLk7jYsvoEUAKTWbH4","https://music.apple.com/us/album/the-red-pill-album/1896233683"]},{"@type":"WebSite","@id":"https://therubberduck.net/#website","url":"https://therubberduck.net/","name":"The Rubber Duck","alternateName":["TRD","therubberduck.net"],"publisher":{"@id":"https://therubberduck.net/#org"},"inLanguage":"en","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://therubberduck.net/ledger.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebPage","@id":"https://therubberduck.net/#page","url":"https://therubberduck.net/","name":"The Rubber Duck™ | Q Drops Archive, Videos, X Spaces, Merch and Books","description":"Welcome, curious minds. The Rubber Duck's open archive of the Q era: every Q drop, videos, X Spaces, PDFs, memes and 100,000+ Twitter/X posts, plus TRD Collectibles and the book anon mission.","isPartOf":{"@id":"https://therubberduck.net/#website"},"publisher":{"@id":"https://therubberduck.net/#org"},"inLanguage":"en","breadcrumb":{"@id":"https://therubberduck.net/#crumbs"},"about":{"@id":"https://therubberduck.net/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://therubberduck.net/"}],"@id":"https://therubberduck.net/#crumbs"},{"@type":["Book","Product"],"@id":"https://therubberduck.net/book/anon-mission/#book","name":"anon mission, Volume 1","alternateName":"anon mission or all you need to know about q - and how they made you afraid to ask","description":"anon mission or all you need to know about q - and how they made you afraid to ask. A polished, printable PDF by The Rubber Duck.","author":{"@id":"https://therubberduck.net/#org"},"publisher":{"@id":"https://therubberduck.net/#org"},"brand":{"@type":"Brand","name":"The Rubber Duck"},"bookFormat":"https://schema.org/EBook","inLanguage":"en","url":"https://therubberduck.net/book/anon-mission/","image":"https://therubberduck.net/assets/trd/img/anon-mission-book-face@2x.webp","sameAs":"https://rubberduck41.gumroad.com/l/ttmhx","offers":{"@type":"Offer","url":"https://rubberduck41.gumroad.com/l/ttmhx","price":"19.99","priceCurrency":"USD","availability":"https://schema.org/InStock","seller":{"@id":"https://therubberduck.net/#org"}}},{"@type":"ItemList","name":"Rooms at The Rubber Duck","itemListElement":[{"@type":"SiteNavigationElement","position":1,"name":"Video Room","url":"https://therubberduck.net/videos.html"},{"@type":"SiteNavigationElement","position":2,"name":"Listening Room","url":"https://therubberduck.net/listening-room.html"},{"@type":"SiteNavigationElement","position":3,"name":"The Drop Ledger","url":"https://therubberduck.net/ledger.html"},{"@type":"SiteNavigationElement","position":4,"name":"The Meme Dump","url":"https://therubberduck.net/memes.html"},{"@type":"SiteNavigationElement","position":5,"name":"SCI[F]","url":"https://therubberduck.net/pdfs.html"},{"@type":"SiteNavigationElement","position":6,"name":"Twitter / X Archive","url":"https://therubberduck.net/x/"},{"@type":"SiteNavigationElement","position":7,"name":"Red Pill Album","url":"https://therubberduck.net/album.html"},{"@type":"SiteNavigationElement","position":8,"name":"TRD Collectibles","url":"https://therubberduck.net/merch.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://therubberduck.net/#org","name":"The Rubber Duck","alternateName":["TRD","The Rubber Duck™","Rubber Duck Gear & Swap Shop"],"url":"https://therubberduck.net/","logo":{"@type":"ImageObject","url":"https://therubberduck.net/favicon-192.png","width":192,"height":192},"image":"https://therubberduck.net/images/brand/trd-share-home-20261029.jpg","description":"An open archive of Trump and Q-era research: every Q drop, videos, X Spaces, PDFs, memes and the X archive, plus Rubber Duck Gear & Swap Shop and the book anon mission.","sameAs":["https://x.com/TheRubberDuck79","https://x.com/TheRubberDuck78","https://rumble.com/user/TheRubberDuck78","https://rubberduck41.gumroad.com/","https://open.spotify.com/album/2zxmpLk7jYsvoEUAKTWbH4","https://music.apple.com/us/album/the-red-pill-album/1896233683"]},{"@type":"WebSite","@id":"https://therubberduck.net/#website","url":"https://therubberduck.net/","name":"The Rubber Duck","alternateName":["TRD","therubberduck.net"],"publisher":{"@id":"https://therubberduck.net/#org"},"inLanguage":"en","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://therubberduck.net/ledger.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebPage","@id":"https://therubberduck.net/#page","url":"https://therubberduck.net/","name":"The Rubber Duck™ | Q Drops Archive, Videos, X Spaces, Merch and Books","description":"Welcome, curious minds. The Rubber Duck's open archive of the Q era: every Q drop, videos, X Spaces, PDFs, memes and 100,000+ Twitter/X posts, plus Rubber Duck Gear & Swap Shop and the book anon mission.","isPartOf":{"@id":"https://therubberduck.net/#website"},"publisher":{"@id":"https://therubberduck.net/#org"},"inLanguage":"en","breadcrumb":{"@id":"https://therubberduck.net/#crumbs"},"about":{"@id":"https://therubberduck.net/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://therubberduck.net/"}],"@id":"https://therubberduck.net/#crumbs"},{"@type":["Book","Product"],"@id":"https://therubberduck.net/book/anon-mission/#book","name":"anon mission, Volume 1","alternateName":"anon mission or all you need to know about q - and how they made you afraid to ask","description":"anon mission or all you need to know about q - and how they made you afraid to ask. A polished, printable PDF by The Rubber Duck.","author":{"@id":"https://therubberduck.net/#org"},"publisher":{"@id":"https://therubberduck.net/#org"},"brand":{"@type":"Brand","name":"The Rubber Duck"},"bookFormat":"https://schema.org/EBook","inLanguage":"en","url":"https://therubberduck.net/book/anon-mission/","image":"https://therubberduck.net/assets/trd/img/anon-mission-book-face@2x.webp","sameAs":"https://rubberduck41.gumroad.com/l/ttmhx","offers":{"@type":"Offer","url":"https://rubberduck41.gumroad.com/l/ttmhx","price":"19.99","priceCurrency":"USD","availability":"https://schema.org/InStock","seller":{"@id":"https://therubberduck.net/#org"}}},{"@type":"ItemList","name":"Rooms at The Rubber Duck","itemListElement":[{"@type":"SiteNavigationElement","position":1,"name":"Video Room","url":"https://therubberduck.net/videos.html"},{"@type":"SiteNavigationElement","position":2,"name":"Listening Room","url":"https://therubberduck.net/listening-room.html"},{"@type":"SiteNavigationElement","position":3,"name":"The Drop Ledger","url":"https://therubberduck.net/ledger.html"},{"@type":"SiteNavigationElement","position":4,"name":"The Meme Dump","url":"https://therubberduck.net/memes.html"},{"@type":"SiteNavigationElement","position":5,"name":"SCI[F]","url":"https://therubberduck.net/pdfs.html"},{"@type":"SiteNavigationElement","position":6,"name":"Twitter / X Archive","url":"https://therubberduck.net/x/"},{"@type":"SiteNavigationElement","position":7,"name":"Red Pill Album","url":"https://therubberduck.net/album.html"},{"@type":"SiteNavigationElement","position":8,"name":"Rubber Duck Gear & Swap Shop","url":"https://therubberduck.net/merch.html"}]}]}</script>
 <!-- seo:end -->
 <link rel="stylesheet" href="/assets/trd/sitenav.css?v=2">
 <link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rubber Duck"><link rel="stylesheet" href="/assets/trd/pwa.css?v=20261030a" data-trd-keep><script src="/assets/trd/pwa.js?v=20261030a" defer data-trd-keep></script>
@@ -783,7 +783,7 @@ button.spine{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;
     </div>
     <h1 class="wm"><a href="/" aria-label="THE RUBBER DUCK, back to the homepage">THE RUBBER DUCK<sup>&trade;</sup></a></h1>
     <div class="hb-right">
-      <a class="hb-sign hb-shop" href="/merch.html" aria-label="Visit TRD Collectibles, the store"><span class="hb-sign-k">Visit</span><span class="hb-sign-n">TRD<br>Collectibles</span></a>
+      <a class="hb-sign hb-shop" href="/merch.html" aria-label="Visit Rubber Duck Gear & Swap Shop, the store"><span class="hb-sign-k">Visit</span><span class="hb-sign-n">Rubber Duck<br>Gear & Swap Shop</span></a>
     </div>
   </div>
 </header>
@@ -856,14 +856,14 @@ button.spine{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;
     </nav>
   </div>
 
-  <a class="shop" href="merch.html" aria-label="TRD Collectibles. Caps, tees and signed pieces. Step inside the store">
+  <a class="shop" href="merch.html" aria-label="Rubber Duck Gear & Swap Shop. Caps, tees and signed pieces. Step inside the store">
     <span class="shop-cornice" aria-hidden="true"></span>
-    <span class="shop-sign" aria-hidden="true"><span class="shop-sign-pre">The Rubber Duck&trade; presents</span><span class="shop-sign-name">TRD Collectibles</span></span>
+    <span class="shop-sign" aria-hidden="true"><span class="shop-sign-pre">The Rubber Duck&trade; presents</span><span class="shop-sign-name">Rubber Duck Gear & Swap Shop</span></span>
     <span class="shop-awning" aria-hidden="true"></span>
     <span class="shop-front" aria-hidden="true">
       <span class="shop-window">
         <span class="shop-neon">OPEN</span>
-        <img class="shop-in" src="assets/trd/img/shop-interior.webp" srcset="assets/trd/img/shop-interior.webp 480w, assets/trd/img/shop-interior@2x.webp 800w" sizes="(min-width:761px) 22vw, 60vw" width="480" height="480" alt="Inside the TRD Collectibles shop" loading="lazy" decoding="async">
+        <img class="shop-in" src="assets/trd/img/shop-interior.webp" srcset="assets/trd/img/shop-interior.webp 480w, assets/trd/img/shop-interior@2x.webp 800w" sizes="(min-width:761px) 22vw, 60vw" width="480" height="480" alt="Inside the Rubber Duck Gear & Swap Shop shop" loading="lazy" decoding="async">
         <span class="shop-cards">
           <span class="card c1" data-name="Cap"><img src="store-img/duck-dad-hat-fb_black-128.webp" width="128" height="128" alt="Duck Dad Hat in black: front, with the back inset showing the red pill above the strap" loading="lazy" decoding="async"></span>
           <span class="card c2" data-name="Mug"><img src="store-img/duck-mug_white-128.webp" width="128" height="128" alt="Duck Mug in white, product photo" loading="lazy" decoding="async"></span>
@@ -899,7 +899,7 @@ button.spine{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;
       </a>
       <a class="sup-card sc-shop" href="/merch.html">
         <span class="sc-art" aria-hidden="true"><img src="/store-img/duck-dad-hat-fb_black-128.webp" width="128" height="128" alt="Duck Dad Hat in black: front, with the back inset showing the red pill above the strap" loading="lazy" decoding="async"><img src="/store-img/duck-mug_white-128.webp" width="128" height="128" alt="Duck Mug in white, product photo" loading="lazy" decoding="async"></span>
-        <span class="sc-k">TRD Collectibles</span>
+        <span class="sc-k">Rubber Duck Gear & Swap Shop</span>
         <span class="sc-n">The shop</span>
         <span class="sc-s">Caps, tees, mugs and signed pieces</span>
         <span class="sc-go">Visit the shop <i aria-hidden="true">&rsaquo;</i></span>
@@ -935,7 +935,7 @@ button.spine{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;
     </nav>
     <nav class="sf-col" aria-label="Support the archive">
       <h2>Support</h2>
-      <ul><li><a href="/sponsor.html">Sponsor the Site</a></li><li><a href="/merch.html">TRD Collectibles</a></li><li><a href="https://rubberduck41.gumroad.com/l/ttmhx" target="_blank" rel="noopener">The book (Gumroad)</a></li><li><a href="https://buymeacoffee.com/re7l3hzgju" target="_blank" rel="noopener">Buy Me a Coffee</a></li></ul>
+      <ul><li><a href="/sponsor.html">Sponsor the Site</a></li><li><a href="/merch.html">Rubber Duck Gear & Swap Shop</a></li><li><a href="https://rubberduck41.gumroad.com/l/ttmhx" target="_blank" rel="noopener">The book (Gumroad)</a></li><li><a href="https://buymeacoffee.com/re7l3hzgju" target="_blank" rel="noopener">Buy Me a Coffee</a></li></ul>
     </nav>
     <div class="sf-col">
       <h2>Contact</h2>

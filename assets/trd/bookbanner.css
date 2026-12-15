@@ -200,7 +200,7 @@
 }
 
 
-/* ---------- TRD Collectibles: a small vintage shop sign in the site header, every page ----------
+/* ---------- Rubber Duck Gear & Swap Shop: a small vintage shop sign in the site header, every page ----------
    Placed by bookbanner.js into header.banner .banner-in (not on merch.html itself).
    Wide screens: pinned to the header's right edge. Narrow: its own small row under the links. */
 @font-face{font-family:'Bungee';src:url('/assets/trd/fonts/Bungee-Regular.woff2') format('woff2'),url('/assets/trd/fonts/Bungee-Regular.ttf') format('truetype');font-weight:400;font-display:swap}

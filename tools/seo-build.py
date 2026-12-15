@@ -10,7 +10,7 @@ What it does (idempotent, safe to re-run after any data change):
        /library/          SCI[F]: index and one page per PDF
        /watch/            Video Room: index and one page per video (VideoObject)
        /listen/           Listening Room: index and one page per volume
-       /shop/<slug>/      one page per TRD Collectibles item (Product, real prices)
+       /shop/<slug>/      one page per Rubber Duck Gear & Swap Shop item (Product, real prices)
                           plus coming-soon pages from tools/premium_soon.py (no prices, no checkout)
        /book/anon-mission/  the book (Book + Product, real Gumroad price)
   2. Injects JSON-LD and invisible head tags into the existing room pages, between
@@ -63,7 +63,7 @@ SAME_AS = [
     'https://therubberduck78.substack.com/',
     'https://t.me/therubberducknet',
 ]
-ORG_ALT = ['TRD', 'The Rubber Duck\u2122', 'TRD Collectibles', 'therubberduck', 'TheRubberDuck', 'therubberduck.net', 'TheRubberDuck.net']
+ORG_ALT = ['TRD', 'The Rubber Duck\u2122', 'Rubber Duck Gear & Swap Shop', 'therubberduck', 'TheRubberDuck', 'therubberduck.net', 'TheRubberDuck.net']
 WEBSITE_ALT = ['TRD', 'therubberduck.net', 'therubberduck', 'TheRubberDuck', 'TheRubberDuck.net', 'The Rubber Duck net']
 ORG_ID = SITE + '/#org'
 SITE_ID = SITE + '/#website'
@@ -108,7 +108,7 @@ def git_date(path):
 def org():
     return {'@type': 'Organization', '@id': ORG_ID, 'name': 'The Rubber Duck', 'alternateName': ORG_ALT,
             'url': SITE + '/', 'logo': {'@type': 'ImageObject', 'url': SITE + '/favicon-192.png', 'width': 192, 'height': 192},
-            'image': SHARE, 'description': 'An open archive of Trump and Q-era research: every Q drop, videos, X Spaces, PDFs, memes and the X archive, plus TRD Collectibles and the book anon mission.',
+            'image': SHARE, 'description': 'An open archive of Trump and Q-era research: every Q drop, videos, X Spaces, PDFs, memes and the X archive, plus Rubber Duck Gear & Swap Shop and the book anon mission.',
             'sameAs': SAME_AS}
 
 def website():
@@ -237,7 +237,7 @@ def page(path, title, desc, body, graph, crumb_items, og_image=SHARE, og_type='w
         support_html = (
             '<aside class="wrap support" aria-label="support the mission">\n'
             '<p>Keep the archive running: pick up a signed cap or tee at '
-            '<a href="/merch.html">TRD Collectibles</a>, or get the book '
+            '<a href="/merch.html">Rubber Duck Gear & Swap Shop</a>, or get the book '
             '<a href="/book/anon-mission/">anon mission, Volume 1</a> ($19.99 on Gumroad).</p>\n'
             '</aside>'
         )
@@ -270,7 +270,7 @@ def page(path, title, desc, body, graph, crumb_items, og_image=SHARE, og_type='w
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="/">THE RUBBER DUCK&trade;</a>
-<nav aria-label="Rooms">{nav}<a class="shop" href="/merch.html">TRD Collectibles</a><a class="book" href="/book/anon-mission/">anon mission</a></nav></div></header>
+<nav aria-label="Rooms">{nav}<a class="shop" href="/merch.html">Rubber Duck Gear & Swap Shop</a><a class="book" href="/book/anon-mission/">anon mission</a></nav></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb">{crumb_html}</nav>
 {body}
@@ -783,7 +783,7 @@ def page_photo(src):
     return big if big != src and os.path.exists(big.lstrip('/')) else src
 
 def product_ld(it, url):
-    desc = '%s from TRD Collectibles by The Rubber Duck. %s.' % (it['name'], '; '.join('%s: %s' % b for b in it['bio']))
+    desc = '%s from Rubber Duck Gear & Swap Shop by The Rubber Duck. %s.' % (it['name'], '; '.join('%s: %s' % b for b in it['bio']))
     if it['signed']: desc += ' Hand-signed and numbered out of 500.'
     ship = {'@type': 'OfferShippingDetails', 'shippingRate': {'@type': 'MonetaryAmount', 'value': it['ship'], 'currency': 'USD'},
             'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'US'}} if it['ship'] else None
@@ -813,7 +813,7 @@ def build_shop():
         img = '/' + page_photo(it['img']).lstrip('/')
         webp = re.sub(r'\.jpg$', '.webp', img)
         price_txt = '$' + it['price'] + (' and up' if it['sizes'] and len(set(p for _, _, p in it['sizes'])) > 1 else '')
-        title = '%s, %s | TRD Collectibles' % (it['name'], price_txt)
+        title = '%s, %s | Rubber Duck Gear & Swap Shop' % (it['name'], price_txt)
         desc = clip('%s from The Rubber Duck, %s plus $%s US shipping. %s%s Made to order. %s.' % (it['name'], price_txt, it['ship'],
                     '; '.join('%s: %s' % b for b in it['bio'][:3]) + '.', ' Hand-signed and numbered out of 500.' if it['signed'] else '', it['shipin'] or 'Ships in 3 to 8 business days'))
         sizes = ''
@@ -839,7 +839,7 @@ def build_shop():
         body = ('<h1>%s</h1>%s<div class="doc%s%s">%s<div>'
                 '<p class="lede">%s%s</p>%s%s'
                 '<p class="meta">%s. Made to order and paid securely through Stripe.</p></div></div>'
-                % (E(it['name']), gal, ' tg-doc' if gal else '', ' ho-doc' if hat else '', pic, E(it['name']), ', signed and numbered by hand out of 500.' if it['signed'] else ' from TRD Collectibles.',
+                % (E(it['name']), gal, ' tg-doc' if gal else '', ' ho-doc' if hat else '', pic, E(it['name']), ', signed and numbered by hand out of 500.' if it['signed'] else ' from Rubber Duck Gear & Swap Shop.',
                    sig_preview(it['slug']) + facts, order or '<p class="cta"><a class="btn" href="/merch.html">Choose color and size in the store</a> <a href="%s" rel="noopener">Buy now through Stripe</a></p>' % E(it['buy']),
                    E(it['shipin'] or 'Ships in 3 to 8 business days')))
         # the umbrella special-order promise, on every listing (tools/umbrella_lineup.py)
@@ -848,13 +848,13 @@ def build_shop():
         body += promise_block(it['slug'], it['special_colors'], it['signed'], bool(gal))
         body += demo_block(it['slug'])
         others = [o for o in items if o is not it]
-        body += '<h2>More from TRD Collectibles</h2><ul class="list">%s</ul>' % ''.join('<li><a href="/shop/%s/">%s</a> <span class="n">$%s</span></li>' % (o['slug'], E(o['name']), o['price']) for o in others)
+        body += '<h2>More from Rubber Duck Gear & Swap Shop</h2><ul class="list">%s</ul>' % ''.join('<li><a href="/shop/%s/">%s</a> <span class="n">$%s</span></li>' % (o['slug'], E(o['name']), o['price']) for o in others)
         ld = product_ld(it, url)
         if gimgs:
             ld['image'] = [SITE + u for u, _ in gimgs] + [u for u in ld['image'] if u not in [SITE + g for g, _ in gimgs]]
         og = SITE + (gimgs[0][0] if gimgs else img)
         write('shop/%s/index.html' % it['slug'], page(url, title, desc, body, [ld],
-              [('Home', '/'), ('TRD Collectibles', '/merch.html'), (it['name'], url)], og_image=og, og_type='product'))
+              [('Home', '/'), ('Rubber Duck Gear & Swap Shop', '/merch.html'), (it['name'], url)], og_image=og, og_type='product'))
         add_sm('shop', url, lm, images=[(SITE + u, a) for u, a in gimgs] or [(SITE + img, it['name'])])
     return items
 
@@ -880,7 +880,7 @@ def build_book():
 # ---------------------------------------------------------------- 6. existing room pages: head only
 ROOMS = OrderedDict([
     ('index.html', {'path': '/', 'title': 'The Rubber Duck&trade; | Q Drops Archive, Videos, X Spaces, Merch and Books',
-                    'desc': 'Welcome, curious minds. The Rubber Duck\'s open archive of the Q era: every Q drop, videos, X Spaces, PDFs, memes and 100,000+ Twitter/X posts, plus TRD Collectibles and the book anon mission.',
+                    'desc': 'Welcome, curious minds. The Rubber Duck\'s open archive of the Q era: every Q drop, videos, X Spaces, PDFs, memes and 100,000+ Twitter/X posts, plus Rubber Duck Gear & Swap Shop and the book anon mission.',
                     'crumbs': [('Home', '/')], 'img': '/images/brand/social-default-20261030.png'}),
     ('ledger.html', {'path': '/ledger.html', 'title': None, 'desc': None, 'crumbs': [('Home', '/'), ('The Drop Ledger', '/ledger.html')], 'img': None}),
     ('Qdrops/index.html', {'path': '/Qdrops/', 'title': None, 'desc': None, 'crumbs': [('Home', '/'), ('Q Drop Archive', '/Qdrops/')], 'img': None}),
@@ -894,9 +894,9 @@ ROOMS = OrderedDict([
     ('scif/rooms/oss/index.html', {'path': '/scif/rooms/oss/', 'title': None, 'desc': None, 'crumbs': [('Home', '/'), ('SCI[F]', '/pdfs.html'), ('OSS Secret Room', '/scif/rooms/oss/')], 'img': None}),
     ('x/index.html', {'path': '/x/', 'title': 'The X Archive: Every @TheRubberDuck79 Post | The Rubber Duck&trade;', 'desc': None, 'crumbs': [('Home', '/'), ('X Archive', '/x/')], 'img': None}),
     ('album.html', {'path': '/album.html', 'title': None, 'desc': None, 'crumbs': [('Home', '/'), ('The Red Pill Album', '/album.html')], 'img': None}),
-    ('merch.html', {'path': '/merch.html', 'title': 'TRD Collectibles | Signed Caps, Tees and Merch | The Rubber Duck&trade;',
+    ('merch.html', {'path': '/merch.html', 'title': 'Rubber Duck Gear & Swap Shop | Signed Caps, Tees and Merch | The Rubber Duck&trade;',
                     'desc': 'The Rubber Duck merch store: caps, tees, mugs, patches and stickers from $5, plus signed caps and tees numbered by hand out of 500.',
-                    'crumbs': [('Home', '/'), ('TRD Collectibles', '/merch.html')], 'img': None}),
+                    'crumbs': [('Home', '/'), ('Rubber Duck Gear & Swap Shop', '/merch.html')], 'img': None}),
     ('process.html', {'path': '/process.html', 'title': None, 'desc': None, 'crumbs': [('Home', '/'), ('The Process', '/process.html')], 'img': None}),
 ])
 PRECONNECT = {
@@ -936,10 +936,10 @@ def room_extra(f, info, merch_items):
         g.append({'@type': 'ItemList', 'name': 'Rooms at The Rubber Duck', 'itemListElement': [
             {'@type': 'SiteNavigationElement', 'position': i + 1, 'name': n, 'url': SITE + u} for i, (u, n) in enumerate([
                 ('/videos.html', 'Video Room'), ('/listening-room.html', 'Listening Room'), ('/ledger.html', 'The Drop Ledger'), ('/memes.html', 'The Meme Dump'),
-                ('/pdfs.html', 'SCI[F]'), ('/x/', 'Twitter / X Archive'), ('/album.html', 'Red Pill Album'), ('/merch.html', 'TRD Collectibles')])]})
+                ('/pdfs.html', 'SCI[F]'), ('/x/', 'Twitter / X Archive'), ('/album.html', 'Red Pill Album'), ('/merch.html', 'Rubber Duck Gear & Swap Shop')])]})
     if f == 'merch.html':
-        g.append({'@type': 'OnlineStore', '@id': SITE + '/merch.html#store', 'name': 'TRD Collectibles', 'url': url, 'parentOrganization': {'@id': ORG_ID}, 'brand': {'@type': 'Brand', 'name': 'The Rubber Duck'}})
-        g.append({'@type': 'ItemList', 'name': 'TRD Collectibles', 'itemListElement': [
+        g.append({'@type': 'OnlineStore', '@id': SITE + '/merch.html#store', 'name': 'Rubber Duck Gear & Swap Shop', 'url': url, 'parentOrganization': {'@id': ORG_ID}, 'brand': {'@type': 'Brand', 'name': 'The Rubber Duck'}})
+        g.append({'@type': 'ItemList', 'name': 'Rubber Duck Gear & Swap Shop', 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'item': product_ld(it, '/shop/%s/' % it['slug'])} for i, it in enumerate(merch_items)]})
     if f == 'album.html':
         src = open('assets/trd/duckpod.js', encoding='utf-8').read()

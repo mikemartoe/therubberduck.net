@@ -167,7 +167,7 @@ def build_soon(page, write, add_sm, site, lastmod):
         url = '/shop/%s/' % ln['slug']
         k0, l0, _ = ln['colors'][0]
         cols = ', '.join(c[1] for c in ln['colors'])
-        title = '%s, Coming Soon | TRD Collectibles' % ln['name']
+        title = '%s, Coming Soon | Rubber Duck Gear & Swap Shop' % ln['name']
         desc = ln['desc']
         facts = '<dl class="facts">%s</dl>' % ''.join('<dt>%s</dt><dd>%s</dd>' % (E(a), E(b)) for a, b in BIO(ln))
         others = [o for o in LINES if o is not ln]
@@ -198,6 +198,6 @@ def build_soon(page, write, add_sm, site, lastmod):
         body += '</div>' + SWAP_JS
         graph = [{'@type': 'ImageGallery', 'name': ln['name'] + ' mockups', 'image': [site + img(ln['slug'], k) for k, _, _ in ln['colors']]}]
         write('shop/%s/index.html' % ln['slug'], page(url, title, desc, body, graph,
-              [('Home', '/'), ('TRD Collectibles', '/merch.html'), (ln['name'], url)], og_image=site + img(ln['slug'], k0)))
+              [('Home', '/'), ('Rubber Duck Gear & Swap Shop', '/merch.html'), (ln['name'], url)], og_image=site + img(ln['slug'], k0)))
         add_sm('shop', url, lastmod, images=[(site + img(ln['slug'], k), '%s, %s' % (ln['name'], l)) for k, l, _ in ln['colors']])
     update_merch()

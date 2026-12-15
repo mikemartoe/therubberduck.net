@@ -2,7 +2,7 @@
 
 A shorter room map is at https://therubberduck.net/llms.txt.
 
-therubberduck.net is The Rubber Duck's open archive of the Q era. The homepage describes it as: every Q drop, videos, X Spaces, PDFs, memes and 100,000+ Twitter/X posts, plus TRD Collectibles and the book anon mission.
+therubberduck.net is The Rubber Duck's open archive of the Q era. The homepage describes it as: every Q drop, videos, X Spaces, PDFs, memes and 100,000+ Twitter/X posts, plus Rubber Duck Gear & Swap Shop and the book anon mission.
 
 The site presents source material and leaves interpretation to the reader. Q drop pages reproduce the posted text; the drop ledger links each drop to its original post on the 4plebs archive and to the original anon research thread. Library documents are public records, papers and books as published by their authors; a library page's summary describes the document, it does not endorse it. Executive orders are official Federal Register documents. DUCK SAUCE pages are commentary, opinion and X threads by The Rubber Duck, distinct from the primary-source archive rooms. Everything in the archive is free to read.
 
@@ -56,7 +56,7 @@ This file is a plain-text map of the main rooms, with each room's own URL and th
 
 ## Shop, book and sponsorship
 
-- https://therubberduck.net/merch.html — TRD Collectibles: caps, tees, mugs, patches and stickers, plus signed caps and tees numbered by hand out of 500. Product pages are under /shop/.
+- https://therubberduck.net/merch.html — Rubber Duck Gear & Swap Shop: caps, tees, mugs, patches and stickers, plus signed caps and tees numbered by hand out of 500. Product pages are under /shop/.
 - https://therubberduck.net/book/anon-mission/ — anon mission or all you need to know about q - and how they made you afraid to ask. Volume 1 of the book by The Rubber Duck, a polished printable PDF, sold on Gumroad.
 - https://therubberduck.net/sponsor.html — Sponsor therubberduck.net with a 2 x 3 inch digital ad, the size of a business card, on the Sponsors page: $50 a month, $100 for 3 months, $175 for 6 months or $500 for a full year. You pay, we write and design the ad, and it goes up after you approve it.
 
@@ -64,14 +64,14 @@ This file is a plain-text map of the main rooms, with each room's own URL and th
 
 The archive rooms themselves are in English. These pages are localized front doors to the same site:
 
-- https://therubberduck.net/ — English. Welcome, curious minds. The Rubber Duck's open archive of the Q era: every Q drop, videos, X Spaces, PDFs, memes and 100,000+ Twitter/X posts, plus TRD Collectibles and the book anon mission.
+- https://therubberduck.net/ — English. Welcome, curious minds. The Rubber Duck's open archive of the Q era: every Q drop, videos, X Spaces, PDFs, memes and 100,000+ Twitter/X posts, plus Rubber Duck Gear & Swap Shop and the book anon mission.
 - https://therubberduck.net/en-au/ — English (Australia). Same description as the English homepage.
-- https://therubberduck.net/fr/ — French. Bienvenue, esprits curieux. L'archive ouverte de The Rubber Duck sur l'ère Q : chaque Q drop, des vidéos, des X Spaces, des PDF, des mèmes et plus de 100 000 publications Twitter/X, ainsi que TRD Collectibles et le livre anon mission.
+- https://therubberduck.net/fr/ — French. Bienvenue, esprits curieux. L'archive ouverte de The Rubber Duck sur l'ère Q : chaque Q drop, des vidéos, des X Spaces, des PDF, des mèmes et plus de 100 000 publications Twitter/X, ainsi que Rubber Duck Gear & Swap Shop et le livre anon mission.
 - https://therubberduck.net/fr-ca/ — French (Canada). Same description as the French homepage.
-- https://therubberduck.net/de/ — German. Willkommen, neugierige Köpfe. Das offene Archiv der Q-Ära von The Rubber Duck: jeder Q drop, Videos, X Spaces, PDFs, Memes und über 100.000 Twitter/X-Posts, dazu TRD Collectibles und das Buch anon mission.
-- https://therubberduck.net/es/ — Spanish. Bienvenidas, mentes curiosas. El archivo abierto de la era Q de The Rubber Duck: cada Q drop, vídeos, X Spaces, PDF, memes y más de 100.000 publicaciones de Twitter/X, además de TRD Collectibles y el libro anon mission.
-- https://therubberduck.net/ja/ — Japanese. ようこそ、好奇心あふれる皆さん。The Rubber DuckによるQの時代の公開アーカイブ。すべてのQ drop、動画、X Spaces、PDF、ミーム、10万件を超えるTwitter/X投稿に加え、TRD Collectiblesと書籍『anon mission』もそろっています。
-- https://therubberduck.net/nl/ — Dutch. Welkom, nieuwsgierige geesten. Het open archief van het Q-tijdperk van The Rubber Duck: elke Q drop, video's, X Spaces, pdf's, memes en meer dan 100.000 Twitter/X-posts, plus TRD Collectibles en het boek anon mission.
+- https://therubberduck.net/de/ — German. Willkommen, neugierige Köpfe. Das offene Archiv der Q-Ära von The Rubber Duck: jeder Q drop, Videos, X Spaces, PDFs, Memes und über 100.000 Twitter/X-Posts, dazu Rubber Duck Gear & Swap Shop und das Buch anon mission.
+- https://therubberduck.net/es/ — Spanish. Bienvenidas, mentes curiosas. El archivo abierto de la era Q de The Rubber Duck: cada Q drop, vídeos, X Spaces, PDF, memes y más de 100.000 publicaciones de Twitter/X, además de Rubber Duck Gear & Swap Shop y el libro anon mission.
+- https://therubberduck.net/ja/ — Japanese. ようこそ、好奇心あふれる皆さん。The Rubber DuckによるQの時代の公開アーカイブ。すべてのQ drop、動画、X Spaces、PDF、ミーム、10万件を超えるTwitter/X投稿に加え、Rubber Duck Gear & Swap Shopと書籍『anon mission』もそろっています。
+- https://therubberduck.net/nl/ — Dutch. Welkom, nieuwsgierige geesten. Het open archief van het Q-tijdperk van The Rubber Duck: elke Q drop, video's, X Spaces, pdf's, memes en meer dan 100.000 Twitter/X-posts, plus Rubber Duck Gear & Swap Shop en het boek anon mission.
 
 ## Also on the site
 
