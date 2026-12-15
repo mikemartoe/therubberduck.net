@@ -22,13 +22,13 @@ def page(path):
     t = re.search(r'<title>(.*?)</title>', s, re.S)
     d = re.search(r'<meta name="description" content="(.*?)"', s, re.S)
     t = clean(t.group(1)) if t else ''
-    t = re.sub(r'\s*\|\s*(DUCK SAUCE|The Rubber Duck™|The Rubber Duck&trade;|TRD Collectibles).*$', '', t)
+    t = re.sub(r'\s*\|\s*(DUCK SAUCE|The Rubber Duck™|The Rubber Duck&trade;|Rubber Duck Gear & Swap Shop).*$', '', t)
     return t, clean(d.group(1), 220) if d else ''
 ROOMS = [('index.html', '/', 'Home'), ('videos.html', '/videos.html', 'Private Theater (videos)'),
          ('listening-room.html', '/listening-room.html', 'The Listening Room (recordings)'),
          ('pdfs.html', '/pdfs.html', 'SCI[F] (PDFs)'), ('eo-library/index.html', '/eo-library/', 'Executive Order Library (President Trump)'), ('ledger.html', '/ledger.html', 'The Drop Ledger (every Q drop)'),
          ('memes.html', '/memes.html', 'The Meme Dump'), ('x/index.html', '/x/', 'X Archive'),
-         ('album.html', '/album.html', 'The Red Pill Album'), ('merch.html', '/merch.html', 'TRD Collectibles (store)'),
+         ('album.html', '/album.html', 'The Red Pill Album'), ('merch.html', '/merch.html', 'Rubber Duck Gear & Swap Shop (store)'),
          ('sponsor.html', '/sponsor.html', 'Sponsor the Site'), ('Qdrops/index.html', '/Qdrops/', 'Q Drops Archive: What People Call QAnon — 4,966 Posts'),
          ('newsroom.html', '/newsroom.html', 'DUCK SAUCE (the Newsroom)'),
          ('q-proofs/index.html', '/q-proofs/', 'Q Proofs (drops beside the public record)'),

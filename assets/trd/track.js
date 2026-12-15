@@ -82,7 +82,7 @@
     }
 
     if (home()) {
-      if (a.matches('a.shop')) return ['click/shop-enter', 'Homepage: TRD Collectibles shop (Step inside)'];
+      if (a.matches('a.shop')) return ['click/shop-enter', 'Homepage: Rubber Duck Gear & Swap Shop shop (Step inside)'];
       if (a.matches('a.deck')) return ['click/album-open', 'Homepage: tape deck, open the album player'];
       if (a.matches('a.spine')) {
         var room = seg.length ? seg[seg.length - 1].replace(/\.html?$/i, '') : 'home';

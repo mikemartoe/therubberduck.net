@@ -164,3 +164,6 @@ body.ss a{color:#2a3a7a}
 
 /* footer sits on site styles; small spacer */
 .ss-end{height:8px}
+
+/* 2026-12-14: keep item pages within the phone screen when a gallery has many thumbnails (the thumbnail strip scrolls sideways inside the gallery). */
+.ss-item>*{min-width:0}

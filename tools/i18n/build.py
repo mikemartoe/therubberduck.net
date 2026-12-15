@@ -42,7 +42,7 @@ GLOSSARY = [
     "The Rubber Duck",
     "THE RUBBER DUCK™",
     "THE RUBBER DUCK",
-    "TRD Collectibles",
+    "Rubber Duck Gear & Swap Shop",
     "TRD-MVP",
     "TRD-022",
     "TRD",
