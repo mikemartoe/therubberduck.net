@@ -24,3 +24,10 @@
 .door-leaf{min-height:420px;padding-top:64px}
 .door-name{font-size:28px}
 .door-thumbs{height:120px}
+/* Swap Shop cart - DESKTOP ONLY (900px and up) */
+.ss-cart-btn{font-size:15px;padding:7px 12px}
+.ss-cart-btn svg{width:20px;height:20px}
+.ss-cart{width:420px}
+.ss-cart-list{padding:6px 20px}
+.ss-cart-foot{padding:14px 20px 18px}
+.ss-cart-top{padding:14px 20px}
