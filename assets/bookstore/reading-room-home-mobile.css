@@ -23,3 +23,5 @@
 .rr-entry-go{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:7px 12px;border:1px solid #d8bd7e;border-radius:7px;font:600 12px/1 'Cinzel','Times New Roman',serif;letter-spacing:.12em;text-transform:uppercase;color:#f1ddb0;background:rgba(8,12,26,.55)}
 .rr-entry-go svg{width:14px;height:14px}
 @media (max-width:359px){.rr-entry-h{font-size:23px}.rr-bk{width:50px}.rr-bk.b2{width:58px}}
+.rr-bk.b1 img,.rr-bk.b3 img{display:block;width:100%;height:100%;object-fit:contain}
+.rr-bk.b1,.rr-bk.b3{background:none;border:0}
