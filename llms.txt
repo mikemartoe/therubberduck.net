@@ -48,7 +48,7 @@ The site presents source material and leaves interpretation to the reader. Q dro
 
 ## Shop, book and sponsorship
 
-- [Rubber Duck Gear & Swap Shop](https://therubberduck.net/merch.html): caps, tees, mugs, patches, stickers and hand-numbered signed items; product pages under /shop/
+- [Rubber Duck Gear & Swap Shop](https://therubberduck.net/gear.html): caps, tees, mugs, patches, stickers and hand-numbered signed items; product pages under /shop/
 - [anon mission, Volume 1](https://therubberduck.net/book/anon-mission/): a book by The Rubber Duck, sold as a PDF on Gumroad
 - [Sponsor the site](https://therubberduck.net/sponsor.html): how to sponsor the site with a business-card-size digital ad on the Sponsors page, and its price
 

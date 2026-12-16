@@ -785,7 +785,7 @@ button.spine{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;
 <link rel="icon" href="/favicon-duck-white.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-duck-white-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/trd/suggest.css?v=20261103d" media="print" onload="this.media='all'" data-trd-keep><noscript><link rel="stylesheet" href="/assets/trd/suggest.css?v=20261103d"></noscript>
 <script src="/assets/trd/suggest.js?v=20261103d" defer data-trd-keep></script>
 <link rel="stylesheet" href="/assets/trd/bookbanner.css" media="print" onload="this.media='all'" data-trd-keep><noscript><link rel="stylesheet" href="/assets/trd/bookbanner.css"></noscript>
-<script src="/assets/trd/bookbanner.js" defer data-trd-keep></script>
+<script src="/assets/trd/bookbanner.js?v=20261215ss" defer data-trd-keep></script>
 <link rel="stylesheet" href="/assets/trd/duckpod.css?v=20261123p" media="print" onload="this.media='all'" data-trd-keep><noscript><link rel="stylesheet" href="/assets/trd/duckpod.css?v=20261123p"></noscript>
 <script src="/assets/trd/duckpod.js?v=20261123p" defer data-trd-keep></script>
 <script src="/assets/trd/track.js" defer data-trd-keep></script>
@@ -1678,16 +1678,112 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
 /* 2026-12-14 rename: homepage store card shows the full name "Rubber Duck Gear & Swap Shop" on two lines (desktop 900px and up). */
 @media (min-width:900px){.mk-b .b-bay3 .shop-sign-name{white-space:normal;font-size:4.9cqw;line-height:1.06}}
 </style>
+<style id="home-store-split">
+/* ===== PREVIEW 2026-12-15: homepage store card split into two halves, The Rubber Duck merch (/gear.html) and Duck's Swap Shop (/swap-shop/).
+   The in-between door page /merch.html is removed and redirects to the homepage #stores. Phone/tablet (<900px) and desktop (900px+) rules are separate. ===== */
+.mk-b .b-bay3 .store-split{scroll-margin-top:120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;min-width:0;min-height:0}
+.mk-b .b-bay3 .sh-half{position:relative;display:block;overflow:hidden;border-radius:8px;box-sizing:border-box;text-decoration:none;color:#E4C98A;container-type:size;
+  background:radial-gradient(80% 50% at 50% 58%,rgba(228,201,138,.10),rgba(0,0,0,0) 70%),linear-gradient(160deg,#1C2448 0%,#151B33 50%,#0E1224 100%);
+  box-shadow:inset 0 0 0 1px rgba(208,175,108,.55),0 0 0 1px #0a0d1c,0 14px 30px rgba(0,0,0,.55)}
+.mk-b .b-bay3 .sh-half::after{content:"";position:absolute;left:0;right:0;top:0;height:30%;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(8,11,26,.72) 0%,rgba(8,11,26,.42) 55%,rgba(8,11,26,0) 100%)}
+.mk-b .b-bay3 .sh-sign{position:absolute;left:0;right:0;top:3%;z-index:5;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;pointer-events:none}
+.mk-b .b-bay3 .sh-pre{font-family:'Cinzel','Times New Roman',Times,serif;font-weight:600;text-transform:uppercase;letter-spacing:.05em;line-height:1.2;color:#EBD497;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.9)}
+.mk-b .b-bay3 .sh-name{font-family:'Cinzel','Times New Roman',Times,serif;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.06;color:#F3DFA2;text-shadow:0 2px 3px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.9),0 0 24px rgba(0,0,0,.8)}
+.mk-b .b-bay3 .sh-goods{position:absolute;inset:0;z-index:1;container-type:size}
+.mk-b .b-bay3 .sh-goods img{position:absolute;display:block;width:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6))}
+.mk-b .b-bay3 .sh-goods img.g-bk{border-radius:2px;filter:drop-shadow(0 5px 7px rgba(0,0,0,.75))}
+.mk-b .b-bay3 .sh-goods img.g-cd{border-radius:3px;box-shadow:0 0 0 1px rgba(228,201,138,.55)}
+.mk-b .b-bay3 .sh-step{position:absolute;left:0;right:0;bottom:4%;z-index:5;display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none}
+.mk-b .b-bay3 .sh-sub{font-family:'Cinzel','Times New Roman',Times,serif;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#EBD497;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.9)}
+.mk-b .b-bay3 .sh-go{display:inline-flex;align-items:center;gap:3px;position:relative;padding:6px 8px 5px 9px;border-radius:4px;background:linear-gradient(160deg,#1C2448 0%,#151B33 55%,#0E1224 100%);border:1px solid rgba(208,175,108,.85);color:#E4C98A;
+  font-family:'Cinzel','Times New Roman',Times,serif;font-weight:700;line-height:1;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;
+  box-shadow:inset 0 0 0 3px rgba(14,18,36,.9),inset 0 0 0 4px rgba(208,175,108,.25),0 4px 12px rgba(0,0,0,.85)}
+.mk-b .b-bay3 .sh-go svg{width:11px;height:11px}
+.mk-b .b-bay3 .sh-half:hover,.mk-b .b-bay3 .sh-half:focus-visible{box-shadow:inset 0 0 0 1px rgba(228,201,138,.9),0 0 0 1px #0a0d1c,0 20px 40px rgba(0,0,0,.6)}
+.mk-b .b-bay3 .sh-half:hover .sh-go,.mk-b .b-bay3 .sh-half:focus-visible .sh-go{color:#F1DDA6}
+
+/* ---- Phone and tablet (under 900px): the two halves take the store card's old place; they sit side by side on top, the suggestion box runs full width underneath. ---- */
+@media (max-width:899px){
+  .b-bay3 .b-pair{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:12px}
+  .mk-b .b-bay3 .store-split{width:100%;height:332px}
+  .mk-b .b-bay3 .sh-pre{font-size:5.6cqw}
+  .mk-b .b-bay3 .sh-name{font-size:11.5cqw}
+  .mk-b .b-bay3 .sh-sub{font-size:6cqw}
+  .mk-b .b-bay3 .sh-go{font-size:8.2cqw}
+  /* merch half */
+  .mk-b .b-bay3 .sh-goods img.g-tee{left:33%;top:40%;height:62cqw;transform:translate(-50%,-50%);z-index:1}
+  .mk-b .b-bay3 .sh-goods img.g-hoodie{left:68%;top:40%;height:62cqw;transform:translate(-50%,-50%);z-index:2}
+  .mk-b .b-bay3 .sh-goods img.g-hat{left:49%;top:63%;height:70cqw;transform:translate(-50%,-50%) rotate(-12deg);z-index:3}
+  /* swap half */
+  .mk-b .b-bay3 .sh-goods img.g-bk-enemy{left:24%;top:42%;height:64cqw;transform:translate(-50%,-50%) rotate(-6deg);z-index:2}
+  .mk-b .b-bay3 .sh-goods img.g-bk-secret{left:76%;top:42%;height:64cqw;transform:translate(-50%,-50%) rotate(6deg);z-index:2}
+  .mk-b .b-bay3 .sh-goods img.g-bk-crb{left:50%;top:40%;height:68cqw;transform:translate(-50%,-50%);z-index:3}
+  .mk-b .b-bay3 .sh-goods img.g-cd-score{left:30%;top:66%;height:44cqw;transform:translate(-50%,-50%) rotate(-8deg);z-index:4}
+  .mk-b .b-bay3 .sh-goods img.g-cd-jordan{left:70%;top:66%;height:44cqw;transform:translate(-50%,-50%) rotate(8deg);z-index:4}
+  .mk-b .b-bay3 .b-pair .mk-sugc{width:100%;box-sizing:border-box}
+}
+@media (max-width:359px){
+  .mk-b .b-bay3 .sh-sub{display:none}
+}
+/* phones under 600px: suggestion box under the two halves as one compact row (suggestion box, words, button) */
+@media (max-width:599px){
+  .mk-b .b-bay3 .b-pair .mk-sugc{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:10px;padding:10px 12px;text-align:left;height:auto}
+  .mk-b .b-bay3 .b-pair .mk-sugc img{flex:none;width:58px;height:auto}
+  .mk-b .b-bay3 .b-pair .mk-sugc b{flex:1 1 auto;min-width:0;font-size:21px;line-height:1;text-align:left;text-wrap:balance}
+  .mk-b .b-bay3 .b-pair .mk-sugc span.s{display:none}
+  .mk-b .b-bay3 .b-pair .mk-sugc .mk-chip{flex:none;margin:0;white-space:nowrap}
+}
+/* tablets 600-899px: same side-by-side halves as phones, sized for the wider cards */
+@media (min-width:600px) and (max-width:899px){
+  .mk-b .b-bay3 .store-split{height:340px;gap:12px}
+  .mk-b .b-bay3 .sh-pre{font-size:3.4cqw}
+  .mk-b .b-bay3 .sh-name{font-size:7cqw}
+  .mk-b .b-bay3 .sh-go{font-size:4.6cqw;padding:7px 12px 6px 13px}
+  .mk-b .b-bay3 .sh-goods img.g-tee{left:34%;top:48%;height:min(56cqh,46cqw)}
+  .mk-b .b-bay3 .sh-goods img.g-hoodie{left:67%;top:48%;height:min(56cqh,46cqw)}
+  .mk-b .b-bay3 .sh-goods img.g-hat{left:49%;top:66%;height:min(36cqh,50cqw)}
+  .mk-b .b-bay3 .sh-goods img.g-bk-enemy{left:26%;top:50%;height:min(48cqh,46cqw)}
+  .mk-b .b-bay3 .sh-goods img.g-bk-secret{left:74%;top:50%;height:min(48cqh,46cqw)}
+  .mk-b .b-bay3 .sh-goods img.g-bk-crb{left:50%;top:48%;height:min(52cqh,48cqw)}
+  .mk-b .b-bay3 .sh-goods img.g-cd-score{left:33%;top:70%;height:min(32cqh,30cqw)}
+  .mk-b .b-bay3 .sh-goods img.g-cd-jordan{left:67%;top:70%;height:min(32cqh,30cqw)}
+  .mk-b .b-bay3 .b-pair .mk-sugc{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:16px;padding:12px 18px;text-align:left}
+  .mk-b .b-bay3 .b-pair .mk-sugc img{flex:none;width:64px}
+  .mk-b .b-bay3 .b-pair .mk-sugc b{flex:none;font-size:28px;line-height:1}
+  .mk-b .b-bay3 .b-pair .mk-sugc span.s{display:block;flex:1 1 auto}
+  .mk-b .b-bay3 .b-pair .mk-sugc .mk-chip{flex:none;margin-left:auto}
+}
+
+/* ---- Desktop (900px and up): the right bay's store card becomes two halves side by side, each a small storefront with its own sign and button. ---- */
+@media (min-width:900px){
+  .mk-b .b-bay3 .store-split{flex:none;width:100%;height:100%;gap:8px}
+  .mk-b .b-bay3 .sh-half{height:100%}
+  .mk-b .b-bay3 .sh-pre{font-size:4.7cqw;letter-spacing:.02em}
+  .mk-b .b-bay3 .sh-name{font-size:11cqw}
+  .mk-b .b-bay3 .sh-sub{font-size:6cqw}
+  .mk-b .b-bay3 .sh-go{font-size:7.4cqw;padding:5px 7px 4px 8px}
+  .mk-b .b-bay3 .sh-step{bottom:5%}
+  .mk-b .b-bay3 .sh-goods img.g-tee{left:33%;top:47%;height:min(58cqh,66cqw);transform:translate(-50%,-50%);z-index:1}
+  .mk-b .b-bay3 .sh-goods img.g-hoodie{left:68%;top:47%;height:min(58cqh,66cqw);transform:translate(-50%,-50%);z-index:2}
+  .mk-b .b-bay3 .sh-goods img.g-hat{left:49%;top:66%;height:min(38cqh,70cqw);transform:translate(-50%,-50%) rotate(-12deg);z-index:3}
+  .mk-b .b-bay3 .sh-goods img.g-bk-enemy{left:23%;top:48%;height:min(46cqh,66cqw);transform:translate(-50%,-50%) rotate(-6deg);z-index:2}
+  .mk-b .b-bay3 .sh-goods img.g-bk-secret{left:77%;top:48%;height:min(46cqh,66cqw);transform:translate(-50%,-50%) rotate(6deg);z-index:2}
+  .mk-b .b-bay3 .sh-goods img.g-bk-crb{left:50%;top:46%;height:min(50cqh,70cqw);transform:translate(-50%,-50%);z-index:3}
+  .mk-b .b-bay3 .sh-goods img.g-cd-score{left:30%;top:70%;height:min(30cqh,44cqw);transform:translate(-50%,-50%) rotate(-8deg);z-index:4}
+  .mk-b .b-bay3 .sh-goods img.g-cd-jordan{left:70%;top:70%;height:min(30cqh,44cqw);transform:translate(-50%,-50%) rotate(8deg);z-index:4}
+}
+</style>
+
 </head>
 <body class="eol-home">
 <header class="trd-nav" id="trd-nav"><div class="tn-in">
 <a class="tn-logo" href="/" aria-label="THE RUBBER DUCK™, home"><img decoding="async" src="/assets/trd/img/duck-banner-80.webp" srcset="/assets/trd/img/duck-banner-80.webp 80w, /assets/trd/img/duck-banner-128.webp 128w" sizes="40px" width="40" height="34" alt=""><span class="tn-wm" aria-hidden="true">THE RUBBER DUCK<sup>&trade;</sup></span></a>
-<nav class="tn-links" id="tn-links" aria-label="Rooms"><a href="/videos.html">Videos</a><a href="/listening-room.html">Recordings</a><a href="/pdfs.html">PDFs</a><a href="/eo-library/">EO Library</a><a href="/ledger.html">Drop Ledger</a><a href="/ledger.html?view=photos">Photo Search</a><a href="/memes.html">Memes</a><a href="/x/">X Archive</a><a href="/newsroom.html">DUCK SAUCE</a><a href="/merch.html#anon-mission">Book</a></nav>
+<nav class="tn-links" id="tn-links" aria-label="Rooms"><a href="/videos.html">Videos</a><a href="/listening-room.html">Recordings</a><a href="/pdfs.html">PDFs</a><a href="/eo-library/">EO Library</a><a href="/ledger.html">Drop Ledger</a><a href="/ledger.html?view=photos">Photo Search</a><a href="/memes.html">Memes</a><a href="/x/">X Archive</a><a href="/newsroom.html">DUCK SAUCE</a><a href="/gear.html#anon-mission">Book</a></nav>
 <form class="tn-search" id="tn-form" role="search" action="/x/" method="get"><svg class="tn-mag" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input class="tn-q" id="tn-q" name="q" type="search" placeholder="Search the archive" aria-label="Search the whole archive" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="tn-res" aria-autocomplete="list"><div class="tn-res" id="tn-res" role="listbox" aria-label="Search results" hidden></div></form>
 <button class="tn-btn tn-menu" id="tn-menu" type="button" aria-expanded="false" aria-controls="tn-links" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 <button class="tn-btn tn-sb" id="tn-sbtn" type="button" aria-expanded="false" aria-label="Search the archive"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 </div></header>
-<script src="/assets/trd/sitenav.js?v=1b79ce5aac" defer data-trd-keep></script>
+<script src="/assets/trd/sitenav.js?v=20261215ss" defer data-trd-keep></script>
 <header class="banner">
   <div class="banner-in hb2">
     <div class="hb-left">
@@ -1695,7 +1791,7 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
     </div>
     <h1 class="wm"><a href="/" aria-label="THE RUBBER DUCK™, back to the homepage">THE RUBBER DUCK<sup>&trade;</sup></a></h1>
     <div class="hb-right">
-      <a class="hb-sign hb-shop" href="/merch.html" aria-label="Visit Rubber Duck Gear &amp; Swap Shop, the store"><span class="hb-sign-k">Visit</span><span class="hb-sign-n">Rubber Duck<br>Gear &amp; Swap Shop</span></a>
+      <a class="hb-sign hb-shop" href="/#stores" aria-label="Visit Rubber Duck Gear &amp; Swap Shop, the store"><span class="hb-sign-k">Visit</span><span class="hb-sign-n">Rubber Duck<br>Gear &amp; Swap Shop</span></a>
     </div>
   </div>
 </header>
@@ -1732,7 +1828,7 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
           <aside class="trd-ss" id="trdSupportStrip" data-ss-kind="home" data-ss-id="home" aria-label="support the mission">
             <div class="trd-ss-in">
               <div class="trd-ss-acts">
-                <a class="trd-ss-b" href="/merch.html"><span class="trd-ss-ico" aria-hidden="true">👉🏼</span><span class="trd-ss-lab">Grab a shirt in the store</span><span class="trd-ss-short">Store</span></a>
+                <a class="trd-ss-b" href="/gear.html"><span class="trd-ss-ico" aria-hidden="true">👉🏼</span><span class="trd-ss-lab">Grab a shirt in the store</span><span class="trd-ss-short">Store</span></a>
                 <span class="trd-ss-dot" aria-hidden="true">·</span>
                 <a class="trd-ss-b" href="https://buymeacoffee.com/re7l3hzgju" target="_blank" rel="noopener"><span class="trd-ss-ico" aria-hidden="true">☕</span><span class="trd-ss-lab">support the mission</span><span class="trd-ss-short">Coffee</span></a>
                 <span class="trd-ss-dot" aria-hidden="true">·</span>
@@ -1782,26 +1878,18 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
 <a class="spine t10" href="/out-of-babylon/" data-face-wide aria-label="Out of Babylon, in memory of David Lester Straight. Seminar and 94 documents"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-010</span><img loading="lazy" class="sp-ic" src="/images/videos/out-of-babylon-banner-160.webp" srcset="/images/videos/out-of-babylon-banner-160.webp 160w, /images/videos/out-of-babylon-banner-336.webp 336w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Out of Babylon</span><span class="sp-s">David Straight &middot; 94 docs</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/images/videos/out-of-babylon-banner-560.webp" data-srcset="/images/videos/out-of-babylon-banner-560.webp 560w, /images/videos/out-of-babylon-banner-840.webp 840w" sizes="280px" width="1672" height="941" alt="Out of Babylon with David Straight" decoding="async"></span></a>
 <a class="spine t5" href="memes.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-005</span><img loading="lazy" class="sp-ic" src="images/icons/meme-dump-84.webp" srcset="images/icons/meme-dump-84.webp 84w, images/icons/meme-dump.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">The Meme Dump</span><span class="sp-s">Images and memes, catalogued</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Stereo</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-memes-400.webp" data-srcset="/assets/trd/img/cassettes/face-memes-200.webp 200w, /assets/trd/img/cassettes/face-memes-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-005 The Meme Dump" decoding="async"></span></a>
 <a class="spine t1" href="videos.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-001</span><img loading="lazy" class="sp-ic" src="images/icons/videos-84.webp" srcset="images/icons/videos-84.webp 84w, images/icons/videos.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Private Theater</span><span class="sp-s">Red pill clips, movies, shows</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Stereo</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-private-theater-400.webp" data-srcset="/assets/trd/img/cassettes/face-private-theater-200.webp 200w, /assets/trd/img/cassettes/face-private-theater-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-001 Private Theater" decoding="async"></span></a>
-<a class="spine t3" href="/pdfs.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-003</span><img loading="lazy" class="sp-ic" src="images/icons/scif-84.webp" srcset="images/icons/scif-84.webp 84w, images/icons/scif.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">SCI[F]</span><span class="sp-s">The document library (PDFs)</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Stereo</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-scif-400.webp" data-srcset="/assets/trd/img/cassettes/face-scif-200.webp 200w, /assets/trd/img/cassettes/face-scif-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-003 SCI[F]" decoding="async"></span></a></nav></div><p class="tc-cap"><i></i><span>Twelve rooms &middot; Tap a tape to enter</span><i></i></p></section></div><div class="b-bay b-bay3 mini"><div class="b-pair"><a class="shop" href="merch.html" aria-label="Rubber Duck Gear &amp; Swap Shop. Caps, tees and signed pieces. Step inside the store">
-    <span class="shop-cornice" aria-hidden="true"></span>
-    <span class="shop-sign" aria-hidden="true"><span class="shop-sign-pre">The Rubber Duck&trade; presents</span><span class="shop-sign-name">Rubber Duck<br>Gear &amp; Swap Shop</span></span>
-    <span class="shop-awning" aria-hidden="true"></span>
-    <span class="shop-front" aria-hidden="true">
-      <span class="shop-window">
-        <span class="shop-neon">OPEN</span>
-        <img class="shop-in" src="assets/trd/img/shop-interior-300.webp" srcset="assets/trd/img/shop-interior-300.webp 300w, assets/trd/img/shop-interior.webp 480w, assets/trd/img/shop-interior@2x.webp 800w" sizes="(min-width:761px) 22vw, 144px" width="480" height="480" alt="Inside the Rubber Duck Gear &amp; Swap Shop shop" loading="lazy" decoding="async">
-        <span class="shop-cards">
-          <span class="card c1" data-name="Cap"><img src="store-img/duck-dad-hat-fb_white-128.webp" width="128" height="128" alt="TRD Red Pill Hat - Baseball Cap in white: front, with the back inset showing the red pill above the strap" loading="lazy" decoding="async"></span>
-          <span class="card c2" data-name="Mug"><img src="store-img/duck-mug_white-128.webp" width="128" height="128" alt="Duck Mug in white, product photo" loading="lazy" decoding="async"></span>
-        </span>
-        <span class="shop-shelf"></span>
-      </span>
-      <span class="shop-door"><span class="shop-door-glass"><span class="shop-hang">Come in</span></span><span class="shop-door-panel"></span><span class="shop-knob"></span></span>
-    </span>
-    <span class="shop-goods" aria-hidden="true"><img class="shop-goods-tee" src="/assets/trd/img/collectibles/tee-white-front.webp" width="520" height="596" alt="" loading="lazy" decoding="async"><img class="shop-goods-hoodie" src="/assets/trd/img/collectibles/hoodie-white-front.webp" width="600" height="776" alt="" loading="lazy" decoding="async"><img class="shop-goods-hat" src="/assets/trd/img/collectibles/trucker-black-white-front.webp" width="600" height="553" alt="" loading="lazy" decoding="async"><img class="sg-swap sg-book-crb" src="/assets/swap-shop/img/home-card/book3d-citizens-rule-book.webp" width="254" height="336" alt="" loading="lazy" decoding="async"><img class="sg-swap sg-book-anon" src="/assets/swap-shop/img/home-card/book3d-anon-mission.webp" width="254" height="336" alt="" loading="lazy" decoding="async"><img class="sg-swap sg-book-enemy" src="/assets/swap-shop/img/home-card/book3d-enemy-unmasked.webp" width="254" height="336" alt="" loading="lazy" decoding="async"><img class="sg-swap sg-card-score" src="/assets/swap-shop/img/home-card/card-scoremasters.webp" width="314" height="420" alt="" loading="lazy" decoding="async"><img class="sg-swap sg-card-ohtani" src="/assets/swap-shop/img/home-card/card-ohtani.webp" width="384" height="420" alt="" loading="lazy" decoding="async"><img class="sg-swap sg-card-jordan" src="/assets/swap-shop/img/home-card/card-jordan.webp" width="281" height="420" alt="" loading="lazy" decoding="async"></span>
-    <span class="shop-step"><span class="shop-step-l">Caps, tees, signed pieces</span><span class="shop-step-go">Tap to enter <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-    <span class="shop-walk" aria-hidden="true"></span>
-  </a><button class="mk-sugc" type="button" data-sug><img decoding="async" loading="lazy" src="/assets/trd/img/suggestion-box-trd.webp" srcset="/assets/trd/img/suggestion-box-trd.webp 1x, /assets/trd/img/suggestion-box-trd@2x.webp 2x" width="176" height="240" alt=""><b>Got an idea for the site?</b><span class="s">Drop a card in the suggestion box</span><span class="mk-chip">Tap to enter <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div><section class="tcase-wrap tcase-wrap-b" aria-label="More rooms"><div class="tcase tcase-b"><span class="tc-shell" aria-hidden="true"><span class="tc-side"></span><span class="tc-top"></span><span class="tc-front"></span><span class="tc-bay"></span><span class="tc-hl"></span><span class="tc-hl2"></span><span class="tc-hl3"></span></span><nav class="tc-tapes" aria-label="More rooms"><a class="spine t6" href="/x/"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-006</span><img loading="lazy" class="sp-ic" src="/assets/trd/img/duck-banner.webp" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Twitter / X Archive</span><span class="sp-s">Past posts, all in one place</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-x-400.webp" data-srcset="/assets/trd/img/cassettes/face-x-200.webp 200w, /assets/trd/img/cassettes/face-x-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-006 Twitter / X Archive" decoding="async"></span></a>
+<a class="spine t3" href="/pdfs.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-003</span><img loading="lazy" class="sp-ic" src="images/icons/scif-84.webp" srcset="images/icons/scif-84.webp 84w, images/icons/scif.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">SCI[F]</span><span class="sp-s">The document library (PDFs)</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Stereo</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-scif-400.webp" data-srcset="/assets/trd/img/cassettes/face-scif-200.webp 200w, /assets/trd/img/cassettes/face-scif-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-003 SCI[F]" decoding="async"></span></a></nav></div><p class="tc-cap"><i></i><span>Twelve rooms &middot; Tap a tape to enter</span><i></i></p></section></div><div class="b-bay b-bay3 mini"><div class="b-pair"><div class="store-split" id="stores" role="group" aria-label="Two stores: The Rubber Duck merch and Duck's Swap Shop">
+  <a class="sh-half sh-merch" href="/gear.html" aria-label="The Rubber Duck merch: caps, tees and signed pieces. Tap to enter the Rubber Duck Gear Store">
+    <span class="sh-sign"><span class="sh-pre">The Rubber Duck&trade; presents</span><span class="sh-name">Rubber Duck<br>Merch</span></span>
+    <span class="sh-goods" aria-hidden="true"><img class="g-tee" src="/assets/trd/img/collectibles/tee-white-front.webp" width="520" height="596" alt="" decoding="async"><img class="g-hoodie" src="/assets/trd/img/collectibles/hoodie-white-front.webp" width="600" height="776" alt="" loading="lazy" decoding="async"><img class="g-hat" src="/assets/trd/img/collectibles/trucker-black-white-front.webp" width="600" height="553" alt="" loading="lazy" decoding="async"></span>
+    <span class="sh-step"><span class="sh-go">Tap to enter <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+  </a>
+  <a class="sh-half sh-swap" href="/swap-shop/" aria-label="Duck's Swap Shop: sports cards, books and other finds. Tap to enter">
+    <span class="sh-sign"><span class="sh-pre">The Rubber Duck&trade; presents</span><span class="sh-name">Duck's<br>Swap Shop&trade;</span></span>
+    <span class="sh-goods" aria-hidden="true"><img class="g-bk g-bk-enemy" src="/assets/swap-shop/img/home-card/book-real-the-enemy-unmasked.webp" width="551" height="900" alt="" decoding="async"><img class="g-bk g-bk-crb" src="/assets/swap-shop/img/home-card/book-real-citizens-rule-book.webp" width="466" height="900" alt="" decoding="async"><img class="g-bk g-bk-secret" src="/assets/swap-shop/img/home-card/book-real-the-secret-terrorists.webp" width="550" height="900" alt="" loading="lazy" decoding="async"><img class="g-cd g-cd-score" src="/assets/swap-shop/img/home-card/card-scoremasters.webp" width="314" height="420" alt="" loading="lazy" decoding="async"><img class="g-cd g-cd-jordan" src="/assets/swap-shop/img/home-card/card-jordan.webp" width="281" height="420" alt="" loading="lazy" decoding="async"></span>
+    <span class="sh-step"><span class="sh-go">Tap to enter <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+  </a>
+  </div><button class="mk-sugc" type="button" data-sug><img decoding="async" loading="lazy" src="/assets/trd/img/suggestion-box-trd.webp" srcset="/assets/trd/img/suggestion-box-trd.webp 1x, /assets/trd/img/suggestion-box-trd@2x.webp 2x" width="176" height="240" alt=""><b>Got an idea for the site?</b><span class="s">Drop a card in the suggestion box</span><span class="mk-chip">Tap to enter <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div><section class="tcase-wrap tcase-wrap-b" aria-label="More rooms"><div class="tcase tcase-b"><span class="tc-shell" aria-hidden="true"><span class="tc-side"></span><span class="tc-top"></span><span class="tc-front"></span><span class="tc-bay"></span><span class="tc-hl"></span><span class="tc-hl2"></span><span class="tc-hl3"></span></span><nav class="tc-tapes" aria-label="More rooms"><a class="spine t6" href="/x/"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-006</span><img loading="lazy" class="sp-ic" src="/assets/trd/img/duck-banner.webp" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Twitter / X Archive</span><span class="sp-s">Past posts, all in one place</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-x-400.webp" data-srcset="/assets/trd/img/cassettes/face-x-200.webp 200w, /assets/trd/img/cassettes/face-x-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-006 Twitter / X Archive" decoding="async"></span></a>
 <a class="spine t2" href="listening-room.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-002</span><img loading="lazy" class="sp-ic" src="images/icons/listening-room-84.webp" srcset="images/icons/listening-room-84.webp 84w, images/icons/listening-room.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">The Listening Room</span><span class="sp-s">Recordings, with summaries</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-listening-400.webp" data-srcset="/assets/trd/img/cassettes/face-listening-200.webp 200w, /assets/trd/img/cassettes/face-listening-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-002 The Listening Room" decoding="async"></span></a>
 <a class="spine t7" href="/newsroom.html" aria-label="DUCK SAUCE, The Rubber Duck Newsroom. Original articles and breaking news, live dispatches"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-007</span><img loading="lazy" class="sp-ic" src="/images/icons/ducksauce-84.webp" srcset="/images/icons/ducksauce-84.webp 84w, /images/icons/ducksauce.webp 160w" sizes="42px" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">DUCK SAUCE</span><span class="sp-s">ORIGINAL&nbsp;ARTICLES&nbsp;&bull; BREAKING&nbsp;NEWS</span></span><span class="sp-end"><span class="ds-tags" aria-hidden="true"><span class="ds-tally"><i></i>On air</span><span class="ds-stamp">Classified</span></span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-ducksauce-400.webp" data-srcset="/assets/trd/img/cassettes/face-ducksauce-200.webp 200w, /assets/trd/img/cassettes/face-ducksauce-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-007 DUCK SAUCE, The Rubber Duck Newsroom" decoding="async"></span></a>
 <a class="spine t9" href="album.html" aria-label="Red Pill Room. The Red Pill Album, 22 tracks"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-009</span><img loading="lazy" class="sp-ic" src="images/icons/red-pill-album.webp" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Red Pill Room</span><span class="sp-s">22 tracks</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-redpill-400.webp" data-srcset="/assets/trd/img/cassettes/face-redpill-200.webp 200w, /assets/trd/img/cassettes/face-redpill-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-009 Red Pill Room" decoding="async"></span></a></nav><script>/* saved tape order (this browser only): applied before first paint so tapes never visibly jump. v2 = two stacks; a v1 (single stack) order is carried over. Under 900px all tapes sit in the first (single) stack */(function(){try{var N=[].slice.call(document.querySelectorAll('.tc-tapes'));if(N.length<2)return;var id=function(e){var m=/\bt(\d+)\b/.exec(e.className);return m?'t'+m[1]:''};var cur=N.map(function(n){return [].slice.call(n.children).filter(function(e){return e.classList&&e.classList.contains('spine')})});N.forEach(function(n,i){n.setAttribute('data-stk-default',cur[i].map(id).join(','))});var m={},sizes=cur.map(function(c){return c.length}),flat=[];cur.forEach(function(c){c.forEach(function(e){m[id(e)]=e;flat.push(id(e))})});var desk=window.matchMedia&&window.matchMedia('(min-width:900px)').matches;var lists=null,o=null;try{o=JSON.parse(localStorage.getItem('trd.stack.v2')||'null')}catch(e){}
@@ -1829,7 +1917,7 @@ lists.forEach(function(l,i){l.forEach(function(k){if(m[k])N[i].appendChild(m[k])
         <span class="sc-n">starting at $50 a month</span>
         <span class="sc-go">See sponsorship <i aria-hidden="true">&rsaquo;</i></span>
       </a>
-      <a class="sup-card sc-shop" href="/merch.html">
+      <a class="sup-card sc-shop" href="/#stores">
         <span class="sc-art" aria-hidden="true"><img src="/store-img/duck-dad-hat-fb_white-128.webp" width="128" height="128" alt="TRD Red Pill Hat - Baseball Cap in white: front, with the back inset showing the red pill above the strap" loading="lazy" decoding="async"><img src="/store-img/duck-mug_white-128.webp" width="128" height="128" alt="Duck Mug in white, product photo" loading="lazy" decoding="async"></span>
         <span class="sc-k">Rubber Duck Gear &amp; Swap Shop</span>
         <span class="sc-n">The shop</span>
@@ -1876,7 +1964,7 @@ lists.forEach(function(l,i){l.forEach(function(k){if(m[k])N[i].appendChild(m[k])
     </nav>
     <nav class="sf-col" aria-label="support the mission">
       <h2>Support</h2>
-      <ul><li><a href="/sponsor.html">Sponsor the Site</a></li><li><a href="/merch.html">Rubber Duck Gear &amp; Swap Shop</a></li><li><a href="https://rubberduck41.gumroad.com/l/ttmhx" target="_blank" rel="noopener">The book (Gumroad)</a></li><li><a href="https://buymeacoffee.com/re7l3hzgju/membership" target="_blank" rel="noopener">become a member</a></li><li><a href="https://buymeacoffee.com/re7l3hzgju" target="_blank" rel="noopener">support the mission</a></li></ul>
+      <ul><li><a href="/sponsor.html">Sponsor the Site</a></li><li><a href="/#stores">Rubber Duck Gear &amp; Swap Shop</a></li><li><a href="https://rubberduck41.gumroad.com/l/ttmhx" target="_blank" rel="noopener">The book (Gumroad)</a></li><li><a href="https://buymeacoffee.com/re7l3hzgju/membership" target="_blank" rel="noopener">become a member</a></li><li><a href="https://buymeacoffee.com/re7l3hzgju" target="_blank" rel="noopener">support the mission</a></li></ul>
     </nav>
     <div class="sf-col">
       <h2>Contact</h2>

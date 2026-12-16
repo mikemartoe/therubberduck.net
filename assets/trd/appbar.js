@@ -48,7 +48,7 @@
 
   var MENU = [['/app/', 'App home'], ['/ledger.html', 'Drop Ledger'], ['/deltas/', 'Deltas'], ['/q-proofs/', 'Q Proofs'],
     ['/videos.html', 'Videos'], ['/listening-room.html', 'Audio'], ['/pdfs.html', 'Docs'], ['/x/', 'X Archive'],
-    ['/alerts/', 'Get alerts'], ['/merch.html', 'Shop']];
+    ['/alerts/', 'Get alerts'], ['/#stores', 'Shop']];
 
   function sameOriginReferrer() {
     try { return !!D.referrer && new URL(D.referrer).origin === location.origin && D.referrer !== location.href; } catch (e) { return false; }

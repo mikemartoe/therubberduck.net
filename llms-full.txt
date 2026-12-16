@@ -56,7 +56,7 @@ This file is a plain-text map of the main rooms, with each room's own URL and th
 
 ## Shop, book and sponsorship
 
-- https://therubberduck.net/merch.html — Rubber Duck Gear & Swap Shop: caps, tees, mugs, patches and stickers, plus signed caps and tees numbered by hand out of 500. Product pages are under /shop/.
+- https://therubberduck.net/gear.html — Rubber Duck Gear & Swap Shop: caps, tees, mugs, patches and stickers, plus signed caps and tees numbered by hand out of 500. Product pages are under /shop/.
 - https://therubberduck.net/book/anon-mission/ — anon mission or all you need to know about q - and how they made you afraid to ask. Volume 1 of the book by The Rubber Duck, a polished printable PDF, sold on Gumroad.
 - https://therubberduck.net/sponsor.html — Sponsor therubberduck.net with a 2 x 3 inch digital ad, the size of a business card, on the Sponsors page: $50 a month, $100 for 3 months, $175 for 6 months or $500 for a full year. You pay, we write and design the ad, and it goes up after you approve it.
 

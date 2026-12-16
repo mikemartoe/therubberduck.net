@@ -28,7 +28,7 @@
     CTA_SHORT: '$19.99 \u203a',            // phones and small laptops
     BIG: /^\/merch\.html$/i,
     OFF: null,
-    STORE_URL: '/merch.html',              // the header's shop sign; '' switches it off
+    STORE_URL: '/#stores',                 // the header's shop sign (homepage split: Rubber Duck merch | Duck's Swap Shop); '' switches it off
     STORE_OFF: /^\/merch\.html$/i          // pages without the shop sign (the store itself)
   };
   /* ===================================================================== */
