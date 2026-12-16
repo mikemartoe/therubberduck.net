@@ -202,7 +202,8 @@
 
 /* ---------- Rubber Duck Gear & Swap Shop: a small vintage shop sign in the site header, every page ----------
    Placed by bookbanner.js into header.banner .banner-in (not on merch.html itself).
-   Wide screens: pinned to the header's right edge. Narrow: its own small row under the links. */
+   Wide screens (1180px and up): in the header row, right beside the links. 761-1179px: its own small row under the links.
+   Narrow: its own small row under the links. (Dec 15, 2026: no longer pinned over the links on wide screens.) */
 @font-face{font-family:'Bungee';src:url('/assets/trd/fonts/Bungee-Regular.woff2') format('woff2'),url('/assets/trd/fonts/Bungee-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:'Yellowtail';src:url('/assets/trd/fonts/Yellowtail-Regular.woff2') format('woff2'),url('/assets/trd/fonts/Yellowtail-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
 .banner .banner-in{position:relative}
@@ -218,10 +219,13 @@ a.trd-shopsign::before{content:""; align-self:stretch; height:9px; margin-bottom
   text-shadow:0 1px 0 #C8302B,0 2px 0 #7A1D16; white-space:nowrap}
 a.trd-shopsign:hover,a.trd-shopsign:focus-visible{transform:translateY(-2px); box-shadow:0 0 0 1px #2a190e,0 10px 20px rgba(0,0,0,.6),0 0 24px rgba(255,200,110,.35)}
 a.trd-shopsign:focus-visible{outline:2px solid #FFD77A; outline-offset:3px}
-@media (min-width:1100px){
-  a.trd-shopsign{position:absolute; right:24px; top:50%; transform:translateY(-50%)}
-  a.trd-shopsign:hover,a.trd-shopsign:focus-visible{transform:translateY(calc(-50% - 2px))}
+/* wide screens: the shop sign stays in the header row, right after the links (it used to be pinned to the
+   right edge, which laid it over "The Drop Ledger" and "The Red Pill Album") */
+@media (min-width:1180px){
+  a.trd-shopsign{margin-left:6px}
 }
+/* 1100-1179px: not enough room beside the links, so the sign wraps under them, as at 761-1099px */
+@media (max-width:1179px) and (min-width:1100px){ .banner .banner-in{flex-wrap:wrap; row-gap:8px} }
 @media (max-width:1099px) and (min-width:761px){ a.trd-shopsign .trd-shopsign-k{font-size:13px} a.trd-shopsign .trd-shopsign-n{font-size:13px} }
 @media (max-width:760px){
   a.trd-shopsign{flex-direction:row; align-items:center; gap:8px; padding:5px 12px 5px 0; border-radius:999px; border-width:1.5px}
