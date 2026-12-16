@@ -1718,8 +1718,7 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
   .mk-b .b-bay3 .sh-goods img.g-bk-enemy{left:24%;top:42%;height:64cqw;transform:translate(-50%,-50%) rotate(-6deg);z-index:2}
   .mk-b .b-bay3 .sh-goods img.g-bk-secret{left:76%;top:42%;height:64cqw;transform:translate(-50%,-50%) rotate(6deg);z-index:2}
   .mk-b .b-bay3 .sh-goods img.g-bk-crb{left:50%;top:40%;height:68cqw;transform:translate(-50%,-50%);z-index:3}
-  .mk-b .b-bay3 .sh-goods img.g-cd-score{left:30%;top:66%;height:44cqw;transform:translate(-50%,-50%) rotate(-8deg);z-index:4}
-  .mk-b .b-bay3 .sh-goods img.g-cd-jordan{left:70%;top:66%;height:44cqw;transform:translate(-50%,-50%) rotate(8deg);z-index:4}
+  .mk-b .b-bay3 .sh-goods img.g-cl{left:50%;top:66%;height:50cqw;transform:translate(-50%,-50%);z-index:4}
   .mk-b .b-bay3 .b-pair .mk-sugc{width:100%;box-sizing:border-box}
 }
 @media (max-width:359px){
@@ -1745,8 +1744,7 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
   .mk-b .b-bay3 .sh-goods img.g-bk-enemy{left:26%;top:50%;height:min(48cqh,46cqw)}
   .mk-b .b-bay3 .sh-goods img.g-bk-secret{left:74%;top:50%;height:min(48cqh,46cqw)}
   .mk-b .b-bay3 .sh-goods img.g-bk-crb{left:50%;top:48%;height:min(52cqh,48cqw)}
-  .mk-b .b-bay3 .sh-goods img.g-cd-score{left:33%;top:70%;height:min(32cqh,30cqw)}
-  .mk-b .b-bay3 .sh-goods img.g-cd-jordan{left:67%;top:70%;height:min(32cqh,30cqw)}
+  .mk-b .b-bay3 .sh-goods img.g-cl{left:50%;top:69%;height:min(40cqh,50cqw);transform:translate(-50%,-50%)}
   .mk-b .b-bay3 .b-pair .mk-sugc{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:16px;padding:12px 18px;text-align:left}
   .mk-b .b-bay3 .b-pair .mk-sugc img{flex:none;width:64px}
   .mk-b .b-bay3 .b-pair .mk-sugc b{flex:none;font-size:28px;line-height:1}
@@ -1769,8 +1767,12 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
   .mk-b .b-bay3 .sh-goods img.g-bk-enemy{left:23%;top:48%;height:min(46cqh,66cqw);transform:translate(-50%,-50%) rotate(-6deg);z-index:2}
   .mk-b .b-bay3 .sh-goods img.g-bk-secret{left:77%;top:48%;height:min(46cqh,66cqw);transform:translate(-50%,-50%) rotate(6deg);z-index:2}
   .mk-b .b-bay3 .sh-goods img.g-bk-crb{left:50%;top:46%;height:min(50cqh,70cqw);transform:translate(-50%,-50%);z-index:3}
-  .mk-b .b-bay3 .sh-goods img.g-cd-score{left:30%;top:70%;height:min(30cqh,44cqw);transform:translate(-50%,-50%) rotate(-8deg);z-index:4}
-  .mk-b .b-bay3 .sh-goods img.g-cd-jordan{left:70%;top:70%;height:min(30cqh,44cqw);transform:translate(-50%,-50%) rotate(8deg);z-index:4}
+  .mk-b .b-bay3 .sh-goods img.g-cl{left:50%;top:70%;height:min(38cqh,58cqw);transform:translate(-50%,-50%);z-index:4}
+  /* PC fix: "DUCK'S SWAP SHOP" title overlapped the top of the books; books move down and shrink slightly (desktop only). */
+  .mk-b .b-bay3 .sh-goods img.g-bk-enemy{top:56%}
+  .mk-b .b-bay3 .sh-goods img.g-bk-secret{top:56%}
+  .mk-b .b-bay3 .sh-goods img.g-bk-crb{top:54%}
+  .mk-b .b-bay3 .sh-goods img.g-bk{height:min(38cqh,56cqw)}
 }
 </style>
 
@@ -1886,7 +1888,7 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
   </a>
   <a class="sh-half sh-swap" href="/swap-shop/" aria-label="Duck's Swap Shop: sports cards, books and other finds. Tap to enter">
     <span class="sh-sign"><span class="sh-pre">The Rubber Duck&trade; presents</span><span class="sh-name">Duck's<br>Swap Shop&trade;</span></span>
-    <span class="sh-goods" aria-hidden="true"><img class="g-bk g-bk-enemy" src="/assets/swap-shop/img/home-card/book-real-the-enemy-unmasked.webp" width="551" height="900" alt="" decoding="async"><img class="g-bk g-bk-crb" src="/assets/swap-shop/img/home-card/book-real-citizens-rule-book.webp" width="466" height="900" alt="" decoding="async"><img class="g-bk g-bk-secret" src="/assets/swap-shop/img/home-card/book-real-the-secret-terrorists.webp" width="550" height="900" alt="" loading="lazy" decoding="async"><img class="g-cd g-cd-score" src="/assets/swap-shop/img/home-card/card-scoremasters.webp" width="314" height="420" alt="" loading="lazy" decoding="async"><img class="g-cd g-cd-jordan" src="/assets/swap-shop/img/home-card/card-jordan.webp" width="281" height="420" alt="" loading="lazy" decoding="async"></span>
+    <span class="sh-goods" aria-hidden="true"><img class="g-bk g-bk-enemy" src="/assets/swap-shop/img/home-card/book-real-the-enemy-unmasked.webp" width="551" height="900" alt="" decoding="async"><img class="g-bk g-bk-crb" src="/assets/swap-shop/img/home-card/book-real-citizens-rule-book.webp" width="466" height="900" alt="" decoding="async"><img class="g-bk g-bk-secret" src="/assets/swap-shop/img/home-card/book-real-the-secret-terrorists.webp" width="550" height="900" alt="" loading="lazy" decoding="async"><img class="g-cl" src="/assets/swap-shop/img/home-card/swap-shop-collage-cards.webp" width="1182" height="1081" alt="" loading="lazy" decoding="async"></span>
     <span class="sh-step"><span class="sh-go">Tap to enter <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
   </a>
   </div><button class="mk-sugc" type="button" data-sug><img decoding="async" loading="lazy" src="/assets/trd/img/suggestion-box-trd.webp" srcset="/assets/trd/img/suggestion-box-trd.webp 1x, /assets/trd/img/suggestion-box-trd@2x.webp 2x" width="176" height="240" alt=""><b>Got an idea for the site?</b><span class="s">Drop a card in the suggestion box</span><span class="mk-chip">Tap to enter <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div><section class="tcase-wrap tcase-wrap-b" aria-label="More rooms"><div class="tcase tcase-b"><span class="tc-shell" aria-hidden="true"><span class="tc-side"></span><span class="tc-top"></span><span class="tc-front"></span><span class="tc-bay"></span><span class="tc-hl"></span><span class="tc-hl2"></span><span class="tc-hl3"></span></span><nav class="tc-tapes" aria-label="More rooms"><a class="spine t6" href="/x/"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-006</span><img loading="lazy" class="sp-ic" src="/assets/trd/img/duck-banner.webp" width="42" height="42" alt="" decoding="async"><span class="sp-t"><span class="sp-n">Twitter / X Archive</span><span class="sp-s">Past posts, all in one place</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img loading="lazy" src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span><span class="spine-face" aria-hidden="true"><img loading="lazy" data-src="/assets/trd/img/cassettes/face-x-400.webp" data-srcset="/assets/trd/img/cassettes/face-x-200.webp 200w, /assets/trd/img/cassettes/face-x-400.webp 400w" sizes="200px" width="560" height="872" alt="Cassette face for TRD-006 Twitter / X Archive" decoding="async"></span></a>
