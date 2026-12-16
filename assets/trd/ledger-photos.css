@@ -209,3 +209,7 @@
   .dlb:has(#dlbShare .shr) .dlb-img{max-height:min(46vh, calc(100dvh - 320px))}
   .dlb #dlbShare button{min-height:62px}
 }
+
+/* Dec 16, 2026: Duck asked to remove the dark fog/shadow on the left and right sides of the Ledger room.
+   That shading is the full-screen radial vignette on body::after (defined inline in ledger.html). */
+body::after{background:none!important}
