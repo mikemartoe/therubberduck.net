@@ -1777,36 +1777,38 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
 </style>
 
 <style id="trd-app-star-css">
-/* GB-144 preview: "Download the free app" starburst, left of the mission coin (shield). */
-.trd-app-star{position:absolute;right:calc(100% + 14px);top:50%;width:124px;height:124px;margin-top:-62px;z-index:6;display:block;text-decoration:none;color:#1a0f05;
-  filter:drop-shadow(0 3px 5px rgba(0,0,0,.65)) drop-shadow(0 0 10px rgba(255,205,90,.35));transition:transform .18s ease;transform:rotate(-8deg)}
-.trd-app-star:hover,.trd-app-star:focus-visible{transform:rotate(-8deg) scale(1.06)}
+/* GB-144 preview v2: "Download the free app" cartoon starburst. PC: larger, moved left into the empty area under Site Sponsors. Phone: flush left. Tap goes straight to /app/#install. */
+.trd-app-star{position:absolute;z-index:6;display:block;text-decoration:none;
+  filter:drop-shadow(2.5px 0 0 #1b0709) drop-shadow(-2.5px 0 0 #1b0709) drop-shadow(0 2.5px 0 #1b0709) drop-shadow(0 -2.5px 0 #1b0709) drop-shadow(1.8px 1.8px 0 #1b0709) drop-shadow(-1.8px 1.8px 0 #1b0709) drop-shadow(1.8px -1.8px 0 #1b0709) drop-shadow(-1.8px -1.8px 0 #1b0709) drop-shadow(4px 6px 3px rgba(0,0,0,.6));
+  transition:transform .18s ease;transform:rotate(-10deg)}
+.trd-app-star:hover,.trd-app-star:focus-visible{transform:rotate(-10deg) scale(1.06)}
 .trd-app-star:focus-visible{outline:3px solid #ffd77a;outline-offset:4px;border-radius:50%}
-.trd-app-star .tas-rim,.trd-app-star .tas-face{position:absolute;inset:0;clip-path:polygon(50.00% 0.00%,57.12% 9.62%,67.10% 3.02%,70.50% 14.49%,82.14% 11.70%,81.41% 23.65%,93.30% 25.00%,88.53% 35.98%,99.24% 41.32%,91.00% 50.00%,99.24% 58.68%,88.53% 64.02%,93.30% 75.00%,81.41% 76.35%,82.14% 88.30%,70.50% 85.51%,67.10% 96.98%,57.12% 90.38%,50.00% 100.00%,42.88% 90.38%,32.90% 96.98%,29.50% 85.51%,17.86% 88.30%,18.59% 76.35%,6.70% 75.00%,11.47% 64.02%,0.76% 58.68%,9.00% 50.00%,0.76% 41.32%,11.47% 35.98%,6.70% 25.00%,18.59% 23.65%,17.86% 11.70%,29.50% 14.49%,32.90% 3.02%,42.88% 9.62%)}
-.trd-app-star .tas-rim{background:linear-gradient(160deg,#fff4c8 0%,#e9c46a 22%,#8a5a12 48%,#f3d98a 70%,#b8862b 100%)}
-.trd-app-star .tas-face{inset:5px;background:radial-gradient(circle at 38% 30%,#e0242f 0%,#b3121f 45%,#6e0a12 100%);clip-path:polygon(50.00% 0.00%,57.12% 9.62%,67.10% 3.02%,70.50% 14.49%,82.14% 11.70%,81.41% 23.65%,93.30% 25.00%,88.53% 35.98%,99.24% 41.32%,91.00% 50.00%,99.24% 58.68%,88.53% 64.02%,93.30% 75.00%,81.41% 76.35%,82.14% 88.30%,70.50% 85.51%,67.10% 96.98%,57.12% 90.38%,50.00% 100.00%,42.88% 90.38%,32.90% 96.98%,29.50% 85.51%,17.86% 88.30%,18.59% 76.35%,6.70% 75.00%,11.47% 64.02%,0.76% 58.68%,9.00% 50.00%,0.76% 41.32%,11.47% 35.98%,6.70% 25.00%,18.59% 23.65%,17.86% 11.70%,29.50% 14.49%,32.90% 3.02%,42.88% 9.62%)}
-.trd-app-star .tas-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 14px;text-align:center}
-.trd-app-star .tas-ico{width:40px;height:40px;border-radius:22%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.55),0 0 0 1.5px rgba(255,230,160,.9);object-fit:contain;display:block}
-.trd-app-star .tas-t{font-family:'Bungee','Roboto',sans-serif;font-weight:400;font-size:12px;line-height:1.12;letter-spacing:.01em;color:#fff6d8;text-shadow:0 1px 0 #5a060c,0 2px 3px rgba(0,0,0,.6);text-transform:uppercase}
-.trd-app-star .tas-t b{display:block;color:#ffd24a;font-weight:400}
-@media (max-width:899px){
-  .trd-app-star{width:92px;height:92px;margin-top:-46px;right:calc(100% + 8px)}
-  .trd-app-star .tas-face{inset:4px}
-  .trd-app-star .tas-in{gap:2px;padding:0 10px}
-  .trd-app-star .tas-ico{width:29px;height:29px}
-  .trd-app-star .tas-t{font-size:9px;line-height:1.1}
+.trd-app-star .tas-rim,.trd-app-star .tas-face{position:absolute;inset:0;clip-path:polygon(50.00% 0.00%,58.02% 20.06%,75.00% 6.70%,71.92% 28.08%,93.30% 25.00%,79.94% 41.98%,100.00% 50.00%,79.94% 58.02%,93.30% 75.00%,71.92% 71.92%,75.00% 93.30%,58.02% 79.94%,50.00% 100.00%,41.98% 79.94%,25.00% 93.30%,28.08% 71.92%,6.70% 75.00%,20.06% 58.02%,0.00% 50.00%,20.06% 41.98%,6.70% 25.00%,28.08% 28.08%,25.00% 6.70%,41.98% 20.06%)}
+.trd-app-star .tas-rim{background:linear-gradient(160deg,#fff4c8 0%,#f0cf78 22%,#9a6616 48%,#f6dc90 70%,#c08d2e 100%)}
+.trd-app-star .tas-face{background:radial-gradient(circle at 38% 30%,#f0303a 0%,#c9151f 45%,#7a0b13 100%);clip-path:polygon(50.00% 0.00%,58.02% 20.06%,75.00% 6.70%,71.92% 28.08%,93.30% 25.00%,79.94% 41.98%,100.00% 50.00%,79.94% 58.02%,93.30% 75.00%,71.92% 71.92%,75.00% 93.30%,58.02% 79.94%,50.00% 100.00%,41.98% 79.94%,25.00% 93.30%,28.08% 71.92%,6.70% 75.00%,20.06% 58.02%,0.00% 50.00%,20.06% 41.98%,6.70% 25.00%,28.08% 28.08%,25.00% 6.70%,41.98% 20.06%)}
+.trd-app-star .tas-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.trd-app-star .tas-ico{border-radius:22%;background:#fff;box-shadow:0 0 0 2px #1b0709,0 2px 3px rgba(0,0,0,.5);object-fit:contain;display:block}
+.trd-app-star .tas-t{font-family:'Bungee','Roboto',sans-serif;font-weight:400;line-height:1.05;letter-spacing:.02em;color:#fff;text-transform:uppercase;-webkit-text-stroke:2.5px #1b0709;paint-order:stroke fill;text-shadow:0 2px 0 #1b0709}
+.trd-app-star .tas-t b{display:block;color:#ffd83d;font-weight:400}
+/* PC */
+@media (min-width:900px){
+  .trd-app-star{width:140px;height:140px;top:11px;left:calc(250px - 50vw)}
+  .trd-app-star .tas-face{inset:7px}
+  .trd-app-star .tas-in{gap:4px;padding:0 14px}
+  .trd-app-star .tas-ico{width:48px;height:48px}
+  .trd-app-star .tas-t{font-size:15px;white-space:nowrap}
 }
-@media (max-width:359px){.trd-app-star{width:84px;height:84px;margin-top:-42px;right:calc(100% + 4px)}.trd-app-star .tas-ico{width:26px;height:26px}.trd-app-star .tas-t{font-size:8.2px}}
+/* phone */
+@media (max-width:899px){
+  .trd-app-star{width:86px;height:86px;top:-6px;left:-143px}
+  .trd-app-star .tas-face{inset:5px}
+  .trd-app-star .tas-in{gap:2px;padding:0 10px}
+  .trd-app-star .tas-ico{width:30px;height:30px}
+  .trd-app-star .tas-t{font-size:9.5px;-webkit-text-stroke-width:2px;white-space:nowrap}
+}
+@media (max-width:359px){.trd-app-star{width:80px;height:80px;left:-142px}.trd-app-star .tas-ico{width:26px;height:26px}.trd-app-star .tas-t{font-size:9px}}
 @media (display-mode:standalone){.trd-app-star{display:none}}
 @media (prefers-reduced-motion:reduce){.trd-app-star{transition:none}}
-.trd-app-star-dlg{border:0;padding:0;background:transparent;max-width:min(92vw,380px);color:#f4ecd8}
-.trd-app-star-dlg::backdrop{background:rgba(0,0,0,.72)}
-.trd-app-star-dlg .tasd-card{position:relative;background:linear-gradient(180deg,#1b2236,#0d1120);border:2px solid #d4a94a;border-radius:16px;padding:22px 20px 18px;text-align:center;font-family:'Roboto',sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.7)}
-.trd-app-star-dlg img{width:72px;height:72px;border-radius:22%;background:#fff;display:block;margin:0 auto 10px}
-.trd-app-star-dlg h2{margin:0 0 8px;font-family:'Bungee','Roboto',sans-serif;font-weight:400;font-size:20px;color:#ffd24a;text-transform:uppercase}
-.trd-app-star-dlg p{margin:0 0 10px;font-size:16px;line-height:1.45}
-.trd-app-star-dlg a{color:#ffd77a}
-.trd-app-star-dlg .tasd-x{position:absolute;top:6px;right:10px;background:none;border:0;color:#f4ecd8;font-size:28px;line-height:1;cursor:pointer}
 </style>
 </head>
 <body class="eol-home">
@@ -2883,18 +2885,12 @@ lists.forEach(function(l,i){l.forEach(function(k){if(m[k])N[i].appendChild(m[k])
 })();
 </script>
 <script>
-/* GB-144 preview: starburst tap -> native install prompt when the browser offers one, else the /app/ install page (iPhone: Share > Add to Home Screen steps). */
+/* GB-144 preview v2: starburst is a plain link straight to the /app/ install instructions (/app/#install). Hidden when running as the installed app. */
 (function(){
   var a=document.getElementById('trd-app-star'); if(!a) return;
-  var bip=null;
   if(navigator.standalone===true) a.hidden=true;
-  window.addEventListener('beforeinstallprompt',function(e){bip=e;});
   window.addEventListener('appinstalled',function(){a.hidden=true;});
-  function track(n){try{if(window.trdTrack)window.trdTrack('event/pwa/'+n,'PWA: '+n,0);}catch(e){}}
-  a.addEventListener('click',function(ev){
-    track('starburst-tap');
-    if(bip){ev.preventDefault();var p=bip;bip=null;try{p.prompt();}catch(e){location.href=a.href;}return;}
-  });
+  a.addEventListener('click',function(){try{if(window.trdTrack)window.trdTrack('event/pwa/starburst-tap','PWA: starburst tap',0);}catch(e){}});
 })();
 </script>
 </body>
