@@ -1776,6 +1776,24 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
 }
 </style>
 
+<style id="trd-install-home-css">
+/* Gold INSTALL APP button (same look as the /app/ header button) left of the mission shield, PC and phone. Links to /app/#install. Hidden in the installed app. */
+.mk-b .hello-h{position:relative}
+.trd-install-home{position:absolute;z-index:6;top:50%;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:8px;
+  font:700 14px/1 'Cinzel','Times New Roman',Times,serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap;
+  border:1px solid #E4C98A;background:linear-gradient(180deg,#E4C98A,#D0AF6C);color:#1a1405;box-shadow:0 4px 14px rgba(208,175,108,.25);
+  transform:translateY(-50%);transition:background .15s,transform .15s}
+.trd-install-home svg{width:18px;height:18px;flex:none}
+.trd-install-home:hover{background:linear-gradient(180deg,#f0d9a2,#E4C98A);transform:translateY(calc(-50% - 1px))}
+.trd-install-home:focus-visible{outline:3px solid #ffd77a;outline-offset:3px}
+@media (min-width:900px){.trd-install-home{right:calc(100% + 28px)}}
+@media (max-width:899px){.trd-install-home{right:calc(100% + 10px);min-height:42px;padding:0 10px;gap:6px;font-size:11px;letter-spacing:.08em}
+  .trd-install-home svg{width:15px;height:15px}}
+@media (max-width:359px){.trd-install-home{right:calc(100% + 6px);padding:0 7px;gap:4px;font-size:10px}}
+@media (display-mode:standalone){.trd-install-home{display:none!important}}
+.trd-install-home[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.trd-install-home{transition:none}}
+</style>
 </head>
 <body class="eol-home">
 <header class="trd-nav" id="trd-nav"><div class="tn-in">
@@ -1805,7 +1823,7 @@ p.stk-ly-a .stk-ly-t{color:#d9c08a;font-weight:400;font-size:14px}
 </div>
 
 <main class="mk mk-b"><header class="hello">
-        <h2 class="hello-h"><button type="button" class="hello-btn hello-coin" id="hello-mission" aria-haspopup="dialog" aria-controls="mission-dlg" aria-expanded="false" aria-label="Learn the mission"><span class="hello-coin-shadow" aria-hidden="true"></span><span class="hello-coin-bob"><span class="hello-coin-face"><img src="/assets/trd/img/mission-coin.webp" srcset="/assets/trd/img/mission-coin-320.webp?v=20261122a 320w, /assets/trd/img/mission-coin-480.webp?v=20261122a 480w, /assets/trd/img/mission-coin-640.webp?v=20261122a 640w, /assets/trd/img/mission-coin.webp 1024w" sizes="(max-width: 699px) 75px, 215px" width="1024" height="1024" alt="" decoding="async"><span class="hello-btn-shine" aria-hidden="true"></span></span></span></button></h2>
+        <h2 class="hello-h"><a class="trd-install-home" id="trd-install-home" href="/app/#install" aria-label="Install App"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg><span>Install App</span></a><button type="button" class="hello-btn hello-coin" id="hello-mission" aria-haspopup="dialog" aria-controls="mission-dlg" aria-expanded="false" aria-label="Learn the mission"><span class="hello-coin-shadow" aria-hidden="true"></span><span class="hello-coin-bob"><span class="hello-coin-face"><img src="/assets/trd/img/mission-coin.webp" srcset="/assets/trd/img/mission-coin-320.webp?v=20261122a 320w, /assets/trd/img/mission-coin-480.webp?v=20261122a 480w, /assets/trd/img/mission-coin-640.webp?v=20261122a 640w, /assets/trd/img/mission-coin.webp 1024w" sizes="(max-width: 699px) 75px, 215px" width="1024" height="1024" alt="" decoding="async"><span class="hello-btn-shine" aria-hidden="true"></span></span></span></button></h2>
         <p class="hello-coin-cap" aria-hidden="true">click to learn the mission</p>
         <p class="hello-hint" aria-hidden="true">tap to learn the mission</p>
         <p class="hello-cta"><a class="hero-cta" href="album.html" data-cta="album"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5v14l11-7z"/></svg><span>Play The Red Pill Album</span><small>22 tracks</small></a></p>
@@ -2848,6 +2866,15 @@ lists.forEach(function(l,i){l.forEach(function(k){if(m[k])N[i].appendChild(m[k])
     document.addEventListener('trdpod:repaint',function(){paint(window.trdPod&&window.trdPod.state());});
     paint(window.trdPod&&window.trdPod.state());
   })();
+})();
+</script>
+<script>
+/* INSTALL APP button on the homepage: plain link to /app/#install. Hidden when running as the installed app (iOS home-screen mode too). */
+(function(){
+  var a=document.getElementById('trd-install-home'); if(!a) return;
+  if(navigator.standalone===true) a.hidden=true;
+  window.addEventListener('appinstalled',function(){a.hidden=true;});
+  a.addEventListener('click',function(){try{if(window.trdTrack)window.trdTrack('event/pwa/home-install-tap','PWA: home install tap',0);}catch(e){}});
 })();
 </script>
 </body>
