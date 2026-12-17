@@ -448,6 +448,9 @@ def inject_css(html: str) -> str:
 def inject_note_and_switcher(html: str, prefix: str, rel: str) -> str:
     note = translation_note(prefix, rel)
     sw = switcher_html(prefix, rel)
+    # An English source page may already carry its own switcher; absolutize() then prefixes its English link with the
+    # locale (e.g. /fr/sponsor.html labelled English, aria-current on English). Replace it with this locale's switcher.
+    html = re.sub(r'<nav class="sf-langs" aria-label="Language">.*?</nav>', lambda _m: sw, html, count=1, flags=re.S)
     if "sf-langs" not in html:
         if '<div class="sf-legal">' in html:
             html = html.replace('<div class="sf-legal">', sw + '\n<div class="sf-legal">', 1)
