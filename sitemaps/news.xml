@@ -2,6 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://therubberduck.net/newsroom/epstein-veto-blocked-or-already-released/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-17T22:08:00-05:00</news:publication_date>
+      <news:title>"blocks release" or "already released"? the Epstein veto, the line most front pages left out, and this morning's override vote</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/newsroom/angry-bird-memo-vs-the-doral-record/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-17T22:08:00-05:00</news:publication_date>
+      <news:title>"angry bird" or deal-maker? a leaked UK memo, Trump's words at Doral, and two scoreboards for one G20</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/newsroom/complete-or-conditional-christmas-ceasefire/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-17T22:08:00-05:00</news:publication_date>
+      <news:title>"complete" or conditional? trump's christmas ceasefire, putin's legitimacy line, and the moscow headline that says dec 24-25</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://therubberduck.net/newsroom/two-morning-headlines-two-on-record-answers/</loc>
     <news:news>
       <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
