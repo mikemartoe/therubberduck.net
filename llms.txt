@@ -13,6 +13,7 @@ The site presents source material and leaves interpretation to the reader. Q dro
 - [The Process](https://therubberduck.net/process.html): a plain-language explanation of how drops were discussed and worked ("dough, crumbs, bakers, bread")
 - [Q Drop Deltas](https://therubberduck.net/deltas/): every Q drop grouped by calendar date (anniversaries), 2017 to 2022
 - [Q Proofs](https://therubberduck.net/q-proofs/): Q drops set beside the public record that answered them, and drops signed Q+
+- [The Rubber Duck Web App](https://therubberduck.net/app/): the site as an installable web app for Windows PC, Mac, iPhone, iPad and Android, free and with no app store. Search the Drop Ledger, open Today's Deltas, read the 518 executive orders and the Q Proofs, browse all 16 rooms in a stackable cassette rack, and turn on push alerts for new drops
 
 ## Library
 
