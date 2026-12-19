@@ -799,6 +799,20 @@ figure.sect-plate figcaption{font-family:var(--font-display)!important;font-size
 .e3-contrib-heatmap .ycal .yg .d.pad{visibility:hidden;cursor:default}
 </style>
 <script src="/assets/trd/analytics.js?v=20261117b" data-trd-keep></script>
+<style id="ledger-media-row-fix">
+/* Image filter row (Drops with Images / Image-only / image:): one full-width row of three equal buttons.
+   Phones: #ldockMore is a 4-column grid, so the group must span every column. Desktop rail: the group is 324px wide. */
+.ldock .lx-media{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;flex:1 1 100%}
+.ldock .lx-media .chip{width:100%;min-width:0;padding:0 6px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
+html.lrail #lrail #ldock .lx-media .chip{padding:0 4px;font-size:10px;letter-spacing:.06em}
+@media (max-width:760px){
+  .ldock .lx-media{grid-column:1 / -1}
+  .ldock .lx-media .chip{min-height:40px;padding:0 4px;font-size:10px;letter-spacing:.06em;line-height:1.15}
+}
+@media (max-width:350px){
+  .ldock .lx-media .chip{font-size:9px;letter-spacing:.03em;padding:0 2px}
+}
+</style>
 </head>
 <body>
 <header class="banner">
