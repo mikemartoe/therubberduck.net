@@ -950,8 +950,8 @@ def room_extra(f, info, merch_items):
                   'track': [{'@type': 'MusicRecording', 'position': i + 1, 'name': html.unescape(t), 'duration': iso_dur(d), 'url': SITE + '/audio/' + s + '.mp3'} for i, (s, t, d) in enumerate(tracks)]})
     if f == 'eo-library/index.html':
         g.append({'@type': 'Dataset', '@id': url + '#dataset', 'name': 'The Executive Order Library: President Donald J. Trump',
-                  'description': '517 official Federal Register executive orders signed by President Donald J. Trump, first term (220) and second term (296), with short summaries.',
-                  'url': url, 'creator': {'@id': ORG_ID}, 'numberOfItems': 517,
+                  'description': '518 official Federal Register executive orders signed by President Donald J. Trump, first term (220) and second term (296), with short summaries.',
+                  'url': url, 'creator': {'@id': ORG_ID}, 'numberOfItems': 518,
                   'about': {'@type': 'Person', 'name': 'Donald J. Trump'}})
     if f in ('ledger.html', 'Qdrops/index.html'):
         g.append({'@type': 'Dataset', 'name': 'The Drop Ledger: every numbered Q drop, #1 to #4,966', 'description': 'Every numbered Q drop from %s to %s, in order, with dates and full text.' % (DROP_RANGE[0].strftime('%B %Y'), DROP_RANGE[1].strftime('%B %Y')),
