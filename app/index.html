@@ -358,7 +358,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <main class="page">
 <div class="head"><h1>Q DROPS. DATES. RESEARCH.</h1><p id="dateLine"></p></div>
 
-<aside class="notice" id="xmas" aria-label="Christmas order-by" hidden><p><b>Christmas 2026</b>Order by Tuesday, December 15 &middot; shipping included &middot; lower 48 only</p><a class="btn" href="/christmas/">See the bundles</a></aside>
 
 <section class="sec" aria-labelledby="h-daily"><h2 id="h-daily">Daily</h2>
 <div class="feat">
@@ -417,16 +416,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <script>
 (function(){
   var $=function(id){return document.getElementById(id);};
-  /* New York date: header line, Today's Deltas link, Christmas strip window */
+  /* New York date: header line, Today's Deltas link */
   var now=new Date(),parts={};
   new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'long',month:'long',day:'numeric',year:'numeric',hour:'2-digit',hourCycle:'h23'}).formatToParts(now).forEach(function(x){parts[x.type]=x.value;});
   $('dateLine').textContent=parts.weekday+', '+parts.month+' '+parts.day;
   var mm=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'2-digit'}).format(now),dd=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',day:'2-digit'}).format(now),k=mm+'-'+dd,a=$('today');
   $('todayKick').textContent='Today \u00b7 '+parts.month.slice(0,3)+' '+parts.day;
   fetch('/data/deltas-index.json').then(function(r){return r.json();}).then(function(j){if(j[k]){a.href='/deltas/'+k+'/';var n=j[k].n,y=(j[k].years||[]).length;$('todayStat').innerHTML='<i>'+n+'</i> drop'+(n===1?'':'s')+' across '+y+' year'+(y===1?'':'s');}}).catch(function(){});
-  /* Christmas order-by strip: shows through Dec 15, 2026 (New York time) */
-  var ymd=+(new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(now).replace(/-/g,''));
-  if(ymd>=20261101&&ymd<=20261215)$('xmas').hidden=false;
   /* Running counts */
   fetch('/data/q-proofs.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){if(d&&d.proofs)$('qpCount').textContent=d.proofs.length;}).catch(function(){});
   (function(){var ac=window.AbortController?new AbortController():null;fetch('/eo-library/data/eos.js',ac?{signal:ac.signal}:{}).then(function(r){var rd=r.body&&r.body.getReader?r.body.getReader():null;if(!rd)return r.text().then(function(t){return t.slice(0,600);});return rd.read().then(function(c){if(ac)ac.abort();return new TextDecoder().decode(c.value||new Uint8Array());});}).then(function(t){var m=/"count":(\d+)/.exec(t);if(m)$('eoCount').textContent=m[1];}).catch(function(){});})();
