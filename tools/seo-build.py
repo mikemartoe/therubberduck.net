@@ -237,7 +237,7 @@ def page(path, title, desc, body, graph, crumb_items, og_image=SHARE, og_type='w
         support_html = (
             '<aside class="wrap support" aria-label="support the mission">\n'
             '<p>Keep the archive running: pick up a signed cap or tee at '
-            '<a href="/merch.html">Rubber Duck Gear & Swap Shop</a>, or get the book '
+            '<a href="/#stores">Rubber Duck Gear &amp; Swap Shop</a>, or get the book '
             '<a href="/book/anon-mission/">anon mission, Volume 1</a> ($19.99 on Gumroad).</p>\n'
             '</aside>'
         )
@@ -270,7 +270,7 @@ def page(path, title, desc, body, graph, crumb_items, og_image=SHARE, og_type='w
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="/">THE RUBBER DUCK&trade;</a>
-<nav aria-label="Rooms">{nav}<a class="shop" href="/merch.html">Rubber Duck Gear & Swap Shop</a><a class="book" href="/book/anon-mission/">anon mission</a></nav></div></header>
+<nav aria-label="Rooms">{nav}<a class="shop" href="/#stores">Rubber Duck Gear &amp; Swap Shop</a><a class="book" href="/book/anon-mission/">anon mission</a></nav></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb">{crumb_html}</nav>
 {body}
