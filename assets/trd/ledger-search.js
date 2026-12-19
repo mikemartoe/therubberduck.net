@@ -40,13 +40,35 @@
 
   /* ---------- the index ---------- */
   var R=[], BYN={}, VOCAB=null, DAYCOUNT={}, MDCOUNT={}, FIRST=null, LAST=null;
+  function imgCapOf(dt, n, i){
+    var v=dt[n+'_'+(i+1)];
+    if(v && typeof v==='object') v=v.alt||v.caption||'';
+    return String(v||'');
+  }
   function build(raw){
+    var di=(root.TRD_DROP_IMAGES && root.TRD_DROP_IMAGES.d)||{};
+    var dt=root.TRD_DROP_IMAGE_TEXT||{};
+    var df=root.TRD_DROP_IMAGE_FILES||{};
+    var dk=root.TRD_DROP_MEDIA_KEYWORDS||{};
     R=(raw||[]).map(function(r){
-      var p=etParts(r[1]), text=r[5]||'';
+      var p=etParts(r[1]), text=r[5]||'', n=r[0];
       var low=norm(text);
       var toks=tokens(text), btok=tokens(r[2]+' '+r[3]);
-      var rec={n:r[0], t:r[1], y:p.y, m:p.m, d:p.d, key:dayKey(p.y,p.m,p.d), d_iso:p.y+'-'+pad2(p.m)+'-'+pad2(p.d), time:fmtTime(p),
-               b:r[2], bd:r[3], l:r[4], e:text, low:low, flat:low.replace(/'/g,''), tok:toks, btok:btok, tokset:null, len:text.replace(/\s+/g,' ').trim().length};
+      var imgs=di[n]||null, hasImg=!!(imgs && imgs.length);
+      var mparts=[];
+      if(dk[n]) mparts.push(String(dk[n]));
+      if(hasImg){
+        for(var ii=0;ii<imgs.length;ii++){
+          var cap=imgCapOf(dt,n,ii); if(cap) mparts.push(cap);
+          var fn=df[n+'_'+(ii+1)]; if(fn){ mparts.push(String(fn)); mparts.push(String(fn).replace(/[_\-.]+/g,' ')); }
+        }
+      }
+      var mediaText=mparts.join(' ').trim();
+      var mlow=norm(mediaText), mtok=tokens(mediaText);
+      var len=text.replace(/\s+/g,' ').trim().length;
+      var rec={n:n, t:r[1], y:p.y, m:p.m, d:p.d, key:dayKey(p.y,p.m,p.d), d_iso:p.y+'-'+pad2(p.m)+'-'+pad2(p.d), time:fmtTime(p),
+               b:r[2], bd:r[3], l:r[4], e:text, low:low, flat:low.replace(/'/g,''), tok:toks, btok:btok, tokset:null, len:len,
+               hasImg:hasImg, imgOnly:hasImg && !len, mediaText:mediaText, mlow:mlow, mtok:mtok, mtokset:null};
       return rec;
     }).sort(function(a,b){return a.n-b.n;});
     BYN={}; DAYCOUNT={}; MDCOUNT={};
@@ -55,7 +77,7 @@
     return R;
   }
   function vocab(){
-    if(VOCAB) return VOCAB; var s={}; R.forEach(function(r){ r.tok.forEach(function(t){ s[t]=1; }); r.btok.forEach(function(t){ s[t]=1; }); }); VOCAB=Object.keys(s); return VOCAB;
+    if(VOCAB) return VOCAB; var s={}; R.forEach(function(r){ r.tok.forEach(function(t){ s[t]=1; }); r.btok.forEach(function(t){ s[t]=1; }); if(r.mtok) r.mtok.forEach(function(t){ s[t]=1; }); }); VOCAB=Object.keys(s); return VOCAB;
   }
   /* Eastern-dated stats for the heatmap (replaces the UTC-built window.QSTATS.daily/monthly). */
   function etStats(){
@@ -216,30 +238,40 @@
     return alts;
   }
   /* Does one alternative match one record? */
-  function altMatch(r, a, exact){
+  function fieldMatch(low, tok, getSet, a, exact){
+    if(!low && (!tok || !tok.length)) return false;
     if(/[^a-z0-9' ]/.test(a)){                           /* punctuation inside ("5:5", "q+", "[ds]") → raw substring */
-      return r.low.indexOf(a)>-1;
+      return low.indexOf(a)>-1;
     }
     var tk=tokens(a);
     if(!tk.length) return true;
     if(tk.length>1){                                     /* phrase: consecutive tokens, last one may be a prefix */
-      var t=r.tok;
-      for(var i=0;i+tk.length<=t.length;i++){
+      for(var i=0;i+tk.length<=tok.length;i++){
         var ok=true;
         for(var j=0;j<tk.length;j++){
           var last=(j===tk.length-1);
-          if(last ? t[i+j].indexOf(tk[j])!==0 : t[i+j]!==tk[j]){ ok=false; break; }
+          if(last ? tok[i+j].indexOf(tk[j])!==0 : tok[i+j]!==tk[j]){ ok=false; break; }
         }
         if(ok) return true;
       }
       return false;
     }
     var w=tk[0];
-    if(w.length<=2 || exact){ if(!r.tokset){ r.tokset={}; r.tok.forEach(function(x){ r.tokset[x]=1; }); } return !!r.tokset[w]; }
-    for(var k=0;k<r.tok.length;k++){ if(r.tok[k].indexOf(w)===0) return true; }
+    if(w.length<=2 || exact){ var set=getSet(); return !!set[w]; }
+    for(var k=0;k<tok.length;k++){ if(tok[k].indexOf(w)===0) return true; }
     return false;
   }
-  function textFilter(pool, groups, useSyn, used){
+  function altMatch(r, a, exact, mediaOnly){
+    var getBodySet=function(){ if(!r.tokset){ r.tokset={}; r.tok.forEach(function(x){ r.tokset[x]=1; }); } return r.tokset; };
+    var getMediaSet=function(){ if(!r.mtokset){ r.mtokset={}; (r.mtok||[]).forEach(function(x){ r.mtokset[x]=1; }); } return r.mtokset; };
+    if(mediaOnly){
+      return !!(r.hasImg && fieldMatch(r.mlow, r.mtok, getMediaSet, a, exact));
+    }
+    if(fieldMatch(r.low, r.tok, getBodySet, a, exact)) return true;
+    if(r.hasImg && r.mlow && fieldMatch(r.mlow, r.mtok, getMediaSet, a, exact)) return true;
+    return false;
+  }
+  function textFilter(pool, groups, useSyn, used, mediaOnly){
     var compiled=groups.map(function(g){
       return g.filter(function(t){ return !(STOP[t.w] && !t.phrase && g.length>1); }).map(function(t){
         var alts=termAlts(t,useSyn); if(alts.length>1 && used) used.push({w:t.w, alts:alts.filter(function(x){return x!==t.w;})});
@@ -250,7 +282,7 @@
       return compiled.some(function(g){
         if(!g.length) return false;
         return g.every(function(t){
-          var hit=t.alts.some(function(a){ return altMatch(r,a,t.exact); });
+          var hit=t.alts.some(function(a){ return altMatch(r,a,t.exact,mediaOnly); });
           return t.neg ? !hit : hit;
         });
       });
@@ -280,10 +312,14 @@
     }); });
     return {groups:out, changed:changed};
   }
-  function textFilterFuzzy(pool, fg){
+  function textFilterFuzzy(pool, fg, mediaOnly){
     return pool.filter(function(r){
       return fg.some(function(g){ return g.every(function(t){
-        var hit = t.fuzzy ? t.fuzzy.some(function(a){ return r.tokset ? !!r.tokset[a] : (r.tok.indexOf(a)>-1); }) : textFilter([r],[[t]],true).length>0;
+        var hit = t.fuzzy ? t.fuzzy.some(function(a){
+          var mHit = !!(r.hasImg && r.mtok && (r.mtokset ? !!r.mtokset[a] : r.mtok.indexOf(a)>-1));
+          if(mediaOnly) return mHit;
+          return (r.tokset ? !!r.tokset[a] : (r.tok.indexOf(a)>-1)) || mHit;
+        }) : textFilter([r],[[t]],true,null,mediaOnly).length>0;
         return t.neg ? !hit : hit; }); });
     });
   }
@@ -547,7 +583,40 @@
     }
     var lowq=norm(raw).trim();
 
+    /* image: prefix search (qagg.news style — searches Media Keywords, captions, and original filenames only) */
+    if(/^image\s*:/i.test(raw)){
+      var imgQ=raw.replace(/^image\s*:/i,'').trim();
+      var imgPool=R.filter(function(r){ return r.hasImg; });
+      info.kind='image'; info.mediaOnly=true;
+      if(!imgQ){
+        info.rows=imgPool;
+        info.label='Drops with Images ('+imgPool.length.toLocaleString('en-US')+') — type a keyword after image: to search Media Keywords.';
+        return info;
+      }
+      var iGroups=parseText(imgQ), iUsed=[];
+      var iRows=textFilter(imgPool, iGroups, !opts.noSyn, iUsed, true);
+      var iHl=[]; iGroups.forEach(function(g){ g.forEach(function(t){ if(t.neg) return; (opts.noSyn?[t.w]:termAlts(t,true)).forEach(function(a){ a=String(a).trim(); if(a && iHl.indexOf(a)<0) iHl.push(a); }); }); });
+      info.used=iUsed; info.hl=iHl;
+      if(!iRows.length){
+        var iFg=fuzzyGroups(iGroups);
+        if(iFg.changed.length){ iRows=textFilterFuzzy(imgPool, iFg.groups, true); if(iRows.length){ info.fuzzy=iFg.changed; iFg.changed.forEach(function(f){ (f.alts||[]).forEach(function(a){ if(a && info.hl.indexOf(a)<0) info.hl.push(String(a)); }); }); } }
+      }
+      info.rows=iRows;
+      var iShown=iGroups.map(function(g){ return g.map(function(t){ return (t.neg?'not ':'')+'\u201c'+t.w+'\u201d'; }).join(' + '); }).join(' or ');
+      info.label='Drops with Images — Media Keywords matching '+iShown+'.';
+      if(!iRows.length) info.empty='No drop image has Media Keywords matching '+iShown+'.';
+      return info;
+    }
+
     /* special lists */
+    if(lowq==='@images'){
+      info.kind='image'; info.rows=R.filter(function(r){ return r.hasImg; });
+      info.label='Drops with Images ('+info.rows.length.toLocaleString('en-US')+').'; return info;
+    }
+    if(lowq==='@image-only'){
+      info.kind='image'; info.rows=R.filter(function(r){ return r.imgOnly; });
+      info.label='Image-only drops ('+info.rows.length.toLocaleString('en-US')+') — drops posted with images and no body text.'; return info;
+    }
     if(lowq==='@start'){
       info.kind='start'; info.order='list'; info.captions={};
       info.rows=START.map(function(s){ info.captions[s.n]=s.c; return BYN[s.n]; }).filter(Boolean);

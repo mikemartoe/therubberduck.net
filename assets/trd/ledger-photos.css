@@ -209,3 +209,7 @@
   .dlb:has(#dlbShare .shr) .dlb-img{max-height:min(46vh, calc(100dvh - 320px))}
   .dlb #dlbShare button{min-height:62px}
 }
+
+/* Original attachment filename under photo tiles (qalerts.app / qagg.news style) */
+.ph-fn{display:block;margin-top:2px;font:400 11px/1.3 var(--font-display,monospace);color:var(--muted);word-break:break-all;opacity:.85}
+.ph-fn mark.lx-hl{background:color-mix(in srgb,var(--accent) 30%,transparent);color:inherit;border-radius:2px;padding:0 2px}

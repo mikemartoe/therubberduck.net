@@ -179,6 +179,19 @@ html[data-theme="dark"] .chip[aria-pressed="true"]{color:#1A1710}
 .arc-row .dimg-t{display:block;min-width:0;padding:0;margin:0;border:0;border-radius:4px;overflow:hidden;cursor:zoom-in;background:var(--surface-2);box-shadow:0 0 0 1px var(--border);transition:box-shadow .18s}
 .arc-row .dimg-t:hover,.arc-row .dimg-t:focus-visible{box-shadow:0 0 0 1px var(--accent),0 0 18px -6px rgba(0,255,65,.45);outline:none}
 .arc-row .dimg-t img{display:block;width:100%;height:auto}
+.arc-row .dimg-files{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:5px;font:400 11.5px/1.35 var(--font-display,monospace);color:var(--muted)}
+.arc-row .dimg-files a{color:var(--muted);text-decoration:none;border-bottom:1px dotted color-mix(in srgb,var(--muted) 45%,transparent);word-break:break-all}
+.arc-row .dimg-files a:hover,.arc-row .dimg-files a:focus-visible{color:var(--accent);border-bottom-color:var(--accent)}
+.arc-row .dimg-kw{margin-top:6px;font-size:12.5px;line-height:1.45;color:var(--muted);font-style:italic}
+.arc-row .dimg-kw summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:5px;font-style:normal;font-family:var(--font-display);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:2px 0;user-select:none}
+.arc-row .dimg-kw summary::-webkit-details-marker{display:none}
+.arc-row .dimg-kw summary:hover,.arc-row .dimg-kw summary:focus-visible{color:var(--accent);outline:none}
+.arc-row .dimg-kw summary::before{content:"▸";font-size:10px;transition:transform .15s}
+.arc-row .dimg-kw[open] summary::before{transform:rotate(90deg)}
+.arc-row .dimg-kw-body{margin:4px 0 0;padding:6px 10px;border-left:2px solid color-mix(in srgb,var(--accent) 45%,var(--border));background:color-mix(in srgb,var(--surface-2) 65%,transparent);border-radius:0 4px 4px 0;color:var(--text);font-size:12.5px;line-height:1.45;font-style:italic;word-break:break-word}
+.arc-row .dimg-kw-body strong{font-style:normal;color:var(--accent);font-weight:600;margin-right:4px}
+.lx-media{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lx-media .lx-img-prefix{font-family:var(--font-display,monospace);letter-spacing:.02em}
 @media (max-width:640px){.arc-row .dimg.dimg-wrap{flex-wrap:wrap}.arc-row .dimg.dimg-wrap .dimg-g{flex-basis:100%!important}}
 .arc-top{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:6px 0 4px;padding:0 0 10px;border-bottom:1px solid var(--border)}
 .arc-top .arc-count{margin:0}
@@ -643,7 +656,7 @@ figure.sect-plate figcaption{font-family:var(--font-display)!important;font-size
 </style>
 <script data-goatcounter="https://therubberduck.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="icon" href="/favicon-duck-white.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-duck-white-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/trd/suggest.css?v=20261103d" data-trd-keep>
-<link rel="stylesheet" href="/assets/trd/ledger-photos.css?v=20261109p2">
+<link rel="stylesheet" href="/assets/trd/ledger-photos.css?v=20261218a">
 <script src="/assets/trd/suggest.js?v=20261103d" data-trd-keep></script>
 <link rel="stylesheet" href="/assets/trd/bookbanner.css" data-trd-keep>
 <script src="/assets/trd/bookbanner.js" data-trd-keep></script>
@@ -843,9 +856,10 @@ figure.sect-plate figcaption{font-family:var(--font-display)!important;font-size
 <script src="data/drops.js?v=0c928f82e1"></script>
 <script src="data/drop-proofs.js?v=20261128b"></script>
 <script src="data/drop-images.js?v=20261030a"></script>
-<script src="data/drop-image-text.js?v=20261109p1"></script>
+<script src="data/drop-image-text.js?v=20261218a"></script>
 <script src="data/drop-image-files.js?v=20261109p1"></script>
-<script src="assets/trd/ledger-search.js?v=9fc2007ad9"></script>
+<script src="data/drop-media-keywords.js?v=20261218a"></script>
+<script src="assets/trd/ledger-search.js?v=20261218a"></script>
 <script src="assets/trd/ledger-starter.js?v=879e8f6469" defer></script>
 <script src="assets/trd/ledger-path.js?v=20261029" defer></script>
 <script type="application/json" class="data">{"brand":{"label":"The Drop Ledger","logo":"images/brand/wordmark.svg","href":"#main"},"links":[{"label":"The record","href":"#archive"},{"label":"Photo Search","href":"/ledger.html?view=photos"},{"label":"Calendar","href":"#calendar"},{"label":"Method","href":"#method"},{"label":"Album","href":"album.html"},{"label":"Process","href":"process.html"}],"cta":{"label":"New? Start here","href":"#start-here"}}</script>
@@ -889,6 +903,11 @@ figure.sect-plate figcaption{font-family:var(--font-display)!important;font-size
         <button type="button" class="chip" data-delta="today" aria-pressed="false">Today<span class="lx-dd"></span></button>
         <button type="button" class="chip" data-delta="tomorrow" aria-pressed="false">Tomorrow<span class="lx-dd"></span></button>
         <button type="button" class="chip lx-spread" data-spread="3" aria-pressed="false">± 3 days</button>
+      </div>
+      <div class="lx-media" id="lxMedia" role="group" aria-label="Filter drops with images">
+        <button type="button" class="chip" data-media="images" aria-pressed="false" title="Show only drops with attached images (qagg style)">Drops with Images</button>
+        <button type="button" class="chip" data-media="image-only" aria-pressed="false" title="Show only image-only drops with no body text">Image-only</button>
+        <button type="button" class="chip lx-img-prefix" id="lxImgPrefix" title="Insert image: to search Media Keywords only">image:</button>
       </div>
         </div>
       </div>
@@ -1578,12 +1597,12 @@ figure.sect-plate figcaption{font-family:var(--font-display)!important;font-size
   /* Every date in the ledger is US Eastern — the same as the 4,966 /drops/<n>/ pages.
      The raw timestamps are zone-free Unix seconds, so this is an exact conversion. assets/trd/ledger-search.js does the work. */
   var LX=window.TRDLedger;
-  var DATA=LX.records().map(function(r){ return {n:r.n, t:r.t, d:r.d_iso, time:r.time, b:r.b, bd:r.bd, l:r.l, e:r.e}; });
+  var DATA=LX.records().map(function(r){ return {n:r.n, t:r.t, d:r.d_iso, time:r.time, b:r.b, bd:r.bd, l:r.l, e:r.e, hasImg:!!r.hasImg, imgOnly:!!r.imgOnly, mediaText:r.mediaText||''}; });
   var BYN={}; DATA.forEach(function(r){ BYN[r.n]=r; });
 
   var ALL=DATA.slice().sort(function(a,b){return a.n-b.n;});
   var PER=12;
-  var state={q:'',board:'all',sort:'newest',page:1,jump:null,filtered:ALL.slice(),res:null,noSyn:false,spread:0};
+  var state={q:'',board:'all',media:'all',sort:'newest',page:1,jump:null,filtered:ALL.slice(),res:null,noSyn:false,spread:0};
   var list=document.getElementById('arcList'),
       count=document.getElementById('arcCount'),
       pageEl=document.getElementById('arcPage'),
@@ -1628,14 +1647,26 @@ figure.sect-plate figcaption{font-family:var(--font-display)!important;font-size
     if(v && typeof v==='object') v=v.alt||v.caption||'';
     return String(v||'');
   }
+  function imgFile(n,i){
+    var F=window.TRD_DROP_IMAGE_FILES||{};
+    return String(F[n+'_'+(i+1)]||'');
+  }
+  function imgKeywords(n){
+    var K=window.TRD_DROP_MEDIA_KEYWORDS||{};
+    var kw=String(K[n]||'').trim();
+    var a=imgsOf(n)||[], caps=[];
+    for(var i=0;i<a.length;i++){ var c=imgText(n,i).trim(); if(c) caps.push(c); }
+    if(kw && caps.length) return caps.join(' · ')+' — '+kw;
+    return kw || caps.join(' · ');
+  }
   function imgsOf(n){ return (DI&&DI.d&&DI.d[n])||null; }
-  function imgsHTML(n){
+  function imgsHTML(n, res){
     var a=imgsOf(n); if(!a||!a.length) return '';
     var k=a.length, MAXH=k>1?300:440, GAP=8;
     var groups=k<=2?[a.map(function(x,i){return i;})]:(k===3?[[0,1],[2]]:[[0,1],[2,3]]);
     var S=0, SW=0; a.forEach(function(im){ S+=im.sw/im.sh; SW+=im.sw; });
     var maxW=Math.min(SW+GAP*(k-1), Math.round(MAXH*S+GAP*(k-1)));
-    return '<div class="dimg'+(k>2?' dimg-wrap':'')+'" style="max-width:'+maxW+'px">'+groups.map(function(g){
+    var out='<div class="dimg'+(k>2?' dimg-wrap':'')+'" style="max-width:'+maxW+'px">'+groups.map(function(g){
       var gs=0; g.forEach(function(i){ gs+=a[i].sw/a[i].sh; });
       return '<div class="dimg-g" style="flex:'+gs.toFixed(4)+' 1 '+(GAP*(g.length-1))+'px;max-width:'+Math.round(MAXH*gs+GAP*(g.length-1))+'px">'+g.map(function(i){
         var im=a[i], ar=im.sw/im.sh, cap=imgText(n,i), lab=cap||('Q drop #'+n+(k>1?', image '+(i+1)+' of '+k:', image'));
@@ -1643,6 +1674,22 @@ figure.sect-plate figcaption{font-family:var(--font-display)!important;font-size
           '<img src="'+esc(DI.base+im.sm)+'" width="'+im.sw+'" height="'+im.sh+'" loading="lazy" decoding="async" alt="'+esc(lab)+'"></button>';
       }).join('')+'</div>';
     }).join('')+'</div>';
+    var fns=[];
+    for(var fi=0;fi<k;fi++){
+      var fn=imgFile(n,fi);
+      if(fn) fns.push('<a href="'+esc(DI.base+a[fi].src)+'" target="_blank" rel="noopener noreferrer" title="Original attachment filename">'+esc(fn)+'</a>');
+    }
+    if(fns.length) out+='<div class="dimg-files">'+fns.join('')+'</div>';
+    var kw=imgKeywords(n);
+    if(kw){
+      var openKw=false;
+      if(res && res.hl && res.hl.length){
+        var kwLow=kw.toLowerCase();
+        openKw=res.hl.some(function(w){ return w && kwLow.indexOf(String(w).toLowerCase())>-1; });
+      }
+      out+='<details class="dimg-kw"'+(openKw?' open':'')+'><summary>Media Keywords</summary><p class="dimg-kw-body"><strong>Media Keywords:</strong> '+esc(kw)+'</p></details>';
+    }
+    return out;
   }
   var LB=null;
   function lightbox(){
@@ -1721,6 +1768,8 @@ figure.sect-plate figcaption{font-family:var(--font-display)!important;font-size
     state.jump=(res.kind==='number' && res.rows.length===1)?res.jump:null;
     var rows=res.rows.map(function(r){ return BYN[r.n]; });
     if(state.board!=='all' && res.kind!=='number') rows=rows.filter(function(r){ return r.b===state.board; });
+    if(state.media==='images' && res.kind!=='number') rows=rows.filter(function(r){ return r.hasImg; });
+    else if(state.media==='image-only' && res.kind!=='number') rows=rows.filter(function(r){ return r.imgOnly; });
     if(res.order!=='list'){
       if(state.sort==='newest') rows.sort(function(a,b){return b.n-a.n;});
       if(state.sort==='oldest') rows.sort(function(a,b){return a.t-b.t;});
@@ -1731,6 +1780,7 @@ figure.sect-plate figcaption{font-family:var(--font-display)!important;font-size
     if(state.page>pages) state.page=pages;
     render();
     syncDeltaRow();
+    syncMediaRow();
   }
   /* "N drops" is the size of the whole filtered set (state.filtered), never the
      endless-scroll window and never a count of how many times the words occur. */
@@ -1744,6 +1794,7 @@ figure.sect-plate figcaption{font-family:var(--font-display)!important;font-size
       parts.push('view=photos');
       var typ=window.TRDLedgerPhotos.state.type; if(typ) parts.push('type='+encodeURIComponent(typ));
     }
+    if(state.media && state.media!=='all') parts.push('media='+encodeURIComponent(state.media));
     if(/^(today|yesterday|tomorrow)$/i.test(q)) parts.push('delta='+encodeURIComponent(q.toLowerCase()));
     else if(q) parts.push('q='+encodeURIComponent(q));
     return 'https://www.therubberduck.net/ledger.html'+(parts.length?('?'+parts.join('&')):'');
@@ -1846,7 +1897,7 @@ figure.sect-plate figcaption{font-family:var(--font-display)!important;font-size
     return n;
   }
   function rowHTML(r, caps){
-    var pics = imgsHTML(r.n);
+    var pics = imgsHTML(r.n, state.res);
     var body = r.e
       ? '<div class="ex fmt">'+fmtBlock(r.e)+'</div>'+pics
       : (pics || '<span class="nobody">No body text in the capture — an image-only post.</span>');
@@ -2083,10 +2134,12 @@ figure.sect-plate figcaption{font-family:var(--font-display)!important;font-size
     urlT=setTimeout(function(){
       try{
         var u=new URL(location.href), q=state.q.trim();
-        u.searchParams.delete('q'); u.searchParams.delete('delta'); u.searchParams.delete('view'); u.searchParams.delete('type');
+        u.searchParams.delete('q'); u.searchParams.delete('delta'); u.searchParams.delete('view'); u.searchParams.delete('type'); u.searchParams.delete('media');
         if(window.TRDLedgerPhotos && window.TRDLedgerPhotos.state.view==='photos'){
           u.searchParams.set('view','photos');
           var typ=window.TRDLedgerPhotos.state.type; if(typ) u.searchParams.set('type',typ);
+        } else if(state.media && state.media!=='all'){
+          u.searchParams.set('media', state.media);
         }
         if(/^(today|yesterday|tomorrow)$/i.test(q)) u.searchParams.set('delta',q.toLowerCase());
         else if(q) u.searchParams.set('q',q);
@@ -2206,6 +2259,35 @@ figure.sect-plate figcaption{font-family:var(--font-display)!important;font-size
     });
   }
 
+  /* ---- Media filters: Drops with Images / Image-only / image: prefix (qagg.news + qalerts.app style) ---- */
+  var mediaRow=document.getElementById('lxMedia');
+  function syncMediaRow(){
+    if(!mediaRow) return;
+    [].slice.call(mediaRow.querySelectorAll('[data-media]')).forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-media')===state.media?'true':'false');
+    });
+  }
+  if(mediaRow){
+    mediaRow.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      if(b.id==='lxImgPrefix'){
+        var cur=(query.value||'').trim();
+        var next=/^images*:/i.test(cur)?cur:('image:'+(cur?cur:''));
+        query.value=next;
+        try{ query.focus({preventScroll:true}); query.setSelectionRange(next.length,next.length); }catch(er){}
+        if(cur) setQuery(next,{scroll:true});
+        return;
+      }
+      if(b.hasAttribute('data-media')){
+        var m=b.getAttribute('data-media');
+        state.media=(state.media===m)?'all':m;
+        state.page=1;
+        apply(); syncURL();
+        if(isPhone()) phoneResults(true); else if(!listInView()) scrollToResults();
+      }
+    });
+  }
+
   /* ---- hero + heatmap + starter hooks: anything carrying data-arc-query / data-lx-q drives the ledger ---- */
   function syncHero(v){
     [].slice.call(document.querySelectorAll('[data-arc-query]')).forEach(function(el){ if(el.tagName==='INPUT' && el.value!==v) el.value=v; });
@@ -2250,6 +2332,8 @@ figure.sect-plate figcaption{font-family:var(--font-display)!important;font-size
     try{
       var sp=new URLSearchParams(location.search);
       q = q || sp.get('q') || sp.get('delta') || '';
+      var med=sp.get('media');
+      if(med==='images' || med==='image-only') state.media=med;
     }catch(err){}
     if(q){ state.q=q; query.value=q; syncHero(q); }
     state.qLink=!!q && !m;
@@ -2543,7 +2627,7 @@ html.lrail.lx-photos .arc-wrap,html.lx-photos.lrail .arc-wrap{grid-template-colu
   .dlb{padding:60px 8px 150px}
 }
 </style>
-<script src="assets/trd/ledger-photos.js?v=20261121a"></script>
+<script src="assets/trd/ledger-photos.js?v=20261218a"></script>
 <script src="/assets/trd/onair.js?v=20261214c" defer data-trd-keep></script>
 <style id="ledger-search-top">
 /* Ledger-only layout pass, 2026-11-20: slim the masthead into the ON AIR row,

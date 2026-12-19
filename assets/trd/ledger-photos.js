@@ -6,6 +6,7 @@
   if(!LX || !root.TRD_DROP_IMAGES) return;
 
   var TYPES=[
+    {id:'image-only', label:'Image-only', re:null},
     {id:'photo', label:'Photo', re:/\bphotos?\b|\bphotograph/i},
     {id:'screenshot', label:'Screenshot', re:/\bscreenshots?\b|\bscreen\s*shots?\b/i},
     {id:'tweet', label:'Tweet', re:/\btweets?\b/i},
@@ -24,9 +25,14 @@
     var F=root.TRD_DROP_IMAGE_FILES||{};
     return String(F[n+'_'+(i+1)]||'');
   }
-  function typesOf(cap){
+  function kwOf(n){
+    var K=root.TRD_DROP_MEDIA_KEYWORDS||{};
+    return String(K[n]||'');
+  }
+  function typesOf(cap, imgOnly){
     var out=[], i;
-    for(i=0;i<TYPES.length;i++) if(TYPES[i].re.test(cap)) out.push(TYPES[i].id);
+    if(imgOnly) out.push('image-only');
+    for(i=0;i<TYPES.length;i++) if(TYPES[i].re && TYPES[i].re.test(cap)) out.push(TYPES[i].id);
     return out;
   }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -43,12 +49,12 @@
   Object.keys(DI.d).forEach(function(k){
     var n=+k, rec=LX.byN(n), arr=DI.d[k]||[];
     arr.forEach(function(im,i){
-      var cap=capOf(n,i), fn=fileOf(n,i);
+      var cap=capOf(n,i), fn=fileOf(n,i), kw=kwOf(n), imgOnly=!!(rec && rec.imgOnly);
       ITEMS.push({
         n:n, i:i, src:im.src, sm:im.sm, w:im.w, h:im.h, sw:im.sw, sh:im.sh,
-        cap:cap, fn:fn, types:typesOf(cap),
+        cap:cap, fn:fn, kw:kw, imgOnly:imgOnly, types:typesOf(cap, imgOnly),
         d:rec?rec.d_iso:'', t:rec?rec.t:0,
-        hay:norm(cap+' '+fn+' #'+n+' '+n)
+        hay:norm(cap+' '+kw+' '+fn+' '+fn.replace(/[_\-.]+/g,' ')+' #'+n+' '+n)
       });
     });
   });
@@ -183,7 +189,7 @@
 
   function filterPhotos(q, type, sort){
     var rows=ITEMS.slice(), label='', groups=null, date=null, num=null, typed=(q||'').trim();
-    var raw=typed.replace(/[?!.,;:]+$/,'');
+    var raw=typed.replace(/^image\s*:\s*/i,'').replace(/[?!.,;:]+$/,'');
     var note='';
     if(LX && LX.looksLikeQuestion && LX.looksLikeQuestion(typed)){
       var cq=LX.cleanQuestionQuery(raw);
@@ -229,15 +235,33 @@
 
   /* ---- render ---- */
   var BATCH=80, shown=0, pending=null;
+  function kwSnippet(kw, hl){
+    if(!kw || !hl || !hl.length) return '';
+    var low=kw.toLowerCase(), idx=-1;
+    for(var i=0;i<hl.length;i++){
+      var p=low.indexOf(String(hl[i]||'').toLowerCase());
+      if(p>-1){ idx=p; break; }
+    }
+    if(idx<0) return kw.length>140?kw.slice(0,140)+'…':kw;
+    var lo=Math.max(0, idx-45), hi=Math.min(kw.length, idx+95);
+    return (lo>0?'…':'')+kw.slice(lo,hi)+(hi<kw.length?'…':'');
+  }
   function tileHTML(it, hl){
     var lab=it.cap || ('Q drop #'+it.n+(it.i?' image '+(it.i+1):''));
-    var showCap=!!(hl && hl.length && it.cap);
+    var showCap=!!(hl && hl.length && (it.cap || it.kw));
+    var capText=it.cap;
+    if(showCap && it.kw){
+      var capLow=norm(it.cap||'');
+      var capHas=hl.some(function(w){ return capLow.indexOf(norm(w))>-1; });
+      if(!capHas) capText='Media Keywords: '+kwSnippet(it.kw, hl);
+    }
     var date='';
     if(it.d){ var p=it.d.split('-'); date=parseInt(p[2],10)+' '+LX.MON[parseInt(p[1],10)-1]+' '+p[0]; }
     return '<button type="button" class="ph-tile" role="listitem" data-ph-n="'+it.n+'" data-ph-i="'+it.i+'" aria-label="Enlarge '+esc(lab)+'">'+
       '<span class="ph-thumb"><img src="'+esc(DI.base+it.sm)+'" width="'+it.sw+'" height="'+it.sh+'" loading="lazy" decoding="async" alt="'+esc(lab)+'"></span>'+
       '<span class="ph-meta"><span class="ph-n">#'+nf(it.n)+'</span>'+(date?'<span class="ph-d">'+esc(date)+'</span>':'')+
-      (showCap?'<span class="ph-cap">'+markText(it.cap, hl)+'</span>':'')+
+      (it.fn?'<span class="ph-fn">'+markText(it.fn, hl)+'</span>':'')+
+      (showCap && capText?'<span class="ph-cap">'+markText(capText, hl)+'</span>':'')+
       '</span></button>';
   }
   function paintMore(){
