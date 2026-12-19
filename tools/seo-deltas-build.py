@@ -319,7 +319,7 @@ def build_proofs():
           'hasPart': {'@type': 'ItemList', 'name': 'Q proofs, one by one', 'numberOfItems': len(PROOFS), 'itemListElement': [{'@type': 'ListItem', 'position': j + 1, 'url': SITE + '/q-proofs/%s/' % p['slug'], 'name': 'Q Proof: ' + p['title']} for j, p in enumerate(PROOFS)]},
           'mainEntity': {'@type': 'ItemList', 'name': 'Q drops signed Q+', 'numberOfItems': len(QPLUS), 'itemListElement': items}}]
     S.write('q-proofs/index.html', page('/q-proofs/', title, desc, body, g, [('Home', '/'), ('Q Drops', '/drops/'), ('Q Proofs', '/q-proofs/')],
-                                      og_image=SITE + '/images/brand/room-q-proofs-20261128.jpg?v=20261128',
+                                      og_image=SITE + '/images/brand/room-q-proofs-20261219.jpg',
                                       extra_head=og_size('The Q Proofs room on The Rubber Duck: a Q proof is a Q drop set beside the public record that answered it. %d proofs.' % len(PROOFS)) + DX_CSS + QP_CSS + PWA_HEAD + APPBAR))
     SM.insert(1, ('/q-proofs/', TODAY))
 

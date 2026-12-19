@@ -217,7 +217,7 @@ def page(path, title, desc, body, graph, crumb_items, og_image=SHARE, og_type='w
             '<link rel="stylesheet" href="/assets/trd/share.css?v=20261030c">\n'
             '<link rel="stylesheet" href="/assets/trd/support-strip.css?v=20261120a">\n'
             '<script src="/assets/trd/share.js?v=7861f370e4" data-trd-keep></script>\n'
-            '<script src="/assets/trd/support-strip.js?v=20261219qdl" data-trd-keep></script>\n'
+            '<script src="/assets/trd/support-strip.js?v=20261219qdl2" data-trd-keep></script>\n'
         )
         support_html = (
             '<aside class="wrap trd-ss" id="trdSupportStrip" data-ss-kind="%s" data-ss-id="%s" aria-label="support the mission">\n'

@@ -38,9 +38,9 @@
       kind: 'ledger', id: 'ledger',
       page: SITE + '/ledger.html',
       text: 'The Q-drop Ledger',
-      thumb: SITE + '/images/brand/room-ledger-20261103.jpg',
-      file: SITE + '/images/brand/room-ledger-20261103.jpg',
-      fileName: 'drop-ledger.jpg',
+      thumb: SITE + '/images/brand/room-q-drop-ledger-20261219.jpg',
+      file: SITE + '/images/brand/room-q-drop-ledger-20261219.jpg',
+      fileName: 'q-drop-ledger.jpg',
       compact: true, only: SHARE_ONLY,
       groupLabel: 'Share the Ledger'
     }));
@@ -51,8 +51,8 @@
       kind: 'home', id: 'home',
       page: SITE + '/',
       text: 'The Rubber Duck',
-      thumb: SITE + '/images/brand/room-home-20261103.jpg',
-      file: SITE + '/images/brand/room-home-20261103.jpg',
+      thumb: SITE + '/images/brand/room-home-20261219.jpg',
+      file: SITE + '/images/brand/room-home-20261219.jpg',
       fileName: 'the-rubber-duck.jpg',
       compact: true, only: SHARE_ONLY,
       groupLabel: 'Share the site'

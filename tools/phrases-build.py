@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET = ZoneInfo("America/New_York")
 BASE = "https://therubberduck.net"
 TODAY = datetime.date.today().isoformat()
-OG = BASE + "/images/brand/room-drops-20261103.jpg?v=20261103"
+OG = BASE + "/images/brand/room-drops-20261219.jpg"
 
 PHRASES = [
  ("trust-the-plan", "Trust the Plan", "trust the plan", r"trust the plan"),
