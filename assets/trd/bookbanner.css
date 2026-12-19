@@ -220,7 +220,7 @@ a.trd-shopsign::before{content:""; align-self:stretch; height:9px; margin-bottom
 a.trd-shopsign:hover,a.trd-shopsign:focus-visible{transform:translateY(-2px); box-shadow:0 0 0 1px #2a190e,0 10px 20px rgba(0,0,0,.6),0 0 24px rgba(255,200,110,.35)}
 a.trd-shopsign:focus-visible{outline:2px solid #FFD77A; outline-offset:3px}
 /* wide screens: the shop sign stays in the header row, right after the links (it used to be pinned to the
-   right edge, which laid it over "The Drop Ledger" and "The Red Pill Album") */
+   right edge, which laid it over "The Q-drop Ledger" and "The Red Pill Album") */
 @media (min-width:1180px){
   a.trd-shopsign{margin-left:6px}
 }

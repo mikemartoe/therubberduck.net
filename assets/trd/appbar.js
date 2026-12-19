@@ -46,7 +46,7 @@
     '.tab a:focus-visible,.tab button:focus-visible,.tab summary:focus-visible{outline:2px solid #00ED39;outline-offset:2px}';
   (D.head || H).appendChild(css);
 
-  var MENU = [['/app/', 'App home'], ['/ledger.html', 'Drop Ledger'], ['/deltas/', 'Deltas'], ['/q-proofs/', 'Q Proofs'],
+  var MENU = [['/app/', 'App home'], ['/ledger.html', 'Q-drop Ledger'], ['/deltas/', 'Deltas'], ['/q-proofs/', 'Q Proofs'],
     ['/videos.html', 'Videos'], ['/listening-room.html', 'Audio'], ['/pdfs.html', 'Docs'], ['/x/', 'X Archive'],
     ['/alerts/', 'Get alerts'], ['/#stores', 'Shop']];
 

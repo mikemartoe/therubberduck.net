@@ -4,18 +4,18 @@ A shorter room map is at https://therubberduck.net/llms.txt.
 
 therubberduck.net is The Rubber Duck's open archive of the Q era. The homepage describes it as: every Q drop, videos, X Spaces, PDFs, memes and 100,000+ Twitter/X posts, plus Rubber Duck Gear & Swap Shop and the book anon mission.
 
-The site presents source material and leaves interpretation to the reader. Q drop pages reproduce the posted text; the drop ledger links each drop to its original post on the 4plebs archive and to the original anon research thread. Library documents are public records, papers and books as published by their authors; a library page's summary describes the document, it does not endorse it. Executive orders are official Federal Register documents. DUCK SAUCE pages are commentary, opinion and X threads by The Rubber Duck, distinct from the primary-source archive rooms. Everything in the archive is free to read.
+The site presents source material and leaves interpretation to the reader. Q drop pages reproduce the posted text; the Q-drop Ledger links each drop to its original post on the 4plebs archive and to the original anon research thread. Library documents are public records, papers and books as published by their authors; a library page's summary describes the document, it does not endorse it. Executive orders are official Federal Register documents. DUCK SAUCE pages are commentary, opinion and X threads by The Rubber Duck, distinct from the primary-source archive rooms. Everything in the archive is free to read.
 
 This file is a plain-text map of the main rooms, with each room's own URL and the short description published on that page.
 
 ## Q drops
 
-- https://therubberduck.net/ledger.html — The Drop Ledger: every numbered Q drop, #1 to #4,966, in order as originally posted. Search by number, date or phrase, with a way back to each original source.
+- https://therubberduck.net/ledger.html — The Q-drop Ledger: every numbered Q drop, #1 to #4,966, in order as originally posted. Search by number, date or phrase, with a way back to each original source.
 - https://therubberduck.net/drops/ — All 4,966 numbered Q drops, October 2017 to November 2022, by month and by number, with full text and dates. Individual drops live at /drops/1/ through /drops/4966/.
 - https://therubberduck.net/process.html — Dough, crumbs, bakers, bread and dissemination: how a drop was worked, explained in plain words. It shows the process and leaves the answers to you.
 - https://therubberduck.net/deltas/ — Q drop deltas, day by day: every Q drop posted on each calendar date from 2017 to 2022, on 319 date pages.
 - https://therubberduck.net/q-proofs/ — Q proofs: Q drops set beside the public record that answered them. 81 proofs with the drop and the public record side by side, all 35 drops signed Q+, and the Book of Q Proofs.
-- https://therubberduck.net/app/ — The Rubber Duck Web App: the whole site as an installable web app for Windows PC, Mac, iPhone, iPad and Android. Free, installs from the browser with no app store. Search the Drop Ledger, open Today's Deltas, read the 518 executive orders and the Q Proofs, browse all 16 rooms in a stackable cassette rack, and turn on push alerts for new drops and the daily Deltas.
+- https://therubberduck.net/app/ — The Rubber Duck Web App: the whole site as an installable web app for Windows PC, Mac, iPhone, iPad and Android. Free, installs from the browser with no app store. Search The Q-drop Ledger, open Today's Deltas, read the 518 executive orders and the Q Proofs, browse all 16 rooms in a stackable cassette rack, and turn on push alerts for new drops and the daily Deltas.
 
 ## Library
 

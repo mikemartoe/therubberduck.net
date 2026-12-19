@@ -1,4 +1,4 @@
-/* The Drop Ledger: the newcomer layer — ten starter buttons and their small panels.
+/* The Q-drop Ledger: the newcomer layer — ten starter buttons and their small panels.
    Every button just runs a normal ledger search, so nothing here can break the list. */
 (function(){
   'use strict';

@@ -161,7 +161,7 @@ def signup_block():
             '<p class="signup-h" id="signup-h">Get The Rubber Duck updates by email</p>'
             '<p class="signup-p">One short note when something new lands: drops, videos, books and collectibles.</p>'
             + signup_form('signup-email') + '</div></aside>\n')
-NAV = [('/', 'Home'), ('/ledger.html', 'Drop Ledger'), ('/videos.html', 'Video Room'), ('/listening-room.html', 'Listening Room'),
+NAV = [('/', 'Home'), ('/ledger.html', 'Q-drop Ledger'), ('/videos.html', 'Video Room'), ('/listening-room.html', 'Listening Room'),
        ('/pdfs.html', 'SCI[F]'), ('/x/', 'X Archive'), ('/memes.html', 'Meme Dump'), ('/album.html', 'Red Pill Album')]
 
 DROP_OG = 'https://memes.therubberduck.net/drops/og2/%d.jpg'   # right-sized share cards on R2 (tools/drop-cards/rightsize.py); old 1200x630 in drops/og/
@@ -217,7 +217,7 @@ def page(path, title, desc, body, graph, crumb_items, og_image=SHARE, og_type='w
             '<link rel="stylesheet" href="/assets/trd/share.css?v=20261030c">\n'
             '<link rel="stylesheet" href="/assets/trd/support-strip.css?v=20261120a">\n'
             '<script src="/assets/trd/share.js?v=7861f370e4" data-trd-keep></script>\n'
-            '<script src="/assets/trd/support-strip.js?v=20261120a" data-trd-keep></script>\n'
+            '<script src="/assets/trd/support-strip.js?v=20261219qdl" data-trd-keep></script>\n'
         )
         support_html = (
             '<aside class="wrap trd-ss" id="trdSupportStrip" data-ss-kind="%s" data-ss-id="%s" aria-label="support the mission">\n'
@@ -364,7 +364,7 @@ def build_drops():
         witness = open(wpath, encoding='utf-8').read().strip() if os.path.exists(wpath) else ''
         witness = strip_board_credit(witness)
         body = ('<h1>Q Drop #%d</h1>' % n + drop_card(d, own_link=False) + witness +
-                '<ul class="links"><li><a href="/ledger.html#drop-%d">Open Q drop #%d in The Drop Ledger</a></li>' % (n, n) +
+                '<ul class="links"><li><a href="/ledger.html#drop-%d">Open Q drop #%d in The Q-drop Ledger</a></li>' % (n, n) +
                 # No board credit (2026-10-30): no original-board, 4plebs or qalerts.app links on drop pages.
                 '<li><a href="/drops/%s/">All Q drops from %s</a></li></ul>' % (mk, mname) + pn)
         g = [{'@type': 'CreativeWork', '@id': SITE + '/drops/%d/#drop' % n, 'name': 'Q drop #%d' % n, 'text': d['text'][:5000],
@@ -385,7 +385,7 @@ def build_drops():
         pn = '<nav class="pn">%s%s</nav>' % (
             ('<a rel="prev" href="/drops/%s/">&lsaquo; Q drops from %s</a>' % (mkeys[j - 1], months[mkeys[j - 1]][0]['dt'].strftime('%B %Y'))) if j else '<span></span>',
             ('<a rel="next" href="/drops/%s/">Q drops from %s &rsaquo;</a>' % (mkeys[j + 1], months[mkeys[j + 1]][0]['dt'].strftime('%B %Y'))) if j + 1 < len(mkeys) else '<span></span>')
-        body = ('<h1>Q Drops, %s</h1><p class="lede">%d drops, #%d to #%d, as originally posted. Search them all in <a href="/ledger.html">The Drop Ledger</a>.</p>' % (mname, len(ds), ds[0]['n'], ds[-1]['n'])
+        body = ('<h1>Q Drops, %s</h1><p class="lede">%d drops, #%d to #%d, as originally posted. Search them all in <a href="/ledger.html">The Q-drop Ledger</a>.</p>' % (mname, len(ds), ds[0]['n'], ds[-1]['n'])
                 + pn + ''.join(drop_card(d) for d in ds) + pn)
         g = [{'@type': 'CollectionPage', '@id': SITE + '/drops/%s/#c' % mk, 'name': title, 'url': SITE + '/drops/%s/' % mk, 'isPartOf': {'@id': SITE + '/drops/#archive'}}]
         write('drops/%s/index.html' % mk, page('/drops/%s/' % mk, title, desc, body, g, [('Home', '/'), ('Q Drops', '/drops/'), (mname, '/drops/%s/' % mk)]))
@@ -397,7 +397,7 @@ def build_drops():
     desc = clip('All %s numbered Q drops, %s to %s, by month and by number, with full text and dates. From The Rubber Duck.' % (format(len(drops), ','), drops[0]['dt'].strftime('%B %Y'), drops[-1]['dt'].strftime('%B %Y')))
     global DROP_RANGE
     DROP_RANGE = (drops[0]['dt'], drops[-1]['dt'])
-    body = ('<h1>Every Q Drop, by Month</h1><p class="lede">All %s numbered drops, #1 to #%d, as originally posted. Each month has its own page, and every drop has its own page. For search and filters, open <a href="/ledger.html">The Drop Ledger</a>; for how a drop was worked, read <a href="/process.html">The Process</a>.</p>' % (format(len(drops), ','), drops[-1]['n'])
+    body = ('<h1>Every Q Drop, by Month</h1><p class="lede">All %s numbered drops, #1 to #%d, as originally posted. Each month has its own page, and every drop has its own page. For search and filters, open <a href="/ledger.html">The Q-drop Ledger</a>; for how a drop was worked, read <a href="/process.html">The Process</a>.</p>' % (format(len(drops), ','), drops[-1]['n'])
             + '<p class="dx-more">Read the drops by phrase in <a href="/phrases/">Well-Known Q Phrases</a>, every drop that uses lines like &ldquo;trust the plan&rdquo; and &ldquo;future proves past&rdquo;.</p>'
             + '<ul class="months">' + rows + '</ul>'
             + '<h2>Jump to a drop</h2><p class="jump">' + ' &middot; '.join('<a href="/drops/%d/">Q drop #%d</a>' % (k, k) for k in [1, 2, 3, 4, 34, 100, 500, 1000, 1061, 1500, 2000, 2500, 3000, 3500, 4000, 4500, drops[-1]['n']] if k <= drops[-1]['n']) + '</p>')
@@ -872,7 +872,7 @@ def build_book():
             '<p class="lede"><b>anon mission</b> or <i>all you need to know about q - and how they made you afraid to ask</i>. A polished, printable PDF by The Rubber Duck.</p>'
             '<dl class="facts"><dt>Price</dt><dd>$19.99</dd><dt>Format</dt><dd>PDF, printable</dd><dt>Author</dt><dd>The Rubber Duck</dd><dt>Sold through</dt><dd>Gumroad</dd></dl>'
             '<p class="cta"><a class="btn" href="%s" rel="noopener">Get your copy on Gumroad, $19.99</a></p>'
-            '<p>Want the background first? Read every drop in <a href="/ledger.html">The Drop Ledger</a> or <a href="/drops/">by month</a>, see <a href="/process.html">how a drop was worked</a>, and browse the <a href="/library/">SCI[F] library</a>.</p></div></div>') % GUMROAD
+            '<p>Want the background first? Read every drop in <a href="/ledger.html">The Q-drop Ledger</a> or <a href="/drops/">by month</a>, see <a href="/process.html">how a drop was worked</a>, and browse the <a href="/library/">SCI[F] library</a>.</p></div></div>') % GUMROAD
     write('book/anon-mission/index.html', page(url, title, desc, body, [book_ld()], [('Home', '/'), ('anon mission, Volume 1', url)],
           og_image=SITE + '/assets/trd/img/anon-mission-book-face@2x.webp', og_type='book'))
     add_sm('shop', url, TODAY, images=[(SITE + '/assets/trd/img/anon-mission-book-face@2x.webp', 'anon mission, Volume 1')])
@@ -882,7 +882,7 @@ ROOMS = OrderedDict([
     ('index.html', {'path': '/', 'title': 'The Rubber Duck&trade; | Q Drops Archive, Videos, X Spaces, Merch and Books',
                     'desc': 'Welcome, curious minds. The Rubber Duck\'s open archive of the Q era: every Q drop, videos, X Spaces, PDFs, memes and 100,000+ Twitter/X posts, plus Rubber Duck Gear & Swap Shop and the book anon mission.',
                     'crumbs': [('Home', '/')], 'img': '/images/brand/social-default-20261030.png'}),
-    ('ledger.html', {'path': '/ledger.html', 'title': None, 'desc': None, 'crumbs': [('Home', '/'), ('The Drop Ledger', '/ledger.html')], 'img': None}),
+    ('ledger.html', {'path': '/ledger.html', 'title': None, 'desc': None, 'crumbs': [('Home', '/'), ('The Q-drop Ledger', '/ledger.html')], 'img': None}),
     ('Qdrops/index.html', {'path': '/Qdrops/', 'title': None, 'desc': None, 'crumbs': [('Home', '/'), ('Q Drop Archive', '/Qdrops/')], 'img': None}),
     ('videos.html', {'path': '/videos.html', 'title': 'Videos and Livestreams | The Rubber Duck&trade; Drive-In on Rumble', 'desc': None,
                      'crumbs': [('Home', '/'), ('Video Room', '/videos.html')], 'img': '/assets/trd/img/share-videos.jpg'}),
@@ -935,7 +935,7 @@ def room_extra(f, info, merch_items):
         g.append(book_ld())
         g.append({'@type': 'ItemList', 'name': 'Rooms at The Rubber Duck', 'itemListElement': [
             {'@type': 'SiteNavigationElement', 'position': i + 1, 'name': n, 'url': SITE + u} for i, (u, n) in enumerate([
-                ('/videos.html', 'Video Room'), ('/listening-room.html', 'Listening Room'), ('/ledger.html', 'The Drop Ledger'), ('/memes.html', 'The Meme Dump'),
+                ('/videos.html', 'Video Room'), ('/listening-room.html', 'Listening Room'), ('/ledger.html', 'The Q-drop Ledger'), ('/memes.html', 'The Meme Dump'),
                 ('/pdfs.html', 'SCI[F]'), ('/x/', 'Twitter / X Archive'), ('/album.html', 'Red Pill Album'), ('/merch.html', 'Rubber Duck Gear & Swap Shop')])]})
     if f == 'merch.html':
         g.append({'@type': 'OnlineStore', '@id': SITE + '/merch.html#store', 'name': 'Rubber Duck Gear & Swap Shop', 'url': url, 'parentOrganization': {'@id': ORG_ID}, 'brand': {'@type': 'Brand', 'name': 'The Rubber Duck'}})
@@ -954,7 +954,7 @@ def room_extra(f, info, merch_items):
                   'url': url, 'creator': {'@id': ORG_ID}, 'numberOfItems': 518,
                   'about': {'@type': 'Person', 'name': 'Donald J. Trump'}})
     if f in ('ledger.html', 'Qdrops/index.html'):
-        g.append({'@type': 'Dataset', 'name': 'The Drop Ledger: every numbered Q drop, #1 to #4,966', 'description': 'Every numbered Q drop from %s to %s, in order, with dates and full text.' % (DROP_RANGE[0].strftime('%B %Y'), DROP_RANGE[1].strftime('%B %Y')),
+        g.append({'@type': 'Dataset', 'name': 'The Q-drop Ledger: every numbered Q drop, #1 to #4,966', 'description': 'Every numbered Q drop from %s to %s, in order, with dates and full text.' % (DROP_RANGE[0].strftime('%B %Y'), DROP_RANGE[1].strftime('%B %Y')),
                   'url': SITE + '/drops/', 'creator': {'@id': ORG_ID}, 'temporalCoverage': '%s/%s' % (DROP_RANGE[0].date().isoformat(), DROP_RANGE[1].date().isoformat()),
                   'distribution': {'@type': 'DataDownload', 'encodingFormat': 'application/javascript', 'contentUrl': SITE + '/data/drops.js'}})
     return g

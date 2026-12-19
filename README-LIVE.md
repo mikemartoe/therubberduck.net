@@ -6,7 +6,7 @@
 > `python3 tools/update-live-json.py --off`, commit, push and purge Cloudflare.
 
 A vintage light-box sign in the upper-left of every room landing page (homepage, Private Theater,
-Listening Room, SCI[F] + OSS room, Drop Ledger, Meme Dump, Twitter/X Archive, DUCK SAUCE, Collectibles
+Listening Room, SCI[F] + OSS room, Q-drop Ledger, Meme Dump, Twitter/X Archive, DUCK SAUCE, Collectibles
 (merch.html), Site Sponsors (sponsor.html), Red Pill Album (album.html), Drive-In (/watch/)). PC: just under the
 header bar. Phones: inside the header bar, right of the logo.
 

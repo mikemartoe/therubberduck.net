@@ -1,4 +1,4 @@
-/* The Drop Ledger: Photos view (Phase 1). Searches captions + original
+/* The Q-drop Ledger: Photos view (Phase 1). Searches captions + original
    filenames + drop number; type chips come from caption words. */
 (function(root){
   'use strict';
@@ -358,7 +358,7 @@
     im=arr[i];
     var file=DI && DI.base && im ? (DI.base+im.src) : '';
     var thumb=DI && DI.base && im ? (DI.base+(im.sm||im.src)) : file;
-    var text=(cap?cap+' \u00b7 ':'')+'Q drop #'+n+' \u00b7 The Drop Ledger';
+    var text=(cap?cap+' \u00b7 ':'')+'Q drop #'+n+' \u00b7 The Q-drop Ledger';
     host.appendChild(trdShare.build({
       kind:'photo', id:id, label:cap||('Q drop #'+n),
       page:'https://therubberduck.net/drops/photo/'+encodeURIComponent(id)+'.html',

@@ -1,4 +1,4 @@
-/* The Drop Ledger: the path choice at the top of the ledger.
+/* The Q-drop Ledger: the path choice at the top of the ledger.
    "New here" shows the guided Start-here layer; "I know the drops" goes straight to the full ledger and search.
    The choice is remembered in localStorage (trd.ledgerPath) and can be switched any time from the bar.
    Nothing here touches search, Deltas or dates: the cards just run a normal "#n" ledger search. */

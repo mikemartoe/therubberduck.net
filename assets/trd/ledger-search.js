@@ -1,4 +1,4 @@
-/* The Drop Ledger: search engine (dates first, then drop numbers, then words).
+/* The Q-drop Ledger: search engine (dates first, then drop numbers, then words).
    Pure logic, no DOM. Reads window.QDROPS ([n, unixTs, site, board, url, text]).
    All calendar dates are US Eastern (America/New_York), the same as the /drops/<n>/ pages.
    The raw timestamps are Unix epoch seconds (UTC, zone-free), so Eastern is an exact conversion. */

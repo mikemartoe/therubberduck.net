@@ -5,7 +5,7 @@ Surgical: never regenerates whole pages, so asset versions and later patches on
 the live pages stay exactly as they are. It only touches marked blocks:
   q-proofs/<slug>/index.html   <!-- qp-dots:begin --> ... <!-- qp-dots:end -->  (+ the qp-src line, prev/next)
   q-proofs/index.html          <!-- qp-room:begin --> ... <!-- qp-room:end -->  (+ the one-by-one list and counts)
-  data/drop-proofs.js          drop number -> proofs, for the Q Proof chip in The Drop Ledger
+  data/drop-proofs.js          drop number -> proofs, for the Q Proof chip in The Q-drop Ledger
 New proofs in data/q-proofs.json get a page cloned from an existing proof page's shell.
 Data: data/q-proofs.json, data/q-proofs-media.json, data/q-proofs-book.json, data/drops.js.
 Run from the repo root: python3 tools/q-proofs-room-build.py
@@ -104,7 +104,7 @@ def dot_li(kind, dt, o):
         d = o; txt = clip(d['text'], 260) or 'An image-only drop.'
         return ('<li class="qpc-i qpc-drop"><span class="qpc-k">Q drop</span><time datetime="%s">%s</time>'
                 '<p class="qpc-h"><a href="/drops/%d/">Q drop #%d</a></p><p class="qpc-t">%s</p>'
-                '<p class="qpc-l"><a href="/ledger.html#drop-%d">In The Drop Ledger</a> &middot; <a href="/drops/%d/">Drop page</a></p></li>'
+                '<p class="qpc-l"><a href="/ledger.html#drop-%d">In The Q-drop Ledger</a> &middot; <a href="/drops/%d/">Drop page</a></p></li>'
                 % (dt.isoformat(), et_long(dt), d['n'], d['n'], E(txt), d['n'], d['n']))
     it, t, pg = o['it'], o['t'], o['page']
     text = (t and t['text']) or (it and it.get('text')) or ''
@@ -222,7 +222,7 @@ def new_page(i, p, shell):
             '<section class="qp-col"><h2>%s</h2>%s</section></div>' % ('President Trump&rsquo;s tweet' if trump else ('The tweet' if len(tws) == 1 else 'The tweets'), tl) +
             (note_html(p)) +
             dots_html(p) + src_html(p) + nav_html(i) +
-            '<p class="dx-more"><a href="/q-proofs/">All Q proofs</a> &middot; <a href="/ledger.html">The Drop Ledger</a> &middot; <a href="/deltas/">Deltas</a></p>\n')
+            '<p class="dx-more"><a href="/q-proofs/">All Q proofs</a> &middot; <a href="/ledger.html">The Q-drop Ledger</a> &middot; <a href="/deltas/">Deltas</a></p>\n')
     s = shell
     s = re.sub(r'(<main class="wrap">\n).*?(</main>)', lambda m: m.group(1) + body + m.group(2), s, count=1, flags=re.S)
     s = re.sub(r'<title>.*?</title>', '<title>%s</title>' % E(seo_title).replace('&amp;', '&amp;'), s, count=1)
@@ -291,7 +291,7 @@ def new_page_answer(i, p, shell):
             '<section class="qp-col"><h2>The public record</h2>%s</section></div>' % rec +
             (note_html(p)) +
             dots_html(p) + src_html(p) + nav_html(i) +
-            '<p class="dx-more"><a href="/q-proofs/">All Q proofs</a> &middot; <a href="/ledger.html">The Drop Ledger</a> &middot; <a href="/deltas/">Deltas</a></p>\n')
+            '<p class="dx-more"><a href="/q-proofs/">All Q proofs</a> &middot; <a href="/ledger.html">The Q-drop Ledger</a> &middot; <a href="/deltas/">Deltas</a></p>\n')
     s = shell
     s = re.sub(r'(<main class="wrap">\n).*?(</main>)', lambda m: m.group(1) + body + m.group(2), s, count=1, flags=re.S)
     s = re.sub(r'<title>.*?</title>', '<title>%s</title>' % E(seo_title).replace('&amp;', '&amp;'), s, count=1)
@@ -371,7 +371,7 @@ def room_html():
             '<h2 id="qpx-h" class="qpx-h">Q PROOFS <b class="qpx-num">%d</b></h2>'
             '<p class="qpx-lede">Each proof sets a Q drop beside the public record that answered it, with the time between them. '
             'Open one and follow the dots yourself. The count grows as each new proof is added.</p>'
-            '<p class="qpx-src">Sourced through the rooms: <a href="/ledger.html">The Drop Ledger</a> &middot; '
+            '<p class="qpx-src">Sourced through the rooms: <a href="/ledger.html">The Q-drop Ledger</a> &middot; '
             '<a href="/library/book-of-q-proofs/">The Book of Q Proofs, all %d sections</a> &middot; <a href="/x/">X Archive</a></p>'
             '<ol class="qpx-grid">%s</ol></section><!-- qp-room:end -->' % (len(PROOFS), len(BOOK['sections']), ''.join(cards)))
 
@@ -428,7 +428,7 @@ def write_drop_proofs():
     for p in PROOFS:
         for n in p['drops']: by.setdefault(str(n), []).append([p['slug'], p['title']])
     open('data/drop-proofs.js', 'w', encoding='utf-8').write(
-        '/* Drop number -> Q proofs (tools/q-proofs-room-build.py, from data/q-proofs.json). Used by The Drop Ledger. */\n'
+        '/* Drop number -> Q proofs (tools/q-proofs-room-build.py, from data/q-proofs.json). Used by The Q-drop Ledger. */\n'
         'window.QPROOFS=%s;\n' % json.dumps(by, ensure_ascii=False, separators=(',', ':')))
 
 def sitemaps():

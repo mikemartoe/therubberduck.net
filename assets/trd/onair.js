@@ -100,7 +100,7 @@
       var btn = inn.querySelector('.tn-menu');
       if (btn && btn.getBoundingClientRect().left - el.getBoundingClientRect().right < 6) el.classList.add('tight');
     } else if (!inn && w < 1200) {
-      // pages without the site header (Drop Ledger): a slim strip on top of the page, sign on the left
+      // pages without the site header (Q-drop Ledger): a slim strip on top of the page, sign on the left
       if (!strip) { strip = document.createElement('div'); strip.className = 'trd-onair-strip'; document.body.insertBefore(strip, document.body.firstChild); }
       el.classList.add('in-strip', 'compact');
       if (el.parentNode !== strip) strip.appendChild(el);

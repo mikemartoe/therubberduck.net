@@ -40,11 +40,11 @@ def page(mid, im, base, cap):
     ext = (im.get('src') or 'x.webp').rsplit('.', 1)[-1].lower()
     ctype = {'webp': 'image/webp', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg',
              'png': 'image/png', 'gif': 'image/gif'}.get(ext, 'image/webp')
-    title = 'Photo from Q drop #%s | The Drop Ledger | The Rubber Duck™' % n
+    title = 'Photo from Q drop #%s | The Q-drop Ledger | The Rubber Duck™' % n
     if cap:
         desc = cap if len(cap) < 220 else cap[:217].rsplit(' ', 1)[0] + '…'
     else:
-        desc = 'A photo from Q drop #%s in The Drop Ledger at The Rubber Duck.' % n
+        desc = 'A photo from Q drop #%s in The Q-drop Ledger at The Rubber Duck.' % n
     alt = cap or ('Photo from Q drop #%s' % n)
     dest = '/ledger.html?view=photos&img=%s' % mid
     url = SITE + '/drops/photo/' + mid + '.html'
@@ -75,7 +75,7 @@ def page(mid, im, base, cap):
 <meta http-equiv="refresh" content="0; url={dest}">
 <script>location.replace({destjs}+location.search.replace(/^\\?/,"&"));</script>
 <style>body{{margin:0;background:#140e09;color:#f6e3b4;font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}}a{{color:#e3a82b}}</style>
-</head><body><p>Opening the photo in <a href="{dest}">The Drop Ledger</a>.</p></body></html>
+</head><body><p>Opening the photo in <a href="{dest}">The Q-drop Ledger</a>.</p></body></html>
 '''.format(t=esc(title), d=esc(desc), u=esc(url), i=esc(img), ct=esc(ctype),
            dims=dims, a=esc(alt), dest=esc(dest), destjs=json.dumps(dest))
 

@@ -272,7 +272,7 @@
   }
   /* Search intents (assets/trd/search-intents.js): whole-query questions like "is q real" get an answer card and a
      better search. A query that matches no intent runs exactly as before. */
-  var INTENTS = '/assets/trd/search-intents.js?v=20261129q', intP = null;
+  var INTENTS = '/assets/trd/search-intents.js?v=20261219qdl', intP = null;
   function intents() {
     if (W.trdIntents) return Promise.resolve(W.trdIntents);
     if (intP) return intP;
@@ -286,7 +286,7 @@
     });
     return intP;
   }
-  var SYNTAX = '/assets/trd/search-syntax.js?v=d1dcb13480', synP = null;
+  var SYNTAX = '/assets/trd/search-syntax.js?v=d2c4c4598c', synP = null;
   function syntax() {
     if (W.trdSyntax) return Promise.resolve(W.trdSyntax);
     if (synP) return synP;

@@ -1,4 +1,4 @@
-/* Shared rolling search prompts for the Drop Ledger and the installed app home (/app/).
+/* Shared rolling search prompts for The Q-drop Ledger and the installed app home (/app/).
    Mounts an aria-hidden ticker over an empty, unfocused input. The input keeps its aria-label. */
 (function (root) {
   'use strict';

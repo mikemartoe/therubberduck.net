@@ -34,7 +34,7 @@ DX_CSS = '<link rel="stylesheet" href="/assets/seo/dx.css?v=1">\n'
 RE_CSS = re.compile(r'<link rel="stylesheet" href="/assets/seo/dx\.css[^"]*">\n')
 # Web app (2026-11-01): in the installed app (display-mode: standalone) these pages get an app bar with Back,
 # app home and the app menu instead of the website header (assets/trd/appbar.js does nothing in a browser tab).
-APPBAR = '<script src="/assets/trd/appbar.js?v=20261101a"></script>\n'
+APPBAR = '<script src="/assets/trd/appbar.js?v=20261219qdl"></script>\n'
 RE_APPBAR = re.compile(r'<script src="/assets/trd/appbar\.js[^"]*"></script>\n')
 # Date pages are shareable like the Ledger drops and the Meme Dump (assets/trd/share.js): a "Share this date" bar
 # (preview card images/deltas/og/MM-DD.png, made by tools/deltas-cards.py) and the Ledger's compact row under every drop.
@@ -165,7 +165,7 @@ def build_proof_pages():
                 ('<p class="qp-note">%s</p>' % E(p['note']) if p.get('note') else '') +
                 '<p class="qp-src">%s.</p>' % QP_SRC +
                 ('<p class="dx-more">%s</p>' % ' &middot; '.join(nav) if nav else '') +
-                '<p class="dx-more"><a href="/q-proofs/">All Q proofs</a> &middot; <a href="/ledger.html">The Drop Ledger</a> &middot; <a href="/deltas/">Deltas</a></p>')
+                '<p class="dx-more"><a href="/q-proofs/">All Q proofs</a> &middot; <a href="/ledger.html">The Q-drop Ledger</a> &middot; <a href="/deltas/">Deltas</a></p>')
         g = [{'@type': 'CreativeWork', '@id': SITE + url + '#proof', 'name': title, 'url': SITE + url, 'description': desc, 'inLanguage': 'en',
               'isPartOf': {'@id': SITE + '/q-proofs/#c'}, 'publisher': {'@id': S.ORG_ID},
               'citation': {'@type': 'Book', 'name': 'The Book of Q Proofs', 'version': '1.5'},
@@ -240,7 +240,7 @@ def build_days():
         xs = ('<section class="dx-x"><h2>The Rubber Duck&rsquo;s #delta posts for %s</h2><ul class="dx-xl%s">%s</ul></section>' % (name, ' one' if len(xp[:12]) < 4 else '', ''.join(xpost_li(p) for p in xp[:12]))) if xp else ''
         body = ('<h1>Q Drop Deltas for %s</h1>' % name +
                 '<p class="lede">%d drop%s posted on %s, %s. A delta is a drop&rsquo;s anniversary: read what was posted on this date in past years and see how it reads today. '
-                'To see today&rsquo;s deltas as they happen, open <a href="%s">Deltas in The Drop Ledger</a>.</p>' % (len(ds), '' if len(ds) == 1 else 's', name, yspan, LEDGER_DELTA) +
+                'To see today&rsquo;s deltas as they happen, open <a href="%s">Deltas in The Q-drop Ledger</a>.</p>' % (len(ds), '' if len(ds) == 1 else 's', name, yspan, LEDGER_DELTA) +
                 share_bar(k, name, len(ds)) +
                 '<p class="dx-jump">Jump to %s</p>' % jump + pn + groups + xs +
                 '<p class="dx-more">When a past drop proves true on its anniversary, it is a delta proof. See <a href="/q-proofs/">Q Proofs</a> for drops confirmed by President Trump.</p>' + pn + SHARE_JS)
@@ -271,11 +271,11 @@ def build_hub():
     busiest = sorted(DAYS, key=lambda k: -len(BYDAY[k]))[:8]
     dp = [p for p in XPOSTS if p['delta']]
     title = 'Q Drop Deltas: Drops Posted on This Day, 2017 to 2022'
-    desc = clip('Q drop deltas, day by day: every Q drop posted on each calendar date from %d to %d, on %d date pages. What a delta is, delta proofs, and today\'s deltas in The Drop Ledger.'
+    desc = clip('Q drop deltas, day by day: every Q drop posted on each calendar date from %d to %d, on %d date pages. What a delta is, delta proofs, and today\'s deltas in The Q-drop Ledger.'
                 % (YEARS[0], YEARS[-1], len(DAYS)))
     body = ('<h1>Q Drop Deltas</h1>'
             '<p class="lede">Every Q drop, sorted by the calendar date it was posted. Each date below opens a page with all the drops posted on that day from %d to %d, grouped by year, so you can read them on their anniversary. '
-            'For today, yesterday and tomorrow in one click, open <a href="%s">Deltas in The Drop Ledger</a>.</p>' % (YEARS[0], YEARS[-1], LEDGER_DELTA) +
+            'For today, yesterday and tomorrow in one click, open <a href="%s">Deltas in The Q-drop Ledger</a>.</p>' % (YEARS[0], YEARS[-1], LEDGER_DELTA) +
             DEF_HTML +
             '<h2>Pick a date</h2><p class="dx-note">%d dates have drops. Dates in gray have none.</p><div class="dx-cal">%s</div>' % (len(DAYS), months) +
             '<h2>Dates with the most drops</h2><ul class="months">%s</ul>' % ''.join('<li><a href="/deltas/%s/">%s</a> <span class="n">%d drops</span></li>' % (k, mmdd_name(k), len(BYDAY[k])) for k in busiest) +
@@ -310,7 +310,7 @@ def build_proofs():
             (('<h2>Drops shown with their public record</h2><ul class="links">%s</ul>' % ''.join('<li><a href="/drops/%d/">Q drop #%d</a>: %s</li>' % (n, n, t) for n, t in ctx)) if ctx else '') +
             (('<h2>The Book of Q Proofs</h2><p>The full book in SCI[F], with every one of its 99 sections linked to its page in the book and, where it has one, to its proof page.</p><ul class="links">%s</ul>' % ''.join('<li><a href="/library/%s/">%s</a></li>' % (s, t) for s, t in pdfs)) if pdfs else '') +
             (('<h2>Q proofs posted by The Rubber Duck</h2><ul class="dx-xl">%s</ul><p class="dx-more">More in <a href="/x/archive/">the X archive by month</a>.</p>' % ''.join(xpost_li(p) for p in pp[:25])) if pp else '') +
-            '<p class="dx-more">Search every drop in <a href="/ledger.html">The Drop Ledger</a>, or browse <a href="/drops/">every Q drop by month</a>.</p>')
+            '<p class="dx-more">Search every drop in <a href="/ledger.html">The Q-drop Ledger</a>, or browse <a href="/drops/">every Q drop by month</a>.</p>')
     items = [{'@type': 'ListItem', 'position': j + 1, 'url': SITE + '/drops/%d/' % d['n'], 'name': 'Q drop #%d, signed Q+' % d['n']} for j, d in enumerate(QPLUS)]
     g = [{'@type': 'CollectionPage', '@id': SITE + '/q-proofs/#c', 'name': title, 'url': SITE + '/q-proofs/', 'description': desc,
           'about': [{'@type': 'DefinedTerm', 'name': 'Q proof', 'description': 'A Q drop set beside the public record that answered it: a tweet from President Trump or another public account, a news report, or an official release, with the time between them.'},

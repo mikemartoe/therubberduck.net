@@ -22,7 +22,7 @@ E = lambda s: html.escape(s, quote=True)
 NEW_DESC = 'The Book of Q Proofs, version 1.5 dated 10/26/2018: 609 pages with 99 proofs that set Q drops beside the public record that answered them.'
 NEW_KW = 'book of q proofs q proofs v1.5 2018 q anon trump tweets drops timeline cover'
 SITE_DESC = ('The Book of Q Proofs, version 1.5 (October 26, 2018): 609 pages and 99 proofs that set Q drops beside the public record that answered them. '
-             'Read it here, with each proof linked to its drops in The Drop Ledger and to its own page.')
+             'Read it here, with each proof linked to its drops in The Q-drop Ledger and to its own page.')
 
 def rd(p): return open(p, encoding='utf-8').read()
 def wr(p, s): open(p, 'w', encoding='utf-8').write(s)

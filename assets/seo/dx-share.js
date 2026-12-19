@@ -1,8 +1,8 @@
 /* Share rows on the Deltas date pages (/deltas/MM-DD/), built with the site's share module (assets/trd/share.js).
    - "Share this date": the date page itself (its preview card is images/deltas/og/MM-DD.png), with the labelled
      buttons used in the Meme Dump and Video Room share bars, link-preview platforms only (as in the Video Room).
-   - Under every drop: the Drop Ledger's compact icon row, sharing /drops/share/N.html (that drop's preview card,
-     opens the drop in The Drop Ledger), with the same text and platforms as the Ledger.
+   - Under every drop: The Q-drop Ledger's compact icon row, sharing /drops/share/N.html (that drop's preview card,
+     opens the drop in The Q-drop Ledger), with the same text and platforms as the Ledger.
    Written by tools/seo-deltas-build.py into each date page; no tracking beyond what share.js already does. */
 (function () {
   'use strict';

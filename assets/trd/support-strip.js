@@ -37,7 +37,7 @@
     host.appendChild(W.trdShare.build({
       kind: 'ledger', id: 'ledger',
       page: SITE + '/ledger.html',
-      text: 'The Drop Ledger',
+      text: 'The Q-drop Ledger',
       thumb: SITE + '/images/brand/room-ledger-20261103.jpg',
       file: SITE + '/images/brand/room-ledger-20261103.jpg',
       fileName: 'drop-ledger.jpg',

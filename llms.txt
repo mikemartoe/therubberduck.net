@@ -4,16 +4,16 @@
 
 A longer plain-text map of the same rooms, with each room's published description, is at [llms-full.txt](https://therubberduck.net/llms-full.txt).
 
-The site presents source material and leaves interpretation to the reader. Q drop pages reproduce the posted text; the drop ledger links each drop to its original post on the 4plebs archive and to the original anon research thread. Library documents are public records, papers and books as published by their authors; a library page's summary describes the document, it does not endorse it. Executive orders are official Federal Register documents. DUCK SAUCE pages are commentary, opinion and X threads by The Rubber Duck, distinct from the primary-source archive rooms.
+The site presents source material and leaves interpretation to the reader. Q drop pages reproduce the posted text; the Q-drop Ledger links each drop to its original post on the 4plebs archive and to the original anon research thread. Library documents are public records, papers and books as published by their authors; a library page's summary describes the document, it does not endorse it. Executive orders are official Federal Register documents. DUCK SAUCE pages are commentary, opinion and X threads by The Rubber Duck, distinct from the primary-source archive rooms.
 
 ## Q drops
 
-- [The Drop Ledger](https://therubberduck.net/ledger.html): every numbered Q drop in one searchable page, by number, date or phrase
+- [The Q-drop Ledger](https://therubberduck.net/ledger.html): every numbered Q drop in one searchable page, by number, date or phrase
 - [Q drops by month](https://therubberduck.net/drops/): one page per drop (/drops/1/ to /drops/4966/) and one page per month, with full text and original source links
 - [The Process](https://therubberduck.net/process.html): a plain-language explanation of how drops were discussed and worked ("dough, crumbs, bakers, bread")
 - [Q Drop Deltas](https://therubberduck.net/deltas/): every Q drop grouped by calendar date (anniversaries), 2017 to 2022
 - [Q Proofs](https://therubberduck.net/q-proofs/): Q drops set beside the public record that answered them, and drops signed Q+
-- [The Rubber Duck Web App](https://therubberduck.net/app/): the site as an installable web app for Windows PC, Mac, iPhone, iPad and Android, free and with no app store. Search the Drop Ledger, open Today's Deltas, read the 518 executive orders and the Q Proofs, browse all 16 rooms in a stackable cassette rack, and turn on push alerts for new drops
+- [The Rubber Duck Web App](https://therubberduck.net/app/): the site as an installable web app for Windows PC, Mac, iPhone, iPad and Android, free and with no app store. Search The Q-drop Ledger, open Today's Deltas, read the 518 executive orders and the Q Proofs, browse all 16 rooms in a stackable cassette rack, and turn on push alerts for new drops
 
 ## Library
 

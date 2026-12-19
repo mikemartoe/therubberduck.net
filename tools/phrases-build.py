@@ -55,7 +55,7 @@ SITE = {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name"
         "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": BASE + "/ledger.html?q={search_term_string}"}, "query-input": "required name=search_term_string"}}
 
 NAV = '''<header class="top"><div class="wrap"><a class="brand" href="/">THE RUBBER DUCK&trade;</a>
-<nav aria-label="Rooms"><a href="/">Home</a><a href="/ledger.html">Drop Ledger</a><a href="/videos.html">Video Room</a><a href="/listening-room.html">Listening Room</a><a href="/pdfs.html">SCI[F]</a><a href="/x/">X Archive</a><a href="/memes.html">Meme Dump</a><a href="/album.html">Red Pill Album</a><a class="shop" href="/merch.html">Rubber Duck Gear & Swap Shop</a><a class="book" href="/book/anon-mission/">anon mission</a></nav></div></header>'''
+<nav aria-label="Rooms"><a href="/">Home</a><a href="/ledger.html">Q-drop Ledger</a><a href="/videos.html">Video Room</a><a href="/listening-room.html">Listening Room</a><a href="/pdfs.html">SCI[F]</a><a href="/x/">X Archive</a><a href="/memes.html">Meme Dump</a><a href="/album.html">Red Pill Album</a><a class="shop" href="/merch.html">Rubber Duck Gear & Swap Shop</a><a class="book" href="/book/anon-mission/">anon mission</a></nav></div></header>'''
 
 FOOT = '''<footer class="wrap foot">
 <p>The Rubber Duck&trade; &middot; <a href="/">therubberduck.net</a> &middot; <a href="https://x.com/TheRubberDuck79" rel="me">@TheRubberDuck79</a> &middot; <a href="https://x.com/TheRubberDuck78" rel="me">@TheRubberDuck78</a> &middot; <a href="https://rumble.com/user/TheRubberDuck78" rel="me">Rumble</a> &middot; <a href="/drops/">Q drops by month</a> &middot; <a href="/phrases/">Q phrases</a> &middot; <a href="/x/archive/">X posts by month</a> &middot; <a href="/library/">PDF library</a> &middot; <a href="/watch/">Videos</a> &middot; <a href="/listen/">Spaces and shows</a> &middot; <a href="/suggest.html">suggestion box</a></p></footer>'''
@@ -89,7 +89,7 @@ def head(title, desc, url, ld):
 <link rel="icon" href="/favicon-duck-white.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-duck-white-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/seo/archive.css?v=2c7e4dc25a">
 {CSS}
-<script src="/assets/trd/appbar.js?v=20261112b"></script>
+<script src="/assets/trd/appbar.js?v=20261219qdl"></script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 <script data-goatcounter="https://therubberduck.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="/assets/trd/analytics.js?v=20261117b" data-trd-keep></script>
@@ -133,7 +133,7 @@ def main():
         p.append(f'<h1>\u201c{e(name)}\u201d in the Q Drops</h1>')
         p.append(f'<p class="lede">\u201c{e(q)}\u201d shows up in {len(hits)} of the {total:,} numbered q drops ({occ} times in all), from {span}. '
                  f'the first one is <a href="/drops/{first[0]}/">drop #{first[0]}</a> on {dlong(fd)}. every drop that uses it is listed below, oldest first, each linked to its own page with the full text. '
-                 f'to search it yourself, open <a href="{e(ledger_url(q))}">\u201c{e(q)}\u201d in the drop ledger</a>.</p>')
+                 f'to search it yourself, open <a href="{e(ledger_url(q))}">\u201c{e(q)}\u201d in the Q-drop Ledger</a>.</p>')
         p.append(f'<dl class="ph-stats"><dt>drops</dt><dd>{len(hits)} of {total:,}</dd><dt>times used</dt><dd>{occ}</dd>'
                  f'<dt>first use</dt><dd><a href="/drops/{first[0]}/">#{first[0]}</a>, {dlong(fd)}</dd>'
                  f'<dt>last use</dt><dd><a href="/drops/{last[0]}/">#{last[0]}</a>, {dlong(ld_)}</dd></dl>')
@@ -143,7 +143,7 @@ def main():
             p.append(f'<li id="drop-{x[0]}"><a href="/drops/{x[0]}/"><strong>Q drop #{x[0]}</strong></a>'
                      f'<p class="meta"><time datetime="{d.isoformat()}">{dlong(d)}</time></p><div class="text">{snippet(x[5], rx)}</div></li>')
         p.append('</ol>')
-        p.append(f'<ul class="links"><li><a href="{e(ledger_url(q))}">search \u201c{e(q)}\u201d in the drop ledger</a></li><li><a href="/phrases/">more well-known q phrases</a></li><li><a href="/drops/">every q drop, by month</a></li></ul>\n</main>\n{FOOT}\n</body>\n</html>\n')
+        p.append(f'<ul class="links"><li><a href="{e(ledger_url(q))}">search \u201c{e(q)}\u201d in the Q-drop Ledger</a></li><li><a href="/phrases/">more well-known q phrases</a></li><li><a href="/drops/">every q drop, by month</a></li></ul>\n</main>\n{FOOT}\n</body>\n</html>\n')
         os.makedirs(os.path.join(ROOT, "phrases", slug), exist_ok=True)
         open(os.path.join(ROOT, "phrases", slug, "index.html"), "w", encoding="utf-8").write("".join(p))
         out.append((slug, name, q, len(hits), occ, first[0], fd, last[0], ld_))
@@ -164,10 +164,10 @@ def main():
     p.append('<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Q Phrases</span></nav>\n')
     p.append('<h1>Well-Known Q Phrases</h1>')
     p.append(f'<p class="lede">the lines people remember from the q drops, and every drop that uses each one. counts come straight from the {total:,} numbered drops in the archive. '
-             f'for anything else, search the full text in <a href="/ledger.html">the drop ledger</a>.</p><ul class="ph-idx">')
+             f'for anything else, search the full text in <a href="/ledger.html">the Q-drop Ledger</a>.</p><ul class="ph-idx">')
     for o in sorted(out, key=lambda o: -o[3]):
         p.append(f'<li><a href="/phrases/{o[0]}/"><strong>{e(o[1])}</strong></a><br><span class="n">{o[3]} drops &middot; first in <a href="/drops/{o[5]}/">#{o[5]}</a>, {dlong(o[6])}</span></li>')
-    p.append(f'</ul>\n<ul class="links"><li><a href="/drops/">every q drop, by month</a></li><li><a href="/ledger.html">the drop ledger</a></li></ul>\n</main>\n{FOOT}\n</body>\n</html>\n')
+    p.append(f'</ul>\n<ul class="links"><li><a href="/drops/">every q drop, by month</a></li><li><a href="/ledger.html">the Q-drop Ledger</a></li></ul>\n</main>\n{FOOT}\n</body>\n</html>\n')
     open(os.path.join(ROOT, "phrases", "index.html"), "w", encoding="utf-8").write("".join(p))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
           f'  <url><loc>{url}</loc><lastmod>{TODAY}</lastmod></url>']

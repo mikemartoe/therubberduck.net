@@ -85,7 +85,7 @@ def main_html():
         '<p class="cta"><a class="btn" href="/pdfs.html?open=%s">Read it in SCI[F]</a> <a href="%s">Download the PDF (%d pages, %s)</a> <a href="/q-proofs/">All Q proofs</a></p></div></div>'
         '<p class="jump qb-jump"><b>Jump to:</b> <a href="#how">How it connects</a> <a href="#before">The timeline</a> <a href="#proofs">The %d proofs</a></p>'
         '<h2 id="how">How the book connects to the site</h2>'
-        '<p>Every proof below links to its first page in the book. The proofs that have their own page here (%d of %d so far) go further: they show the Q drops from <a href="/ledger.html">The Drop Ledger</a>, '
+        '<p>Every proof below links to its first page in the book. The proofs that have their own page here (%d of %d so far) go further: they show the Q drops from <a href="/ledger.html">The Q-drop Ledger</a>, '
         'the tweets, and the book&rsquo;s own saved captures of news stories, maps and references, in time order with the time between each one. '
         'Each drop in the Ledger that belongs to a proof carries a gold Q Proof button back to it. The site holds the whole trail, so it can be followed without the PDF.</p>'
         '<p class="dx-note">Proofs are added as each one is documented, and this list updates with them. Times on the proof pages are US Eastern.</p>'
@@ -96,7 +96,7 @@ def main_html():
         '<p class="dx-note">Highlighted entries have their own proof page.</p>'
         '<ol class="qb-list">%s</ol>'
         '%s'
-        '<p class="dx-more"><a href="/q-proofs/">All Q proofs</a> &middot; <a href="/ledger.html">The Drop Ledger</a> &middot; <a href="/library/">SCI[F] library</a> &middot; <a href="/pdfs.html">SCI[F]</a></p>\n'
+        '<p class="dx-more"><a href="/q-proofs/">All Q proofs</a> &middot; <a href="/ledger.html">The Q-drop Ledger</a> &middot; <a href="/library/">SCI[F] library</a> &middot; <a href="/pdfs.html">SCI[F]</a></p>\n'
         % (lede, BOOK['pages'], size_mb, CAT, CAT, PDF, BOOK['pages'], size_mb, N, NP, N,
            pg(first_b, last_b).replace('pages ', 'pp. '),
            ''.join(before_li(i + 1, b) for i, b in enumerate(BOOK['before'])),
@@ -113,7 +113,7 @@ def build():
     else: shell = subprocess.check_output(['git', 'show', SHELL_REF], text=True)
     title = 'The Book of Q Proofs (PDF) | The Rubber Duck\u2122'
     desc = clip('The Book of Q Proofs, version 1.5 (October 26, 2018): %d pages and %d proofs that set Q drops beside the public record that answered them. '
-                'Read it here, with each proof linked to its drops in The Drop Ledger and to its own page. %d proofs have pages so far.' % (BOOK['pages'], N, NP))
+                'Read it here, with each proof linked to its drops in The Q-drop Ledger and to its own page. %d proofs have pages so far.' % (BOOK['pages'], N, NP))
     s = shell
     s = re.sub(r'(<main class="wrap">\n).*?(</main>)', lambda m: m.group(1) + main_html() + m.group(2), s, count=1, flags=re.S)
     s = re.sub(r'<title>.*?</title>', lambda m: '<title>%s</title>' % E(title), s, count=1)

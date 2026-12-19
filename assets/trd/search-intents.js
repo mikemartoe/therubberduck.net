@@ -57,7 +57,7 @@
     { id: 'q-drops', t: 'q drop', ft: ['drop'], rooms: ['drop', 'scif', 'lyric', 'ducksauce'],
       k: ['q drops', 'q drop', 'qanon drops', 'q anon drops', 'what are q drops', 'all q drops', 'list of q drops', 'new q drops', 'latest q drops', 'q posts', 'q anon posts', 'qanon posts', 'q breadcrumbs', 'qdrops', 'every q drop'],
       q: 'What are Q drops?',
-      rec: [['The Drop Ledger', 'All 4,966 drops, dated, searchable', '/ledger.html'],
+      rec: [['The Q-drop Ledger', 'All 4,966 drops, dated, searchable', '/ledger.html'],
             ['Every drop by month', '#1 to #4966, full text', '/drops/'],
             ['Q drop #1 \u00b7 Oct 28, 2017, 4:44 PM ET', 'the first, 4chan /pol', '/drops/1/'],
             ['Q drop #4966 \u00b7 Nov 27, 2022, 8:06 PM ET', 'the last, 8kun /qresearch', '/drops/4966/'],

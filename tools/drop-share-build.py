@@ -13,7 +13,7 @@ Only drops present in the manifest get a page, so a page never points at an imag
 
 v4 (2026-11-02): drops in tools/drop-cards/cards-v4.json use R2 drops/v4/og/N.jpg, exactly 1200x630 (tools/drop-cards/fitcard.py,
 whole drop inside a safe margin), and the share page itself shows the full drop text and its attached images with an
-"Open in The Drop Ledger" link (utm query kept) instead of an instant redirect. Gate: tools/share-card-audit.py.
+"Open in The Q-drop Ledger" link (utm query kept) instead of an instant redirect. Gate: tools/share-card-audit.py.
 
 Usage: python3 tools/drop-share-build.py [--manifest .work/drop-cards/manifest.json]
 """
@@ -64,7 +64,7 @@ def page(d):
     n, ts, site, board, _url, text = d
     dt = datetime.fromtimestamp(ts, ET)
     when = dt.strftime('%B %-d, %Y')
-    title = 'Q Drop #%d, %s | The Drop Ledger | The Rubber Duck\u2122' % (n, when)
+    title = 'Q Drop #%d, %s | The Q-drop Ledger | The Rubber Duck\u2122' % (n, when)
     desc = tease(n, dt, site, board)   # tease only (2026-10-25): no drop text in previews
     img = MEDIA + V4['prefix'] + 'og/%d.jpg' % n if n in V4D else MEDIA + (V3['prefix'] if n in V3D else V2['prefix'] if n in V2D else '') + '%s/%d.jpg' % (OG_DIR, n)
     alt = 'Q drop #%d as originally posted, %s' % (n, when)   # no board credit (2026-10-30)
@@ -106,7 +106,7 @@ figure{{margin:14px 0 0}}figure img{{display:block;width:auto;max-width:100%;hei
 </head><body><main>
 <h1>Q drop #{n} &middot; {when}</h1>
 <article class="post"><pre class="txt">{body}</pre>{figs}</article>
-<a class="go" id="go" href="{dest}">Open in The Drop Ledger &rarr;</a>
+<a class="go" id="go" href="{dest}">Open in The Q-drop Ledger &rarr;</a>
 <p class="ft"><a href="/">The Rubber Duck&trade;</a> &middot; therubberduck.net</p>
 </main>
 <script>document.getElementById("go").href="/ledger.html"+location.search+"#drop-{n}";</script>

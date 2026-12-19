@@ -1,4 +1,4 @@
-/* Power search syntax for the header search box and /search.html (the same words the Drop Ledger understands).
+/* Power search syntax for the header search box and /search.html (the same words The Q-drop Ledger understands).
    Pure logic plus the small "How to search" card. Runs in the browser; no analytics, no query logging.
      "exact phrase"            words in quotes, side by side
      trump OR potus  /  a | b  either one (OR in capitals, so a title word "or" stays a word)

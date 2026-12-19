@@ -76,7 +76,7 @@
 
     if (a.closest('.banner .meta')) {
       if (host === 'x.com' || host === 'twitter.com') return ['click/header/x', 'Header: @' + (seg[0] || 'X') + ' on X'];
-      if (/\/ledger\.html$/i.test(u.pathname)) return ['click/header/ledger', 'Header: The Drop Ledger'];
+      if (/\/ledger\.html$/i.test(u.pathname)) return ['click/header/ledger', 'Header: The Q-drop Ledger'];
       if (/\/album(\.html|\/)?$/i.test(u.pathname)) return ['click/header/album', 'Header: The Red Pill Album'];
       return ['click/header/' + slug(txt(a)), 'Header: ' + txt(a)];
     }

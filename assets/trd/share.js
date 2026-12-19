@@ -1,4 +1,4 @@
-/* TRD share row: one module for the Drop Ledger, the Meme Dump and the Video Room.
+/* TRD share row: one module for The Q-drop Ledger, the Meme Dump and the Video Room.
    window.trdShare.build(opts) returns a share row element:
      opts = { kind:'drop'|'meme'|'video', id:'520', page:'https://therubberduck.net/drops/share/520.html',
               text:'Q drop #520', thumb:<preview image url>, file:<full image url>, igFile:<4:5 image url or null>,
