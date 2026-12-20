@@ -2,6 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://therubberduck.net/newsroom/temporarily-classified-peace-gambit-and-the-epstein-slide/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-20T08:15:00-05:00</news:publication_date>
+      <news:title>"temporarily classified" at 7:14 AM, WSJ's peace-gambit warning, and the Epstein slide: what shifted between 4:15 and 7:15 AM</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://therubberduck.net/newsroom/bypasses-or-notifies-two-verbs-one-morning/</loc>
     <news:news>
       <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
