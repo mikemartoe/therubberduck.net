@@ -1919,6 +1919,52 @@ if(!lists){if(desk)return;lists=cur.map(function(c){return c.map(id)})}
 if(!desk)lists=[[].concat.apply([],lists)].concat(lists.slice(1).map(function(){return []}));
 lists.forEach(function(l,i){l.forEach(function(k){if(m[k])N[i].appendChild(m[k])})})}catch(e){}})();</script></div></section></div></div></main>
 
+
+<!-- BEGIN Dave Cantera v2 sponsor ad (approval-gated, Dec 19 2026): hidden until the sponsor presses APPROVED, or ?preview=dave-v2 -->
+<section class="dave-sponsor-slot" id="dave-cantera-sponsor" hidden aria-label="Sponsor: Four organizations, one cause: hand-counted elections" data-dave-slot="home">
+  <div class="dave-sponsor-in">
+    <p class="dave-sponsor-k"><span>Sponsor</span></p>
+    <iframe id="dave-cantera-frame" title="Sponsor ad: Four Organizations. One Cause: Hand-Counted Elections" data-src="/sponsors/hand-counted-elections/?embed=1" loading="lazy"></iframe>
+    <p class="dave-sponsor-more"><a href="/sponsors/hand-counted-elections/">Open this sponsor ad on its own page &rsaquo;</a></p>
+  </div>
+</section>
+<style>
+.dave-sponsor-slot[hidden]{display:none!important}
+.dave-sponsor-slot{position:relative;z-index:2;padding:28px 12px 12px;background:#0e0a07}
+.dave-sponsor-in{max-width:1180px;margin:0 auto}
+.dave-sponsor-k{margin:0 0 10px;text-align:center;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:15px;color:#f3c24d}
+.dave-sponsor-k span{display:inline-block;padding:.25em .9em;border:1px solid #d9a93a;border-radius:4px}
+#dave-cantera-frame{display:block;width:100%;height:708px;border:0;border-radius:10px;background:transparent;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.dave-sponsor-more{margin:8px 0 0;text-align:center;font-size:14px}
+.dave-sponsor-more a{color:#e4c98a}
+</style>
+<script>
+(function(){
+  var slot=document.getElementById('dave-cantera-sponsor');
+  var frame=document.getElementById('dave-cantera-frame');
+  if(!slot||!frame)return;
+  function show(){
+    if(!frame.getAttribute('src'))frame.setAttribute('src',frame.getAttribute('data-src'));
+    slot.hidden=false;
+    try{frame.contentWindow.postMessage({trdSponsorAdAsk:'dave-cantera-v2'},'*');}catch(e){}
+  }
+  window.addEventListener('message',function(e){
+    if(!e.data||e.data.trdSponsorAd!=='dave-cantera-v2'||e.source!==frame.contentWindow)return;
+    var h=Number(e.data.height);
+    if(h>80&&h<8000)frame.style.height=h+'px';
+  });
+  frame.addEventListener('load',function(){try{frame.contentWindow.postMessage({trdSponsorAdAsk:'dave-cantera-v2'},'*');}catch(e){}});
+  var preview=false;
+  try{preview=new URLSearchParams(location.search).get('preview')==='dave-v2';}catch(e){}
+  if(preview){show();if(location.hash===''||location.hash==='#dave-cantera-sponsor'){setTimeout(function(){slot.scrollIntoView({block:'start'});},400);}return;}
+  fetch('https://trd-sponsor-approve.therubberduck.workers.dev/status?id=dave-cantera-v2',{cache:'no-store',credentials:'omit'})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(j){if(j&&j.approved===true)show();})
+    .catch(function(){});
+})();
+</script>
+<!-- END Dave Cantera v2 sponsor ad -->
+
 <section class="support" id="support" aria-labelledby="support-h">
   <div class="sup-in">
     <header class="sup-head">

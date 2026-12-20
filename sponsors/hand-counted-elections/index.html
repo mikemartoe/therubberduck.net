@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sponsor: Four Organizations. One Cause: Hand-Counted Elections | The Rubber Duck&trade;</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://therubberduck.net/sponsors/hand-counted-elections/">
+<style>
+@font-face{font-family:'Oswald';src:url('/assets/trd/fonts/Oswald-VariableFont_wght.woff2') format('woff2');font-weight:200 700;font-display:swap}
+@font-face{font-family:'Cinzel';src:url('/assets/trd/fonts/Cinzel-var.woff2') format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:'Inter';src:url('fonts/Inter-var.woff2') format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#e9e4d8}
+body{display:flex;justify-content:center;align-items:flex-start;font-family:'Inter',sans-serif}
+.shell{container-type:inline-size;width:1500px;max-width:100vw}
+
+/* ---------- UNIT: design canvas 1500 x 900 (5:3) ---------- */
+.ad{position:relative;width:100%;aspect-ratio:5/3;overflow:hidden;color:#fff;
+  background:radial-gradient(900px 600px at 50% -10%,#17306e 0%,rgba(23,48,110,0) 65%),linear-gradient(160deg,#0b1f4d 0%,#0a1a42 55%,#071333 100%);
+  font-size:calc(100cqw / 1500 * 16)}
+
+.stripes{position:absolute;left:0;right:0;top:0;height:.75em;display:flex}
+.stripes i{flex:1}.stripes i:nth-child(1){background:#c8102e}.stripes i:nth-child(2){background:#f6f1e4}.stripes i:nth-child(3){background:#2455c8}
+.foot{position:absolute;left:0;right:0;bottom:0;height:.7em;background:#c8102e;border-top:.28em solid #e8b93a}
+
+header.hd{position:absolute;left:2.2em;right:2.2em;top:1.9em;height:5.4em;display:flex;align-items:center;justify-content:center;gap:1.25em}
+.hd .sp{font-family:'Oswald';font-weight:600;font-size:1.15em;letter-spacing:.22em;color:#0a1a42;background:linear-gradient(180deg,#f6d77a,#d9a93a);padding:.38em .8em .3em;border-radius:.3em;white-space:nowrap}
+.hd h1{font-family:'Oswald';font-weight:600;font-size:2.75em;letter-spacing:.015em;text-transform:uppercase;line-height:1;white-space:nowrap}
+.hd h1 em{font-style:normal;color:#f3c24d}
+.hd .rule{width:3.4em;height:.28em;background:#c8102e;border-radius:.2em}
+
+.grid{position:absolute;left:2.2em;right:2.2em;top:8.3em;bottom:2.1em;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1.25em}
+
+.tile{position:relative;background:#fbf7ec;color:#0d1b3d;border-radius:1em;border:.2em solid #d9a93a;
+  box-shadow:0 .6em 1.6em rgba(0,0,0,.38);overflow:hidden;display:grid;
+  grid-template-columns:15.6em minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
+  transition:transform .22s ease, box-shadow .22s ease, filter .22s ease, border-color .22s ease}
+.tile:before{content:"";position:absolute;left:0;top:0;bottom:0;width:.55em;background:var(--accent)}
+.thj{--accent:#c8102e}.coa{--accent:#b90303}.tt{--accent:#d40f0f}.hcrs{--accent:#c8102e}
+
+.logo{grid-column:1;grid-row:1/3;min-width:0;display:flex;flex-direction:column;gap:.7em;align-items:center;justify-content:center;padding:1.3em 1em 1.3em 1.5em;border-right:.12em solid #e3d7b8}
+.logo .plate{display:flex;align-items:center;justify-content:center;width:100%;flex:none}
+.logo img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.thj .plate{background:none;border:0;padding:0;height:auto;width:13.9em}
+.thj .plate img{width:100%;height:auto}
+.thj .logo{gap:.55em}
+.coa .body{padding-top:.9em;padding-bottom:.15em}
+.coa .plate{background:linear-gradient(160deg,#04345a,#011d35);border-radius:.7em;padding:.8em;width:9.4em;height:11.8em;flex:none}
+.tt .plate img{width:12.4em;height:12.4em}
+.hcrs .plate{background:#fff;border:.2em solid #d9a93a;border-radius:.7em;padding:1.4em .7em;height:auto}
+.hcrs .plate img{width:100%;height:auto}
+
+.body{grid-column:2;grid-row:1;min-width:0;padding:1.15em 1.6em .3em 1.4em;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.kick{display:flex;align-items:center;gap:.7em;padding-right:2.2em;font-family:'Oswald';font-weight:600;font-size:1.2em;letter-spacing:.16em;text-transform:uppercase;color:#9a2a1e;white-space:nowrap}
+.kick:before{content:"";width:2.2em;height:.3em;background:#c8102e;border-radius:.2em}
+h2{font-family:'Oswald';font-weight:600;font-size:2.75em;line-height:1.02;text-transform:uppercase;color:#0b1f4d;margin:.22em 0 .28em;letter-spacing:.005em}
+h2 em{font-style:normal;color:#c8102e}
+.hook{font-weight:500;font-size:1.36em;line-height:1.3;color:#2b3550}
+.sub{font-family:'Oswald';font-weight:600;font-size:1.28em;letter-spacing:.035em;color:#0b1f4d;margin-top:.38em;line-height:1.15}
+.sub:before{content:"";display:inline-block;width:.55em;height:.55em;background:#c8102e;border-radius:50%;margin-right:.5em;vertical-align:.08em}
+.domB{display:none}
+.dom{font-family:'Oswald';font-weight:500;font-size:1.28em;letter-spacing:.03em;color:#7a5a12;white-space:nowrap}
+
+.more{position:absolute;top:.85em;right:.95em;width:2.1em;height:2.1em;border-radius:50%;border:.14em solid #b9973f;background:#fffdf6;color:#0b1f4d;
+  font-family:'Cinzel',serif;font-weight:700;font-size:1.25em;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s;z-index:4}
+.more:hover,.more:focus-visible{background:#0b1f4d;color:#f3c24d;outline:none}
+.tile.open .more{background:#0b1f4d;color:#f3c24d}
+
+.detail{position:absolute;left:15.6em;right:0;top:0;bottom:6.9em;background:#0b1f4d;color:#fff;padding:1.3em 3.6em 1.2em 1.5em;
+  display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(.6em);pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:2}
+.tile.open .detail{opacity:1;transform:none;pointer-events:auto}
+.detail .dt{font-family:'Oswald';font-weight:600;font-size:1.2em;letter-spacing:.16em;text-transform:uppercase;color:#f3c24d;margin-bottom:.45em}
+.detail p{font-size:1.38em;line-height:1.34;color:#eaf0ff}
+.detail .dl{margin-top:.6em;font-family:'Oswald';font-weight:500;font-size:1.25em;letter-spacing:.05em;color:#f3c24d}
+
+.ctaRow{grid-column:2;grid-row:2;min-width:0;padding:.2em 1.5em 1.25em 1.4em;position:relative;z-index:3}
+.cta{display:flex;align-items:center;justify-content:center;gap:.7em;width:100%;height:3.5em;padding:0 1em;border-radius:.6em;
+  background:linear-gradient(180deg,#e0213f,#b3122a);border:.2em solid #fff;box-shadow:0 .35em .9em rgba(0,0,0,.28);
+  color:#fff;text-decoration:none;font-family:'Oswald';font-weight:600;font-size:1.5em;letter-spacing:.035em;text-transform:uppercase;white-space:nowrap;
+  transition:transform .18s ease, box-shadow .18s ease, filter .18s ease}
+.cta .lbl{font-size:1em}
+.cta .go{display:flex;align-items:center;gap:.6em;font-size:.78em;letter-spacing:.03em;color:#ffe39a;text-transform:none;font-weight:500}
+.cta .go b{font-size:1.7em;color:#f3c24d;font-weight:600;transition:transform .18s}
+.cta:hover,.cta:focus-visible{filter:brightness(1.08);box-shadow:0 .5em 1.2em rgba(0,0,0,.4);outline:none}
+.cta:hover .go b,.cta:focus-visible .go b{transform:translateX(.2em)}
+.cta:focus-visible{box-shadow:0 0 0 .22em #f3c24d,0 .5em 1.2em rgba(0,0,0,.4)}
+
+
+/* v2: HCRS stacked headline in left column + RV photo in body */
+.hcrs .stack{display:flex;flex-direction:column;align-items:center;text-align:center;font-family:'Oswald';font-weight:600;font-size:3.05em;line-height:.98;text-transform:uppercase;color:#0b1f4d;letter-spacing:.01em}
+.hcrs .stack .r{color:#c8102e}
+.hcrs .logo{gap:1em}
+.hcrs .rv{width:100%;display:flex;justify-content:flex-start;margin:.45em 0 .4em;padding-right:2.6em}
+.hcrs .rv img{display:block;width:100%;max-width:22.5em;height:auto}
+.hcrs .body{justify-content:center;padding-top:.85em;padding-bottom:.25em}
+
+/* spotlight */
+.grid:hover .tile:not(:hover),.ad.spot .tile:not(.is-spot){filter:brightness(.9) saturate(.92)}
+.tile:hover,.tile.is-spot,.tile:focus-within{transform:translateY(-.25em);border-color:#f3c24d;box-shadow:0 1em 2.2em rgba(0,0,0,.5);filter:none!important}
+
+/* ---------- MOBILE: stack, unit grows taller than 5:3 ---------- */
+@container (max-width: 760px){
+  .ad{aspect-ratio:auto;padding:1.5em 1em 1.7em;font-size:15px}
+  header.hd{position:static;height:auto;flex-direction:column;gap:.5em;margin:.4em 0 1em;text-align:center}
+  .hd .rule{display:none}
+  .hd .sp{font-size:1em}
+  .hd h1{white-space:normal;font-size:2.05em;line-height:1.1}
+  .grid{position:static;grid-template-columns:1fr;grid-template-rows:none;gap:1em}
+  .tile{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+  .logo{grid-column:1;grid-row:1;flex-direction:row;gap:1em;padding:1.1em 3.2em .2em 1.2em;border-right:0;justify-content:center}
+  .logo .plate{width:auto}
+  .thj .plate{width:15em;padding:.8em 1em}
+  .hcrs .plate{width:14em;padding:.7em 1em}
+  .coa .plate{width:6.2em;height:7.8em;padding:.55em}
+  .tt .plate img{width:7.4em;height:7.4em}
+  .logo .dom{font-size:1.3em}
+  .coa .logo,.tt .logo{flex-direction:row}
+  .body{grid-column:1;grid-row:2;padding:.7em 1.2em .8em;text-align:center;align-items:center}
+  .kick{font-size:1.1em;padding-right:0;justify-content:center}
+  h2{font-size:2.35em;margin:.2em 0 .25em}
+  .hook{font-size:1.3em;max-width:30em}
+  .domB{display:none}
+  .ctaRow{grid-column:1;grid-row:3;padding:.1em 1em 1em}
+  .cta{font-size:1.5em;height:3.1em;justify-content:center;padding:0 .8em;letter-spacing:.04em}
+  .more{top:.7em;right:.7em;font-size:1.25em}
+  .detail{left:0;right:0;top:0;bottom:0;padding:1.2em 3.4em 1.1em 1.3em;text-align:left}
+  .detail p{font-size:1.3em}
+
+  .thj .plate{width:13em;padding:0}
+  .hcrs .logo{flex-direction:column;gap:.5em;padding:1.1em 3.2em .2em 1.2em}
+  .thj .logo{flex-direction:column;gap:.45em}
+  .hcrs .stack{flex-direction:row;flex-wrap:nowrap;white-space:nowrap;justify-content:center;gap:0 .35em;font-size:2.5em;line-height:1.05}
+  .hcrs .stack span{white-space:nowrap}
+  .hcrs .rv{justify-content:center;padding-right:0;margin:.35em 0 .45em}
+  .hcrs .rv img{max-width:24em}
+  .foot{height:.6em}
+}
+@container (max-width: 420px){
+  .ad{font-size:14px}
+  .hd h1{font-size:1.9em}
+  .thj .plate{width:13.5em}
+  .hcrs .plate{width:12.5em}
+  .cta{font-size:1.38em;letter-spacing:.03em}
+  .logo{flex-direction:column;gap:.45em;padding:1em 1.2em .2em;align-items:center}
+  .thj .plate{width:14em}
+  .hcrs .plate{width:13em}
+
+  .hcrs .stack{flex-direction:column;gap:0;font-size:2.3em;line-height:.98}
+  .thj .plate{width:12.5em}
+  .sub{font-size:1.2em}
+}
+</style><script data-goatcounter="https://therubberduck.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<!-- Dave Cantera v2 4-in-1 3x5 interactive sponsor ad. Built by Graphics, Dec 19, 2026. -->
+<div class="shell">
+<section class="ad" id="ad" aria-label="Sponsored: four hand-count election organizations">
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <header class="hd">
+    <span class="sp">SPONSOR</span>
+    <span class="rule"></span>
+    <h1>Four Organizations. <em>One Cause:</em> Hand-Counted Elections</h1>
+  </header>
+
+  <div class="grid" id="grid">
+    <!-- 1 -->
+    <article class="tile thj" data-org="tallyhojersey">
+      <div class="logo"><div class="plate"><img src="assets/thj-full-logo.png" alt="Tally Ho Jersey .org — fox-hunt rider and hounds with script wordmark"></div><div class="dom">TallyHoJersey.org</div></div>
+      <div class="body">
+        <div class="kick">Hand Counting System</div>
+        <h2>Safe, Fair,<br><em>Accurate</em> Elections</h2>
+        <p class="hook">Modern election solutions for growing your Republic, where the People control their own election systems.</p>
+        <div class="dom domB">TallyHoJersey.org</div>
+      </div>
+      <button class="more" type="button" aria-expanded="false" aria-label="More about Tally Ho Jersey">i</button>
+      <div class="detail" role="region" aria-label="About Tally Ho Jersey">
+        <div class="dt">About Tally Ho Jersey</div>
+        <p>Reliable by the People. When elections are safe, secure, and accurate, the People are happy.</p>
+        <div class="dl">TallyHoJersey.org</div>
+      </div>
+      <div class="ctaRow"><a class="cta" href="https://TallyHoJersey.org/?utm_source=therubberduck&amp;utm_medium=sponsor&amp;utm_campaign=handcount_3x5&amp;utm_content=tallyhojersey" target="_blank" rel="noopener sponsored" data-goatcounter-click="sponsor-cantera-tallyhojersey"><span class="lbl">See the Hand-Count System</span><span class="go"><b>→</b></span></a></div>
+    </article>
+
+    <!-- 2 -->
+    <article class="tile coa" data-org="causeofamerica">
+      <div class="logo"><div class="plate"><img src="assets/coa-logo-white.png" alt="Cause of America"></div><div class="dom">CauseOfAmerica.org</div></div>
+      <div class="body">
+        <div class="kick">Get Involved!</div>
+        <h2>Let’s Hand-Count<br><em>Elections!</em></h2>
+        <p class="hook">Citizen grassroots action to restore trust in local elections.</p>
+        <p class="sub">Several Hand Count Systems Available</p>
+        <div class="dom domB">CauseOfAmerica.org</div>
+      </div>
+      <button class="more" type="button" aria-expanded="false" aria-label="More about Cause of America">i</button>
+      <div class="detail" role="region" aria-label="About Cause of America">
+        <div class="dt">About Cause of America</div>
+        <p>Enabling, facilitating, and supporting citizen grassroots action to restore trust in local elections, with best-in-class advice and resources.</p>
+        <div class="dl">CauseOfAmerica.org</div>
+      </div>
+      <div class="ctaRow"><a class="cta" href="https://CauseOfAmerica.org/?utm_source=therubberduck&amp;utm_medium=sponsor&amp;utm_campaign=handcount_3x5&amp;utm_content=causeofamerica" target="_blank" rel="noopener sponsored" data-goatcounter-click="sponsor-cantera-causeofamerica"><span class="lbl">Join the Grassroots</span><span class="go"><b>→</b></span></a></div>
+    </article>
+
+    <!-- 3 -->
+    <article class="tile tt" data-org="tallytexas">
+      <div class="logo"><div class="plate"><img src="assets/tt-logo-tight.png" alt="Tally Texas — The Original Election System"></div><div class="dom">TallyTexas.org</div></div>
+      <div class="body">
+        <div class="kick">Get Involved Today</div>
+        <h2>Hand Count<br><em>Texas</em></h2>
+        <p class="hook">Training Texans on how to conduct elections by the people in their neighborhood voting precinct.</p>
+        <div class="dom domB">TallyTexas.org</div>
+      </div>
+      <button class="more" type="button" aria-expanded="false" aria-label="More about Tally Texas">i</button>
+      <div class="detail" role="region" aria-label="About Tally Texas">
+        <div class="dt">About Tally Texas</div>
+        <p>Texas Election Code Chapter 65 is the legal method to count and “Tally” paper ballots in Texas, since 1879.</p>
+        <div class="dl">TallyTexas.org</div>
+      </div>
+      <div class="ctaRow"><a class="cta" href="https://TallyTexas.org/?utm_source=therubberduck&amp;utm_medium=sponsor&amp;utm_campaign=handcount_3x5&amp;utm_content=tallytexas" target="_blank" rel="noopener sponsored" data-goatcounter-click="sponsor-cantera-tallytexas"><span class="lbl">Learn Chapter 65</span><span class="go"><b>→</b></span></a></div>
+    </article>
+
+    <!-- 4 -->
+    <article class="tile hcrs" data-org="handcountroadshow">
+      <div class="logo"><div class="stack" aria-label="We Are Coming to You!"><span>We Are</span><span class="r">Coming</span><span>to You!</span></div><div class="dom">HandCountRoadShow.org</div></div>
+      <div class="body">
+        <div class="kick">On the Road Nationwide</div>
+        <div class="rv"><img src="assets/hcrs-rv-cutout.png" alt="Hand Count Road Show fifth-wheel trailer: Hand Count - Road Show - Elections belong to: Citizens [not] Corporations"></div>
+        <p class="hook">Personal visits to counties to help fortify the security, accuracy, and verifiability of their elections.</p>
+        <div class="dom domB">HandCountRoadShow.org</div>
+      </div>
+      <button class="more" type="button" aria-expanded="false" aria-label="More about Hand Count Road Show">i</button>
+      <div class="detail" role="region" aria-label="About Hand Count Road Show">
+        <div class="dt">About Hand Count Road Show</div>
+        <p>Mission: ensure that our elections accurately and verifiably represent the will of the people. Sign up now to get on the route!</p>
+        <div class="dl">HandCountRoadShow.org</div>
+      </div>
+      <div class="ctaRow"><a class="cta" href="https://HandCountRoadShow.org/?utm_source=therubberduck&amp;utm_medium=sponsor&amp;utm_campaign=handcount_3x5&amp;utm_content=handcountroadshow" target="_blank" rel="noopener sponsored" data-goatcounter-click="sponsor-cantera-handcountroadshow"><span class="lbl">Get on the Route</span><span class="go"><b>→</b></span></a></div>
+    </article>
+  </div>
+  <div class="foot"></div>
+</section>
+</div>
+
+<script>
+(function(){
+  var ad=document.getElementById('ad');
+  // Info toggle: expands a quick-preview detail panel over the tile's text area; CTA stays visible and clickable.
+  document.querySelectorAll('.tile .more').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      e.preventDefault();
+      var tile=btn.closest('.tile'), open=!tile.classList.contains('open');
+      document.querySelectorAll('.tile.open').forEach(function(t){t.classList.remove('open');t.querySelector('.more').setAttribute('aria-expanded','false');});
+      if(open){tile.classList.add('open');btn.setAttribute('aria-expanded','true');}
+    });
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){document.querySelectorAll('.tile.open').forEach(function(t){t.classList.remove('open');t.querySelector('.more').setAttribute('aria-expanded','false');});} });
+  // Keyboard spotlight
+  document.querySelectorAll('.tile').forEach(function(tile){
+    tile.addEventListener('focusin',function(){ad.classList.add('spot');document.querySelectorAll('.tile').forEach(function(t){t.classList.remove('is-spot');});tile.classList.add('is-spot');});
+  });
+  ad.addEventListener('focusout',function(e){ if(!ad.contains(e.relatedTarget)){ad.classList.remove('spot');document.querySelectorAll('.is-spot').forEach(function(t){t.classList.remove('is-spot');});} });
+  // GoatCounter click events (fires only when GoatCounter is loaded on therubberduck.net)
+  document.querySelectorAll('a[data-goatcounter-click]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var name=a.getAttribute('data-goatcounter-click');
+      if(window.goatcounter && typeof window.goatcounter.count==='function'){
+        window.goatcounter.count({path:name, title:'Sponsor click: '+a.closest('.tile').dataset.org, event:true});
+      }
+    });
+  });
+})();
+</script>
+<style>html.embed,html.embed body{background:transparent}</style>
+<script>
+(function(){
+  var embed=/[?&]embed=1/.test(location.search);
+  if(embed)document.documentElement.classList.add('embed');
+  function h(){return Math.ceil(document.querySelector('.shell').getBoundingClientRect().height);}
+  function post(){ if(embed && window.parent!==window){ try{parent.postMessage({trdSponsorAd:'dave-cantera-v2',height:h()},'*');}catch(e){} } }
+  window.addEventListener('load',post); window.addEventListener('resize',post);
+  if(window.ResizeObserver){ new ResizeObserver(post).observe(document.querySelector('.shell')); }
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(post);
+  window.addEventListener('message',function(e){ if(e.data&&e.data.trdSponsorAdAsk==='dave-cantera-v2')post(); });
+})();
+</script>
+</body></html>
