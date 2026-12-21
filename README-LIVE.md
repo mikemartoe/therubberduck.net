@@ -11,7 +11,7 @@ Listening Room, SCI[F] + OSS room, Q-drop Ledger, Meme Dump, Twitter/X Archive, 
 header bar. Phones: inside the header bar, right of the logo.
 
 - Script: `/assets/trd/onair.js` (CSS is inside it). Include on a page with
-  `<script src="/assets/trd/onair.js?v=20261214c" defer data-trd-keep></script>`.
+  `<script src="/assets/trd/onair.js?v=20261221l" defer data-trd-keep></script>`.
 - Data: `/live.json`, fetched on load and every 2 minutes while the tab is open.
 
 ```json
@@ -67,3 +67,29 @@ Run `python3 tools/newsroom-feeds.py` (rebuilds `newsroom/feed.xml` and the 48-h
 original X date, pass `--published-at 2026-11-09T18:00:00-05:00`.
 
 Note (Dec 14, 2026): `latestArticle` is still kept up to date for the newsroom tooling, but it no longer lights the ON AIR sign.
+
+## LIVE NOW card and /watch/ live player (added Dec 21, 2026, Duck approved)
+While `/live.json` is live (mode "live": `live: true` with a `liveUrl`, not past `liveEnd`), `onair.js` also:
+- shows a dismissible **LIVE NOW** card bottom-left on every page that loads `onair.js`, except `/watch/`. It shows the
+  broadcast title and two links: **Watch in Video Room** (`/watch/`) and **Rumble Live Chat & Rants** (`liveUrl`, new tab).
+  Dismissing it is remembered per `liveUrl` (`localStorage["trd.liveNow.closed:<liveUrl>"]`), so a new broadcast shows it again.
+- puts a **LIVE NOW** player at the top of `/watch/` with the Rumble embed, a **YouTube backup** switch, and a
+  **Rumble Live Chat & Rants** button.
+Both disappear by themselves when `live` is false or `liveEnd` has passed (pages re-check `/live.json` every 2 minutes).
+Before `liveStart` (mode "soon") the older small pop-up (Set reminder) is unchanged. The ON AIR sign rules are unchanged.
+
+Optional fields for this (keep them when editing `live.json` by hand):
+```json
+"liveTitle": "LIVE - President Trump Makes an Announcement on Trump Accounts - 12/21/26",
+"liveEmbedUrl": "https://rumble.com/embed/v7i4l0m/",
+"youtubeUrl": "https://www.youtube.com/watch?v=QLNoImZTMIU"
+```
+- `liveTitle`: title shown on the card and above the `/watch/` player. Falls back to `liveLabel`, then "The Rubber Duck is live now".
+- `liveEmbedUrl`: the Rumble **embed** URL, which is not the page slug. Get it from Rumble oEmbed:
+  `https://rumble.com/api/Media/oembed.json?url=<rumble page url>` and copy the iframe `src` (for the Dec 21 stream,
+  page `v7kaxy4` embeds as `v7i4l0m`). Only `https://rumble.com/embed/...` is accepted. Without it, `/watch/` shows the
+  YouTube backup if `youtubeUrl` is set, otherwise just the title and buttons.
+- `youtubeUrl`: YouTube watch/live URL of the backup stream; played from `youtube-nocookie.com`. Leave out if there is none.
+- Note: `tools/update-live-json.py` rewrites `live.json` with only the original fields, so running it drops these three.
+  Re-add them afterwards if the broadcast is still live.
+- After changing `onair.js`, bump its `?v=` on the pages that load it (JS is cached for a year).

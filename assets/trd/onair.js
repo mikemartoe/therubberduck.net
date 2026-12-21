@@ -10,7 +10,11 @@
    in live.json only for the newsroom tooling). With live:false the sign is always dim.
    While a live link is upcoming or live, a small ON AIR pop-up (Join / Set reminder) shows in the
    bottom-left corner (close is remembered per link).
-   Dim otherwise. Re-checks every 2 minutes while the tab is visible. See README-LIVE.md. */
+   Dim otherwise. Re-checks every 2 minutes while the tab is visible. See README-LIVE.md.
+   Added Dec 21, 2026 (Duck approved): while mode is "live", the bottom-left pop-up becomes a LIVE NOW card
+   (liveTitle, Watch in Video Room -> /watch/, Rumble Live Chat & Rants -> liveUrl), dismissed per liveUrl,
+   never on /watch/. On /watch/ itself a LIVE NOW player (liveEmbedUrl, YouTube backup from youtubeUrl)
+   is placed at the top of the list while mode is "live". */
 (function () {
   'use strict';
   if (window.__trdOnAir) return; window.__trdOnAir = 1;
@@ -65,7 +69,43 @@
   + '.trd-oap .oap-x{position:absolute;top:4px;right:4px;width:24px;height:24px;border:0;border-radius:4px;background:transparent;color:#bfb29a;font:400 18px/24px system-ui,sans-serif;cursor:pointer;padding:0}'
   + '.trd-oap .oap-x:hover,.trd-oap .oap-x:focus-visible{color:#fff;background:rgba(255,255,255,.08)}'
   + '@media (prefers-reduced-motion:no-preference){.trd-oap .oap-sign{animation:oaGlow 5s ease-in-out infinite}.trd-oap .oap-on{animation:oaFlick 7s linear infinite}}'
-  + '@media print{.trd-onair,.trd-oap{display:none}}';
+  + '@media print{.trd-onair,.trd-oap{display:none}}'
+  /* LIVE NOW card (Dec 21, 2026): replaces the small pop-up while the broadcast is live */
+  + '.trd-oap.oap-live{display:block;width:360px;max-width:calc(100vw - 28px);padding:12px 14px 13px;border-radius:10px;border:1px solid #e3a82b;background:linear-gradient(180deg,#1a140c,#0b0805);box-shadow:0 10px 28px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.6),0 0 22px rgba(255,170,80,.22)}'
+  + '.trd-oap.oap-live .oapl-head{display:flex;align-items:center;gap:8px;padding-right:30px;margin-bottom:7px}'
+  + '.trd-oap.oap-live .oapl-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#ff2a22;box-shadow:0 0 8px 2px rgba(255,50,40,.65)}'
+  + '.trd-oap.oap-live .oapl-kicker{font:700 15px/1 "TRN Steelfish","Steelfish","Arial Narrow",Impact,sans-serif;letter-spacing:.14em;color:#ffd77a;text-transform:uppercase}'
+  + '.trd-oap.oap-live .oapl-title{margin:0 0 5px;color:#fff6e2;font:700 14.5px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-wrap:anywhere}'
+  + '.trd-oap.oap-live .oapl-line{margin:0 0 10px;color:#d9ccb0;font:400 12.5px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}'
+  + '.trd-oap.oap-live .oapl-btns{display:flex;flex-wrap:wrap;gap:8px}'
+  + '.trd-oap.oap-live .oapl-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:36px;padding:7px 12px;border-radius:6px;font:700 12.5px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-decoration:none;text-align:center}'
+  + '.trd-oap.oap-live .oapl-room{background:#e3a82b;color:#140e06;border:1px solid #e3a82b}'
+  + '.trd-oap.oap-live .oapl-room:hover,.trd-oap.oap-live .oapl-room:focus-visible{background:#ffd77a;border-color:#ffd77a}'
+  + '.trd-oap.oap-live .oapl-rumble{background:transparent;color:#ffd77a;border:1px solid #8a6526}'
+  + '.trd-oap.oap-live .oapl-rumble:hover,.trd-oap.oap-live .oapl-rumble:focus-visible{color:#fff;border-color:#e3a82b}'
+  + '.trd-oap.oap-live .oap-x{top:6px;right:6px;width:30px;height:30px;font-size:22px;line-height:30px}'
+  + '@media (max-width:480px){.trd-oap.oap-live{left:10px;right:10px;width:auto;max-width:none;padding:11px 12px 12px}.trd-oap.oap-live .oapl-btn{flex:1 1 auto}}'
+  + '@media (prefers-reduced-motion:no-preference){.trd-oap.oap-live .oapl-dot{animation:oaplPulse 1.8s ease-in-out infinite}}'
+  + '@keyframes oaplPulse{0%,100%{opacity:1}50%{opacity:.45}}'
+  /* /watch/ LIVE NOW player (Dec 21, 2026) */
+  + '.trd-wl{margin:6px 0 26px;padding:14px 14px 16px;border:1px solid #5a4020;border-top:3px solid #e3a82b;border-radius:10px;background:linear-gradient(180deg,#16120c,#0d0b08);box-shadow:0 8px 26px rgba(0,0,0,.55)}'
+  + '.trd-wl[hidden]{display:none!important}'
+  + '.trd-wl .wl-head{display:flex;align-items:center;gap:10px;margin:0 0 6px}'
+  + '.trd-wl .wl-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 10px 4px;border-radius:4px;background:#b3201c;color:#fff;font:700 15px/1 "TRN Steelfish","Steelfish","Arial Narrow",Impact,sans-serif;letter-spacing:.14em;text-transform:uppercase}'
+  + '.trd-wl .wl-badge i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff}'
+  + '.trd-wl .wl-title{margin:0 0 12px;color:#f3ead6;font-size:clamp(19px,2.6vw,26px);line-height:1.2;overflow-wrap:anywhere}'
+  + '.trd-wl .wl-frame{position:relative;width:100%;max-width:960px;aspect-ratio:16/9;background:#000;border:1px solid #2e261a;border-radius:6px;overflow:hidden}'
+  + '.trd-wl .wl-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}'
+  + '.trd-wl .wl-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}'
+  + '.trd-wl .wl-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px;padding:9px 14px;border-radius:6px;font:700 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-decoration:none;cursor:pointer;text-align:center}'
+  + '.trd-wl .wl-rumble{background:#e3a82b;color:#140e06;border:1px solid #e3a82b}'
+  + '.trd-wl .wl-rumble:hover,.trd-wl .wl-rumble:focus-visible{background:#ffd77a;border-color:#ffd77a;color:#140e06}'
+  + '.trd-wl .wl-yt{background:transparent;color:#ffd77a;border:1px solid #8a6526}'
+  + '.trd-wl .wl-yt:hover,.trd-wl .wl-yt:focus-visible{color:#fff;border-color:#e3a82b}'
+  + '.trd-wl .wl-note{margin:10px 0 0;color:#b9a985;font-size:13.5px;line-height:1.45}'
+  + '.trd-wl .wl-note a{color:#e3a82b}'
+  + '@media (max-width:480px){.trd-wl{padding:12px 10px 13px}.trd-wl .wl-btn{flex:1 1 100%}}'
+  + '@media print{.trd-wl{display:none}}';
 
   var st = document.createElement('style'); st.id = 'trd-onair-css'; st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
@@ -142,7 +182,7 @@
       // flip at the start / end time without another deploy or reload
       [win.start, win.end].forEach(function (t) { if (t && t > now() && t - now() < 864e5) timers.push(setTimeout(function () { decide(data); }, t - now() + 500)); });
     } else state = { lit: false };
-    render(); popup();
+    render(); popup(); watchLive();
   }
   // live: true + liveUrl, optional liveStart / liveEnd (ISO with offset). Before start = 'soon', start..end = 'live', after end = off (dim).
   function liveWindow(d) {
@@ -165,6 +205,10 @@
     return (sameDay ? 'Live today ' : 'Live ' + (a.weekday || '') + ' ') + tm;
   }
   function popup() {
+    if (isWatchPage() && state.lit && state.mode === 'live') { dropPop(); return; }
+    if (state.lit && state.mode === 'live') return liveCard();
+    if (pop && popKind === 'live') { pop.parentNode && pop.parentNode.removeChild(pop); pop = null; }
+    popKind = 'soon';
     var on = state.lit && (state.mode === 'live' || state.mode === 'soon');
     var key = on ? POPK + ':' + state.href + ':' + state.mode : '';
     if (!on || lsGet(key)) { if (pop) { pop.parentNode && pop.parentNode.removeChild(pop); pop = null; } return; }
@@ -191,6 +235,102 @@
     pop.querySelector('.oap-sub').textContent = state.mode === 'live' ? 'Live now' : 'Today';
     lift();
   }
+
+  // ---- LIVE NOW card + /watch/ live player (Dec 21, 2026, Duck approved) ----
+  var popKind = '';
+  var LIVEK = 'trd.liveNow.closed';
+  function isWatchPage() { return /^\/watch\/(index\.html)?$/.test(location.pathname); }
+  function rumbleEmbed(u) { return typeof u === 'string' && /^https:\/\/rumble\.com\/embed\/[A-Za-z0-9]+\/?(\?.*)?$/.test(u) ? u : ''; }
+  function ytEmbed(u) {
+    if (typeof u !== 'string') return '';
+    var m = u.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/|shorts\/)|youtube-nocookie\.com\/embed\/|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    return m ? 'https://www.youtube-nocookie.com/embed/' + m[1] : '';
+  }
+  function liveTitle() { return (data && (data.liveTitle || data.liveLabel)) || 'The Rubber Duck is live now'; }
+  function dropPop() { if (pop) { pop.parentNode && pop.parentNode.removeChild(pop); pop = null; } }
+  function liveCard() {
+    var key = LIVEK + ':' + state.href;
+    if (lsGet(key)) { dropPop(); return; }
+    if (pop && popKind !== 'live') dropPop();
+    popKind = 'live';
+    if (!pop) {
+      pop = document.createElement('div'); pop.className = 'trd-oap oap-live oap-hide';
+      pop.setAttribute('role', 'region'); pop.setAttribute('aria-label', 'Live broadcast notice');
+      pop.innerHTML = '<div class="oapl-head"><span class="oapl-dot" aria-hidden="true"></span><span class="oapl-kicker">Live now</span></div>'
+        + '<p class="oapl-title"></p>'
+        + '<p class="oapl-line">Watch in the Video Room, or jump into Rumble for Live Chat and Rumble Rants.</p>'
+        + '<div class="oapl-btns"><a class="oapl-btn oapl-room" href="/watch/">Watch in Video Room</a>'
+        + '<a class="oapl-btn oapl-rumble" target="_blank" rel="noopener">Rumble Live Chat &amp; Rants</a></div>'
+        + '<button type="button" class="oap-x" aria-label="Dismiss live broadcast notice">\u00d7</button>';
+      document.body.appendChild(pop);
+      pop.querySelector('.oap-x').addEventListener('click', function () { lsSet(pop.getAttribute('data-k'), String(Date.now())); pop.classList.add('oap-hide'); var p = pop; pop = null; setTimeout(function () { p.parentNode && p.parentNode.removeChild(p); }, 320); });
+      var chk = function () { if (!pop) return; pop.classList.toggle('oap-hide', !!document.getElementById('xbp-root')); };
+      setTimeout(function () { chk(); var iv = setInterval(function () { if (!pop) { clearInterval(iv); return; } chk(); }, 700); }, 1200);
+    }
+    pop.setAttribute('data-k', key);
+    pop.querySelector('.oapl-title').textContent = liveTitle();
+    pop.querySelector('.oapl-rumble').href = state.href;
+    lift();
+  }
+  var wl = null, wlSrc = '';
+  function watchLive() {
+    if (!isWatchPage()) return;
+    var on = state.lit && state.mode === 'live';
+    var embed = on ? rumbleEmbed(data && data.liveEmbedUrl) : '';
+    var yt = on ? ytEmbed(data && data.youtubeUrl) : '';
+    if (!on || (!embed && !yt && !(data && data.liveUrl))) { if (wl) wl.hidden = true; return; }
+    var main = document.querySelector('main.wrap') || document.querySelector('main');
+    if (!main) return;
+    if (!wl) {
+      wl = document.createElement('section'); wl.className = 'trd-wl'; wl.id = 'trd-watch-live';
+      wl.setAttribute('aria-labelledby', 'trd-wl-title');
+      wl.innerHTML = '<div class="wl-head"><span class="wl-badge"><i aria-hidden="true"></i>Live now</span></div>'
+        + '<h2 class="wl-title" id="trd-wl-title"></h2>'
+        + '<div class="wl-frame"></div>'
+        + '<div class="wl-actions"><a class="wl-btn wl-rumble" target="_blank" rel="noopener">Rumble Live Chat &amp; Rants</a>'
+        + '<button type="button" class="wl-btn wl-yt" aria-pressed="false" hidden></button></div>'
+        + '<p class="wl-note">Live Chat and Rumble Rants are on the Rumble stream page.</p>';
+      var h1 = main.querySelector('.crumbs') || main.querySelector('h1');
+      if (h1) main.insertBefore(wl, h1); else main.insertBefore(wl, main.firstChild);
+      wl.querySelector('.wl-yt').addEventListener('click', function () {
+        var b = this, toYt = b.getAttribute('data-src') === 'yt';
+        setFrame(toYt ? b.getAttribute('data-yt') : b.getAttribute('data-rumble'), toYt ? 'youtube' : 'rumble');
+      });
+    }
+    wl.hidden = false;
+    wl.querySelector('.wl-title').textContent = liveTitle();
+    var rb = wl.querySelector('.wl-rumble'); rb.href = data.liveUrl;
+    var yb = wl.querySelector('.wl-yt');
+    yb.hidden = !(yt && embed);
+    yb.setAttribute('data-yt', yt); yb.setAttribute('data-rumble', embed);
+    var want = embed || yt;
+    var frame = wl.querySelector('.wl-frame');
+    if (!want) { frame.hidden = true; if (frame.firstChild) frame.innerHTML = ''; wlSrc = ''; yb.hidden = true; return; }
+    frame.hidden = false;
+    // keep the current choice (Rumble or YouTube backup) across re-checks unless the source changed
+    var cur = frame.querySelector('iframe');
+    if (!cur || (wlSrc !== embed && wlSrc !== yt)) setFrame(want, embed ? 'rumble' : 'youtube');
+    else syncYtBtn();
+  }
+  function setFrame(src, kind) {
+    if (!wl || !src) return;
+    var frame = wl.querySelector('.wl-frame');
+    var f = document.createElement('iframe');
+    f.src = src; wlSrc = src;
+    f.title = kind === 'youtube' ? 'The Rubber Duck live on YouTube (backup)' : 'The Rubber Duck live on Rumble';
+    f.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture; encrypted-media');
+    f.setAttribute('allowfullscreen', '');
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    frame.innerHTML = ''; frame.appendChild(f);
+    syncYtBtn();
+  }
+  function syncYtBtn() {
+    if (!wl) return;
+    var yb = wl.querySelector('.wl-yt'), onYt = wlSrc && wlSrc === yb.getAttribute('data-yt');
+    yb.textContent = onYt ? 'Back to Rumble live' : 'Watch the YouTube backup';
+    yb.setAttribute('data-src', onYt ? 'rumble' : 'yt');
+    yb.setAttribute('aria-pressed', onYt ? 'true' : 'false');
+  }
   // keep the pop-up above other bottom-fixed bars (Ledger support button / phone nav pill, Listening Room player)
   function lift() {
     if (!pop) return;
@@ -207,8 +347,15 @@
     if (top < H) pop.style.bottom = Math.round(H - top + 10) + 'px';
   }
   function load() {
+    if (window.fetch) {
+      fetch('/live.json?t=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d) decide(d); })
+        .catch(function () {});
+      return;
+    }
     var x = new XMLHttpRequest();
-    x.open('GET', '/live.json?t=' + Math.floor(Date.now() / 6e4), true);
+    x.open('GET', '/live.json?t=' + Date.now(), true);
     x.onload = function () { if (x.status >= 200 && x.status < 300) { try { decide(JSON.parse(x.responseText)); } catch (e) {} } };
     x.send();
   }
