@@ -2,6 +2,9 @@
    filenames + drop number; type chips come from caption words. */
 (function(root){
   'use strict';
+  /* Speed pass 2026-12-21: ledger.html defers the drop data and starts the ledger on DOMContentLoaded; wait for it if it has not started yet. */
+  if(!window.TRDLedgerUI && document.readyState!=='complete'){ document.addEventListener('DOMContentLoaded', bootPhotos, {once:true}); return; }
+  function bootPhotos(){
   var LX=root.TRDLedger, UI=root.TRDLedgerUI;
   if(!LX || !root.TRD_DROP_IMAGES) return;
 
@@ -590,4 +593,6 @@
   placeholder();
   addEventListener('resize', placeholder);
   root.TRDLedgerPhotos={setView:setView, state:state, items:ITEMS, filter:filterPhotos, capOf:capOf, refresh:applyPhotos, openById:openById};
+  }
+  bootPhotos();
 })(typeof window!=='undefined'?window:globalThis);
