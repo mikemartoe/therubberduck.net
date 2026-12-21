@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sponsor the Site | Business-Card Ads, $50 a Month | The Rubber Duck&trade;</title>
-<meta name="theme-color" content="#140b05">
+<meta name="theme-color" content="#262a2f">
 <style>
 
 @font-face{font-family:'Bungee';src:url('/assets/trd/fonts/Bungee-Regular.woff2') format('woff2'),url('/assets/trd/fonts/Bungee-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
@@ -426,6 +426,157 @@ footer a{margin:0 6px;white-space:nowrap;color:#e9d8b2}
 <link rel="stylesheet" href="/assets/trd/sitenav.css?v=20261126sl">
 <script src="/assets/trd/analytics.js?v=20261117b" data-trd-keep></script>
 <link rel="stylesheet" href="/assets/trd/i18n.css?v=20261126sl">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style id="trd-meme-theme">
+/* Sponsor page in the Meme Dump room theme (dark slate, Open Sans). Duck, Dec 20, 2026: "copy the theme from the meme dump room for the page layout. I don't like that old theme anymore." */
+:root{
+  --bg:#262a2f; --bg-deep:#1d2024; --topbar:#121417;
+  --surface-1:#2f343a; --surface-2:#363c43; --well:#23272b;
+  --border:#3d434a; --rule:rgba(255,255,255,.08);
+  --text:#d9dde1; --head:#f2f4f6; --muted:#8a939c;
+  --accent:#2f7fd1; --accent-hover:#3a8ee6; --accent-text:#3a8ee6;
+  --mred:#e2231a; --green:#4caf50; --green-h:#5cbf60; --morange:#f39c12; --morange-h:#f5ab33; --blue:#2b8fd6; --blue-h:#3a9ce2;
+  --pill:#000000;
+  --display:'Open Sans','Segoe UI',system-ui,-apple-system,sans-serif;
+  --ui:'Open Sans','Segoe UI',system-ui,-apple-system,sans-serif;
+  --step--1:clamp(.8rem,.77rem + .12vw,.88rem);
+  --step-0:clamp(.95rem,.9rem + .2vw,1.05rem);
+  --step-1:clamp(1.1rem,1rem + .4vw,1.3rem);
+  --step-2:clamp(1.35rem,1.15rem + .8vw,1.8rem);
+  --step-3:clamp(2rem,1.4rem + 2.6vw,3.4rem);
+}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg)!important;background-image:none!important;color:var(--text);font-family:var(--ui);font-size:var(--step-0);line-height:1.6}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,#2a2e33 0%,#262a2f 40%,#23272b 100%)}
+body::after{display:none!important}
+::selection{background:var(--accent);color:#fff}
+main a{color:var(--accent-text)}
+main a:hover{color:#6aaef0}
+
+/* room title bar, same as the Meme Dump room */
+header.top{position:sticky;top:0;z-index:40;background:var(--topbar);border-bottom:1px solid #000;box-shadow:0 3px 0 rgba(0,0,0,.35),0 8px 18px -10px rgba(0,0,0,.8)}
+header.top .nav{max-width:1400px;margin:0 auto;padding:0 20px;display:flex;align-items:stretch;gap:16px;min-height:58px}
+header.top .brand{display:flex;align-items:center;gap:14px;margin-right:auto;position:relative;padding:0 6px}
+header.top .brand::after{content:"";position:absolute;left:-14px;right:-26px;bottom:0;height:3px;background:var(--mred)}
+header.top .brand b{font-family:var(--display);font-weight:600;font-size:1.32rem;letter-spacing:.005em;color:var(--head);text-transform:uppercase}
+header.top .brand span{font-family:var(--ui);font-size:var(--step--1);color:var(--muted);letter-spacing:.02em}
+header.top .sp-room-back{display:inline-flex;align-items:center;gap:8px;align-self:center;font-family:var(--ui);font-weight:600;font-size:var(--step--1);color:#aab2ba;text-decoration:none;
+  padding:7px 12px;border-radius:3px;transition:color .18s var(--ease),background .18s var(--ease)}
+header.top .sp-room-back .sep{color:#5d656d;font-weight:400}
+header.top .sp-room-back:hover{color:#fff;background:#1f2226}
+header.top .ico{width:15px;height:15px;flex:0 0 auto;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+main.shop.spon{max-width:1400px;padding:22px 20px 48px;font-family:var(--ui)}
+main.shop.spon section{scroll-margin-top:74px}
+
+/* clickable top banner: sponsor the site with advertising */
+.sp-ad-banner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;
+  margin:0 0 20px;padding:18px 26px;border-radius:4px;text-decoration:none!important;
+  background:linear-gradient(180deg,#3a8ee6 0%,#2f7fd1 100%);border:1px solid #4a9aee;border-left:4px solid #fff;
+  box-shadow:0 8px 22px -14px rgba(0,0,0,.9);transition:filter .16s var(--ease),transform .16s var(--ease)}
+.sp-ad-banner:hover{filter:brightness(1.08)}
+.sp-ad-banner:active{transform:translateY(1px)}
+.sp-ad-banner .spb-t{font-family:var(--display);font-weight:700;font-size:var(--step-2);line-height:1.15;color:#fff;letter-spacing:-.01em}
+.sp-ad-banner .spb-c{display:inline-flex;align-items:center;gap:8px;font-family:var(--ui);font-weight:700;font-size:var(--step--1);
+  color:#1d2024;background:#fff;border-radius:3px;padding:8px 14px;white-space:nowrap}
+.sp-ad-banner:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:600px){.sp-ad-banner{padding:16px 18px}.sp-ad-banner .spb-c{padding:7px 12px}}
+
+/* sponsor ads at the top */
+.dave-sponsor-slot{padding:0 0 18px!important}
+.dave-sponsor-k{font-family:var(--ui)!important;font-weight:700!important;letter-spacing:.06em!important;font-size:.78rem!important;color:#fff!important}
+.dave-sponsor-k span{background:var(--pill);border:0!important;border-radius:3px!important;padding:4px 10px!important}
+#dave-cantera-frame{border-radius:4px!important;box-shadow:0 8px 22px -14px rgba(0,0,0,.9)!important}
+.dave-sponsor-more a{color:var(--accent-text)!important}
+
+/* the title card, laid out like the Meme Dump hero card */
+.sign{background:var(--surface-1)!important;border:1px solid var(--border)!important;border-left:4px solid var(--accent)!important;border-radius:4px!important;
+  padding:26px 30px 24px!important;box-shadow:0 8px 22px -16px rgba(0,0,0,.8)!important;margin-top:38px}
+.sign::before{display:none!important}
+.stripes{display:none!important}
+.sign .kicker{display:inline-flex;align-items:center;gap:9px;font-family:var(--ui)!important;font-weight:700;font-size:.74rem!important;
+  letter-spacing:.06em;text-transform:uppercase;color:#fff!important;background:var(--pill);border-radius:3px;padding:4px 9px;margin:0 0 14px!important}
+.sign .kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mred)}
+.marquee{font-family:var(--display)!important;font-weight:700!important;font-size:var(--step-3)!important;line-height:1.06!important;letter-spacing:-.02em!important;color:var(--head)!important;text-shadow:none!important}
+.sign .sub{font-family:var(--ui)!important;font-weight:700!important;letter-spacing:.06em!important;color:var(--accent-text)!important;font-size:var(--step--1)!important}
+.lede{color:var(--text)!important;font-size:var(--step-0)!important;line-height:1.62!important}
+.neon{font-family:var(--ui)!important;font-weight:700;font-size:.74rem!important;letter-spacing:.06em!important;text-transform:uppercase;color:#fff!important;
+  background:var(--green);border:0!important;border-radius:3px!important;padding:4px 9px!important;text-shadow:none!important;box-shadow:none!important}
+.plaques li{background:#363c43!important;background-image:none!important;color:var(--text)!important;border:1px solid var(--border);border-bottom:3px solid var(--accent)!important;border-radius:4px!important;box-shadow:none!important}
+.plaques li:nth-child(2){border-bottom-color:var(--green)!important}.plaques li:nth-child(3){border-bottom-color:var(--morange)!important}.plaques li:nth-child(4){border-bottom-color:var(--mred)!important}
+.plaques b{font-family:var(--ui)!important;font-weight:700!important;color:var(--head)!important;font-size:1.02rem!important}
+.plaques span{color:var(--text)}
+
+.btd-note{color:var(--muted)!important;font-size:var(--step--1)!important}
+.btd-note a{color:var(--muted)!important;font-weight:600!important;text-decoration:underline;text-underline-offset:3px}
+.btd-note a:hover,.btd-note a:focus-visible{color:var(--accent-text)!important}
+
+/* section heads */
+.head h2{font-family:var(--display)!important;font-weight:700!important;color:var(--head)!important;text-shadow:none!important;font-size:var(--step-2)!important;letter-spacing:-.01em}
+.head h2 small{font-family:var(--ui)!important;letter-spacing:.06em!important;color:var(--accent-text)!important;font-size:.78rem!important}
+.head p{color:var(--text)!important}
+
+/* rate card */
+.felt{background:var(--surface-1)!important;background-image:none!important;border:1px solid var(--border)!important;border-left:4px solid var(--accent)!important;border-image:none!important;border-radius:4px!important;box-shadow:0 8px 22px -16px rgba(0,0,0,.8)!important}
+.felt::after{display:none!important}
+.rc{background:#363c43!important;background-image:none!important;color:var(--text)!important;border:1px solid var(--border)!important;border-top:4px solid var(--a)!important;border-radius:4px!important;box-shadow:none!important}
+.rc.gold{background-image:none!important;background:#363c43!important;border-top-color:#e3b341!important}
+.rc-k{font-family:var(--ui)!important;font-weight:700!important;font-size:.95rem!important;letter-spacing:.04em;text-transform:uppercase;color:#c4cad0!important}
+.rc.gold .rc-k{color:#e3b341!important}
+.rc-amt{font-family:var(--display)!important;font-weight:700!important;color:var(--head)!important;text-shadow:none!important}
+.rc-per{font-family:var(--ui)!important;letter-spacing:.06em!important;color:var(--muted)!important}
+.t-list{color:var(--text)!important;border-top-color:var(--rule)!important}
+.rc-spec{background:var(--well)!important;color:var(--text)!important;border:1px solid var(--border)!important;border-top:1px solid var(--border)!important;box-shadow:none!important}
+.rc-spec .rc-k{color:var(--accent-text)!important}
+.rc-spec p:not(.rc-k){color:var(--text)!important}
+.rc-spec p b{color:var(--head)!important}
+.card-mock{background:#f2f4f6!important;background-image:none!important;border-radius:4px!important}
+.card-mock b{font-family:var(--ui)!important;font-weight:700!important}
+.card-mock span,.card-mock i{font-family:var(--ui)!important}
+.card-mock i{color:var(--accent-text)!important}
+.fine{color:var(--muted)!important}
+
+/* buttons: Meme Dump green / blue */
+.buy{font-family:var(--ui)!important;font-weight:700!important;letter-spacing:.01em!important;background:var(--green)!important;color:#fff!important;border:1px solid var(--green)!important;border-radius:3px!important;
+  box-shadow:none!important;text-shadow:none!important;text-decoration:none!important}
+.buy:hover{background:var(--green-h)!important;border-color:var(--green-h)!important;color:#fff!important}
+.rc.gold .buy,.rc.gold .buy:hover{background:var(--blue)!important;border-color:var(--blue)!important;color:#fff!important}
+.rc.gold .buy:hover{background:var(--blue-h)!important;border-color:var(--blue-h)!important}
+
+/* what sponsors get */
+.perks li{background:var(--surface-1)!important;background-image:none!important;color:var(--text)!important;border:1px solid var(--border)!important;border-left:4px solid var(--accent)!important;border-radius:4px!important;box-shadow:none!important}
+.perks b{font-family:var(--ui)!important;font-weight:700!important;color:var(--head)!important;font-size:1.15rem!important}
+.perks span{color:var(--text);font-size:1.02rem!important}
+
+/* open sponsor spot */
+.glass{background:var(--surface-1)!important;background-image:none!important;border:1px solid var(--border)!important;border-left:4px solid var(--accent)!important;border-image:none!important;border-radius:4px!important;box-shadow:0 8px 22px -16px rgba(0,0,0,.8)!important}
+.glass::before,.glass::after{display:none!important}
+.brass{font-family:var(--ui)!important;letter-spacing:.06em!important;font-size:.78rem!important;color:#fff!important;background:var(--pill)!important;border-radius:3px!important;box-shadow:none!important;padding:5px 10px!important}
+.slot{background:var(--well)!important;background-image:none!important;border:1px solid var(--border)!important;border-radius:4px!important;box-shadow:none!important}
+.slot-logo{border-color:#58606a!important;border-radius:4px!important;background:transparent!important}
+.slot-logo span{font-family:var(--ui)!important;font-weight:700!important;color:var(--muted)!important}
+.slot-k{font-family:var(--ui)!important;letter-spacing:.06em!important;color:var(--accent-text)!important;font-size:.8rem!important}
+.slot-t{font-family:var(--display)!important;font-weight:700!important;color:var(--head)!important;text-shadow:none!important}
+.slot-d{color:var(--text)!important}
+
+/* inquiry */
+.steps{background:var(--surface-1)!important;background-image:none!important;border:1px solid var(--border)!important;border-left:4px solid var(--accent)!important;border-radius:4px!important;box-shadow:none!important}
+.steps li{background:var(--well)!important;border-radius:4px!important}
+.steps li>b{font-family:var(--ui)!important;font-weight:700!important;background:var(--accent)!important;border:0!important;color:#fff!important}
+.steps li:nth-child(2)>b{background:var(--blue)!important}.steps li:nth-child(3)>b{background:var(--green)!important;color:#fff!important}
+.steps strong{font-family:var(--ui)!important;font-weight:700!important;color:var(--head)!important;font-size:1.15rem!important}
+.steps span{color:var(--text)!important;font-size:1rem!important}
+.ap-card{background:var(--surface-1)!important;background-image:none!important;color:var(--text)!important;border:1px solid var(--border)!important;border-top:4px solid var(--accent)!important;border-radius:4px!important;box-shadow:none!important}
+.ap-card label>span{font-family:var(--ui)!important;letter-spacing:.06em!important;color:#aab2ba!important}
+.ap-card input,.ap-card select,.ap-card textarea{background:var(--well)!important;color:#fff!important;border:1px solid #474e56!important;border-radius:3px!important}
+.ap-card input:focus,.ap-card select:focus,.ap-card textarea:focus{border-color:var(--accent-hover)!important;box-shadow:0 0 0 3px rgba(58,142,230,.25)!important}
+.ap-msg{color:var(--muted)!important}
+.ap-msg a{color:var(--accent-text)!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 <header class="trd-nav" id="trd-nav"><div class="tn-in">
@@ -449,7 +600,404 @@ footer a{margin:0 6px;white-space:nowrap;color:#e9d8b2}
   </div>
 </header>
 
+<header class="top">
+  <div class="nav">
+    <div class="brand"><b>Sponsor the Site</b><span>the rubber duck™</span></div>
+    <a class="sp-room-back" href="/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span class="sep">/</span>Home</a>
+  </div>
+</header>
+
 <main class="shop spon">
+  <a class="sp-ad-banner" id="sponsor-ads-banner" href="#levels"><span class="spb-t">Sponsor the site with advertising</span><span class="spb-c">Learn more <span aria-hidden="true">&darr;</span></span></a>
+
+<!-- BEGIN Dave Cantera v2 sponsor ads (approval-gated): 4 organizations as 4 separate Q-drop image-only post cards. Duck, Dec 20, 2026: 'make these all separate, that way they can stand on their own' + 'framed like a Q drop image only post'. Hidden until approved, or ?preview=dave-v2 -->
+<div class="qd-wall dave-sponsor-slot" id="dave-cantera-sponsor" hidden aria-label="Sponsor: Four organizations, one cause: hand-counted elections" data-dave-slot="sponsor">
+  <article class="qd-post" data-org="tallyhojersey" aria-label="Sponsor: TallyHoJersey.org">
+    <div class="qd-media"><span class="qd-badge">Sponsor</span>
+      <div class="dc-tile ad" data-org="tallyhojersey">
+      <article class="tile thj" data-org="tallyhojersey">
+      <div class="logo"><div class="plate"><img src="/sponsors/hand-counted-elections/assets/thj-full-logo.png" alt="Tally Ho Jersey .org — fox-hunt rider and hounds with script wordmark"></div><div class="dom">TallyHoJersey.org</div></div>
+      <div class="body">
+        <div class="kick">Hand Counting System</div>
+        <h2>Safe, Fair,<br><em>Accurate</em> Elections</h2>
+        <p class="hook">Modern election solutions for growing your Republic, where the People control their own election systems.</p>
+        <div class="dom domB">TallyHoJersey.org</div>
+      </div>
+      <button class="more" type="button" aria-expanded="false" aria-label="More about Tally Ho Jersey">i</button>
+      <div class="detail" role="region" aria-label="About Tally Ho Jersey">
+        <div class="dt">About Tally Ho Jersey</div>
+        <p>Reliable by the People. When elections are safe, secure, and accurate, the People are happy.</p>
+        <div class="dl">TallyHoJersey.org</div>
+      </div>
+      <div class="ctaRow"><a class="cta" href="https://TallyHoJersey.org/?utm_source=therubberduck&amp;utm_medium=sponsor&amp;utm_campaign=handcount_3x5&amp;utm_content=tallyhojersey" target="_blank" rel="noopener sponsored" data-goatcounter-click="sponsor-cantera-tallyhojersey"><span class="lbl">See the Hand-Count System</span><span class="go"><b>→</b></span></a></div>
+    </article>
+      </div>
+    </div>
+    <div class="qd-tf"><b>TallyHoJersey.org</b><a href="https://TallyHoJersey.org/?utm_source=therubberduck&amp;utm_medium=sponsor&amp;utm_campaign=handcount_3x5&amp;utm_content=tallyhojersey" target="_blank" rel="noopener sponsored">Sponsor &rsaquo;</a></div>
+  </article>
+  <article class="qd-post" data-org="causeofamerica" aria-label="Sponsor: CauseOfAmerica.org">
+    <div class="qd-media"><span class="qd-badge">Sponsor</span>
+      <div class="dc-tile ad" data-org="causeofamerica">
+      <article class="tile coa" data-org="causeofamerica">
+      <div class="logo"><div class="plate"><img src="/sponsors/hand-counted-elections/assets/coa-logo-white.png" alt="Cause of America"></div><div class="dom">CauseOfAmerica.org</div></div>
+      <div class="body">
+        <div class="kick">Get Involved!</div>
+        <h2>Let’s Hand-Count<br><em>Elections!</em></h2>
+        <p class="hook">Citizen grassroots action to restore trust in local elections.</p>
+        <p class="sub">Several Hand Count Systems Available</p>
+        <div class="dom domB">CauseOfAmerica.org</div>
+      </div>
+      <button class="more" type="button" aria-expanded="false" aria-label="More about Cause of America">i</button>
+      <div class="detail" role="region" aria-label="About Cause of America">
+        <div class="dt">About Cause of America</div>
+        <p>Enabling, facilitating, and supporting citizen grassroots action to restore trust in local elections, with best-in-class advice and resources.</p>
+        <div class="dl">CauseOfAmerica.org</div>
+      </div>
+      <div class="ctaRow"><a class="cta" href="https://CauseOfAmerica.org/?utm_source=therubberduck&amp;utm_medium=sponsor&amp;utm_campaign=handcount_3x5&amp;utm_content=causeofamerica" target="_blank" rel="noopener sponsored" data-goatcounter-click="sponsor-cantera-causeofamerica"><span class="lbl">Join the Grassroots</span><span class="go"><b>→</b></span></a></div>
+    </article>
+      </div>
+    </div>
+    <div class="qd-tf"><b>CauseOfAmerica.org</b><a href="https://CauseOfAmerica.org/?utm_source=therubberduck&amp;utm_medium=sponsor&amp;utm_campaign=handcount_3x5&amp;utm_content=causeofamerica" target="_blank" rel="noopener sponsored">Sponsor &rsaquo;</a></div>
+  </article>
+  <article class="qd-post" data-org="tallytexas" aria-label="Sponsor: TallyTexas.org">
+    <div class="qd-media"><span class="qd-badge">Sponsor</span>
+      <div class="dc-tile ad" data-org="tallytexas">
+      <article class="tile tt" data-org="tallytexas">
+      <div class="logo"><div class="plate"><img src="/sponsors/hand-counted-elections/assets/tt-logo-tight.png" alt="Tally Texas — The Original Election System"></div><div class="dom">TallyTexas.org</div></div>
+      <div class="body">
+        <div class="kick">Get Involved Today</div>
+        <h2>Hand Count<br><em>Texas</em></h2>
+        <p class="hook">Training Texans on how to conduct elections by the people in their neighborhood voting precinct.</p>
+        <div class="dom domB">TallyTexas.org</div>
+      </div>
+      <button class="more" type="button" aria-expanded="false" aria-label="More about Tally Texas">i</button>
+      <div class="detail" role="region" aria-label="About Tally Texas">
+        <div class="dt">About Tally Texas</div>
+        <p>Texas Election Code Chapter 65 is the legal method to count and “Tally” paper ballots in Texas, since 1879.</p>
+        <div class="dl">TallyTexas.org</div>
+      </div>
+      <div class="ctaRow"><a class="cta" href="https://TallyTexas.org/?utm_source=therubberduck&amp;utm_medium=sponsor&amp;utm_campaign=handcount_3x5&amp;utm_content=tallytexas" target="_blank" rel="noopener sponsored" data-goatcounter-click="sponsor-cantera-tallytexas"><span class="lbl">Learn Chapter 65</span><span class="go"><b>→</b></span></a></div>
+    </article>
+      </div>
+    </div>
+    <div class="qd-tf"><b>TallyTexas.org</b><a href="https://TallyTexas.org/?utm_source=therubberduck&amp;utm_medium=sponsor&amp;utm_campaign=handcount_3x5&amp;utm_content=tallytexas" target="_blank" rel="noopener sponsored">Sponsor &rsaquo;</a></div>
+  </article>
+  <article class="qd-post" data-org="handcountroadshow" aria-label="Sponsor: HandCountRoadShow.org">
+    <div class="qd-media"><span class="qd-badge">Sponsor</span>
+      <div class="dc-tile ad" data-org="handcountroadshow">
+      <article class="tile hcrs" data-org="handcountroadshow">
+      <div class="logo"><div class="stack" aria-label="We Are Coming to You!"><span>We Are</span><span class="r">Coming</span><span>to You!</span></div><div class="dom">HandCountRoadShow.org</div></div>
+      <div class="body">
+        <div class="kick">On the Road Nationwide</div>
+        <div class="rv"><img src="/sponsors/hand-counted-elections/assets/hcrs-rv-cutout.png" alt="Hand Count Road Show fifth-wheel trailer: Hand Count - Road Show - Elections belong to: Citizens [not] Corporations"></div>
+        <p class="hook">Personal visits to counties to help fortify the security, accuracy, and verifiability of their elections.</p>
+        <div class="dom domB">HandCountRoadShow.org</div>
+      </div>
+      <button class="more" type="button" aria-expanded="false" aria-label="More about Hand Count Road Show">i</button>
+      <div class="detail" role="region" aria-label="About Hand Count Road Show">
+        <div class="dt">About Hand Count Road Show</div>
+        <p>Mission: ensure that our elections accurately and verifiably represent the will of the people. Sign up now to get on the route!</p>
+        <div class="dl">HandCountRoadShow.org</div>
+      </div>
+      <div class="ctaRow"><a class="cta" href="https://HandCountRoadShow.org/?utm_source=therubberduck&amp;utm_medium=sponsor&amp;utm_campaign=handcount_3x5&amp;utm_content=handcountroadshow" target="_blank" rel="noopener sponsored" data-goatcounter-click="sponsor-cantera-handcountroadshow"><span class="lbl">Get on the Route</span><span class="go"><b>→</b></span></a></div>
+    </article>
+      </div>
+    </div>
+    <div class="qd-tf"><b>HandCountRoadShow.org</b><a href="https://HandCountRoadShow.org/?utm_source=therubberduck&amp;utm_medium=sponsor&amp;utm_campaign=handcount_3x5&amp;utm_content=handcountroadshow" target="_blank" rel="noopener sponsored">Sponsor &rsaquo;</a></div>
+  </article>
+</div>
+<style>
+/* Q-drop image-only post frame (Meme Dump room card: dark slate container, blue left edge, badge, meta strip) */
+.qd-wall{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 0 18px}
+.qd-wall[hidden]{display:none!important}
+.qd-post{position:relative;margin:0;border:1px solid var(--border,#3d434a);border-left:3px solid var(--accent,#2f7fd1);border-radius:4px;overflow:hidden;
+  background:var(--surface-1,#2f343a);color:var(--text,#d9dde1);box-shadow:0 6px 16px -12px rgba(0,0,0,.85);display:flex;flex-direction:column;
+  transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.qd-post:hover{border-color:#55606b;border-left-color:var(--accent-hover,#3a8ee6);box-shadow:0 16px 30px -16px rgba(0,0,0,.9)}
+.qd-media{position:relative;background:var(--well,#23272b);padding:10px}
+.qd-post .qd-badge{position:absolute;top:18px;left:18px;background:#000;color:#fff;font-family:var(--ui,'Open Sans',sans-serif);font-weight:700;font-size:10.5px;
+  letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:3px;z-index:6;line-height:1.4;pointer-events:none}
+.qd-tf{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:8px 11px;border-top:1px solid var(--rule,rgba(255,255,255,.08));
+  font-family:var(--ui,'Open Sans',sans-serif);font-size:12.5px;color:var(--muted,#8a939c);line-height:1.3;margin-top:auto}
+.qd-tf b{font-weight:600;color:#aab2ba;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.qd-tf a,.qd-tf span{flex:0 0 auto;color:var(--accent-text,#3a8ee6)!important;font-variant-numeric:tabular-nums;text-decoration:none}
+.qd-tf a:hover{text-decoration:underline;text-underline-offset:3px}
+.qd-open{grid-column:1 / -1}
+.qd-open .qd-media{padding:22px 18px}
+.qd-open .glass{margin:0}
+@media(max-width:820px){.qd-wall{grid-template-columns:1fr;gap:14px}.qd-media{padding:8px}.qd-post .qd-badge{top:14px;left:14px}}
+/* narrow screens: let each standalone ad card grow to fit its stacked layout */
+@media(max-width:1100px){
+  .qd-wall .dc-tile{aspect-ratio:auto!important;padding:1em .8em .9em}
+  .dc-tile .tile{height:auto!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+  .dc-tile .logo{grid-column:1;grid-row:1;flex-direction:column;gap:.5em;padding:1.1em 3.2em .2em 1.2em;border-right:0;justify-content:center}
+  .dc-tile .logo .plate{width:auto}
+  .dc-tile .coa .plate{width:6.2em;height:7.8em;padding:.55em}
+  .dc-tile .tt .plate img{width:7.4em;height:7.4em}
+  .dc-tile .logo .dom{font-size:1.3em}
+  .dc-tile .thj .plate{width:13em;padding:0}
+  .dc-tile .body{grid-column:1;grid-row:2;padding:.7em 1.2em .8em;text-align:center;align-items:center}
+  .dc-tile .kick{font-size:1.1em;padding-right:0;justify-content:center}
+  .dc-tile h2{font-size:2.35em;margin:.2em 0 .25em}
+  .dc-tile .hook{font-size:1.3em;max-width:30em}
+  .dc-tile .ctaRow{grid-column:1;grid-row:3;padding:.1em 1em 1em}
+  .dc-tile .cta{font-size:1.5em;height:3.1em;justify-content:center;padding:0 .8em;letter-spacing:.04em}
+  .dc-tile .more{top:.7em;right:.7em;font-size:1.25em}
+  .dc-tile .detail{left:0;right:0;top:0;bottom:0;padding:1.2em 3.4em 1.1em 1.3em;text-align:left}
+  .dc-tile .detail p{font-size:1.3em}
+  .dc-tile .hcrs .stack{flex-direction:row;flex-wrap:nowrap;white-space:nowrap;justify-content:center;gap:0 .35em;font-size:2.5em;line-height:1.05}
+  .dc-tile .hcrs .stack span{white-space:nowrap}
+  .dc-tile .hcrs .rv{justify-content:center;padding-right:0;margin:.35em 0 .45em}
+  .dc-tile .hcrs .rv img{max-width:24em}
+}
+@media(max-width:440px){
+  .dc-tile .cta{font-size:1.38em;letter-spacing:.03em}
+  .dc-tile .thj .plate{width:12.5em}
+  .dc-tile .hcrs .plate{width:12.5em}
+  .dc-tile .hcrs .stack{flex-direction:column;gap:0;font-size:2.3em;line-height:.98}
+  .dc-tile .sub{font-size:1.2em}
+}
+.dc-tile a.cta,.dc-tile a.cta:hover,.dc-tile a.cta:focus-visible,.dc-tile a.cta .lbl{color:#fff!important;font-family:'Oswald',sans-serif;letter-spacing:.035em}
+.qd-open .glass>.brass{display:none}
+
+.dc-tile,.dc-tile *,.dc-tile *::before,.dc-tile *::after{box-sizing:border-box;margin:0;padding:0}
+
+@font-face{font-family:'Oswald';src:url('/assets/trd/fonts/Oswald-VariableFont_wght.woff2') format('woff2');font-weight:200 700;font-display:swap}
+@font-face{font-family:'Cinzel';src:url('/assets/trd/fonts/Cinzel-var.woff2') format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:'Inter';src:url('/sponsors/hand-counted-elections/fonts/Inter-var.woff2') format('woff2');font-weight:100 900;font-display:swap}
+
+
+.dc-tile{position:relative;width:100%;aspect-ratio:5/3;overflow:hidden;color:#fff;
+  background:radial-gradient(900px 600px at 50% -10%,#17306e 0%,rgba(23,48,110,0) 65%),linear-gradient(160deg,#0b1f4d 0%,#0a1a42 55%,#071333 100%);
+  font-size:calc(100cqw / 1500 * 16)}
+
+.dc-tile .stripes{position:absolute;left:0;right:0;top:0;height:.75em;display:flex}
+.dc-tile .stripes i{flex:1}.dc-tile .stripes i:nth-child(1){background:#c8102e}.dc-tile .stripes i:nth-child(2){background:#f6f1e4}.dc-tile .stripes i:nth-child(3){background:#2455c8}
+.dc-tile .foot{position:absolute;left:0;right:0;bottom:0;height:.7em;background:#c8102e;border-top:.28em solid #e8b93a}
+
+.dc-tile header.hd{position:absolute;left:2.2em;right:2.2em;top:1.9em;height:5.4em;display:flex;align-items:center;justify-content:center;gap:1.25em}
+.dc-tile .hd .sp{font-family:'Oswald';font-weight:600;font-size:1.15em;letter-spacing:.22em;color:#0a1a42;background:linear-gradient(180deg,#f6d77a,#d9a93a);padding:.38em .8em .3em;border-radius:.3em;white-space:nowrap}
+.dc-tile .hd h1{font-family:'Oswald';font-weight:600;font-size:2.75em;letter-spacing:.015em;text-transform:uppercase;line-height:1;white-space:nowrap}
+.dc-tile .hd h1 em{font-style:normal;color:#f3c24d}
+.dc-tile .hd .rule{width:3.4em;height:.28em;background:#c8102e;border-radius:.2em}
+
+.dc-tile .grid{position:absolute;left:2.2em;right:2.2em;top:8.3em;bottom:2.1em;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1.25em}
+
+.dc-tile .tile{position:relative;background:#fbf7ec;color:#0d1b3d;border-radius:1em;border:.2em solid #d9a93a;
+  box-shadow:0 .6em 1.6em rgba(0,0,0,.38);overflow:hidden;display:grid;
+  grid-template-columns:15.6em minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
+  transition:transform .22s ease, box-shadow .22s ease, filter .22s ease, border-color .22s ease}
+.dc-tile .tile:before{content:"";position:absolute;left:0;top:0;bottom:0;width:.55em;background:var(--accent)}
+.dc-tile .thj{--accent:#c8102e}.dc-tile .coa{--accent:#b90303}.dc-tile .tt{--accent:#d40f0f}.dc-tile .hcrs{--accent:#c8102e}
+
+.dc-tile .logo{grid-column:1;grid-row:1/3;min-width:0;display:flex;flex-direction:column;gap:.7em;align-items:center;justify-content:center;padding:1.3em 1em 1.3em 1.5em;border-right:.12em solid #e3d7b8}
+.dc-tile .logo .plate{display:flex;align-items:center;justify-content:center;width:100%;flex:none}
+.dc-tile .logo img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.dc-tile .thj .plate{background:none;border:0;padding:0;height:auto;width:13.9em}
+.dc-tile .thj .plate img{width:100%;height:auto}
+.dc-tile .thj .logo{gap:.55em}
+.dc-tile .coa .body{padding-top:.9em;padding-bottom:.15em}
+.dc-tile .coa .plate{background:linear-gradient(160deg,#04345a,#011d35);border-radius:.7em;padding:.8em;width:9.4em;height:11.8em;flex:none}
+.dc-tile .tt .plate img{width:12.4em;height:12.4em}
+.dc-tile .hcrs .plate{background:#fff;border:.2em solid #d9a93a;border-radius:.7em;padding:1.4em .7em;height:auto}
+.dc-tile .hcrs .plate img{width:100%;height:auto}
+
+.dc-tile .body{grid-column:2;grid-row:1;min-width:0;padding:1.15em 1.6em .3em 1.4em;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.dc-tile .kick{display:flex;align-items:center;gap:.7em;padding-right:2.2em;font-family:'Oswald';font-weight:600;font-size:1.2em;letter-spacing:.16em;text-transform:uppercase;color:#9a2a1e;white-space:nowrap}
+.dc-tile .kick:before{content:"";width:2.2em;height:.3em;background:#c8102e;border-radius:.2em}
+.dc-tile h2{font-family:'Oswald';font-weight:600;font-size:2.75em;line-height:1.02;text-transform:uppercase;color:#0b1f4d;margin:.22em 0 .28em;letter-spacing:.005em}
+.dc-tile h2 em{font-style:normal;color:#c8102e}
+.dc-tile .hook{font-weight:500;font-size:1.36em;line-height:1.3;color:#2b3550}
+.dc-tile .sub{font-family:'Oswald';font-weight:600;font-size:1.28em;letter-spacing:.035em;color:#0b1f4d;margin-top:.38em;line-height:1.15}
+.dc-tile .sub:before{content:"";display:inline-block;width:.55em;height:.55em;background:#c8102e;border-radius:50%;margin-right:.5em;vertical-align:.08em}
+.dc-tile .domB{display:none}
+.dc-tile .dom{font-family:'Oswald';font-weight:500;font-size:1.28em;letter-spacing:.03em;color:#7a5a12;white-space:nowrap}
+
+.dc-tile .more{position:absolute;top:.85em;right:.95em;width:2.1em;height:2.1em;border-radius:50%;border:.14em solid #b9973f;background:#fffdf6;color:#0b1f4d;
+  font-family:'Cinzel',serif;font-weight:700;font-size:1.25em;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s;z-index:4}
+.dc-tile .more:hover,.dc-tile .more:focus-visible{background:#0b1f4d;color:#f3c24d;outline:none}
+.dc-tile .tile.open .more{background:#0b1f4d;color:#f3c24d}
+
+.dc-tile .detail{position:absolute;left:15.6em;right:0;top:0;bottom:6.9em;background:#0b1f4d;color:#fff;padding:1.3em 3.6em 1.2em 1.5em;
+  display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(.6em);pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:2}
+.dc-tile .tile.open .detail{opacity:1;transform:none;pointer-events:auto}
+.dc-tile .detail .dt{font-family:'Oswald';font-weight:600;font-size:1.2em;letter-spacing:.16em;text-transform:uppercase;color:#f3c24d;margin-bottom:.45em}
+.dc-tile .detail p{font-size:1.38em;line-height:1.34;color:#eaf0ff}
+.dc-tile .detail .dl{margin-top:.6em;font-family:'Oswald';font-weight:500;font-size:1.25em;letter-spacing:.05em;color:#f3c24d}
+
+.dc-tile .ctaRow{grid-column:2;grid-row:2;min-width:0;padding:.2em 1.5em 1.25em 1.4em;position:relative;z-index:3}
+.dc-tile .cta{display:flex;align-items:center;justify-content:center;gap:.7em;width:100%;height:3.5em;padding:0 1em;border-radius:.6em;
+  background:linear-gradient(180deg,#e0213f,#b3122a);border:.2em solid #fff;box-shadow:0 .35em .9em rgba(0,0,0,.28);
+  color:#fff;text-decoration:none;font-family:'Oswald';font-weight:600;font-size:1.5em;letter-spacing:.035em;text-transform:uppercase;white-space:nowrap;
+  transition:transform .18s ease, box-shadow .18s ease, filter .18s ease}
+.dc-tile .cta .lbl{font-size:1em}
+.dc-tile .cta .go{display:flex;align-items:center;gap:.6em;font-size:.78em;letter-spacing:.03em;color:#ffe39a;text-transform:none;font-weight:500}
+.dc-tile .cta .go b{font-size:1.7em;color:#f3c24d;font-weight:600;transition:transform .18s}
+.dc-tile .cta:hover,.dc-tile .cta:focus-visible{filter:brightness(1.08);box-shadow:0 .5em 1.2em rgba(0,0,0,.4);outline:none}
+.dc-tile .cta:hover .go b,.dc-tile .cta:focus-visible .go b{transform:translateX(.2em)}
+.dc-tile .cta:focus-visible{box-shadow:0 0 0 .22em #f3c24d,0 .5em 1.2em rgba(0,0,0,.4)}
+
+
+
+.dc-tile .hcrs .stack{display:flex;flex-direction:column;align-items:center;text-align:center;font-family:'Oswald';font-weight:600;font-size:3.05em;line-height:.98;text-transform:uppercase;color:#0b1f4d;letter-spacing:.01em}
+.dc-tile .hcrs .stack .r{color:#c8102e}
+.dc-tile .hcrs .logo{gap:1em}
+.dc-tile .hcrs .rv{width:100%;display:flex;justify-content:flex-start;margin:.45em 0 .4em;padding-right:2.6em}
+.dc-tile .hcrs .rv img{display:block;width:100%;max-width:22.5em;height:auto}
+.dc-tile .hcrs .body{justify-content:center;padding-top:.85em;padding-bottom:.25em}
+
+
+.dc-tile .grid:hover .tile:not(:hover),.dc-tile.spot .tile:not(.is-spot){filter:brightness(.9) saturate(.92)}
+.dc-tile .tile:hover,.dc-tile .tile.is-spot,.dc-tile .tile:focus-within{transform:translateY(-.25em);border-color:#f3c24d;box-shadow:0 1em 2.2em rgba(0,0,0,.5);filter:none!important}
+
+
+@container dc (max-width: 0px){
+  .dc-tile{aspect-ratio:auto;padding:1.5em 1em 1.7em;font-size:15px}
+  .dc-tile header.hd{position:static;height:auto;flex-direction:column;gap:.5em;margin:.4em 0 1em;text-align:center}
+  .dc-tile .hd .rule{display:none}
+  .dc-tile .hd .sp{font-size:1em}
+  .dc-tile .hd h1{white-space:normal;font-size:2.05em;line-height:1.1}
+  .dc-tile .grid{position:static;grid-template-columns:1fr;grid-template-rows:none;gap:1em}
+  .dc-tile .tile{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+  .dc-tile .logo{grid-column:1;grid-row:1;flex-direction:row;gap:1em;padding:1.1em 3.2em .2em 1.2em;border-right:0;justify-content:center}
+  .dc-tile .logo .plate{width:auto}
+  .dc-tile .thj .plate{width:15em;padding:.8em 1em}
+  .dc-tile .hcrs .plate{width:14em;padding:.7em 1em}
+  .dc-tile .coa .plate{width:6.2em;height:7.8em;padding:.55em}
+  .dc-tile .tt .plate img{width:7.4em;height:7.4em}
+  .dc-tile .logo .dom{font-size:1.3em}
+  .dc-tile .coa .logo,.dc-tile .tt .logo{flex-direction:row}
+  .dc-tile .body{grid-column:1;grid-row:2;padding:.7em 1.2em .8em;text-align:center;align-items:center}
+  .dc-tile .kick{font-size:1.1em;padding-right:0;justify-content:center}
+  .dc-tile h2{font-size:2.35em;margin:.2em 0 .25em}
+  .dc-tile .hook{font-size:1.3em;max-width:30em}
+  .dc-tile .domB{display:none}
+  .dc-tile .ctaRow{grid-column:1;grid-row:3;padding:.1em 1em 1em}
+  .dc-tile .cta{font-size:1.5em;height:3.1em;justify-content:center;padding:0 .8em;letter-spacing:.04em}
+  .dc-tile .more{top:.7em;right:.7em;font-size:1.25em}
+  .dc-tile .detail{left:0;right:0;top:0;bottom:0;padding:1.2em 3.4em 1.1em 1.3em;text-align:left}
+  .dc-tile .detail p{font-size:1.3em}
+
+  .dc-tile .thj .plate{width:13em;padding:0}
+  .dc-tile .hcrs .logo{flex-direction:column;gap:.5em;padding:1.1em 3.2em .2em 1.2em}
+  .dc-tile .thj .logo{flex-direction:column;gap:.45em}
+  .dc-tile .hcrs .stack{flex-direction:row;flex-wrap:nowrap;white-space:nowrap;justify-content:center;gap:0 .35em;font-size:2.5em;line-height:1.05}
+  .dc-tile .hcrs .stack span{white-space:nowrap}
+  .dc-tile .hcrs .rv{justify-content:center;padding-right:0;margin:.35em 0 .45em}
+  .dc-tile .hcrs .rv img{max-width:24em}
+  .dc-tile .foot{height:.6em}
+}
+@container dc (max-width: 0px){
+  .dc-tile .tile{font-size:14px}
+  .dc-tile .hd h1{font-size:1.9em}
+  .dc-tile .thj .plate{width:13.5em}
+  .dc-tile .hcrs .plate{width:12.5em}
+  .dc-tile .cta{font-size:1.38em;letter-spacing:.03em}
+  .dc-tile .logo{flex-direction:column;gap:.45em;padding:1em 1.2em .2em;align-items:center}
+  .dc-tile .thj .plate{width:14em}
+  .dc-tile .hcrs .plate{width:13em}
+
+  .dc-tile .hcrs .stack{flex-direction:column;gap:0;font-size:2.3em;line-height:.98}
+  .dc-tile .thj .plate{width:12.5em}
+  .dc-tile .sub{font-size:1.2em}
+}
+
+.dc-tile{container:dc / inline-size;width:100%;aspect-ratio:705/663;font-family:'Inter',sans-serif;border-radius:0}
+.dc-tile .tile{font-size:calc(100cqw / 705 * 16)}
+.dc-tile .tile{width:100%;height:100%}
+.dc-tile .tile:hover,.dc-tile .tile.is-spot,.dc-tile .tile:focus-within{transform:none}
+@container dc (max-width:560px){
+  .dc-tile{aspect-ratio:auto;padding:1em .8em .9em}
+  .dc-tile .tile{font-size:15px}
+  .dc-tile .tile{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+  .dc-tile .logo{grid-column:1;grid-row:1;flex-direction:row;gap:1em;padding:1.1em 3.2em .2em 1.2em;border-right:0;justify-content:center}
+  .dc-tile .logo .plate{width:auto}
+  .dc-tile .coa .plate{width:6.2em;height:7.8em;padding:.55em}
+  .dc-tile .tt .plate img{width:7.4em;height:7.4em}
+  .dc-tile .logo .dom{font-size:1.3em}
+  .dc-tile .body{grid-column:1;grid-row:2;padding:.7em 1.2em .8em;text-align:center;align-items:center}
+  .dc-tile .kick{font-size:1.1em;padding-right:0;justify-content:center}
+  .dc-tile h2{font-size:2.35em;margin:.2em 0 .25em}
+  .dc-tile .hook{font-size:1.3em;max-width:30em}
+  .dc-tile .ctaRow{grid-column:1;grid-row:3;padding:.1em 1em 1em}
+  .dc-tile .cta{font-size:1.5em;height:3.1em;justify-content:center;padding:0 .8em;letter-spacing:.04em}
+  .dc-tile .more{top:.7em;right:.7em;font-size:1.25em}
+  .dc-tile .detail{left:0;right:0;top:0;bottom:0;padding:1.2em 3.4em 1.1em 1.3em;text-align:left}
+  .dc-tile .detail p{font-size:1.3em}
+  .dc-tile .thj .plate{width:13em;padding:0}
+  .dc-tile .hcrs .logo,.dc-tile .thj .logo{flex-direction:column;gap:.5em;padding:1.1em 3.2em .2em 1.2em}
+  .dc-tile .hcrs .stack{flex-direction:row;flex-wrap:nowrap;white-space:nowrap;justify-content:center;gap:0 .35em;font-size:2.5em;line-height:1.05}
+  .dc-tile .hcrs .stack span{white-space:nowrap}
+  .dc-tile .hcrs .rv{justify-content:center;padding-right:0;margin:.35em 0 .45em}
+  .dc-tile .hcrs .rv img{max-width:24em}
+}
+@container dc (max-width:400px){
+  .dc-tile .tile{font-size:14px}
+  .dc-tile .cta{font-size:1.38em;letter-spacing:.03em}
+  .dc-tile .logo{flex-direction:column;gap:.45em;padding:1em 1.2em .2em;align-items:center}
+  .dc-tile .thj .plate{width:12.5em}
+  .dc-tile .hcrs .plate{width:12.5em}
+  .dc-tile .hcrs .stack{flex-direction:column;gap:0;font-size:2.3em;line-height:.98}
+  .dc-tile .sub{font-size:1.2em}
+}
+</style>
+<script>
+(function(){
+  var wall=document.getElementById('dave-cantera-sponsor');
+  if(!wall)return;
+  wall.querySelectorAll('.dc-tile .more').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      e.preventDefault();
+      var tile=btn.closest('.tile'), open=!tile.classList.contains('open');
+      wall.querySelectorAll('.tile.open').forEach(function(t){t.classList.remove('open');t.querySelector('.more').setAttribute('aria-expanded','false');});
+      if(open){tile.classList.add('open');btn.setAttribute('aria-expanded','true');}
+    });
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){wall.querySelectorAll('.tile.open').forEach(function(t){t.classList.remove('open');t.querySelector('.more').setAttribute('aria-expanded','false');});} });
+  wall.querySelectorAll('a[data-goatcounter-click]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var name=a.getAttribute('data-goatcounter-click');
+      if(window.goatcounter && typeof window.goatcounter.count==='function'){
+        window.goatcounter.count({path:name, title:'Sponsor click: '+a.closest('.tile').dataset.org, event:true});
+      }
+    });
+  });
+  function show(){wall.hidden=false;}
+  var preview=false;
+  try{preview=new URLSearchParams(location.search).get('preview')==='dave-v2';}catch(e){}
+  if(preview){show();if(location.hash===''||location.hash==='#dave-cantera-sponsor'){setTimeout(function(){wall.scrollIntoView({block:'start'});},400);}return;}
+  fetch('https://trd-sponsor-approve.therubberduck.workers.dev/status?id=dave-cantera-v2',{cache:'no-store',credentials:'omit'})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(j){if(j&&j.approved===true)show();})
+    .catch(function(){});
+})();
+</script>
+<!-- END Dave Cantera v2 sponsor ad -->
+
+  <section class="current" id="sponsors" aria-labelledby="cur-title">
+    <header class="head">
+      <h2 id="cur-title"><small>On the wall</small>Current Sponsors</h2>
+      <p>More sponsor spots are open.</p>
+    </header>
+    <article class="qd-post qd-open" aria-label="Sponsor spot open">
+      <div class="qd-media"><span class="qd-badge">Sponsor spot open</span>
+      <div class="glass">
+        <span class="brass">Sponsor spot open</span>
+        <div class="slot">
+          <div class="slot-logo ad32" aria-hidden="true"><span>Your 2 x 3 ad</span></div>
+          <div class="slot-c">
+            <p class="slot-k">Available</p>
+            <h3 class="slot-t">Your business here</h3>
+            <p class="slot-d">A business-card-size ad, written and designed by us and approved by you, with a link to your business. $50 a month, $100 for 3 months, $175 for 6 months or $500 for the year.</p>
+            <a class="buy slot-go" href="#levels">Claim this spot</a>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div class="qd-tf"><b>Available</b><a href="#levels">Claim this spot &rsaquo;</a></div>
+    </article>
+  </section>
+
   <section class="sign" aria-labelledby="sp-title">
     <div class="sign-c">
       <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -467,7 +1015,7 @@ footer a{margin:0 6px;white-space:nowrap;color:#e9d8b2}
     <span class="neon" aria-hidden="true">Open</span>
   </section>
 
-  <p class="btd-note">Not looking to sponsor an ad? If you just want to help keep the archive going, you can <a href="https://buymeacoffee.com/re7l3hzgju/membership" target="_blank" rel="noopener">Back the Duck</a> with a few dollars a month.</p>
+  <p class="btd-note"><a href="https://buymeacoffee.com/re7l3hzgju/membership" target="_blank" rel="noopener">Other ways to support the site</a></p>
 
   <section class="tiers" id="levels" aria-labelledby="tiers-title">
     <header class="head">
@@ -532,69 +1080,7 @@ footer a{margin:0 6px;white-space:nowrap;color:#e9d8b2}
   </section>
 
 
-<!-- BEGIN Dave Cantera v2 sponsor ad (approval-gated, Dec 19 2026): hidden until the sponsor presses APPROVED, or ?preview=dave-v2 -->
-<section class="dave-sponsor-slot" id="dave-cantera-sponsor" hidden aria-label="Sponsor: Four organizations, one cause: hand-counted elections" data-dave-slot="sponsor">
-  <div class="dave-sponsor-in">
-    <p class="dave-sponsor-k"><span>Sponsor</span></p>
-    <iframe id="dave-cantera-frame" title="Sponsor ad: Four Organizations. One Cause: Hand-Counted Elections" data-src="/sponsors/hand-counted-elections/?embed=1" loading="lazy"></iframe>
-    <p class="dave-sponsor-more"><a href="/sponsors/hand-counted-elections/">Open this sponsor ad on its own page &rsaquo;</a></p>
-  </div>
-</section>
-<style>
-.dave-sponsor-slot[hidden]{display:none!important}
-.dave-sponsor-slot{position:relative;z-index:2;padding:28px 12px 12px;background:transparent}
-.dave-sponsor-in{max-width:1180px;margin:0 auto}
-.dave-sponsor-k{margin:0 0 10px;text-align:center;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:15px;color:#f3c24d}
-.dave-sponsor-k span{display:inline-block;padding:.25em .9em;border:1px solid #d9a93a;border-radius:4px}
-#dave-cantera-frame{display:block;width:100%;height:708px;border:0;border-radius:10px;background:transparent;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-.dave-sponsor-more{margin:8px 0 0;text-align:center;font-size:14px}
-.dave-sponsor-more a{color:#e4c98a}
-</style>
-<script>
-(function(){
-  var slot=document.getElementById('dave-cantera-sponsor');
-  var frame=document.getElementById('dave-cantera-frame');
-  if(!slot||!frame)return;
-  function show(){
-    if(!frame.getAttribute('src'))frame.setAttribute('src',frame.getAttribute('data-src'));
-    slot.hidden=false;
-    try{frame.contentWindow.postMessage({trdSponsorAdAsk:'dave-cantera-v2'},'*');}catch(e){}
-  }
-  window.addEventListener('message',function(e){
-    if(!e.data||e.data.trdSponsorAd!=='dave-cantera-v2'||e.source!==frame.contentWindow)return;
-    var h=Number(e.data.height);
-    if(h>80&&h<8000)frame.style.height=h+'px';
-  });
-  frame.addEventListener('load',function(){try{frame.contentWindow.postMessage({trdSponsorAdAsk:'dave-cantera-v2'},'*');}catch(e){}});
-  var preview=false;
-  try{preview=new URLSearchParams(location.search).get('preview')==='dave-v2';}catch(e){}
-  if(preview){show();if(location.hash===''||location.hash==='#dave-cantera-sponsor'){setTimeout(function(){slot.scrollIntoView({block:'start'});},400);}return;}
-  fetch('https://trd-sponsor-approve.therubberduck.workers.dev/status?id=dave-cantera-v2',{cache:'no-store',credentials:'omit'})
-    .then(function(r){return r.ok?r.json():null;})
-    .then(function(j){if(j&&j.approved===true)show();})
-    .catch(function(){});
-})();
-</script>
-<!-- END Dave Cantera v2 sponsor ad -->
 
-  <section class="current" id="sponsors" aria-labelledby="cur-title">
-    <header class="head">
-      <h2 id="cur-title"><small>On the wall</small>Current Sponsors</h2>
-      <p>The first sponsor spots are open now.</p>
-    </header>
-    <div class="glass">
-      <span class="brass">Sponsor spot open</span>
-      <div class="slot">
-        <div class="slot-logo ad32" aria-hidden="true"><span>Your 2 x 3 ad</span></div>
-        <div class="slot-c">
-          <p class="slot-k">Available</p>
-          <h3 class="slot-t">Your business here</h3>
-          <p class="slot-d">A business-card-size ad, written and designed by us and approved by you, with a link to your business. $50 a month, $100 for 3 months, $175 for 6 months or $500 for the year.</p>
-          <a class="buy slot-go" href="#levels">Claim this spot</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="apply" id="apply" aria-labelledby="apply-title">
     <header class="head">
