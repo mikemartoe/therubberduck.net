@@ -434,4 +434,12 @@
   if (!D.querySelector('script[src*="signup-pop.js"]')) {
     add('script', { src: '/assets/trd/signup-pop.js?v=20261123f2', defer: '' });
   }
+  // --- Swap Shop "before you leave" note (PREVIEW 2026-12-21, preview/swap-shop-open-badge) ---
+  if (!document.querySelector('script[src*="/assets/trd/swap-shop-note.js"]')) {
+    var sn = document.createElement('script');
+    sn.src = '/assets/trd/swap-shop-note.js?v=20261221a';
+    sn.defer = true;
+    sn.setAttribute('data-trd-keep', '');
+    (document.head || document.documentElement).appendChild(sn);
+  }
 })();

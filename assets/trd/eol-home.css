@@ -572,3 +572,19 @@ body.eol-home footer.site-foot{
   content-visibility:auto;
   contain-intrinsic-size:auto 900px;
 }
+
+/* 2026-12-21 PREVIEW (preview/swap-shop-open-badge): homepage header "Visit Rubber Duck Gear & Swap Shop" sign
+   gets a quiet, steady "Now open · Fresh finds" line with a small green open dot. Same sign size, navy, border and
+   top stripe; the existing two text lines only move up 5px (phones 6px) to make room. No animation. */
+body.eol-home .hb-shop .hb-sign-k,body.eol-home .hb-shop .hb-sign-n{transform:translateY(-5px)}
+body.eol-home .hb-shop .hb-open{position:absolute;left:6px;right:6px;bottom:7px;display:flex;align-items:center;justify-content:center;gap:4px;
+  font:600 8.5px/1 'Cinzel','Times New Roman',serif;letter-spacing:.08em;text-transform:uppercase;color:#E9D49A;white-space:nowrap;pointer-events:none}
+body.eol-home .hb-shop .hb-open i{width:5px;height:5px;border-radius:50%;background:#3CCB7F;box-shadow:0 0 0 1.5px rgba(60,203,127,.22);flex:none}
+body.eol-home .hb-shop .hb-open-sep{color:#D0AF6C;opacity:.8}
+@media (max-width:899px){
+  body.eol-home .hb-shop .hb-sign-k,body.eol-home .hb-shop .hb-sign-n{transform:translateY(-6px)}
+  body.eol-home .hb-shop .hb-open{bottom:6px;font-size:7.5px;letter-spacing:.06em;gap:3px}
+}
+/* narrow signs (small laptops 900-1279px, small phones under 345px): just "Now open" so nothing clips */
+@media (min-width:900px) and (max-width:1279px){body.eol-home .hb-shop .hb-open-more{display:none}}
+@media (max-width:344px){body.eol-home .hb-shop .hb-open-more{display:none}}
