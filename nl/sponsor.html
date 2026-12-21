@@ -608,8 +608,9 @@ main.shop.spon section{scroll-margin-top:74px}
 </header>
 
 <main class="shop spon">
-  <a class="sp-ad-banner" id="sponsor-ads-banner" href="#levels"><span class="spb-t">Sponsor de site met advertenties</span><span class="spb-c">Meer informatie <span aria-hidden="true">&darr;</span></span></a>
+  <a class="sp-ad-banner" id="sponsor-ads-banner" href="#levels"><span class="spb-copy"><span class="spb-t">Sponsor de site met advertenties</span><span class="spb-s">Als u een familiebedrijf of organisatie runt die gelooft in God, America First, ons leger en de hulpverleners, dan hoort u hier thuis.</span></span><span class="spb-c">Meer informatie <span aria-hidden="true">&darr;</span></span></a>
 
+<div class="sp-ads-grid">
 <!-- BEGIN Dave Cantera v2 sponsor ads (approval-gated): 4 organizations as 4 separate Q-drop image-only post cards. Duck, Dec 20, 2026: 'make these all separate, that way they can stand on their own' + 'framed like a Q drop image only post'. Hidden until approved, or ?preview=dave-v2 -->
 <div class="qd-wall dave-sponsor-slot" id="dave-cantera-sponsor" hidden aria-label="Sponsor: Four organizations, one cause: hand-counted elections" data-dave-slot="sponsor">
   <article class="qd-post" data-org="tallyhojersey" aria-label="Sponsor: TallyHoJersey.org">
@@ -759,10 +760,84 @@ main.shop.spon section{scroll-margin-top:74px}
 }
 .dc-tile a.cta,.dc-tile a.cta:hover,.dc-tile a.cta:focus-visible,.dc-tile a.cta .lbl{color:#fff!important;font-family:'Oswald',sans-serif;letter-spacing:.035em}
 .qd-open .glass>.brass{display:none}
+/* 3 per row on PC + open spot in the same grid; landscape ad shape like the original 4-in-1 tiles, so no extra cream space above/below inside each ad.
+   Mobile: each card is a compact landscape in-app-feed-size card. Duck, Dec 20, 2026: 'let's go 3/row for now on the pc remove the white extra space atop and below inside each ad';
+   'make each standard size ad on mobile about the average size of an in-app'. */
+.sp-ads-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;position:relative;z-index:2}
+.sp-ads-grid>.qd-wall,.sp-ads-grid>.current{display:contents}
+.sp-ads-grid>.qd-wall[hidden]{display:none!important}
+.sp-ads-grid .qd-wall{margin:0}
+.sp-ads-grid .current{margin:0}
+.sp-ads-grid .current>.head{display:none}
+.sp-ads-grid .qd-post{height:100%}
+.sp-ads-grid .qd-media{padding:6px;display:flex;flex-direction:column}
+.sp-ads-grid .qd-post .qd-badge{top:11px;left:11px;font-size:9.5px;padding:2px 7px}
+.sp-ads-grid .qd-tf{padding:6px 9px;font-size:11.5px}
+.sp-ads-grid .qd-wall .dc-tile{width:100%;transform:none;margin:0;aspect-ratio:705/360!important;padding:0}
+/* keep the original side-by-side landscape tile layout at every width (undo the stacked phone layout) and scale type with the card width */
+.sp-ads-grid .qd-wall .dc-tile .tile{height:100%!important;grid-template-columns:15.6em minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important;font-size:calc(100cqw / 705 * 16)!important}
+.sp-ads-grid .dc-tile .logo{grid-column:1!important;grid-row:1/3!important;flex-direction:column!important;gap:.7em!important;padding:1.3em 1em 1.3em 1.5em!important;border-right:.12em solid #e3d7b8!important;justify-content:center!important}
+.sp-ads-grid .dc-tile .logo .plate{width:100%!important}
+.sp-ads-grid .dc-tile .thj .plate{width:13.9em!important;padding:0!important}
+.sp-ads-grid .dc-tile .coa .plate{width:9.4em!important;height:11.8em!important;padding:.8em!important}
+.sp-ads-grid .dc-tile .tt .plate img{width:12.4em!important;height:12.4em!important}
+.sp-ads-grid .dc-tile .logo .dom{font-size:1.28em!important}
+.sp-ads-grid .dc-tile .body{grid-column:2!important;grid-row:1!important;padding:1.15em 1.6em .3em 1.4em!important;text-align:left!important;align-items:stretch!important}
+.sp-ads-grid .dc-tile .kick{font-size:1.2em!important;padding-right:2.2em!important;justify-content:flex-start!important}
+.sp-ads-grid .dc-tile h2{font-size:2.75em!important;margin:.22em 0 .28em!important}
+.sp-ads-grid .dc-tile .hook{font-size:1.36em!important;max-width:none!important}
+.sp-ads-grid .dc-tile .ctaRow{grid-column:2!important;grid-row:2!important;padding:.2em 1.5em 1.25em 1.4em!important}
+.sp-ads-grid .dc-tile .cta{font-size:1.5em!important;height:3.5em!important;padding:0 1em!important;letter-spacing:.035em!important}
+.sp-ads-grid .dc-tile .more{top:.85em!important;right:.95em!important;font-size:1.25em!important}
+.sp-ads-grid .dc-tile .detail{left:15.6em!important;right:0!important;top:0!important;bottom:6.9em!important;padding:1.3em 3.6em 1.2em 1.5em!important;text-align:left!important}
+.sp-ads-grid .dc-tile .detail p{font-size:1.38em!important}
+.sp-ads-grid .dc-tile .hcrs .logo{gap:1em!important}
+.sp-ads-grid .dc-tile .hcrs .stack{flex-direction:column!important;gap:0!important;font-size:3.05em!important;line-height:.98!important;white-space:normal!important}
+.sp-ads-grid .dc-tile .hcrs .rv{justify-content:flex-start!important;padding-right:2.6em!important;margin:.45em 0 .4em!important}
+.sp-ads-grid .dc-tile .hcrs .rv img{max-width:22.5em!important}
+.sp-ads-grid .dc-tile .sub{font-size:1.28em!important}
+.sp-ads-grid .qd-open{width:auto;margin:0;grid-column:auto}
+.sp-ads-grid .qd-open .qd-media{padding:6px;flex:1}
+.sp-ads-grid .qd-open .glass{padding:8px;flex:1;display:flex;border-width:1px!important}
+.sp-ads-grid .qd-open .slot{grid-template-columns:minmax(0,30%) minmax(0,1fr);gap:12px;padding:10px;width:100%;max-width:none}
+.sp-ads-grid .qd-open .slot-logo span{font-size:.95rem}
+.sp-ads-grid .qd-open .slot-k{font-size:.72rem}
+.sp-ads-grid .qd-open .slot-t{font-size:1.35rem}
+.sp-ads-grid .qd-open .slot-d{font-size:.86rem;margin:4px 0 8px;line-height:1.35}
+.sp-ads-grid .qd-open .slot-go{padding:7px 16px 6px;font-size:.9rem}
+@media(max-width:1100px) and (min-width:768px){.sp-ads-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){
+  .sp-ads-grid .qd-open .slot{grid-template-columns:minmax(0,22%) minmax(0,1fr)!important;gap:10px!important;padding:6px 8px!important;text-align:left!important}
+  .sp-ads-grid .qd-open .slot-logo{max-width:none!important;width:auto!important;margin:0!important}
+  .sp-ads-grid .qd-open .slot-logo span{font-size:.8rem!important}
+  .sp-ads-grid .qd-open .slot-t{font-size:1.2rem!important}
+  .sp-ads-grid .qd-open .slot-d{font-size:.76rem!important;line-height:1.3!important;margin:2px 0 6px!important}
+  .sp-ads-grid .qd-open .slot-logo span{font-size:.7rem!important}
+  .sp-ads-grid .qd-open .slot-go{padding:6px 14px 5px!important;font-size:.85rem!important}
+}
+/* blue banner subtitle */
+.sp-ad-banner .spb-copy{display:flex;flex-direction:column;gap:4px;flex:1 1 320px;min-width:0}
+.sp-ad-banner .spb-s{font-family:var(--ui);font-weight:600;font-size:var(--step-0);line-height:1.4;color:#eaf3fd}
+/* Who Belongs Here */
+.who-belongs{margin-top:38px}
+.who-card{background:var(--surface-1);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:4px;padding:24px 28px 22px;box-shadow:0 8px 22px -16px rgba(0,0,0,.8)}
+.who-card .who-k{display:inline-flex;align-items:center;gap:9px;font-family:var(--ui);font-weight:700;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#000;border-radius:3px;padding:4px 9px;margin:0 0 12px}
+.who-card .who-k::before{content:"";width:7px;height:7px;border-radius:50%;background:#e2231a}
+.who-card h2{margin:0;font-family:var(--display);font-weight:700;font-size:var(--step-2);line-height:1.15;letter-spacing:-.01em;color:var(--head)}
+.who-card p{margin:12px 0 0;max-width:90ch;color:var(--text);font-size:var(--step-0);line-height:1.62}
+@media(max-width:600px){.who-card{padding:18px 18px 18px}}
+@media(max-width:767px){
+  .sp-ads-grid{grid-template-columns:1fr;gap:12px}
+  .sp-ads-grid .qd-media{padding:5px}
+  .sp-ads-grid .qd-post .qd-badge{top:9px;left:9px}
+}
 /* PC: halve each sponsor card (Duck, Dec 20, 2026: 'halve the size of each on the pc render').
    Dave's 4 cards sit 4 across, each half its previous width; each ad keeps its full desktop layout and is scaled to 50%, so height halves too.
    The open 'Your business here' spot is half width. Phones stay single column at full size. */
-@media(min-width:1101px){
+/* PC: halve each sponsor card (Duck, Dec 20, 2026: 'halve the size of each on the pc render').
+   Dave's 4 cards sit 4 across, each half its previous width; each ad keeps its full desktop layout and is scaled to 50%, so height halves too.
+   The open 'Your business here' spot is half width. Phones stay single column at full size. */
+@media(min-width:99999px){
   .qd-wall{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
   .qd-media{padding:6px}
   .qd-post .qd-badge{top:10px;left:10px;font-size:9.5px;padding:2px 7px}
@@ -1016,6 +1091,7 @@ main.shop.spon section{scroll-margin-top:74px}
       <div class="qd-tf"><b>Beschikbaar</b><a href="#levels">Claim deze plek &rsaquo;</a></div>
     </article>
   </section>
+</div>
 
   <section class="sign" aria-labelledby="sp-title">
     <div class="sign-c">
@@ -1080,6 +1156,14 @@ main.shop.spon section{scroll-margin-top:74px}
         </article>
       </div>
       <p class="fine" id="sp-fine">Maandelijkse advertenties worden elke maand verlengd tot u ze stopt. De advertenties voor 3 maanden, 6 maanden en een jaar zijn eenmalige betalingen van $100, $175 en $500 voor 3, 6 of 12 maanden, en worden niet verlengd.</p>
+    </div>
+  </section>
+
+  <section class="who-belongs" id="who-belongs" aria-labelledby="who-title">
+    <div class="who-card">
+      <p class="who-k">Sponsors</p>
+      <h2 id="who-title">Wie hier thuishoort</h2>
+      <p>Onze lezers en volgers zijn gewone patriotten, en de ondernemers in deze gemeenschap runnen doorgaans familiebedrijven en onafhankelijke organisaties, mensen die geloven in God, America First, ons leger en de hulpverleners. Klinkt dat als u, dan hoort uw bedrijf hier thuis, voor een publiek dat uw waarden deelt en voor de zijnen opkomt.</p>
     </div>
   </section>
 
