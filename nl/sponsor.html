@@ -759,6 +759,25 @@ main.shop.spon section{scroll-margin-top:74px}
 }
 .dc-tile a.cta,.dc-tile a.cta:hover,.dc-tile a.cta:focus-visible,.dc-tile a.cta .lbl{color:#fff!important;font-family:'Oswald',sans-serif;letter-spacing:.035em}
 .qd-open .glass>.brass{display:none}
+/* PC: halve each sponsor card (Duck, Dec 20, 2026: 'halve the size of each on the pc render').
+   Dave's 4 cards sit 4 across, each half its previous width; each ad keeps its full desktop layout and is scaled to 50%, so height halves too.
+   The open 'Your business here' spot is half width. Phones stay single column at full size. */
+@media(min-width:1101px){
+  .qd-wall{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .qd-media{padding:6px}
+  .qd-post .qd-badge{top:10px;left:10px;font-size:9.5px;padding:2px 7px}
+  .qd-tf{padding:6px 9px;font-size:11.5px}
+  .qd-wall .qd-media{overflow:hidden}
+  .qd-wall .dc-tile{width:200%;transform:scale(.5);transform-origin:0 0;margin-bottom:calc(-100% * 663 / 705)}
+  .qd-open{width:calc(50% - 7px);margin-right:auto}
+  .qd-open .qd-media{padding:12px 10px}
+  .qd-open .glass{padding:14px}
+  .qd-open .slot{grid-template-columns:minmax(0,30%) minmax(0,1fr);gap:16px;padding:14px}
+  .qd-open .slot-logo span{font-size:1.05rem}
+  .qd-open .slot-t{font-size:1.7rem}
+  .qd-open .slot-d{font-size:0.98rem;margin:8px 0 14px}
+  .qd-open .slot-go{padding:9px 20px 8px}
+}
 
 .dc-tile,.dc-tile *,.dc-tile *::before,.dc-tile *::after{box-sizing:border-box;margin:0;padding:0}
 
