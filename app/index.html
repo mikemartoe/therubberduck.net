@@ -342,6 +342,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   .acts{gap:8px}
   .btn.gold{padding:0 10px}
 }
+/* 2026-12-21 PREVIEW: web app shop card, quiet "Swap Shop now open" line (steady green dot, no animation) */
+.shopcard .shopcard-txt{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.shopcard .shop-open{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#F1D38A}
+.shopcard .shop-open i{width:7px;height:7px;border-radius:50%;background:#3CCB7F;box-shadow:0 0 0 2px rgba(60,203,127,.22);flex:none}
+@media (max-width:620px){.shopcard .shopcard-txt{align-items:flex-start}.shopcard .shop-open{font-size:12px}}
 </style>
 <script src="/assets/trd/analytics.js?v=20261117b" data-trd-keep></script>
 </head>
@@ -389,7 +394,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 </div></section>
 
 <section class="sec" aria-labelledby="h-support"><h2 id="h-support">Support the mission</h2>
-<a class="shopcard" href="/#stores"><b>SHOP &amp; MERCH</b><span>Rubber Duck Gear &amp; Swap Shop &middot; support the mission</span></a>
+<a class="shopcard" href="/#stores"><b>SHOP &amp; MERCH</b><span class="shopcard-txt"><span>Rubber Duck Gear &amp; Swap Shop &middot; support the mission</span><span class="shop-open"><i aria-hidden="true"></i>Swap Shop now open &middot; fresh finds</span></span></a>
 </section>
 
 <section class="sec" aria-labelledby="h-install"><h2 id="h-install">Get the app</h2>
