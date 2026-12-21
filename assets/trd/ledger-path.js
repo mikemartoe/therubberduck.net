@@ -4,6 +4,9 @@
    Nothing here touches search, Deltas or dates: the cards just run a normal "#n" ledger search. */
 (function(){
   'use strict';
+  /* Speed pass 2026-12-21: ledger.html defers the drop data and starts the ledger on DOMContentLoaded; wait for it if it has not started yet. */
+  if(!window.TRDLedgerUI && document.readyState!=='complete'){ document.addEventListener('DOMContentLoaded', bootPath, {once:true}); return; }
+  function bootPath(){
   var KEY='trd.ledgerPath', arc=document.getElementById('archive'), box=document.getElementById('lxPath');
   if(!arc || !box) return;
   var LX=window.TRDLedger;
@@ -54,4 +57,6 @@
   show(get());
   cards();
   window.TRDLedgerPath={get:get, set:function(v){ save(v); show(v); }, reset:function(){ try{ localStorage.removeItem(KEY); }catch(e){} show(null); }};
+}
+  bootPath();
 })();

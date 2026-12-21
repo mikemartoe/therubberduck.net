@@ -7,7 +7,7 @@
 <!-- Icons: Lucide — ISC — https://github.com/lucide-icons/lucide -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"></noscript>
 <style>
 :root,html[data-theme="dark"],html[data-theme="light"]{
   --bg:#040705; --surface-1:#070D08; --surface-2:#0B1410;
@@ -636,8 +636,8 @@ figure.sect-plate figcaption{font-family:var(--font-display)!important;font-size
 
 
 /* ---- one rubber duck header — same as listening-room.html ---- */
-@font-face{font-family:'TRD Steelfish';src:url('assets/trd/fonts/Steelfish-Bd.otf') format('opentype');font-weight:700;font-display:swap}
-@font-face{font-family:'TRD Courier';src:url('assets/trd/fonts/CourierPrime-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'TRD Steelfish';src:url('assets/trd/fonts/Steelfish-Bd.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'TRD Courier';src:url('assets/trd/fonts/CourierPrime-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 .banner{background:#000;color:#fff;position:relative;z-index:200;border-bottom:1px solid #2a1d10;box-shadow:0 1px 0 rgba(255,200,100,.18),0 10px 30px rgba(0,0,0,.7)}
 .banner-in{max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:center;gap:22px}
 .banner img{height:92px;width:auto;display:block}
@@ -867,15 +867,15 @@ html.lrail #lrail #ldock .lx-media .chip{padding:0 4px;font-size:10px;letter-spa
 .e3-footer-editorial .k-f span{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .e3-footer-editorial form textarea{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-1);color:var(--text);font:inherit;font-size:15px;resize:vertical}
 </style>
-<script src="data/drops.js?v=d04045c10c"></script>
-<script src="data/drop-proofs.js?v=20261128b"></script>
-<script src="data/drop-images.js?v=20261030a"></script>
-<script src="data/drop-image-text.js?v=20261218a"></script>
-<script src="data/drop-image-files.js?v=20261109p1"></script>
-<script src="data/drop-media-keywords.js?v=20261218a"></script>
-<script src="assets/trd/ledger-search.js?v=f203a400d1"></script>
-<script src="assets/trd/ledger-starter.js?v=9992e6f835" defer></script>
-<script src="assets/trd/ledger-path.js?v=20261029" defer></script>
+<script src="data/drops.js?v=d04045c10c" defer></script>
+<script src="data/drop-proofs.js?v=20261128b" defer></script>
+<script src="data/drop-images.js?v=20261030a" defer></script>
+<script src="data/drop-image-text.js?v=20261218a" defer></script>
+<script src="data/drop-image-files.js?v=20261109p1" defer></script>
+<script src="data/drop-media-keywords.js?v=20261218a" defer></script>
+<script src="assets/trd/ledger-search.js?v=f203a400d1" defer></script>
+<script src="assets/trd/ledger-starter.js?v=20261221s" defer></script>
+<script src="assets/trd/ledger-path.js?v=20261221s" defer></script>
 <script type="application/json" class="data">{"brand":{"label":"The Q-drop Ledger","logo":"images/brand/wordmark.svg","href":"#main"},"links":[{"label":"The record","href":"#archive"},{"label":"Photo Search","href":"/ledger.html?view=photos"},{"label":"Calendar","href":"#calendar"},{"label":"Method","href":"#method"},{"label":"Album","href":"album.html"},{"label":"Process","href":"process.html"}],"cta":{"label":"New? Start here","href":"#start-here"}}</script>
 <script>
 (function(){
@@ -978,7 +978,7 @@ html.lrail #lrail #ldock .lx-media .chip{padding:0 4px;font-size:10px;letter-spa
   var root=document.currentScript.closest('.e3-hero-kinetic'),D=JSON.parse(root.querySelector('script.data').textContent);
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
   var arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  if(D.image&&D.image.src){var im=document.createElement('img');im.src=D.image.src;im.alt=D.image.alt||'';im.loading='eager';im.onerror=function(){im.remove();};root.querySelector('.k-media').appendChild(im);}
+  if(D.image&&D.image.src&&!(window.matchMedia&&matchMedia('(min-width:1100px)').matches)){var im=document.createElement('img');im.src='images/hero-ledger-mobile.webp';im.width=1536;im.height=864;im.decoding='async';im.alt=D.image.alt||'';im.loading='eager';im.onerror=function(){im.remove();};root.querySelector('.k-media').appendChild(im);}
   var words=String(D.headline||'').split(/\s+/),hl=String(D.highlight||'').toLowerCase().split(/\s+/).filter(Boolean);
   var h=words.map(function(w,i){var bare=w.toLowerCase().replace(/[^a-z0-9'’-]/g,'');var cls=hl.indexOf(bare)>=0?' k-hl':'';return '<span class="k-w'+cls+'" style="--i:'+i+'">'+esc(w)+'</span>';}).join(' ');
   var btn=function(b,p){return b&&b.label?'<a class="k-btn'+(p?' k-primary':'')+'" href="'+esc(b.href||'#')+'">'+esc(b.label)+arrow+'</a>':'';};
@@ -1573,7 +1573,12 @@ html.lrail #lrail #ldock .lx-media .chip{padding:0 4px;font-size:10px;letter-spa
 })();
 
 /* ---------------- the ledger ---------------- */
+/* Speed pass 2026-12-21: the drop data scripts are deferred, so this starts on DOMContentLoaded, after they have run. */
 (function(){
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',__trdLedgerMain,{once:true});return;}
+__trdLedgerMain();
+})();
+function __trdLedgerMain(){
   /* The full run: real records from data/drops.js — #1 to #4,966, one entry per numbered post. */
   function pad2(v){ return ('0'+v).slice(-2); }
   /* The drop as originally posted: every line break kept, no rewording, no trimming, no flattening.
@@ -2363,7 +2368,7 @@ html.lrail #lrail #ldock .lx-media .chip{padding:0 4px;font-size:10px;letter-spa
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',land,{once:true}); else setTimeout(land,0);
     if(document.readyState==='complete') setTimeout(land,150); else window.addEventListener('load',function(){ setTimeout(land,150); },{once:true});
   }
-})();
+}
 
 /* ---------------- corrections form: saved on this device, never sent ---------------- */
 (function(){
@@ -2477,16 +2482,24 @@ body::before{opacity:.18}
 <script>
 (function(){
   var media=document.querySelector('.e3-hero-kinetic .k-media');
-  if(media&&!media.querySelector('video')){
+  /* Speed pass 2026-12-21: desktop (>=1100px) hides the hero media, so it loads nothing there.
+     Phones and tablets get the mobile-sized silent MP4, attached after the load event. */
+  var heroWide=window.matchMedia&&matchMedia('(min-width:1100px)').matches;
+  if(media&&!media.querySelector('video')&&!heroWide){
     var img=media.querySelector('img'),v=document.createElement('video');
-    v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';
-    v.poster='videos/hero-motion-poster.jpg';v.setAttribute('aria-hidden','true');v.setAttribute('playsinline','');
-    var src=document.createElement('source');src.src='videos/hero-motion.mp4';src.type='video/mp4';v.appendChild(src);
+    v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';
+    v.poster='images/hero-ledger-mobile.webp';v.setAttribute('aria-hidden','true');v.setAttribute('playsinline','');
+    var src=document.createElement('source');src.type='video/mp4';v.appendChild(src);
     var rm=matchMedia('(prefers-reduced-motion: reduce)');
     if(img&&img.parentNode){img.parentNode.replaceChild(v,img);}else{media.appendChild(v);}
-    if(!rm.matches){v.autoplay=true;v.setAttribute('autoplay','');var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
-    else{v.pause();}
-    if(rm.addEventListener){rm.addEventListener('change',function(e){if(e.matches){v.pause();}else{var p2=v.play();if(p2&&p2.catch)p2.catch(function(){});}});}
+    var startHeroVideo=function(){
+      if(!src.getAttribute('src')){src.src='videos/hero-motion-ledger-mobile.mp4';v.load();}
+      if(!rm.matches){v.autoplay=true;v.setAttribute('autoplay','');var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
+      else{v.pause();}
+    };
+    var afterLoad=function(){ if(window.requestIdleCallback) requestIdleCallback(startHeroVideo,{timeout:1500}); else setTimeout(startHeroVideo,200); };
+    if(document.readyState==='complete') afterLoad(); else window.addEventListener('load',afterLoad,{once:true});
+    if(rm.addEventListener){rm.addEventListener('change',function(e){if(e.matches){v.pause();}else if(src.getAttribute('src')){var p2=v.play();if(p2&&p2.catch)p2.catch(function(){});}else{startHeroVideo();}});}
   }
   var btns=document.querySelectorAll('.e3-cta-split .k-btns a');
   if(btns[0])btns[0].setAttribute('data-arc-query','1061');
@@ -2641,7 +2654,7 @@ html.lrail.lx-photos .arc-wrap,html.lx-photos.lrail .arc-wrap{grid-template-colu
   .dlb{padding:60px 8px 150px}
 }
 </style>
-<script src="assets/trd/ledger-photos.js?v=20261219qdl"></script>
+<script src="assets/trd/ledger-photos.js?v=20261221s" defer></script>
 <script src="/assets/trd/onair.js?v=20261214c" defer data-trd-keep></script>
 <style id="ledger-search-top">
 /* Ledger-only layout pass, 2026-11-20: slim the masthead into the ON AIR row,
@@ -3032,7 +3045,7 @@ html.lrail #lrail{grid-column:1!important}
     if(p && p.then) p.then(go).catch(function(){ if(list){ list.innerHTML='<div class="lx-sm-msg">The site-wide search could not load. Try again in a moment.</div>'; if(more) more.hidden=false; } });
     else go();
   }
-  if(window.trdNav && window.trdNav.load) try{ window.trdNav.load(); }catch(e){}
+  /* Speed pass 2026-12-21: the site-wide index loads only when refresh() needs the site-wide fallback (trdNav.load() above). */
   /* Ledger's apply() is a local function; wrapping TRDLedgerUI.apply does not catch
      typed searches. Watch the query box and the result chrome instead. */
   var tRefresh=null;

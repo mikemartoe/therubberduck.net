@@ -2,8 +2,11 @@
    Every button just runs a normal ledger search, so nothing here can break the list. */
 (function(){
   'use strict';
+  /* Speed pass 2026-12-21: ledger.html defers the drop data and starts the ledger on DOMContentLoaded; wait for it if it has not started yet. */
+  if(!window.TRDLedgerUI && document.readyState!=='complete'){ document.addEventListener('DOMContentLoaded', bootStarter, {once:true}); return; }
+  function bootStarter(){
   var LX=window.TRDLedger, UI=window.TRDLedgerUI, box=document.getElementById('lxStart');
-  if(!LX || !UI || !box) return;
+  if(!box) return;
   var panel=document.getElementById('lxPanel');
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function count(q){ try{ return LX.search(q).rows.length; }catch(e){ return 0; } }
@@ -79,4 +82,6 @@
       UI.setQuery('#'+r.n,{scroll:true});
     }
   });
+}
+  bootStarter();
 })();
