@@ -135,12 +135,12 @@ async function verifySessionToken(cookieHeader, secret) {
 // --- Edge Network Intelligence (ASN) Classifier ---
 const MIL_ASNS = new Set([721, 749, 27064, 27065, 27066, 27067, 5082, 568, 668, 1254, 1500, 1785, 2407, 4229, 7170, 26391, 30776]);
 const GOV_ASNS = new Set([120, 297, 369, 690, 1455, 2117, 2551, 3561, 4058, 5650, 6395, 7035, 10876, 11404, 13448, 14061, 16591, 19861, 21985, 22481, 22616, 23456, 32934]);
-const VPN_DC_RE = /(amazon|aws|google cloud|google llc|microsoft|azure|digitalocean|hetzner|ovh|linode|akamai|vultr|oracle cloud|cloudflare|mullvad|nordvpn|proton|expressvpn|surfshark|private internet access|pia|m247|datacamp|choopa|leaseweb|contabo|scaleway|rackspace|softlayer|fastly|fly.io|render|vercel|heroku|tor exit|vpn|hosting|datacenter|data center|colocation|server|vps|cloud)/i;
-const MIL_RE = /(department of defense|dod network|disa|us army|us navy|us air force|marine corps|pentagon|military|defence|defense information systems|navy.mil|army.mil|af.mil)/i;
-const GOV_RE = /(government|federal|united states|u.s. house|u.s. senate|congress|department of |dept. of |justice|homeland security|dhs|fbi|cia|nsa|treasury|state department|white house|executive office|parliament|ministry of|municipal|county of|city of|state of |commonwealth of|gov.|gsa|nasa|noaa|nih|cdc|fda|sec.gov|irs)/i;
-const EDU_RE = /(university|college|institute of technology|school district|academy|polytechnic|internet2|geant|janet|eduroam|research network|academic|campus|seminary)/i;
-const CORP_RE = /(apple inc|meta platforms|facebook|netflix|nvidia|intel corp|ibm|cisco|salesforce|adobe|goldman sachs|jpmorgan|morgan stanley|bank of america|citigroup|wells fargo|blackrock|bloomberg|reuters|associated press|new york times|washington post|fox news|cnn|turner|nbcuniversal|disney|warner|paramount|news corp|x corp|twitter|tesla|spacex|palantir|lockheed|raytheon|northrop|boeing|general dynamics|deloitte|pwc|kpmg|mckinsey|accenture)/i;
-const ISP_RE = /(comcast|xfinity|charter|spectrum|at&t|verizon|t-mobile|cox communications|frontier|centurylink|lumen|windstream|mediacom|optimum|altice|starlink|spacex starlink|rogers|bell canada|telus|shaw|bt |virgin media|sky uk|vodafone|orange|telefonica|deutsche telekom|telstra|optus|ntt|kddi|softbank|telecom|broadband|cable|wireless|mobile|fiber|isp|residential)/i;
+const VPN_DC_RE = /\b(amazon|aws|google cloud|google llc|microsoft|azure|digitalocean|hetzner|ovh|linode|akamai|vultr|oracle cloud|cloudflare|mullvad|nordvpn|proton|expressvpn|surfshark|private internet access|pia|m247|datacamp|choopa|leaseweb|contabo|scaleway|rackspace|softlayer|fastly|fly\.io|render|vercel|heroku|tor exit|vpn|hosting|datacenter|data center|colocation|server|vps|cloud)\b/i;
+const MIL_RE = /\b(department of defense|dod network|disa|us army|us navy|us air force|marine corps|pentagon|military|defence|defense information systems|navy\.mil|army\.mil|af\.mil)\b/i;
+const GOV_RE = /\b(government|federal|united states|u\.s\. house|u\.s\. senate|congress|department of |dept\. of |justice|homeland security|dhs|fbi|cia|nsa|treasury|state department|white house|executive office|parliament|ministry of|municipal|county of|city of|state of |commonwealth of|gov\.|gsa|nasa|noaa|nih|cdc|fda|sec\.gov|irs)\b/i;
+const EDU_RE = /\b(university|college|institute of technology|school district|academy|polytechnic|internet2|geant|janet|eduroam|research network|academic|campus|seminary)\b/i;
+const CORP_RE = /\b(apple inc|meta platforms|facebook|netflix|nvidia|intel corp|ibm|cisco|salesforce|adobe|goldman sachs|jpmorgan|morgan stanley|bank of america|citigroup|wells fargo|blackrock|bloomberg|reuters|associated press|new york times|washington post|fox news|cnn|turner|nbcuniversal|disney|warner|paramount|news corp|x corp|twitter|tesla|spacex|palantir|lockheed|raytheon|northrop|boeing|general dynamics|deloitte|pwc|kpmg|mckinsey|accenture)\b/i;
+const ISP_RE = /\b(comcast|xfinity|charter|spectrum|at&t|verizon|t-mobile|cox communications|frontier|centurylink|lumen|windstream|mediacom|optimum|altice|starlink|spacex starlink|rogers|bell canada|telus|shaw|bt |virgin media|sky uk|vodafone|orange|telefonica|deutsche telekom|telstra|optus|ntt|kddi|softbank|telecom|broadband|cable|wireless|mobile|fiber|isp|residential)\b/i;
 
 function classifyNetwork(asn, asOrg) {
   const org = String(asOrg || '').trim();
@@ -166,8 +166,8 @@ function parseUA(uaRaw) {
   else if (/mobi|iphone|ipod|android|blackberry|iemobile|opera mini/i.test(ua)) device_type = 'mobile';
 
   let browser = 'Other';
-  if (/edg//i.test(ua)) browser = 'Edge';
-  else if (/opr/|opera/i.test(ua)) browser = 'Opera';
+  if (/edg\//i.test(ua)) browser = 'Edge';
+  else if (/opr\/|opera/i.test(ua)) browser = 'Opera';
   else if (/brave/i.test(ua)) browser = 'Brave';
   else if (/firefox|fxios/i.test(ua)) browser = 'Firefox';
   else if (/crios|chrome/i.test(ua)) browser = 'Chrome';
@@ -196,13 +196,13 @@ function classifyBot(uaRaw, host, path, status) {
   if (/twitterbot|facebookexternalhit|facebot|linkedinbot|telegrambot|discordbot|whatsapp|slackbot|redditbot|pinterest/i.test(ua)) {
     return 'social_bot';
   }
-  if (Number(status) === 404 || /(.env|.git|wp-login|wp-admin|xmlrpc|phpmyadmin|.php|config.json|passwd|cgi-bin)/i.test(p)) {
+  if (Number(status) === 404 || /(\.env|\.git|wp-login|wp-admin|xmlrpc|phpmyadmin|\.php|config\.json|passwd|cgi-bin)/i.test(p)) {
     return 'probe_404';
   }
   if ((h.startsWith('memes.') || h.startsWith('media.')) && p.endsWith('.pdf')) {
     return 'direct_pdf';
   }
-  if (/curl|wget|python|scrapy|go-http-client|httpie|axios|node-fetch|libwww|java/|headless|playwright|puppeteer|bot|crawl|spider/i.test(ua)) {
+  if (/curl|wget|python|scrapy|go-http-client|httpie|axios|node-fetch|libwww|java\/|headless|playwright|puppeteer|bot|crawl|spider/i.test(ua)) {
     return 'scraper';
   }
   return 'human_or_other';
