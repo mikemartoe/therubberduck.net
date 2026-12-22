@@ -1,0 +1,169 @@
+{
+ "items": {
+  "duck-tee": {
+   "name": "Red Pill Tee",
+   "type": "merch",
+   "price": 2500,
+   "ship": 495,
+   "sizes": {
+    "2XL": 2700,
+    "3XL": 2900
+   }
+  },
+  "memeshirt-2-kinds-of-anons": {
+   "name": "2 Kinds Of Anons Tee",
+   "type": "merch",
+   "price": 2500,
+   "ship": 495,
+   "sizes": {
+    "2XL": 2700,
+    "3XL": 2900
+   }
+  },
+  "duck-dad-hat": {
+   "name": "TRD Red Pill Hat - Baseball Cap",
+   "type": "merch",
+   "price": 2800,
+   "ship": 475
+  },
+  "duck-trucker-hat": {
+   "name": "TRD Red Pill Hat - Trucker Hat",
+   "type": "merch",
+   "price": 3200,
+   "ship": 475
+  },
+  "duck-beanie": {
+   "name": "TRD Red Pill Hat - Cuffed Beanie",
+   "type": "merch",
+   "price": 2950,
+   "ship": 475,
+   "manual": true
+  },
+  "duck-mug": {
+   "name": "Duck Coffee Mug",
+   "type": "merch",
+   "price": 1600,
+   "ship": 675
+  },
+  "duck-patch": {
+   "name": "Duck Patch",
+   "type": "merch",
+   "price": 1800,
+   "ship": 450
+  },
+  "duck-koozie": {
+   "name": "Duck Koozie",
+   "type": "merch",
+   "price": 900,
+   "ship": 475
+  },
+  "duck-koozie-6-pack": {
+   "name": "Duck Koozie 6-Pack",
+   "type": "merch",
+   "price": 4800,
+   "ship": 995,
+   "pf_slug": "duck-koozie",
+   "pf_qty": 6
+  },
+  "duck-magnet": {
+   "name": "Duck Magnet",
+   "type": "merch",
+   "price": 800,
+   "ship": 475
+  },
+  "duck-sticker": {
+   "name": "Duck Sticker",
+   "type": "merch",
+   "price": 500,
+   "ship": 450
+  },
+  "signed-dad-hat": {
+   "name": "Signed TRD Red Pill Hat - Baseball Cap",
+   "type": "signed",
+   "price": 4500,
+   "ship": 895
+  },
+  "signed-trucker-hat": {
+   "name": "Signed TRD Red Pill Hat - Trucker Hat",
+   "type": "signed",
+   "price": 4800,
+   "ship": 895
+  },
+  "signed-tee": {
+   "name": "Signed Duck Tee",
+   "type": "signed",
+   "price": 4000,
+   "ship": 895,
+   "sizes": {
+    "2XL": 4200,
+    "3XL": 4400
+   }
+  },
+  "christmas-bundle": {
+   "name": "The Rubber Duck Christmas Bundle",
+   "type": "bundle",
+   "price": 7900,
+   "ship": 0
+  },
+  "christmas-bundle-beanie": {
+   "name": "The Rubber Duck Christmas Bundle - Beanie",
+   "type": "bundle",
+   "price": 7900,
+   "ship": 0,
+   "manual": true
+  },
+  "christmas-bundle-big-duck": {
+   "name": "The Rubber Duck Christmas Bundle: Big Duck",
+   "type": "bundle",
+   "price": 12900,
+   "ship": 0
+  },
+  "christmas-bundle-big-duck-beanie": {
+   "name": "The Rubber Duck Christmas Bundle: Big Duck - Beanie",
+   "type": "bundle",
+   "price": 12900,
+   "ship": 0,
+   "manual": true
+  },
+  "christmas-bundle-trd-mvp": {
+   "name": "The Rubber Duck Christmas Bundle: TRD-MVP",
+   "type": "bundle",
+   "price": 17900,
+   "ship": 0
+  },
+  "anon-mission-vol-1": {
+   "name": "anon mission, Volume 1 (PDF)",
+   "type": "digital",
+   "price": 1999,
+   "ship": 0
+  }
+ },
+ "sponsor": {
+  "sponsor-monthly": {
+   "name": "Site Sponsor - $50 a month (first month)",
+   "type": "sponsor",
+   "price": 5000,
+   "ship": 0
+  },
+  "sponsor-3-months": {
+   "name": "Site Sponsor - 3 months",
+   "type": "sponsor",
+   "price": 10000,
+   "ship": 0
+  },
+  "sponsor-6-months": {
+   "name": "Site Sponsor - 6 months",
+   "type": "sponsor",
+   "price": 17500,
+   "ship": 0
+  },
+  "sponsor-year": {
+   "name": "Site Sponsor - one year",
+   "type": "sponsor",
+   "price": 50000,
+   "ship": 0
+  }
+ },
+ "swap_ship": 495,
+ "swap_min": 2500
+}

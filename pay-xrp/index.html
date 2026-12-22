@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay with XRP | The Rubber Duck&trade;</title>
+<meta name="description" content="Pay The Rubber Duck with XRP. No card needed.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon-duck-white.ico" sizes="any">
+<style>
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:600 800;font-display:swap;src:url('/assets/xrp/fonts/Cinzel-latin.woff2') format('woff2')}
+@font-face{font-family:'Roboto';src:url('/fonts/Roboto-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Roboto';src:url('/fonts/Roboto-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Roboto';src:url('/fonts/Roboto-Black.woff2') format('woff2');font-weight:900;font-display:swap}
+:root{--bg:#08090b;--panel:#0e1014;--card:#14171d;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.2);--red:#dc2626;--redhi:#f0353f;--redlo:#c81e2a;--silver:#c9ced6;--muted:#9aa1ab;
+  --chrome:linear-gradient(180deg,#ffffff 0%,#e6e9ee 38%,#aeb5bf 52%,#f4f6f8 70%,#cfd4db 100%);--font:'Roboto','Inter','Helvetica Neue',Arial,sans-serif;--mono:'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:#fff;font-family:var(--font);font-size:16px;line-height:1.5;background-color:var(--bg);
+  background-image:radial-gradient(1100px 480px at 50% -140px,rgba(220,38,38,.22),rgba(220,38,38,0) 70%),radial-gradient(800px 380px at 100% 10%,rgba(255,255,255,.05),rgba(255,255,255,0) 70%),linear-gradient(180deg,#0e1014 0%,#08090b 60%,#06070a 100%);min-height:100vh}
+a{color:#fff}
+.top{background:linear-gradient(180deg,#111318,#07080a);border-bottom:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.6)}
+.top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:12px 20px}
+.top img{width:58px;height:auto;display:block;filter:drop-shadow(0 0 10px rgba(220,38,38,.35))}
+.top .nm{font-weight:900;font-size:22px;letter-spacing:.02em;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top .nm sup{font-size:10px;-webkit-text-fill-color:#ff4d57}
+.top .bk{margin-left:auto;font-size:14px;color:var(--silver);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:7px 14px;background:linear-gradient(180deg,#1b1e25,#101217);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 44px}
+.panel{position:relative;background:linear-gradient(180deg,#15181e 0%,#0c0e12 60%,#0a0b0e 100%);border:1px solid var(--line2);border-radius:22px;padding:28px 28px 26px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04),0 28px 70px rgba(0,0,0,.65);overflow:hidden}
+.panel::before{content:"";position:absolute;inset:0 0 auto 0;height:140px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0));pointer-events:none}
+.head{position:relative;text-align:center;margin-bottom:22px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-weight:800;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff;
+  background:linear-gradient(180deg,var(--redhi),var(--redlo));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 16px rgba(220,38,38,.35)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff}
+h1{margin:12px 0 6px;font-weight:900;font-size:50px;line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
+.sub{margin:0;color:var(--silver);font-size:16px}
+.sub b{color:#fff}
+.badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.badges span{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;border:1px solid var(--line2);border-radius:999px;padding:5px 12px;background:linear-gradient(180deg,#1b1e25,#101217);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.badges span:first-child{border-color:rgba(255,77,87,.7)}
+.cols{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px;align-items:start}
+.cols>div,.card,.pay>*{min-width:0}
+.card{background:linear-gradient(180deg,#171a20,#0f1115);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 26px rgba(0,0,0,.45)}
+.card h2{margin:0 0 12px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#fff;font-weight:800;display:flex;align-items:center}
+.card h2 .n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,var(--redhi),var(--redlo));color:#fff;font-size:13px;margin-right:9px;letter-spacing:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.item{display:flex;gap:14px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.item img{width:92px;height:92px;object-fit:contain;border-radius:10px;background:linear-gradient(180deg,#fff,#f1f2f4);border:1px solid #d9dde3;padding:4px}
+.item .t{font-weight:800;font-size:17px;color:#fff}
+.item .m{color:var(--silver);font-size:14px}
+.cart li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cart{list-style:none;margin:0;padding:0}
+.lines{margin:10px 0 0;display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:15px;color:var(--silver)}
+.lines .tot{font-weight:900;color:#fff;border-top:1px solid var(--line);padding-top:6px;margin-top:4px;font-size:18px}
+label{display:block;font-size:13px;color:var(--silver);margin:10px 0 4px;font-weight:700;letter-spacing:.03em}
+input,select{width:100%;font:400 15px var(--font);padding:11px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(180deg,#0a0b0e,#0d0f13);color:#fff;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+input::placeholder{color:#6b7280}
+input:focus,select:focus{outline:none;border-color:#ff4d57;box-shadow:0 0 0 3px rgba(220,38,38,.25)}
+select option{background:#0e1014;color:#fff}
+.row3{display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:10px}
+.go{display:block;width:100%;margin-top:16px;border:0;border-radius:11px;cursor:pointer;color:#fff;font:800 17px var(--font);padding:14px;
+  background:linear-gradient(180deg,var(--redhi) 0%,var(--red) 55%,var(--redlo) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 8px 18px rgba(220,38,38,.3),0 2px 0 #8f1420}
+.go:hover{background:linear-gradient(180deg,#f74a53,#e11d2a)}
+.go[disabled]{opacity:.55;cursor:default}
+.err{margin:10px 0 0;color:#ff8a8a;font-size:14px;font-weight:700}
+.err:empty{display:none}
+.amount{text-align:center;background:linear-gradient(180deg,#0a0b0e,#101217);border:1px solid var(--line2);border-radius:14px;padding:14px 10px 12px;margin-bottom:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.amount .usd{color:var(--silver);font-size:15px}
+.amount .xrp{font-weight:900;font-size:42px;line-height:1.15;margin:2px 0;letter-spacing:-.01em;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.amount .xrp small{font-size:22px}
+.amount .lock{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--silver)}
+.amount .lock b{color:#fff;font-family:var(--mono);font-size:17px;background:rgba(220,38,38,.18);border:1px solid rgba(255,77,87,.6);border-radius:7px;padding:1px 8px}
+.amount .lock.urgent b{color:#fff;background:var(--red)}
+.amount .rate{color:var(--muted);font-size:12.5px;margin-top:4px}
+.pay{display:grid;grid-template-columns:1fr;gap:14px;justify-items:stretch}
+.qr{width:226px;margin:0 auto;background:#fff;border-radius:14px;padding:10px;border:1px solid #d9dde3;box-shadow:0 0 0 3px rgba(220,38,38,.85),0 14px 30px rgba(0,0,0,.55)}
+.qr canvas,.qr img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.qr .cap{color:#111318;text-align:center;font-size:12px;font-weight:800;margin-top:4px}
+.field{margin-bottom:10px}
+.field .k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--silver);font-weight:800;margin-bottom:4px}
+.copyrow{display:flex;gap:8px;align-items:stretch}
+.val{flex:1;min-width:0;font-family:var(--mono);font-size:15px;background:#07080a;border:1px solid var(--line2);border-radius:9px;padding:9px 10px;color:#fff;word-break:break-all;display:flex;align-items:center}
+.val.tag{font-size:26px;font-weight:700;letter-spacing:.1em;color:#fff;border:2px solid var(--red);box-shadow:0 0 14px rgba(220,38,38,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.copy{flex:none;border:1px solid var(--line2);border-radius:9px;font:800 14px var(--font);padding:0 14px;cursor:pointer;min-width:76px;color:#0b0c0f;background:var(--chrome);box-shadow:inset 0 1px 0 #fff,0 3px 8px rgba(0,0,0,.4)}
+.copy.done{background:linear-gradient(180deg,var(--redhi),var(--redlo));color:#fff}
+.warn{margin:6px 0 14px;padding:12px 14px;border:2px solid #ff3b3b;border-radius:11px;background:linear-gradient(180deg,rgba(220,38,38,.28),rgba(127,21,32,.35));color:#fff;font-size:15px;line-height:1.4;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 20px rgba(220,38,38,.2)}
+.warn b{color:#fff}
+.warn .big{display:block;font-weight:900;font-size:16px;color:#fff;letter-spacing:.03em;margin-bottom:2px}
+.sent{display:block;width:100%;border:0;border-radius:11px;cursor:pointer;color:#fff;font:900 18px var(--font);padding:15px;
+  background:linear-gradient(180deg,var(--redhi) 0%,var(--red) 55%,var(--redlo) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 8px 18px rgba(220,38,38,.3),0 2px 0 #8f1420}
+.tx{margin-top:10px}
+.steps{margin:16px 0 0;padding:12px 14px;border:1px dashed var(--line2);border-radius:11px;color:#dfe3e9;font-size:14.5px}
+.steps ol{margin:4px 0 0;padding-left:22px}
+.steps b{color:#fff}
+.status{margin:12px 0 0;padding:12px 14px;border-radius:11px;border:1px solid var(--line2);background:#0a0b0e;font-size:15px}
+.status.ok{border-color:#22c55e;background:rgba(34,197,94,.1)}
+.status.look{border-color:#ff3b3b;background:rgba(220,38,38,.12)}
+.foot{margin-top:14px;text-align:center;color:var(--silver);font-size:13.5px}
+.foot a{color:#fff}
+.muted{color:var(--muted)}
+[hidden]{display:none!important}
+.site-foot{margin-top:26px;text-align:center;color:var(--muted);font-size:13px}
+@media (max-width:820px){
+  .top img{width:44px}
+  .top .nm{font-size:18px}
+  .top .bk{font-size:13px;padding:6px 11px}
+  main{padding:16px 12px 30px}
+  .panel{padding:18px 12px 18px;border-radius:18px}
+  h1{font-size:34px}
+  .cols{grid-template-columns:1fr;gap:14px}
+  .qr{width:222px}
+  .val{font-size:13.5px}
+  .amount .xrp{font-size:36px}
+  .row3{grid-template-columns:1fr 1fr}
+  .row3 .zip{grid-column:1 / -1}
+  .card{padding:16px 14px 14px}
+}
+
+/* Regal headings only (Cinzel). Body, labels, inputs, prices, XRP numbers, address/tag and buttons stay sans / mono. */
+h1{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-weight:800;letter-spacing:.06em;line-height:1.1}
+.card h2{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-weight:700;letter-spacing:.06em}
+.card h2 #formh,.card h2 span:not(.n){font-family:inherit}
+.item .t{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-weight:700;letter-spacing:.04em}
+.top .nm{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-weight:800;letter-spacing:.06em;background:none;-webkit-text-fill-color:#fff;color:#fff}
+
+/* ===== XRP badges on the checkout: glimmering metallic gold & silver ===== */
+@keyframes xrp-glimmer{0%{transform:translateX(-160%) skewX(-20deg)}55%,100%{transform:translateX(260%) skewX(-20deg)}}
+.pill{position:relative;overflow:hidden;color:#0b0c0f;
+  background:linear-gradient(135deg,#fff7d6 0%,#f5d061 24%,#c9972e 44%,#e8ecf2 60%,#d4af37 80%,#fff3c4 100%);
+  border:1px solid #fff3c4;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(120,84,12,.45),0 4px 14px rgba(212,175,55,.45);text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.pill i{background:#0b0c0f;box-shadow:0 0 0 2px rgba(255,247,214,.7)}
+.pill::after,.badges span::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:40%;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));
+  transform:translateX(-160%) skewX(-20deg);animation:xrp-glimmer 3.2s ease-in-out infinite}
+.badges span{position:relative;overflow:hidden;color:#0b0c0f;
+  border:1px solid #fff3c4;background:linear-gradient(135deg,#f4f6f9 0%,#cfd5de 22%,#fff7d6 40%,#f5d061 55%,#e8ecf2 74%,#d4af37 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(120,84,12,.35),0 3px 10px rgba(212,175,55,.3)}
+.badges span:first-child{border-color:#fff3c4}
+.panel{border-color:rgba(212,175,55,.45)}
+@media (prefers-reduced-motion:reduce){.pill::after,.badges span::after{animation:none;transform:translateX(60%) skewX(-20deg);opacity:.6}}
+.pill,.badges span{isolation:isolate}
+.pill::after,.badges span::after{z-index:-1}
+.pill{font-weight:900}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a href="/"><img src="/assets/trd/img/duck-banner.webp" alt="The Rubber Duck"></a>
+  <span class="nm">THE RUBBER DUCK<sup>&trade;</sup></span>
+  <a class="bk" href="/gear.html">&larr; Back to the store</a>
+</div></header>
+
+<main>
+<section class="panel">
+  <div class="head">
+    <span class="pill"><i></i>XRP Accepted</span>
+    <h1>Pay with XRP</h1>
+    <p class="sub">Pay straight to The Rubber Duck in XRP. <b>No card needed.</b> Every order supports the mission.</p>
+    <div class="badges"><span>0% card fees</span><span>Arrives in seconds</span><span>Secure on the XRP Ledger</span></div>
+  </div>
+
+  <div id="empty" class="card" hidden>
+    <h2>Pick something from the store first</h2>
+    <p class="muted">Open any item in the <a href="/gear.html">Rubber Duck Gear Store</a> or the <a href="/swap-shop/">Swap Shop</a> and tap <b>Pay with XRP</b>.</p>
+  </div>
+
+  <div class="cols" id="cols">
+    <!-- LEFT -->
+    <div>
+      <div class="card">
+        <h2><span class="n">1</span>Your order</h2>
+        <div class="item" id="single">
+          <img id="img" src="/assets/trd/img/duck-banner.webp" alt="">
+          <div><div class="t" id="iname"></div><div class="m" id="imeta"></div></div>
+        </div>
+        <ul class="cart" id="cart" hidden></ul>
+        <div class="lines">
+          <span id="l1">Item</span><span id="lsub"></span>
+          <span id="l2">US shipping</span><span id="lship"></span>
+          <span class="tot">Total</span><span class="tot" id="ltot"></span>
+        </div>
+      </div>
+
+      <div class="card" id="formcard" style="margin-top:16px">
+        <h2><span class="n">2</span><span id="formh">Where to ship it</span></h2>
+        <form id="form" novalidate>
+          <label for="em">Email for your receipt and tracking</label>
+          <input id="em" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <div id="shipfields">
+            <label for="nm">Full name</label>
+            <input id="nm" name="name" autocomplete="name" placeholder="Name on the package">
+            <label for="ad">Street address</label>
+            <input id="ad" name="address1" autocomplete="address-line1" placeholder="Street and number">
+            <label for="ad2">Apt, suite (optional)</label>
+            <input id="ad2" name="address2" autocomplete="address-line2">
+            <div class="row3">
+              <div><label for="ct">City</label><input id="ct" name="city" autocomplete="address-level2"></div>
+              <div><label for="st">State</label><select id="st" name="state" autocomplete="address-level1"><option value="">Choose</option></select></div>
+              <div class="zip"><label for="zp">ZIP</label><input id="zp" name="zip" inputmode="numeric" autocomplete="postal-code"></div>
+            </div>
+            <p class="muted" style="font-size:13px;margin:8px 0 0">US shipping only.</p>
+          </div>
+          <button class="go" id="lockbtn" type="submit">Lock my price and show payment details</button>
+          <p class="err" id="formerr" role="alert"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="card" id="paycard">
+      <h2><span class="n">3</span>Send the XRP</h2>
+      <div id="paywait" class="status">Fill in step 2, then tap <b>Lock my price</b>. We'll lock the live XRP price for 15 minutes and give you the exact amount to send.</div>
+
+      <div id="paybox" hidden>
+        <div class="amount">
+          <div class="usd" id="usdline">Send exactly this much</div>
+          <div class="xrp"><span id="xamt"></span> <small>XRP</small></div>
+          <div class="lock"><span id="locklbl">Price locked for</span> <b id="clock">15:00</b></div>
+          <div class="rate" id="rateline"></div>
+        </div>
+
+        <div class="pay">
+          <div class="qr"><div id="qr"></div><div class="cap">Scan with your XRP wallet</div></div>
+          <div>
+            <div class="field">
+              <div class="k">XRP Address</div>
+              <div class="copyrow"><div class="val" id="addr">rJg21uFJWJeSUH42jpZjkKGdo27ztKpcyL</div><button class="copy" type="button" data-copy="addr">Copy</button></div>
+            </div>
+            <div class="field">
+              <div class="k">Destination Tag (required)</div>
+              <div class="copyrow"><div class="val tag" id="tag">2107651169</div><button class="copy" type="button" data-copy="tag">Copy</button></div>
+            </div>
+            <div class="field">
+              <div class="k">Exact amount</div>
+              <div class="copyrow"><div class="val" id="amtcopy"></div><button class="copy" type="button" data-copy="amtcopy">Copy</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="warn"><span class="big">&#9888; REQUIRED: Include Destination Tag 2107651169</span><b>Without it, Uphold cannot credit your payment.</b> Paste it into the "Destination Tag" or "Memo" box in your wallet or exchange. The QR code already includes it.</div>
+
+        <button class="sent" id="sentbtn" type="button">I've sent the XRP</button>
+        <div class="tx">
+          <label for="txh">Transaction ID / hash (optional, helps us match faster)</label>
+          <input id="txh" placeholder="Paste from your wallet's history" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="status" id="status" role="status" hidden></div>
+        <div class="steps"><b>How it works</b>
+          <ol><li>Fill in your details in step 2.</li><li>Scan the QR code, or copy the address <b>and</b> the tag <b>2107651169</b>.</li><li>Send <b>exactly</b> the XRP amount shown, within 15 minutes.</li><li>Tap <b>I've sent the XRP</b>. We check the XRP Ledger and email your confirmation.</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Prefer a card? <a href="/gear.html">Go back and pay through Stripe</a> &middot; Questions? Email <a href="mailto:therubberduk@gmail.com">therubberduk@gmail.com</a> or message <a href="https://x.com/TheRubberDuck79" rel="noopener">@TheRubberDuck79</a> on X</p>
+</section>
+<p class="site-foot">&copy; The Rubber Duck&trade; &middot; therubberduck.net</p>
+</main>
+
+<script src="/assets/xrp/qrcode-generator.js"></script>
+<script>
+(function(){
+'use strict';
+var API = window.TRD_XRP_API || 'https://trd-xrp.therubberduck.workers.dev';
+var ADDRESS = 'rJg21uFJWJeSUH42jpZjkKGdo27ztKpcyL', TAG = 2107651169;
+var STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR'.split(' ');
+var q = new URLSearchParams(location.search);
+var $ = function(id){ return document.getElementById(id); };
+var money = function(c){ return '$' + (c / 100).toFixed(2); };
+var order = null; // {type, item, lines, subtotal, ship, total, needsShipping}
+
+STATES.forEach(function(s){ var o = document.createElement('option'); o.value = s; o.textContent = s; $('st').appendChild(o); });
+
+function fail(msg){ $('cols').hidden = true; $('empty').hidden = false; if (msg) $('empty').querySelector('p').textContent = msg; }
+
+function loadCatalogs(){
+  return Promise.all([
+    fetch('/pay-xrp-catalog.json', {cache:'no-cache'}).then(function(r){ return r.json(); }),
+    fetch('/pay-xrp/swap-catalog.json', {cache:'no-cache'}).then(function(r){ return r.json(); })
+  ]);
+}
+
+function buildOrder(cat, swap){
+  var type = (q.get('type') || 'merch').toLowerCase();
+  if (type === 'swap' || type === 'swap-cart') {
+    var cart = [];
+    try { cart = JSON.parse(q.get('cart') || '[]'); } catch (e) { cart = []; }
+    if (!cart.length && q.get('id')) cart = [{ id: q.get('id'), qty: 1 }];
+    var lines = [], sub = 0;
+    cart.forEach(function(c){ var it = swap[String(c.id)]; if (!it) return; var qty = Math.max(1, Math.min(5, parseInt(c.qty || 1, 10))); lines.push({ id: String(c.id), name: it.t, qty: qty, cents: it.c }); sub += it.c * qty; });
+    if (!lines.length) return null;
+    var ship = cat.swap_ship;
+    return { type: lines.length > 1 ? 'swap-cart' : 'swap', lines: lines, cart: lines.map(function(l){ return { id: l.id, qty: l.qty }; }), subtotal: sub, ship: ship, total: sub + ship, needsShipping: true, min: cat.swap_min };
+  }
+  var slug = q.get('item') || '';
+  var def = type === 'sponsor' ? cat.sponsor[slug] : cat.items[slug];
+  if (!def) return null;
+  var color = q.get('color') || '', size = q.get('size') || '';
+  var special = q.get('special') === '1' || /^(gold|hot ?pink)/i.test(color.replace(/\(.*?\)/g, '').trim()) && def.type !== 'bundle';
+  var cents = def.price;
+  if (def.sizes && size && def.sizes[size.toUpperCase()]) cents = def.sizes[size.toUpperCase()];
+  var qty = Math.max(1, Math.min(10, parseInt(q.get('qty') || '1', 10)));
+  var options = {};
+  ['tee', 'cap', 'beanie', 'size'].forEach(function(k){ if (q.get(k)) options[k] = q.get(k); });
+  return { type: def.type, item: slug, name: def.name, color: color, size: size, qty: qty, options: options, special: special,
+    lines: [{ slug: slug, name: def.name, qty: qty, cents: cents, color: color, size: size }], subtotal: cents * qty, ship: def.ship, total: cents * qty + def.ship,
+    needsShipping: def.type !== 'sponsor' && def.type !== 'digital', img: q.get('img') || '' };
+}
+
+function render(o){
+  if (o.type === 'swap' || o.type === 'swap-cart') {
+    $('single').hidden = true; $('cart').hidden = false;
+    o.lines.forEach(function(l){ var li = document.createElement('li'); var a = document.createElement('span'); a.textContent = l.name + (l.qty > 1 ? ' x' + l.qty : ''); var b = document.createElement('b'); b.textContent = money(l.cents * l.qty); li.appendChild(a); li.appendChild(b); $('cart').appendChild(li); });
+    $('l1').textContent = o.lines.length > 1 ? 'Items (' + o.lines.length + ')' : 'Item';
+  } else {
+    $('iname').textContent = o.name;
+    var meta = [];
+    if (o.color) meta.push('Color: ' + o.color);
+    if (o.size) meta.push('Size: ' + o.size);
+    if (o.options.tee) meta.push('Tee: ' + o.options.tee + (o.options.size ? ' / ' + o.options.size : ''));
+    if (o.options.cap) meta.push('Cap: ' + o.options.cap);
+    if (o.options.beanie) meta.push('Beanie: ' + o.options.beanie);
+    if (o.type === 'signed') meta.push('Signed and numbered by hand');
+    if (o.qty > 1) meta.push('Qty: ' + o.qty);
+    $('imeta').textContent = meta.join(' \u00b7 ');
+    if (o.img && /^\/[a-z0-9_\-\/.]+$/i.test(o.img)) { $('img').src = o.img; }
+    $('img').alt = o.name;
+  }
+  $('lsub').textContent = money(o.subtotal);
+  if (!o.needsShipping) { $('l2').textContent = o.type === 'sponsor' ? 'Sponsorship' : 'Delivery'; $('lship').textContent = o.type === 'digital' ? 'PDF download' : 'No shipping'; $('shipfields').hidden = true; $('formh').textContent = 'Your details'; }
+  else $('lship').textContent = o.ship ? money(o.ship) : 'Included';
+  $('ltot').textContent = money(o.total);
+}
+
+// ---------- payment ----------
+var clockTimer = null;
+function drawQR(text){
+  var qr = qrcode(0, 'M'); qr.addData(text); qr.make();
+  var n = qr.getModuleCount(), quiet = 3, scale = 6, size = (n + quiet * 2) * scale;
+  var c = document.createElement('canvas'); c.width = size; c.height = size; c.setAttribute('role', 'img');
+  c.setAttribute('aria-label', 'QR code for XRP address ' + ADDRESS + ' with Destination Tag ' + TAG);
+  var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, size, size); g.fillStyle = '#000';
+  for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (qr.isDark(r, k)) g.fillRect((k + quiet) * scale, (r + quiet) * scale, scale, scale);
+  $('qr').innerHTML = ''; $('qr').appendChild(c);
+}
+function showPayment(p){
+  $('paywait').hidden = true; $('paybox').hidden = false;
+  $('xamt').textContent = p.xrp; $('amtcopy').textContent = p.xrp;
+  $('usdline').textContent = 'Send exactly this much for your ' + money(p.total) + ' total';
+  $('rateline').textContent = '1 XRP = $' + Number(p.rate).toFixed(4) + ' (live rate, locked 15 min) \u00b7 the last digits are your order\u2019s unique code';
+  drawQR(p.qr || ('ripple:' + ADDRESS + '?dt=' + TAG + '&amount=' + p.xrp));
+  clearInterval(clockTimer);
+  function tick(){
+    var left = Math.max(0, p.expires - Math.floor(Date.now() / 1000));
+    var m = Math.floor(left / 60), s = left % 60;
+    $('clock').textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    $('clock').parentNode.classList.toggle('urgent', left < 120);
+    if (left === 0) { clearInterval(clockTimer); $('locklbl').textContent = 'Price lock ended. If you already sent it, still tap'; setStatus('The 15-minute price lock ended. If you already sent the XRP, tap "I\'ve sent the XRP" and we\'ll check. If not, lock a fresh price.', ''); }
+  }
+  tick(); clockTimer = setInterval(tick, 1000);
+}
+function setStatus(msg, cls){ var el = $('status'); el.hidden = false; el.className = 'status' + (cls ? ' ' + cls : ''); el.textContent = msg; }
+
+function demoQuote(o){
+  // Local preview only (?demo=1): no order is created and no payment is watched.
+  return fetch(API + '/xrp/rate').then(function(r){ return r.json(); }).catch(function(){ return null; }).then(function(j){
+    return fetch('https://api.coinbase.com/v2/prices/XRP-USD/spot').then(function(r){ return r.json(); }).then(function(c){ return (j && j.rate) || parseFloat(c.data.amount); }).catch(function(){ return (j && j.rate) || 2.0; });
+  }).then(function(rate){
+    var drops = Math.ceil((o.total / 100) / rate * 1e6) + 3727;
+    var xrp = (drops / 1e6).toFixed(6);
+    return { id: 'DEMO', token: 'demo', total: o.total, rate: rate, xrp: xrp, expires: Math.floor(Date.now() / 1000) + 15 * 60, qr: 'ripple:' + ADDRESS + '?dt=' + TAG + '&amount=' + xrp };
+  });
+}
+var DEMO = q.get('demo') === '1';
+
+$('form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var err = $('formerr'); err.textContent = '';
+  var email = $('em').value.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = 'Please enter a valid email.'; $('em').focus(); return; }
+  var shipping = null;
+  if (order.needsShipping) {
+    shipping = { name: $('nm').value.trim(), address1: $('ad').value.trim(), address2: $('ad2').value.trim(), city: $('ct').value.trim(), state: $('st').value, zip: $('zp').value.trim() };
+    if (!shipping.name || !shipping.address1 || !shipping.city || !shipping.state || !/^\d{5}(-\d{4})?$/.test(shipping.zip)) { err.textContent = 'Please fill in your full US shipping address.'; return; }
+  }
+  if (order.special) { err.textContent = 'Gold and Hot Pink are special orders. Please pay for those by card for now.'; return; }
+  if (order.min && order.subtotal < order.min) { err.textContent = 'Swap Shop orders have a $25 minimum.'; return; }
+  $('lockbtn').disabled = true; $('lockbtn').textContent = 'Locking the live XRP price...';
+  var body = { type: order.type, item: order.item, color: order.color, size: order.size, qty: order.qty, options: order.options, cart: order.cart, email: email, shipping: shipping };
+  var p = DEMO ? demoQuote(order) : fetch(API + '/xrp/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error(j.error || 'Could not start the XRP checkout.'); return j; }); });
+  p.then(function(res){
+    order.pay = res; showPayment(res);
+    clearInterval(poll); poll = setInterval(checkStatus, 15000); // watch for the payment even before "I've sent the XRP" is tapped
+    $('lockbtn').textContent = 'Price locked';
+    try { sessionStorage.setItem('trd-xrp-order', JSON.stringify({ id: res.id, token: res.token })); } catch (e) {}
+    $('paycard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }).catch(function(ex){
+    $('lockbtn').disabled = false; $('lockbtn').textContent = 'Lock my price and show payment details';
+    err.textContent = ex.message || 'Could not reach the XRP checkout. Please try again, or pay by card.';
+  });
+});
+
+var poll = null;
+function checkStatus(){
+  var p = order.pay; if (!p || DEMO) return;
+  fetch(API + '/xrp/status?id=' + encodeURIComponent(p.id) + '&t=' + encodeURIComponent(p.token)).then(function(r){ return r.json(); }).then(handle).catch(function(){});
+}
+function handle(s){
+  if (!s || !s.status) return;
+  if (['paid', 'forwarded', 'flagged'].indexOf(s.status) >= 0) { clearInterval(poll); setStatus('Payment received! Thank you. Your confirmation is on its way to your email. Order ' + s.id + '.', 'ok'); $('sentbtn').disabled = true; }
+  else if (s.status === 'review') { clearInterval(poll); setStatus('We see a payment, but it needs a quick manual check' + (s.review_reason ? ': ' + s.review_reason : '.') + ' We will email you. Order ' + s.id + '.', 'look'); }
+  else if (s.status === 'seen') { setStatus('Thanks! We are watching the XRP Ledger for your payment. This usually takes under a minute.'); }
+}
+$('sentbtn').addEventListener('click', function(){
+  var p = order && order.pay; if (!p) return;
+  if (DEMO) { setStatus('Preview only: in the live checkout we check the XRP Ledger here and confirm your order.'); return; }
+  $('sentbtn').disabled = true; setStatus('Checking the XRP Ledger for your payment...');
+  fetch(API + '/xrp/claim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: p.id, token: p.token, tx: $('txh').value.trim() }) })
+    .then(function(r){ return r.json(); }).then(function(s){ $('sentbtn').disabled = false; handle(s); if (s.status === 'seen' || s.status === 'pending') { clearInterval(poll); poll = setInterval(checkStatus, 15000); } })
+    .catch(function(){ $('sentbtn').disabled = false; setStatus('Could not check right now. Keep this page open and we keep checking for your payment.'); });
+});
+
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = $(b.getAttribute('data-copy')).textContent.trim();
+    var done = function(){ b.classList.add('done'); b.textContent = 'Copied'; setTimeout(function(){ b.classList.remove('done'); b.textContent = 'Copy'; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, done); else done();
+  });
+});
+
+loadCatalogs().then(function(r){
+  order = buildOrder(r[0], r[1]);
+  if (!order) { fail(); return; }
+  render(order);
+  if (order.special) { $('formerr').textContent = 'Gold and Hot Pink are special orders. Please pay for those by card for now.'; $('lockbtn').disabled = true; }
+}).catch(function(){ fail('The XRP checkout could not load. Please refresh, or pay by card.'); });
+})();
+</script>
+</body>
+</html>

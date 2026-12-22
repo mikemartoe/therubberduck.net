@@ -1,0 +1,73 @@
+/* XRP Accepted bar + Pay with XRP buttons: glossy black / red / white. */
+.xrp-bar{position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;margin:16px auto;max-width:1180px;padding:11px 16px;border-radius:14px;
+  color:#fff;font:500 15px/1.35 'Roboto','Inter','Helvetica Neue',Arial,sans-serif;text-align:center;
+  background:linear-gradient(180deg,#191c22 0%,#0d0f13 55%,#0a0b0e 100%);border:1px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 26px rgba(0,0,0,.5);overflow:hidden}
+.xrp-bar::before{content:"";position:absolute;inset:0 0 50% 0;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0));pointer-events:none}
+.xrp-bar-pill{position:relative;display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-weight:800;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;
+  background:linear-gradient(180deg,#f0353f,#c81e2a);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 12px rgba(220,38,38,.35)}
+.xrp-bar-pill i{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 7px #fff}
+.xrp-bar-t{position:relative;color:#fff}
+.xrp-bar-a{position:relative;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#ff4d57}
+.xrp-pay{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;padding:10px 12px;border-radius:9px;cursor:pointer;text-decoration:none!important;
+  color:#fff!important;font:800 15px/1.2 'Roboto','Helvetica Neue',Arial,sans-serif;letter-spacing:.02em;
+  background:linear-gradient(180deg,#23272f 0%,#14171d 50%,#0b0c0f 100%);border:1px solid rgba(255,255,255,.22);border-bottom:3px solid #dc2626;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 14px rgba(0,0,0,.4)}
+.xrp-pay:hover,.xrp-pay:focus-visible{border-color:#ff4d57;background:linear-gradient(180deg,#2b303a 0%,#181b22 50%,#0d0f13 100%)}
+.xrp-pay[hidden]{display:none!important}
+.xrp-ico{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:20px;padding:0 6px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.06em;color:#fff;
+  background:linear-gradient(180deg,#f0353f,#c81e2a);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.xrp-note{margin:6px 0 0;font:600 12px/1.3 'Roboto',Arial,sans-serif;color:#c9ced6;text-align:center}
+.xrp-note[hidden]{display:none!important}
+.tag .xrp-pay{width:100%}
+.ho .xrp-pay,.ss-actions .xrp-pay{width:100%;margin-top:10px}
+.ss-cart-foot .xrp-pay{width:100%}
+@media (max-width:699px){.xrp-bar{margin:12px 10px;padding:10px 12px;font-size:14px}.xrp-pay{font-size:14px;padding:9px 8px}}
+
+/* ===== XRP badges, announcement bar and Pay with XRP buttons: glimmering metallic gold & silver (Duck, Dec 21 2026) ===== */
+@keyframes xrp-glimmer{0%{transform:translateX(-160%) skewX(-20deg)}55%,100%{transform:translateX(260%) skewX(-20deg)}}
+
+/* announcement bar: black metal framed in gold, silver sheen */
+.xrp-bar{background:linear-gradient(180deg,#1a1b1f 0%,#0e0f12 55%,#090a0c 100%)!important;
+  border:1.5px solid transparent!important;
+  background-clip:padding-box!important;
+  box-shadow:0 0 0 1.5px #d4af37,0 0 0 3px rgba(232,236,242,.35),inset 0 1px 0 rgba(255,247,214,.28),0 10px 28px rgba(0,0,0,.55),0 0 22px rgba(212,175,55,.22)!important}
+.xrp-bar::before{background:linear-gradient(180deg,rgba(255,247,214,.10),rgba(232,236,242,.02))!important}
+.xrp-bar::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:28%;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,247,214,.22) 35%,rgba(255,255,255,.55) 50%,rgba(232,236,242,.25) 65%,rgba(255,255,255,0) 100%);
+  transform:translateX(-160%) skewX(-20deg);animation:xrp-glimmer 4.2s ease-in-out infinite}
+.xrp-bar-t{color:#f3f4f7!important}
+.xrp-bar-a{color:#f5d061!important;text-decoration-color:#d4af37!important}
+
+/* gold/silver pill badges */
+.xrp-bar-pill{position:relative;overflow:hidden;color:#0b0c0f!important;
+  background:linear-gradient(135deg,#fff7d6 0%,#f5d061 24%,#c9972e 44%,#e8ecf2 60%,#d4af37 80%,#fff3c4 100%)!important;
+  border:1px solid #fff3c4;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(120,84,12,.45),0 3px 10px rgba(212,175,55,.45)!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.xrp-bar-pill i{background:#0b0c0f!important;box-shadow:0 0 0 2px rgba(255,247,214,.7)!important}
+.xrp-bar-pill::after,.xrp-ico::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:40%;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));
+  transform:translateX(-160%) skewX(-20deg);animation:xrp-glimmer 3.2s ease-in-out infinite}
+
+/* Pay with XRP buttons: dark metallic with gold/silver border and metallic text */
+.xrp-pay{position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#26282e 0%,#15171b 48%,#0b0c0f 100%)!important;
+  border:1.5px solid #d4af37!important;border-bottom:3px solid #c9972e!important;
+  box-shadow:inset 0 1px 0 rgba(255,247,214,.35),inset 0 0 0 1px rgba(232,236,242,.18),0 6px 16px rgba(0,0,0,.45),0 0 14px rgba(212,175,55,.22)!important}
+.xrp-pay,.xrp-pay:link,.xrp-pay:visited{color:#f5d061!important}
+.xrp-pay{background-image:linear-gradient(180deg,#26282e 0%,#15171b 48%,#0b0c0f 100%)!important}
+.xrp-pay:hover,.xrp-pay:focus-visible{border-color:#fff3c4!important;box-shadow:inset 0 1px 0 rgba(255,247,214,.5),0 0 18px rgba(245,208,97,.4)!important}
+.xrp-pay::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:30%;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,247,214,.35) 40%,rgba(255,255,255,.6) 50%,rgba(232,236,242,.3) 60%,rgba(255,255,255,0));
+  transform:translateX(-160%) skewX(-20deg);animation:xrp-glimmer 3.8s ease-in-out infinite}
+.xrp-ico{position:relative;overflow:hidden;color:#0b0c0f!important;
+  background:linear-gradient(135deg,#fff7d6 0%,#f5d061 26%,#c9972e 46%,#e8ecf2 62%,#d4af37 82%,#fff3c4 100%)!important;
+  border:1px solid #fff3c4;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 4px rgba(0,0,0,.4)!important}
+
+@media (prefers-reduced-motion:reduce){.xrp-bar::after,.xrp-bar-pill::after,.xrp-ico::after,.xrp-pay::after{animation:none;transform:translateX(60%) skewX(-20deg);opacity:.6}}
+/* keep badge and button text above the glimmer sweep */
+.xrp-bar-pill,.xrp-ico,.xrp-pay{isolation:isolate}
+.xrp-bar-pill::after,.xrp-ico::after,.xrp-pay::after{z-index:-1}
+.xrp-bar-pill,.xrp-ico{font-weight:900!important}
+.xrp-bar-pill::after,.xrp-ico::after{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0))}
