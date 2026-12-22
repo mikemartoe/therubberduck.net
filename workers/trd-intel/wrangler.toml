@@ -1,0 +1,16 @@
+name = "trd-intel"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+
+routes = [
+  { pattern = "therubberduck.net/api/intel*", zone_name = "therubberduck.net" },
+  { pattern = "therubberduck.net/intel*", zone_name = "therubberduck.net" }
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "trd-intel-db"
+database_id = "048cd27e-dab2-4116-982d-ccf5de578c9c"
+
+[vars]
+CF_ZONE_ID = "d0b522cc48a1425088c5c8760f92b72d"
