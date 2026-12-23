@@ -1,0 +1,109 @@
+DUCK'S SWAP SHOP - MUTUAL BARTER AGREEMENT, LIABILITY RELEASE
+AND ARBITRATION ELECTION  (ATTORNEY REVIEW DRAFT - NOT LEGAL ADVICE)
+
+1. PARTIES. This Agreement is between the two Swap Shop members ("Party A"
+   and "Party B", together the "Traders") and [SWAP SHOP LLC], which operates
+   therubberduck.net and Duck's Swap Shop (the "Platform").
+
+2. THE PLATFORM IS ONLY A VENUE. The Platform lists items and coordinates
+   trades between members. It is not a buyer, seller, owner, shipper,
+   insurer, escrow holder, or party to any trade. It does not inspect,
+   authenticate, appraise, or guarantee any item, and it never takes
+   custody of any item or any Trader's money. Each Trader deals with the
+   other Trader at the Trader's own risk.
+
+3. THE TRADE. The Traders agree on the items each will send and on one
+   agreed dollar value for the trade ("Agreed Value"). Each Trader pays
+   their own shipping and insurance. The trade is a Tier 1 Standard
+   Verified Swap if the Agreed Value is under $500, unless both Traders
+   choose escrow, and a Tier 2 Escrow-Protected Swap if the Agreed Value is
+   $500 or more or both Traders choose escrow.
+
+3A. UPFRONT DISCLOSURE (DIGITAL ONLY). Before committing, each Trader
+   uploads suitable photos, videos, and a written description of the item
+   they will send, together with packed weight, dimensions, and origin ZIP
+   code for shipping quotes (the "Upfront Record"). Traders never send
+   physical items to the Platform, and the Platform never takes custody of
+   any trade item.
+
+3B. EXPECTATION CAP. Each Trader's commitment and expectation is no greater
+   than what both Traders agreed to after reviewing each other's Upfront
+   Record. Anything visible or disclosed in the Upfront Record is accepted
+   as-is. In any dispute, the delivered item is compared only against the
+   agreed Upfront Record, and a claim that a Trader expected more than that
+   record is not grounds for a dispute.
+
+3C. VERIFIED MEMBERS AND STRIKES. Beta trading is limited to verified
+   Founding Swappers. A Trader who ghosts a committed trade, sends an item
+   that does not match its Upfront Record, or otherwise scams the other
+   Trader may be permanently banned from the Swap Shop on one strike.
+
+4. ESCROW COLLATERAL (TIER 2 ONLY). In a Tier 2 trade, each Trader deposits
+   collateral equal to the Agreed Value with [LICENSED ESCROW PROVIDER] (the
+   "Escrow Holder"). Tier 1 trades have no escrow hold. The Platform never
+   receives, holds, or controls these funds. The Escrow Holder holds and
+   releases funds only under its own terms and the release instructions in
+   this Agreement.
+
+5. SHIPPING AND TRACKING. Before committing, each Trader uploaded the
+   Upfront Record and approved a shipping quote showing all available
+   options and the full cost. Shipping labels are released to both Traders
+   together, once both have committed (Tier 1) or both deposits are
+   confirmed (Tier 2). Each Trader ships with the option they chose, obtains
+   a first carrier scan within 3 business days after labels are released,
+   using a tracked and insured service, and uploads a short packing video.
+   Each Trader records a short unboxing video when the item arrives.
+
+6. COMPLETION. A trade is complete when both items are delivered and 72
+   hours pass with no dispute, or earlier if both receiving Traders confirm
+   acceptance. In a Tier 2 trade, a Trader's collateral is returned to that
+   Trader when the item that Trader sent is delivered and its 72-hour window
+   passes with no dispute, or earlier if the receiving Trader confirms. The
+   Traders may agree to another outcome in a joint written instruction.
+
+7. DEFAULT (TIER 2). If a Trader does not ship by the deadline in a Tier 2
+   trade, that Trader's collateral is paid to the other Trader as the Agreed
+   Value of the item the other Trader sent, once that item is returned or
+   confirmed undelivered.
+
+8. DISPUTES AND ARBITRATION ELECTION. If a Trader opens a dispute within
+   the 72-hour inspection window, the Traders agree that the Platform will
+   act as the arbitrator for the dispute, including, in a Tier 2 trade, for
+   the sole purpose of deciding how the escrowed collateral is released.
+   The Platform compares the delivered item against the Upfront Record and
+   reviews tracking records, packing and unboxing videos, and each Trader's
+   written statement, and gives a written decision within 5 business days.
+   In a Tier 2 trade, the Traders agree to give the Escrow Holder a joint
+   instruction, or accept that the Escrow Holder will follow, the Platform's
+   decision. The decision is final for the Swap Shop and, in Tier 2, as to
+   the collateral. Nothing here limits a Trader's right to pursue the OTHER
+   TRADER in court for anything beyond the collateral.
+
+9. RELEASE OF LIABILITY. Each Trader, freely and voluntarily, releases and
+   holds harmless the Platform, [SWAP SHOP LLC], its owners (including
+   Michael Martoe), officers, and agents from any claim arising out of a
+   trade, including item condition, authenticity, value, loss, damage,
+   shipping, delay, non-delivery, the other Trader's conduct, and the
+   Escrow Holder's acts or omissions, to the fullest extent allowed by
+   Florida law. This release does not cover the Platform's own gross
+   negligence, fraud, or willful misconduct, or any liability that cannot be
+   released by law.
+
+10. CHARGEBACKS. A Trader who reverses or charges back a collateral payment
+    is responsible for the reversed amount and any resulting fees, and may
+    be suspended from the Swap Shop.
+
+11. FEES. During the beta the Platform charges no commission on trades and
+    Founding Swapper access is free. Tier 1 trades have no escrow fee. Any
+    Escrow Holder fee on a Tier 2 trade is shown to both Traders before they
+    deposit and is paid as shown at checkout.
+
+12. GOVERNING LAW. Florida law governs this Agreement. [Venue clause for
+    attorney to complete.]
+
+13. ACCEPTANCE. Each Trader accepts by checking an unchecked box and
+    clicking "I Agree" before committing. The Platform records the version,
+    date, time, and account for each acceptance.
+
+Party A: ____________________  Date: __________
+Party B: ____________________  Date: __________

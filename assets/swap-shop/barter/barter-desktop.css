@@ -1,0 +1,10 @@
+/* Swap Shop Barter v1 Beta - desktop only (900px and up). */
+.bb-hero{padding:22px 24px}
+.bb-hero h1{font-size:32px}
+.bb-grid.two{grid-template-columns:1fr 1fr}
+.bb-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bb-actions{flex-direction:row;flex-wrap:wrap}
+.bb-actions .ss-btn{display:inline-block;min-width:180px}
+.bb-agree{max-height:360px}
+.bb-2{grid-template-columns:1fr 1fr}
+.bb-3{grid-template-columns:1fr 1fr 1fr}
