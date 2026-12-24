@@ -36,7 +36,8 @@
     search: svg('<circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m21 21-4.3-4.3"/>'),
     queue: svg('<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h14M3 12h14M3 18h10M18 15l4 3-4 3z"/>'),
     ext: svg('<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/>'),
-    video: svg('<rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 9.2v5.6a.5.5 0 0 0 .76.42l4.8-2.8a.5.5 0 0 0 0-.84l-4.8-2.8A.5.5 0 0 0 10 9.2z"/>')
+    video: svg('<rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 9.2v5.6a.5.5 0 0 0 .76.42l4.8-2.8a.5.5 0 0 0 0-.84l-4.8-2.8A.5.5 0 0 0 10 9.2z"/>'),
+    jar: svg('<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 3.5h8M9 3.5V6c-2.2.6-3.5 2.4-3.5 4.6V18a2.5 2.5 0 0 0 2.5 2.5h8A2.5 2.5 0 0 0 18.5 18v-7.4c0-2.2-1.3-4-3.5-4.6V3.5"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8.2 12.2h7.6"/>')
   };
 
   var dataCache = null;
@@ -417,6 +418,7 @@
             '<div class="ap-row-acts">' +
               (t.videoUrl ? '<button class="ap-row-video js-row-video" type="button" aria-label="watch video for ' + esc(t.title) + '">watch video</button>' : '') +
               (t.shareUrl ? '<a class="ap-row-share" href="' + esc(t.shareUrl) + '" title="share ' + esc(t.title) + '" aria-label="share ' + esc(t.title) + '">' + IC.share + '</a>' : '') +
+              (mode === 'album' ? '<button class="ap-row-tip js-album-tip" type="button" data-tip-kind="song" data-tip-title="' + esc(t.title) + '" data-tip-n="' + t.n + '" aria-label="Tip jar for ' + esc(t.title) + '">' + IC.jar + '<span>Tip</span></button>' : '') +
             '</div>' +
             '<div class="ap-row-dur">' + esc(t.len) + '</div>' +
             '<span class="ap-row-prog" aria-hidden="true"><i></i></span>' +
@@ -437,7 +439,7 @@
 
       function bindQueueClicks(ol) {
         ol.addEventListener('click', function (e) {
-          if (e.target.closest('.ap-row-share') || e.target.closest('.js-row-video')) return;
+          if (e.target.closest('.ap-row-share') || e.target.closest('.js-row-video') || e.target.closest('.js-album-tip')) return;
           var li = e.target.closest('.ap-row');
           if (!li || !pod) return;
           var idx = +li.getAttribute('data-i');
