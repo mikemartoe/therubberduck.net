@@ -111,6 +111,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent-ink);outline
   font-size:clamp(2.35rem,6.6vw,4.9rem);line-height:.98;letter-spacing:-.03em;
   color:var(--text);max-width:14ch;overflow-wrap:break-word;
 }
+.al-title-row{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:14px 18px;flex-wrap:wrap;
+}
+.al-title-row h1{flex:1 1 12ch;min-width:0}
 .al-artist{
   margin-top:14px;font-family:var(--font-display);font-size:clamp(1.15rem,2vw,1.5rem);
   color:var(--text);letter-spacing:.01em;
@@ -128,9 +132,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent-ink);outline
 .al-plate{margin:0;padding:clamp(14px,2vw,22px);background:var(--surface-1);border:1px solid var(--border);border-radius:4px;position:relative;max-width:394px}
 .al-plate img{width:100%;height:auto;border-radius:2px;aspect-ratio:1/1;object-fit:cover;background:var(--surface-2)}
 .al-plate figcaption{
-  margin:12px 2px 2px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:12px 2px 2px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
   font-family:var(--font-display);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
 }
+.al-plate-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;flex:1 1 auto;min-width:0}
 .al-hero-copy .al-hero-cta{margin-top:clamp(22px,2.6vw,30px)}
 .al-hero-cta .al-cta-note{flex:0 0 100%;margin:2px 0 0;max-width:38ch;font-size:12.5px;line-height:1.45;color:var(--muted)}
 
@@ -323,6 +328,96 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent-ink);outline
   .banner .wm{font-size:58px}
   .banner .meta{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 14px;width:100%;font-size:15px}
 }
+
+/* ---------- Tip jars + Support Card (preview) ---------- */
+.al-tip-jar,.ap-row-tip{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:36px;padding:0 12px;border-radius:999px;cursor:pointer;
+  border:1px solid #e3a82b;background:rgba(227,168,43,.12);color:#f5d061;
+  font-family:var(--font-display);font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+  box-shadow:0 0 0 1px rgba(227,168,43,.18);
+  transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease);
+}
+.al-tip-jar svg,.ap-row-tip svg{width:16px;height:16px;flex:none;color:#f5d061}
+.al-tip-jar:hover,.ap-row-tip:hover{
+  background:rgba(227,168,43,.24);border-color:#f5d061;color:#fff3c4;transform:translateY(-1px);
+  box-shadow:0 0 16px rgba(227,168,43,.55),0 0 0 1px rgba(245,208,97,.35);
+}
+.al-tip-jar:hover svg,.ap-row-tip:hover svg{color:#fff3c4}
+.al-tip-jar:focus-visible,.ap-row-tip:focus-visible{outline:2px solid #f5d061;outline-offset:3px}
+.al-tip-jar-plate{min-height:32px;padding:0 10px;font-size:12px;letter-spacing:.08em}
+.ap-row-tip{min-height:30px;height:30px;padding:0 9px;font-size:11.5px;letter-spacing:.08em;flex:none}
+.ap-row-tip svg{width:14px;height:14px}
+@media (max-width:430px){
+  .al-title-row{align-items:center}
+  .al-tip-jar{min-height:40px}
+}
+
+.al-sup-back{
+  position:fixed;inset:0;z-index:2147483600;display:flex;align-items:flex-end;justify-content:center;
+  padding:16px;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.al-sup-back[hidden]{display:none!important}
+.al-sup-card{
+  width:min(520px,100%);max-height:min(92vh,820px);overflow:auto;
+  background:linear-gradient(180deg,#141414 0%,#0b0b0b 100%);
+  border:1px solid #3a1616;border-radius:16px 16px 12px 12px;
+  box-shadow:0 24px 70px rgba(0,0,0,.7),0 0 0 1px rgba(225,6,0,.18);
+  padding:18px 16px 16px;color:var(--text);
+}
+@media (min-width:720px){
+  .al-sup-back{align-items:center}
+  .al-sup-card{border-radius:14px;padding:20px 22px 16px}
+}
+.al-sup-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.al-sup-kicker{
+  margin:0 0 6px;font-family:var(--font-display);font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent-ink);
+}
+.al-sup-card h2{font-size:clamp(1.55rem,4vw,2rem);letter-spacing:-.02em;margin:0}
+.al-sup-x{
+  flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);
+  background:transparent;color:var(--text);font-size:22px;line-height:1;cursor:pointer;
+}
+.al-sup-x:hover{border-color:var(--accent);color:var(--accent-ink)}
+.al-sup-lede{margin:10px 0 0;color:var(--muted);font-size:14.5px;line-height:1.45}
+.al-sup-free{margin:8px 0 0;color:var(--text);font-size:14px;line-height:1.4}
+.al-sup-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+.al-sup-list a{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:44px;padding:8px 12px;border-radius:10px;text-decoration:none;
+  border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+}
+.al-sup-list a:hover{border-color:var(--accent);color:#fff}
+.al-sup-list b{display:block;font-size:15px;font-weight:700}
+.al-sup-list span{display:block;margin-top:2px;color:var(--muted);font-size:13px}
+.al-sup-list i{font-style:normal;color:var(--accent-ink);font-size:18px}
+.al-sup-xrp{
+  margin-top:12px;padding:12px;border-radius:12px;border:1px solid rgba(225,6,0,.4);
+  background:rgba(225,6,0,.08);
+}
+.al-sup-xrp h3{margin:0 0 6px;font-size:1.1rem}
+.al-sup-xrp p{margin:0 0 8px;color:var(--muted);font-size:13.5px;line-height:1.4}
+.al-sup-field{margin-top:8px}
+.al-sup-field .k{
+  display:block;margin-bottom:4px;font-family:var(--font-display);font-size:11.5px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+}
+.al-sup-copyrow{display:flex;gap:8px;align-items:stretch}
+.al-sup-val{
+  flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:13px;background:#070707;border:1px solid var(--border);border-radius:8px;
+  padding:9px 10px;color:#fff;word-break:break-all;display:flex;align-items:center;
+}
+.al-sup-val.tag{font-size:18px;font-weight:700;letter-spacing:.08em;border-color:var(--accent)}
+.al-sup-copy{
+  flex:none;min-width:72px;border:1px solid var(--border);border-radius:8px;cursor:pointer;
+  background:#f4f4f4;color:#111;font:700 13px var(--font-body);padding:0 12px;
+}
+.al-sup-copy.done{background:var(--accent);border-color:var(--accent);color:#fff}
+.al-sup-warn{margin:8px 0 0;color:#ffb4b6;font-size:13px;line-height:1.4}
+.al-sup-note{margin:10px 0 0;color:var(--muted);font-size:13px}
+body.al-sup-open{overflow:hidden}
 </style>
 <script data-goatcounter="https://therubberduck.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="icon" href="/favicon-duck-white.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-duck-white-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/trd/suggest.css?v=20261103d" data-trd-keep>
@@ -333,8 +428,23 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent-ink);outline
 <script src="/assets/trd/duckpod.js?v=20261123p" data-trd-keep></script>
 <link rel="stylesheet" href="/assets/trd/share.css?v=20261123a" data-trd-keep>
 <script src="/assets/trd/share.js?v=7861f370e4" data-trd-keep></script>
-<link rel="stylesheet" href="/assets/trd/album-player.css?v=20261123e">
-<script src="/assets/trd/album-player.js?v=20261128b" data-trd-keep></script>
+<link rel="stylesheet" href="/assets/trd/album-player.css?v=20261224tip">
+<style>
+@media (max-width:720px){
+  body.al-room-player .ap-row{
+    grid-template-columns:36px minmax(0,1fr) auto;
+    grid-template-areas:"num info dur" "num acts acts";
+    row-gap:6px;
+  }
+  body.al-room-player .ap-row-num{grid-area:num}
+  body.al-room-player .ap-row-info{grid-area:info}
+  body.al-room-player .ap-row-dur{grid-area:dur}
+  body.al-room-player .ap-row-acts{grid-area:acts;justify-content:flex-end;flex-wrap:wrap}
+  body.al-room-player .ap-track-hdr{grid-template-columns:36px minmax(0,1fr) 50px}
+  body.al-room-player .ap-track-hdr span:nth-child(3){display:none}
+}
+</style>
+<script src="/assets/trd/album-player.js?v=20261224tip" data-trd-keep></script>
 <script src="/assets/trd/track.js" data-trd-keep></script>
 <script src="/assets/trd/visit.js?v=20261025s1" data-trd-keep></script>
 <!-- SEO and share preview -->
@@ -406,7 +516,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent-ink);outline
       <div class="al-grid">
         <div class="al-hero-copy">
           <p class="eyebrow"><span class="caret" aria-hidden="true"></span>THE RED PILL ALBUM · <span style="white-space:nowrap">EASTBOUND &amp; DOWN</span></p>
-          <h1 id="album-title">THE RED PILL ALBUM</h1>
+          <div class="al-title-row">
+            <h1 id="album-title">THE RED PILL ALBUM</h1>
+            <button class="al-tip-jar js-album-tip" type="button" data-tip-kind="album" aria-haspopup="dialog" aria-controls="alSupportCard">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 3.5h8M9 3.5V6c-2.2.6-3.5 2.4-3.5 4.6V18a2.5 2.5 0 0 0 2.5 2.5h8A2.5 2.5 0 0 0 18.5 18v-7.4c0-2.2-1.3-4-3.5-4.6V3.5"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8.2 12.2h7.6"/></svg>
+              <span>Tip</span>
+            </button>
+          </div>
           <p class="al-artist"><img class="al-ava" src="images/duck-avatar.jpg" width="52" height="52" alt="The Rubber Duck™" decoding="async">The Rubber Duck™</p>
           <p class="al-hero-lede"><b>22 tracks</b>, released 30 April 2026.</p>
           <p class="al-meta">
@@ -422,7 +538,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent-ink);outline
 
         <figure class="al-plate">
           <div class="al-shine"><picture style="display:contents"><source type="image/webp" srcset="images/opt/album-cover-card.webp"><img src="images/opt/album-cover-card.jpg" width="2400" height="2400" fetchpriority="high" alt="Cover of The Red Pill Album: a glossy red capsule pill on a scratched black sleeve, with “Red Pill” lettered at the top, “Album” at the bottom and The Rubber Duck™ in the lower right corner."></picture></div>
-          <figcaption><span>The Red Pill Album</span><span>Eastbound &amp; Down</span></figcaption>
+          <figcaption>
+            <span class="al-plate-meta"><span>The Red Pill Album</span><span>Eastbound &amp; Down</span></span>
+            <button class="al-tip-jar al-tip-jar-plate js-album-tip" type="button" data-tip-kind="album" aria-haspopup="dialog" aria-controls="alSupportCard">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 3.5h8M9 3.5V6c-2.2.6-3.5 2.4-3.5 4.6V18a2.5 2.5 0 0 0 2.5 2.5h8A2.5 2.5 0 0 0 18.5 18v-7.4c0-2.2-1.3-4-3.5-4.6V3.5"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8.2 12.2h7.6"/></svg>
+              <span>Tip</span>
+            </button>
+          </figcaption>
         </figure>
       </div>
     </div>
@@ -539,7 +661,7 @@ var yrEl=document.getElementById('yr'); if(yrEl) yrEl.textContent=new Date().get
   function loadJs(src,cb){var s=document.createElement('script');s.src=src;s.setAttribute('data-trd-keep','');s.onload=cb;document.head.appendChild(s);}
   function boot(){
     if(!window.trdShare){loadJs('/assets/trd/share.js?v=7861f370e4',boot);return;}
-    if(!window.trdAlbumPlayer){loadJs('/assets/trd/album-player.js?v=20261128b',boot);return;}
+    if(!window.trdAlbumPlayer){loadJs('/assets/trd/album-player.js?v=20261224tip',boot);return;}
     window.trdAlbumPlayer.mount({root:'#tracklist',mode:'album'});
   }
   boot();
@@ -583,6 +705,101 @@ w.querySelector('.trd-sup-x').addEventListener('click',function(){w.hidden=true}
 })();
 </script>
 <!-- /trd-support -->
+
+<div class="al-sup-back" id="alSupportBack" hidden>
+  <div class="al-sup-card" id="alSupportCard" role="dialog" aria-modal="true" aria-labelledby="alSupportTitle">
+    <div class="al-sup-top">
+      <div>
+        <p class="al-sup-kicker" id="alSupportKicker">The Red Pill Album</p>
+        <h2 id="alSupportTitle">Support the mission</h2>
+      </div>
+      <button class="al-sup-x" type="button" id="alSupportClose" aria-label="Close support card">&times;</button>
+    </div>
+    <p class="al-sup-lede" id="alSupportLede">The album and every song stay free. If the record moved you, a tip helps The Rubber Duck keep the archive running.</p>
+    <p class="al-sup-free">No paywall. No guilt. Listen as long as you like.</p>
+    <section class="al-sup-xrp" aria-labelledby="alSupportXrp">
+      <h3 id="alSupportXrp">Tip with XRP</h3>
+      <p>Send any amount of XRP to The Rubber Duck. Include the Destination Tag so the tip can be matched.</p>
+      <div class="al-sup-field">
+        <span class="k">XRP Address</span>
+        <div class="al-sup-copyrow">
+          <div class="al-sup-val" id="alXrpAddr">rJg21uFJWJeSUH42jpZjkKGdo27ztKpcyL</div>
+          <button class="al-sup-copy" type="button" data-copy="alXrpAddr">Copy</button>
+        </div>
+      </div>
+      <div class="al-sup-field">
+        <span class="k">Destination Tag (required)</span>
+        <div class="al-sup-copyrow">
+          <div class="al-sup-val tag" id="alXrpTag">2107651169</div>
+          <button class="al-sup-copy" type="button" data-copy="alXrpTag">Copy</button>
+        </div>
+      </div>
+      <p class="al-sup-warn">Include Destination Tag 2107651169. Without it, the payment cannot be credited.</p>
+    </section>
+    <ul class="al-sup-list">
+      <li><a href="https://buymeacoffee.com/re7l3hzgju" target="_blank" rel="noopener"><span><b>Buy Me a Coffee</b><span>any amount, one time</span></span><i aria-hidden="true">&rsaquo;</i></a></li>
+      <li><a href="https://buymeacoffee.com/re7l3hzgju/membership" target="_blank" rel="noopener"><span><b>Become a member</b><span>monthly support</span></span><i aria-hidden="true">&rsaquo;</i></a></li>
+      <li><a href="/sponsor.html"><span><b>Sponsor the site</b><span>starting at $50 a month</span></span><i aria-hidden="true">&rsaquo;</i></a></li>
+      <li><a href="/#stores"><span><b>Rubber Duck Gear &amp; Swap Shop</b><span>caps, tees, mugs and signed pieces</span></span><i aria-hidden="true">&rsaquo;</i></a></li>
+      <li><a href="https://rubberduck41.gumroad.com/l/ttmhx" target="_blank" rel="noopener"><span><b>The book</b><span>anon mission, Vol. 1 on Gumroad</span></span><i aria-hidden="true">&rsaquo;</i></a></li>
+    </ul>
+    <p class="al-sup-note">Store orders can also be paid with XRP from the Gear Store or Swap Shop.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var back=document.getElementById('alSupportBack');
+  var card=document.getElementById('alSupportCard');
+  var closeBtn=document.getElementById('alSupportClose');
+  var kicker=document.getElementById('alSupportKicker');
+  var title=document.getElementById('alSupportTitle');
+  var lede=document.getElementById('alSupportLede');
+  var lastFocus=null;
+  if(!back||!card)return;
+
+  function openCard(kind,songTitle,songN){
+    lastFocus=document.activeElement;
+    if(kind==='song'&&songTitle){
+      kicker.textContent='Track '+songN+' · '+songTitle;
+      title.textContent='Support the mission';
+      lede.textContent='“'+songTitle+'” stays free. If this song moved you, a tip helps The Rubber Duck keep the archive running.';
+    }else{
+      kicker.textContent='The Red Pill Album';
+      title.textContent='Support the mission';
+      lede.textContent='The album and every song stay free. If the record moved you, a tip helps The Rubber Duck keep the archive running.';
+    }
+    back.hidden=false;
+    document.body.classList.add('al-sup-open');
+    closeBtn.focus();
+  }
+  function closeCard(){
+    if(back.hidden)return;
+    back.hidden=true;
+    document.body.classList.remove('al-sup-open');
+    if(lastFocus&&lastFocus.focus)try{lastFocus.focus();}catch(e){}
+  }
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('.js-album-tip');
+    if(!btn)return;
+    e.preventDefault();
+    e.stopPropagation();
+    openCard(btn.getAttribute('data-tip-kind')||'album', btn.getAttribute('data-tip-title')||'', btn.getAttribute('data-tip-n')||'');
+  });
+  closeBtn.addEventListener('click',closeCard);
+  back.addEventListener('click',function(e){if(e.target===back)closeCard();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!back.hidden){e.preventDefault();closeCard();}
+  });
+  card.querySelectorAll('.al-sup-copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.getAttribute('data-copy'));
+      var t=el?el.textContent.trim():'';
+      var done=function(){b.classList.add('done');b.textContent='Copied';setTimeout(function(){b.classList.remove('done');b.textContent='Copy';},1600);};
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,done);else done();
+    });
+  });
+})();
+</script>
 <script src="/assets/trd/onair.js?v=20261221l" defer data-trd-keep></script>
 </body>
 </html>
