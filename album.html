@@ -333,13 +333,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent-ink);outline
 .al-tip-jar,.ap-row-tip{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   min-height:36px;padding:0 12px;border-radius:999px;cursor:pointer;
-  border:1px solid rgba(225,6,0,.55);background:rgba(225,6,0,.12);color:#fff;
+  border:1px solid #e3a82b;background:rgba(227,168,43,.12);color:#f5d061;
   font-family:var(--font-display);font-size:13px;letter-spacing:.1em;text-transform:uppercase;
-  transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease);
+  box-shadow:0 0 0 1px rgba(227,168,43,.18);
+  transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease);
 }
-.al-tip-jar svg,.ap-row-tip svg{width:16px;height:16px;flex:none}
-.al-tip-jar:hover,.ap-row-tip:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-1px)}
-.al-tip-jar:focus-visible,.ap-row-tip:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
+.al-tip-jar svg,.ap-row-tip svg{width:16px;height:16px;flex:none;color:#f5d061}
+.al-tip-jar:hover,.ap-row-tip:hover{
+  background:rgba(227,168,43,.24);border-color:#f5d061;color:#fff3c4;transform:translateY(-1px);
+  box-shadow:0 0 16px rgba(227,168,43,.55),0 0 0 1px rgba(245,208,97,.35);
+}
+.al-tip-jar:hover svg,.ap-row-tip:hover svg{color:#fff3c4}
+.al-tip-jar:focus-visible,.ap-row-tip:focus-visible{outline:2px solid #f5d061;outline-offset:3px}
 .al-tip-jar-plate{min-height:32px;padding:0 10px;font-size:12px;letter-spacing:.08em}
 .ap-row-tip{min-height:30px;height:30px;padding:0 9px;font-size:11.5px;letter-spacing:.08em;flex:none}
 .ap-row-tip svg{width:14px;height:14px}
