@@ -1,0 +1,15 @@
+{
+  "name": "trd-swap-barter",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-23",
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  },
+  "routes": [
+    { "pattern": "therubberduck.net/api/swap/*", "zone_name": "therubberduck.net" }
+  ],
+  "vars": {
+    "SWAP_BARTER_MODE": "preview"
+  }
+}

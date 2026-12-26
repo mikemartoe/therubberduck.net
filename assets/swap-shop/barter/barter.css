@@ -1,0 +1,77 @@
+/* Swap Shop Barter v1 Beta - phone/base styles. Desktop overrides live in barter-desktop.css. */
+.bb-preview{background:#3b2a08;color:#ffe7a8;font-size:12.5px;text-align:center;padding:6px 10px}
+.bb-preview b{color:#fff3c4}
+.bb-hero{background:linear-gradient(160deg,var(--navy1),var(--navy3));color:#efe6cf;border-radius:10px;padding:16px 14px;margin:10px 0 16px;box-shadow:inset 0 0 0 1px rgba(208,175,108,.45)}
+.bb-hero h1{font-family:'Cinzel',serif;color:var(--gold);font-size:24px;margin:0 0 8px;line-height:1.2}
+.bb-hero p{margin:0 0 8px}
+.bb-kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin:0 0 6px}
+.bb-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 18px}
+.bb-card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.bb-card h2,.bb-card h3{font-family:'Cinzel',serif;color:var(--navy2);margin:0 0 8px;font-size:18px}
+.bb-card p{margin:0 0 8px}
+.bb-tier{border-top:4px solid var(--c-teal)}
+.bb-tier.t2{border-top-color:var(--gold3)}
+.bb-actions{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.bb-actions .ss-btn, .bb-row .ss-btn{cursor:pointer}
+.bb-muted{color:var(--muted);font-size:13.5px}
+.bb-steps{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;margin:0 0 8px}
+.bb-steps button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font-size:12.5px;cursor:pointer;color:var(--navy2)}
+.bb-steps button.done{background:#e5f6f3;border-color:#2EC4B6;color:var(--navy2)}
+.bb-steps button[aria-current=step]{background:var(--navy2);color:var(--gold);border-color:var(--navy2);font-weight:700}
+.bb-form{display:grid;gap:10px}
+.bb-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.bb-form input,.bb-form textarea,.bb-form select{font:16px system-ui,sans-serif;padding:9px 10px;border:1px solid #cfc6ae;border-radius:6px;background:#fff;color:#111;width:100%;max-width:100%;min-width:0}
+.bb-form input[type=file]{padding:8px}
+.bb-form input[type=checkbox]{width:auto;max-width:none;flex:none}
+.bb-form textarea{min-height:90px;resize:vertical}
+.bb-2,.bb-3{display:grid;grid-template-columns:1fr;gap:8px}
+.bb-card,.bb-form,.bb-hero{min-width:0;max-width:100%}
+.bb-form label{min-width:0}
+.bb-photos{display:flex;flex-wrap:wrap;gap:8px}
+.bb-photos img,.bb-thumb{width:72px;height:72px;object-fit:contain;background:#f1ecdf;border:1px solid var(--line);border-radius:6px}
+.bb-opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;margin:0 0 8px;cursor:pointer}
+.bb-opt[aria-checked=true],.bb-opt.sel{border-color:var(--gold3);box-shadow:0 0 0 2px rgba(201,168,92,.35)}
+.bb-opt b{display:block}
+.bb-cost{width:100%;border-collapse:collapse;font-size:14.5px}
+.bb-cost th,.bb-cost td{text-align:left;padding:7px 8px;border-bottom:1px solid #eee6d3}
+.bb-cost td:last-child,.bb-cost th:last-child{text-align:right}
+.bb-banner{background:#fff4d6;border:1px solid #e2c98a;border-left:5px solid #c98a17;border-radius:6px;padding:10px 12px;margin:10px 0;font-weight:700;color:#5a3d08}
+.bb-agree{white-space:pre-wrap;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:280px;overflow:auto}
+.bb-check,.bb-form label.bb-check{display:flex;flex-direction:row;gap:8px;align-items:flex-start;font-size:14.5px;font-weight:500;margin:10px 0}
+.bb-check input,.bb-form label.bb-check input{margin-top:3px}
+.bb-list{margin:0;padding-left:18px}
+.bb-list li{margin:0 0 6px}
+.bb-party{display:flex;gap:8px;margin:8px 0}
+.bb-party button{flex:1;padding:8px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+.bb-party button[aria-pressed=true]{background:var(--navy2);color:var(--gold);border-color:var(--navy2)}
+.bb-checkitem{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 8px;background:#fff}
+.bb-checkitem.done{background:#e5f6f3;border-color:#2EC4B6}
+.bb-checkitem h3{margin:0 0 4px;font-size:16px}
+.bb-sandbox{background:#eef4ff;border:1px solid #9bb4e0;border-radius:8px;padding:10px 12px;margin:10px 0}
+.bb-ok{color:#0d6b61;font-weight:700}
+.bb-warn{color:#8a3b12;font-weight:700}
+.bb-tablewrap{overflow-x:auto}
+.bb-founding-meter{height:10px;background:#efe7d2;border-radius:999px;overflow:hidden;margin:8px 0}
+.bb-founding-meter span{display:block;height:100%;background:linear-gradient(90deg,#2EC4B6,#1a2140)}
+.ss-btn[disabled]{opacity:.55;cursor:not-allowed}
+.bb-tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px}
+.bb-tabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer}
+.bb-tabs button[aria-selected=true]{background:var(--navy2);color:var(--gold);border-color:var(--navy2)}
+.bb-filters{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 12px}
+.bb-filters label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.bb-filters input,.bb-filters select{font:16px system-ui,sans-serif;padding:8px;border:1px solid #cfc6ae;border-radius:6px}
+.bb-listing-pic{height:120px;background:#f1ecdf;border-radius:6px;display:flex;align-items:center;justify-content:center;margin:0 0 8px;overflow:hidden}
+.bb-listing-pic img{width:100%;height:100%;object-fit:contain}
+.bb-ph{color:var(--muted);font-weight:700}
+.bb-thread{display:grid;gap:8px;margin:10px 0}
+.bb-msg{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.bb-msg.me{background:#eef4ff}
+
+
+/* Closed-beta compatibility: old trade/founding markup on the obsidian canvas. */
+body.rx .ss-wrap, body.rx main{color:#F5F6F8}
+body.rx .bb-card, body.rx .ss-note, body.rx .bb-hero{background:#1C1D24;color:#F5F6F8;border-color:rgba(216,220,227,.16)}
+body.rx .bb-hero h1, body.rx .bb-card h2, body.rx .ss-h1{color:#F5F6F8;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif}
+body.rx .bb-muted, body.rx .ss-lead{color:#D8DCE3}
+body.rx .ss-btn.primary, body.rx .bb-preview{background:#E50914;color:#fff;border-color:#E50914}
+body.rx .trd-nav, body.rx .ss-head, body.rx .ss-cats, body.rx .site-foot{display:none}

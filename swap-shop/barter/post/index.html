@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Post · Rubber Duck Swap Shop &amp; Exchange</title>
+<meta name="description" content="Post a barter, sale, or wanted listing.">
+<meta name="robots" content="noindex, noarchive">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Swap Exchange">
+<link rel="manifest" href="/swap-shop/barter/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://therubberduck.net/swap-shop/barter/">
+<link rel="icon" href="/favicon-duck-white.ico" sizes="any">
+<link rel="stylesheet" href="/assets/swap-shop/barter/exchange.css?v=5">
+<link rel="stylesheet" href="/assets/swap-shop/barter/exchange-desktop.css?v=4" media="(min-width:900px)">
+</head>
+<body class="rx">
+<div class="rx-preview">CLOSED BETA · Owner review only · Peer-to-peer · No escrow on this site</div>
+<header class="rx-top">
+<a class="rx-brand" href="/swap-shop/barter/"><img src="/assets/trd/img/duck-banner.webp" width="40" height="34" alt="Rubber Duck"><span><strong>Rubber Duck Swap Shop &amp; Exchange</strong><em>TRADE NOT COMMERCE</em></span></a>
+<p class="rx-tagline">TRADE NOT COMMERCE</p>
+<nav class="rx-desk-nav" aria-label="Exchange"><a href="/swap-shop/barter/">Browse</a><a href="/swap-shop/barter/wanted/">Wanted</a><a href="/swap-shop/barter/post/" aria-current="page">Post</a><a href="/swap-shop/barter/chat/">Community</a><a href="/swap-shop/barter/messages/">Messages</a><a href="/swap-shop/barter/account/">Membership</a></nav>
+<label class="rx-search"><input id="rx-q" type="search" placeholder="Search listings" aria-label="Search listings"></label>
+</header>
+<main class="rx-main">
+<section class="rx-hero"><p class="rx-kicker">Post</p><h1>Create a listing</h1><p>Use a member handle only. Do not put an email, phone number, or street address on a listing.</p></section>
+<p class="rx-note" id="rx-want-guide" hidden>For a Wanted listing, upload a photo of the item as it appears or appeared new. Someone may have an open-box or extra unopened new version to offer.</p>
+<form class="rx-form rx-card" id="rx-post-form">
+<label>Listing type<select class="rx-select" name="kind"><option value="have">For Barter</option><option value="sale">For Sale</option><option value="want">Wanted</option></select></label>
+<label>Category<select class="rx-select" name="category"></select></label>
+<label>Item or skill<select class="rx-select" name="itemOrService"><option value="item">Physical item</option><option value="service">Local service or skill</option></select></label>
+<label>What is offered or wanted<input class="rx-field" name="title" required></label>
+<label>Summary<textarea class="rx-field" name="summary" required></textarea></label>
+<label>Condition or service scope<textarea class="rx-field" name="conditionOrScope" required></textarea></label>
+<label>Estimated value<input class="rx-field" name="estimatedValue" type="number" min="0" value="0"></label>
+<label>Location<input class="rx-field" name="location" placeholder="City, state"></label>
+<label>Accepts in trade<input class="rx-field" name="acceptsInTrade"></label>
+<label>Open to other offers<select class="rx-select" name="openToOffers"><option value="yes">Yes</option><option value="no">No</option></select></label>
+<label class="rx-check"><input type="checkbox" name="bulky"> Bulky item, local pickup</label>
+<label>Ship or pickup<select class="rx-select" name="fulfillment"><option value="either">Ship or local pickup</option><option value="ship">Ship</option><option value="local">Local pickup</option></select></label>
+<label class="rx-check"><input type="checkbox" name="mode" value="barter" checked> Barter</label>
+<label class="rx-check"><input type="checkbox" name="mode" value="bundle"> Bundle</label>
+<label class="rx-check"><input type="checkbox" name="mode" value="giveaway"> Giveaway</label>
+<label class="rx-check"><input type="checkbox" name="mode" value="buy"> Optional direct buy</label>
+<label>Photo of the item, or of the item as new for Wanted<input class="rx-field" name="photo" type="file" accept="image/*"></label>
+<label class="rx-check"><input type="checkbox" name="ownershipPhoto"> HAVE listing includes a timestamped ownership photo</label>
+<button class="rx-btn primary" type="submit">Publish in closed beta</button>
+</form>
+<p class="rx-note" id="rx-post-status" hidden></p>
+</main>
+<nav class="rx-tabbar" aria-label="App"><a href="/swap-shop/barter/"><span class='rx-ico'>▣</span>Browse</a><a href="/swap-shop/barter/wanted/"><span class='rx-ico'>⌕</span>Wanted</a><a href="/swap-shop/barter/post/" aria-current="page"><span class='rx-ico'>＋</span>Post</a><a href="/swap-shop/barter/chat/"><span class='rx-ico'>◉</span>Chat</a><a href="/swap-shop/barter/account/"><span class='rx-ico'>☺</span>Account</a></nav>
+<script src="/assets/trd/onair.js?v=20261221l" defer data-trd-keep></script>
+<script src="/assets/swap-shop/barter/listings.js?v=5"></script>
+<script src="/assets/swap-shop/barter/session.js?v=4"></script>
+<script src="/assets/swap-shop/barter/store.js?v=5"></script>
+<script src="/assets/swap-shop/barter/ratings.js?v=1"></script>
+<script src="/assets/swap-shop/barter/trust.js?v=1"></script>
+<script src="/assets/swap-shop/barter/e2ee.js?v=4"></script>
+<script src="/assets/swap-shop/barter/post.js?v=5"></script>
+</body>
+</html>
