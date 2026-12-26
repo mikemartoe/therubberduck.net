@@ -85,11 +85,11 @@ body.eol-home .hb-sign{
   box-shadow:inset 0 0 0 1px rgba(208,175,108,.28),inset 0 0 0 5px rgba(14,18,36,.88),0 8px 18px rgba(0,0,0,.45);
 }
 body.eol-home .hb-sign::before{
-  background:linear-gradient(90deg,#fff 0 28%,var(--af1-gold-leaf) 28% 40%,var(--af1-red) 40% 62%,var(--af1-navy) 62% 100%);
+  background:linear-gradient(90deg,#D0AF6C,#E4C98A);
   height:6px;
 }
 body.eol-home .hb-spon::before{
-  background:linear-gradient(90deg,#fff 0 28%,var(--af1-gold-leaf) 28% 40%,var(--af1-red) 40% 62%,var(--af1-navy) 62% 100%);
+  background:linear-gradient(90deg,#D0AF6C,#E4C98A);
 }
 body.eol-home .hb-sign-k{font-family:var(--eo-display);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:var(--af1-gold-leaf)}
 body.eol-home .hb-sign-n{font-family:var(--eo-display);font-weight:700;color:var(--af1-white);text-shadow:none;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
@@ -214,7 +214,7 @@ body.eol-home .sup-card,body.eol-home .sup-btd,body.eol-home .sc-sign{
   box-shadow:inset 0 0 0 1px rgba(208,175,108,.28),0 8px 20px rgba(0,0,0,.5);
 }
 body.eol-home .sup-card::before,body.eol-home .sup-btd::before,body.eol-home .sc-spon::before{
-  background:linear-gradient(90deg,#fff 0 28%,var(--af1-gold-leaf) 28% 40%,var(--af1-red) 40% 62%,var(--af1-navy) 62% 100%);
+  background:linear-gradient(90deg,#D0AF6C,#E4C98A);
 }
 body.eol-home .sc-sign{border-color:var(--af1-gold-leaf);box-shadow:inset 0 0 0 3px rgba(14,18,36,.88)}
 body.eol-home .sc-k,body.eol-home .sc-sign small,body.eol-home .sc-go{color:var(--af1-gold-leaf)}
@@ -573,7 +573,7 @@ body.eol-home footer.site-foot{
   contain-intrinsic-size:auto 900px;
 }
 
-/* 2026-12-21 PREVIEW (preview/swap-shop-open-badge): homepage header "Visit Rubber Duck Gear & Swap Shop" sign
+/* 2026-12-21 PREVIEW (preview/swap-shop-open-badge): homepage header "Visit Rubber Duck Merch & Exchange Mall" sign
    gets a quiet, steady "Now open · Fresh finds" line with a small green open dot. Same sign size, navy, border and
    top stripe; the existing two text lines only move up 5px (phones 6px) to make room. No animation. */
 body.eol-home .hb-shop .hb-sign-k,body.eol-home .hb-shop .hb-sign-n{transform:translateY(-5px)}
@@ -588,3 +588,416 @@ body.eol-home .hb-shop .hb-open-sep{color:#D0AF6C;opacity:.8}
 /* narrow signs (small laptops 900-1279px, small phones under 345px): just "Now open" so nothing clips */
 @media (min-width:900px) and (max-width:1279px){body.eol-home .hb-shop .hb-open-more{display:none}}
 @media (max-width:344px){body.eol-home .hb-shop .hb-open-more{display:none}}
+
+/* 2026-12-26 PREVIEW (preview/homepage-hero-clean): calm the stacked gold above the Walkman on the homepage,
+   English and translated. Gold becomes thin jewelry lines instead of solid slabs. Preview only, not merged to main. */
+/* 1. Stray white/gold/red presidential flag stripe (.eol-cheat) that ran behind the Commander-in-Chief coin. */
+body.eol-home .eol-cheat{display:none!important}
+/* 2. Thick 10px solid-gold bar across the top of the Walkman cabinet becomes a 1px gold hairline. */
+body.eol-home .b-unit{
+  border-top:1px solid rgba(214,175,96,.55);
+  box-shadow:0 0 0 1px #2A3358,0 0 0 2px rgba(208,175,108,.22),0 22px 40px rgba(0,0,0,.6);
+}
+/* 3. Solid-gold "Side A · The Red Pill Album" plaque becomes a champagne-gold eyebrow on the navy card. */
+body.eol-home .b-plaque{
+  background:none;
+  color:#E3B857;
+  box-shadow:none;
+  border:0;
+  padding:4px 6px 2px;
+  letter-spacing:.14em;
+  text-shadow:0 1px 2px rgba(0,0,0,.6);
+}
+/* 4. Header shop cards: 7px solid-gold top accent becomes a 2px soft gold hairline. */
+body.eol-home .hb-sign::before,
+body.eol-home .hb-spon::before{
+  height:2px;
+  background:linear-gradient(90deg,rgba(208,175,108,.15),#D0AF6C 22%,#E4C98A 50%,#D0AF6C 78%,rgba(208,175,108,.15));
+}
+
+/* 2026-12-26 PREVIEW v2 (preview/homepage-hero-clean): Mike 2:44 PM ET markups.
+   XRP pill moves beside the Commander-in-Chief coin, coin becomes the mission button
+   with a shimmer and shadowed hover card, PC Walkman folds Side A into the lyrics header,
+   PC stack hint moves to the bottom of the rack, PC sponsors tile matches the shop tiles.
+   Preview only, not merged to main. */
+
+/* Coin is the mission button. */
+body.eol-home .hello-btn.hello-coin{cursor:pointer}
+body.eol-home .coin-mission-tip{
+  position:absolute;left:50%;top:calc(100% + 10px);z-index:8;
+  transform:translateX(-50%) translateY(4px);
+  padding:7px 12px 6px;border-radius:8px;
+  background:rgba(6,9,20,.94);
+  border:1px solid rgba(214,175,96,.55);
+  color:#F6F1E4;
+  font-family:var(--eo-body, var(--body, sans-serif));
+  font-size:12px;font-weight:700;letter-spacing:.02em;line-height:1.2;
+  white-space:nowrap;text-transform:none;
+  box-shadow:0 10px 28px rgba(0,0,0,.72),0 2px 6px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.35);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .18s ease,transform .18s ease,visibility .18s ease;
+}
+@media (hover:hover) and (pointer:fine){
+  body.eol-home .hello-btn.hello-coin:hover .coin-mission-tip,
+  body.eol-home .hello-btn.hello-coin:focus-visible .coin-mission-tip{
+    opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);
+  }
+}
+body.eol-home .hello-btn.hello-coin:focus-visible .coin-mission-tip{
+  opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);
+}
+/* The old beside-coin captions are replaced by the hover card, and on the English homepage by the XRP pill. */
+body.eol-home.xrp-by-coin .hello-hint,
+body.eol-home.xrp-by-coin .hello-coin-cap{display:none!important}
+
+/* Slight metallic shimmer, already clipped to the coin face. Keep it subtle. */
+body.eol-home .hello-btn-shine::after{
+  background:linear-gradient(105deg,
+    transparent 0%,
+    rgba(255,248,220,0) 32%,
+    rgba(255,252,240,.78) 48%,
+    rgba(228,201,138,.28) 58%,
+    transparent 74%);
+}
+
+/* Mission oath dialog: deeper shadowed backdrop and gold-bordered card shadow. */
+body.eol-home .mission-dlg::backdrop{
+  background:rgba(4,7,16,.86);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+body.eol-home .mission-dlg-card{
+  box-shadow:0 0 0 1px rgba(228,201,138,.95),0 0 0 3px rgba(8,10,22,.9),0 28px 80px rgba(0,0,0,.78),0 8px 24px rgba(0,0,0,.55);
+}
+
+/* Mobile: one tight row [INSTALL APP] (COIN) [XRP pill]. */
+@media (max-width:899px){
+  body.eol-home.xrp-by-coin .hello > .xrp-bar.xrp-top.xrp-top-mob{
+    position:absolute;
+    left:calc(50% + (var(--coin) / 2) + 8px);
+    right:auto;
+    top:50%;
+    transform:translateY(-50%);
+    margin:0;
+    width:max-content;
+    max-width:calc(50% - (var(--coin) / 2) - 12px);
+    z-index:6;
+  }
+  body.eol-home.xrp-by-coin .hello > .xrp-bar.xrp-top.xrp-top-mob .xrp-bar-pill{
+    font-size:10px;
+    letter-spacing:.03em;
+    padding:5px 9px;
+    gap:4px;
+    max-width:100%;
+    box-sizing:border-box;
+    white-space:normal;
+    line-height:1.05;
+  }
+  body.eol-home .xrp-lines{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05}
+  body.eol-home .xrp-l1,body.eol-home .xrp-l2{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  body.eol-home .xrp-l1 i{flex:none}
+}
+@media (max-width:379px){
+  body.eol-home.xrp-by-coin .hello > .xrp-bar.xrp-top.xrp-top-mob{
+    left:calc(50% + (var(--coin) / 2) + 6px);
+    max-width:calc(50% - (var(--coin) / 2) - 8px);
+  }
+  body.eol-home.xrp-by-coin .hello > .xrp-bar.xrp-top.xrp-top-mob .xrp-bar-pill{
+    font-size:8.6px;
+    letter-spacing:.01em;
+    padding:5px 6px;
+  }
+  body.eol-home .xrp-l1,body.eol-home .xrp-l2{gap:3px}
+}
+@media (max-width:359px){
+  body.eol-home.xrp-by-coin .hello > .xrp-bar.xrp-top.xrp-top-mob .xrp-bar-pill{
+    font-size:8px;
+    letter-spacing:0;
+    padding:4px 5px;
+  }
+}
+
+/* PC: XRP pill sits beside the coin in the left banner slot. */
+@media (min-width:900px){
+  body.eol-home .banner .hb-left{
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:12px;
+  }
+  body.eol-home .banner .hb-left > .xrp-bar.xrp-top.xrp-top-desk{
+    position:relative!important;
+    left:auto!important;
+    top:auto!important;
+    right:auto!important;
+    width:max-content!important;
+    margin:0;
+    flex:none;
+  }
+  body.eol-home .banner .hb-left > .xrp-bar.xrp-top.xrp-top-desk .xrp-bar-pill{
+    font-size:11px;
+    letter-spacing:.06em;
+    padding:6px 12px;
+  }
+
+  /* Fold Side A into the lyrics header and drop the separate plaque. */
+  body.eol-home.xrp-by-coin .b-bay1 .b-plaque{display:none!important}
+  body.eol-home.xrp-by-coin .b-bay1 .stk-lyric{margin-top:0}
+
+  /* Move the stack hint to the bottom of the center rack, paired with Twelve rooms. */
+  body.eol-home .b-bay2 .tcase-wrap{position:relative}
+  body.eol-home .b-bay2 .stk-bar.stk-bar-bottom{
+    position:static;
+    top:auto;
+    bottom:auto;
+    left:auto;
+    right:auto;
+    transform:none;
+    height:auto;
+    width:max-content;
+    max-width:100%;
+    margin:8px auto 2px;
+    justify-content:center;
+  }
+  body.eol-home .b-bay2 .tc-cap{margin-top:2px;margin-bottom:8px}
+}
+
+/* PC sponsors tile matches the two neighboring shop tiles. */
+body.eol-home .hb-spon-go{display:none}
+@media (min-width:900px){
+  body.eol-home .banner .hb-right > .hb-spon{
+    height:88px;
+    --sh:88px;
+    width:168px;
+    --sw:168px;
+    border-radius:8px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding:8px 6px 6px;
+    box-sizing:border-box;
+    background:radial-gradient(80% 50% at 50% 58%,rgba(228,201,138,.10),rgba(0,0,0,0) 70%),linear-gradient(160deg,#1C2448 0%,#151B33 50%,#0E1224 100%);
+    box-shadow:inset 0 0 0 1px rgba(208,175,108,.55),0 0 0 1px #0a0d1c,0 6px 16px rgba(0,0,0,.55);
+  }
+  body.eol-home .banner .hb-right > .hb-spon .hb-sign-n{
+    font-size:11px;
+    line-height:1.05;
+  }
+  body.eol-home .banner .hb-right > .hb-spon .hb-spon-go{
+    display:inline-flex;
+    align-items:center;
+    gap:3px;
+    margin-top:auto;
+    padding:3px 8px 3px 9px;
+    border-radius:4px;
+    background:linear-gradient(160deg,#1C2448 0%,#151B33 55%,#0E1224 100%);
+    border:1px solid rgba(208,175,108,.85);
+    color:#E4C98A;
+    font-family:var(--eo-body, var(--body, sans-serif));
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    line-height:1;
+    white-space:nowrap;
+  }
+  body.eol-home .banner .hb-right > .hb-spon .hb-spon-go svg{width:12px;height:12px}
+  body.eol-home .banner .hb-right > .hb-spon .hb-sign-k{font-size:10px;letter-spacing:.1em}
+  body.eol-home .banner .hb-right > .hb-spon .hb-sign-n{font-size:12px;line-height:1.02}
+}
+
+@media (prefers-reduced-motion:reduce){
+  body.eol-home .coin-mission-tip{transition:none}
+  body.eol-home .hello-btn-shine::after{animation:none;display:none}
+}
+
+/* ===== PREVIEW v3 (Dec 26 2026): PC top-right CTA trio enlarged left toward the XRP pill, deeper, with sponsor imagery. Preview only. ===== */
+body.eol-home .hb-spon-art{display:none}
+@media (min-width:900px){
+  body.eol-home .banner{
+    min-height:0;
+  }
+  body.eol-home .banner .banner-in.hb2:has(.hb-stores){
+    padding-top:10px;
+    padding-bottom:12px;
+    align-items:center;
+  }
+  body.eol-home .banner .hb-right:has(.hb-stores){
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:12px;
+    align-items:stretch;
+    justify-content:stretch;
+    padding-left:clamp(14px,2.1vw,32px);
+    box-sizing:border-box;
+    width:100%;
+  }
+  body.eol-home .banner .hb-stores{
+    display:contents!important;
+    width:auto!important;
+    height:auto!important;
+  }
+  body.eol-home .banner .hb-stores .sh-half,
+  body.eol-home .banner .hb-right > .hb-spon{
+    width:auto!important;
+    --sw:auto;
+    height:128px!important;
+    --sh:128px;
+    min-width:0;
+    border-radius:10px;
+    border:1.5px solid #D0AF6C;
+    box-shadow:inset 0 0 0 1px rgba(244,220,160,.35),0 0 0 1px #0a0d1c,0 10px 22px rgba(0,0,0,.55);
+    background:radial-gradient(90% 70% at 50% 60%,rgba(228,201,138,.12),rgba(0,0,0,0) 72%),linear-gradient(160deg,#1C2448 0%,#151B33 50%,#0E1224 100%);
+  }
+  body.eol-home .banner .hb-right > .hb-spon{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    overflow:hidden;
+    padding:10px 10px 9px;
+  }
+  body.eol-home .banner .hb-right > .hb-spon::before{display:none}
+  body.eol-home .banner .hb-right > .hb-spon .hb-spon-art{
+    display:block;
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:62% 42%;
+    z-index:0;
+  }
+  body.eol-home .banner .hb-right > .hb-spon::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    background:linear-gradient(180deg,rgba(8,11,26,.78) 0%,rgba(8,11,26,.28) 42%,rgba(8,11,26,.18) 62%,rgba(8,11,26,.72) 100%);
+  }
+  body.eol-home .banner .hb-right > .hb-spon .hb-sign-k,
+  body.eol-home .banner .hb-right > .hb-spon .hb-sign-n,
+  body.eol-home .banner .hb-right > .hb-spon .hb-spon-go{
+    position:relative;
+    z-index:2;
+  }
+  body.eol-home .banner .hb-right > .hb-spon .hb-sign-k{
+    font-family:'Cinzel','Times New Roman',Times,serif;
+    font-size:13px;
+    letter-spacing:.14em;
+    color:#F3DFA2;
+    text-shadow:0 2px 4px rgba(0,0,0,.9);
+    margin-top:2px;
+  }
+  body.eol-home .banner .hb-right > .hb-spon .hb-sign-n{
+    font-family:'Cinzel','Times New Roman',Times,serif;
+    font-size:18px!important;
+    line-height:1.05!important;
+    letter-spacing:.03em;
+    color:#F6ECD4;
+    text-shadow:0 2px 4px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.8);
+  }
+  body.eol-home .banner .hb-stores .sh-name{
+    font-size:22px;
+    letter-spacing:.04em;
+  }
+  body.eol-home .banner .hb-stores .sh-sign{top:7%}
+  body.eol-home .banner .hb-stores .sh-half::after{height:46%}
+
+  /* identical TAP TO ENTER pills on all three cards */
+  body.eol-home .banner .hb-stores .sh-go,
+  body.eol-home .banner .hb-right > .hb-spon .hb-spon-go{
+    display:inline-flex!important;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    box-sizing:border-box;
+    height:26px;
+    min-width:132px;
+    padding:0 12px 0 13px;
+    border-radius:5px;
+    background:linear-gradient(160deg,#1C2448 0%,#151B33 55%,#0E1224 100%);
+    border:1px solid rgba(228,201,138,.9);
+    color:#E4C98A;
+    font-family:'Cinzel','Times New Roman',Times,serif;
+    font-size:13px!important;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    line-height:1;
+    white-space:nowrap;
+    box-shadow:inset 0 0 0 2px rgba(14,18,36,.9),0 3px 8px rgba(0,0,0,.85);
+    margin-top:auto;
+  }
+  body.eol-home .banner .hb-stores .sh-go svg,
+  body.eol-home .banner .hb-right > .hb-spon .hb-spon-go svg{width:13px;height:13px}
+  body.eol-home .banner .hb-stores .sh-step{bottom:7%}
+
+  /* larger product imagery inside the enlarged merch and swap cards */
+  body.eol-home .banner .hb-stores .sh-goods img.g-tee{left:32%;top:62%;height:min(52cqh,42cqw)}
+  body.eol-home .banner .hb-stores .sh-goods img.g-hoodie{left:68%;top:62%;height:min(52cqh,42cqw)}
+  body.eol-home .banner .hb-stores .sh-goods img.g-hat{left:50%;top:74%;height:min(32cqh,38cqw)}
+  body.eol-home .banner .hb-stores .sh-goods img.g-bk-enemy{left:26%;top:60%;height:min(48cqh,40cqw)}
+  body.eol-home .banner .hb-stores .sh-goods img.g-bk-secret{left:74%;top:60%;height:min(48cqh,40cqw)}
+  body.eol-home .banner .hb-stores .sh-goods img.g-bk-crb{left:50%;top:58%;height:min(52cqh,42cqw)}
+  body.eol-home .banner .hb-stores .sh-goods img.g-cl{left:50%;top:78%;width:92cqw}
+}
+@media (min-width:900px) and (max-width:1199px){
+  body.eol-home .banner .hb-stores .sh-name{font-size:16px}
+  body.eol-home .banner .hb-right > .hb-spon .hb-sign-n{font-size:14px!important}
+  body.eol-home .banner .hb-right > .hb-spon .hb-sign-k{font-size:11px}
+  body.eol-home .banner .hb-stores .sh-go,
+  body.eol-home .banner .hb-right > .hb-spon .hb-spon-go{min-width:0;font-size:11px!important;height:22px;padding:0 8px}
+}
+
+/* v3 refinements: lower the trio slightly, separate sponsor title from its pill, larger merch goods */
+@media (min-width:900px){
+  body.eol-home .banner .hb-right:has(.hb-stores){
+    align-items:end;
+    padding-top:6px;
+  }
+  body.eol-home .banner .hb-stores .sh-merch .sh-goods img.g-tee{left:16%;top:58%;height:min(70cqh,34cqw);z-index:2}
+  body.eol-home .banner .hb-stores .sh-merch .sh-goods img.g-hoodie{left:84%;top:58%;height:min(74cqh,36cqw);z-index:2}
+  body.eol-home .banner .hb-stores .sh-merch .sh-goods img.g-hat{left:50%;top:50%;height:min(38cqh,22cqw);z-index:3}
+  body.eol-home .banner .hb-stores .sh-swap .sh-goods img.g-cl{top:72%}
+  body.eol-home .banner .hb-right > .hb-spon .hb-sign-k{
+    position:absolute;
+    top:8px;
+    left:0;right:0;
+    margin:0;
+    text-align:center;
+  }
+  body.eol-home .banner .hb-right > .hb-spon .hb-sign-n{
+    position:absolute;
+    top:24px;
+    left:8px;right:8px;
+    font-size:16px!important;
+    line-height:1.02!important;
+    text-align:center;
+  }
+  body.eol-home .banner .hb-right > .hb-spon .hb-spon-go{
+    position:absolute;
+    left:50%;
+    bottom:8px;
+    transform:translateX(-50%);
+    margin:0;
+  }
+}
+
+/* v3: PC cassette spines slightly thinner and slightly longer, matching a real cassette edge more closely */
+@media (min-width:900px){
+  /* slightly larger gaps make each spine a little thinner while both stacks still fill their cases */
+  body.eol-home:has(.hb-stores) .mk-b .b-bay2 .tc-tapes,
+  body.eol-home:has(.hb-stores) .mk-b .b-bay3 .tcase-b .tc-tapes{
+    gap:9px;
+  }
+  body.eol-home:has(.hb-stores) .mk-b .b-bay2 .tcase,
+  body.eol-home:has(.hb-stores) .mk-b .b-bay3 .tcase-b{
+    margin-left:-6px;
+    margin-right:-8px;
+    width:calc(100% + 14px);
+  }
+}

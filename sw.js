@@ -4,7 +4,7 @@
      offline page is shown instead. Drop pages are never cached here.
    - Everything else goes straight to the network (normal HTTP caching).
    - Handles push alerts (new drops, daily Deltas digest). */
-var VERSION = 'trd-shell-20261224a';
+var VERSION = 'trd-shell-20261226n';
 var SHELL = [
   '/offline.html',
   '/assets/trd/pwa.css?v=20261030a',
@@ -18,6 +18,24 @@ function fetchRetry(req, n) {
     if (n <= 0) throw err;
     return new Promise(function (r) { setTimeout(r, 600); }).then(function () { return fetchRetry(req, n - 1); });
   });
+}
+
+var CHROME_TAG = '<script src="/assets/trd/site-chrome.js?v=20261226n" defer data-trd-keep></script>';
+function injectChrome(res) {
+  try {
+    var ct = (res.headers.get('content-type') || '');
+    if (!res.ok || ct.indexOf('text/html') === -1) return res;
+    return res.text().then(function (html) {
+      if (html.indexOf('site-chrome.js') !== -1) return new Response(html, { status: res.status, statusText: res.statusText, headers: res.headers });
+      var i = html.toLowerCase().lastIndexOf('</body>');
+      if (i === -1) return new Response(html, { status: res.status, statusText: res.statusText, headers: res.headers });
+      var out = html.slice(0, i) + CHROME_TAG + '\n' + html.slice(i);
+      var headers = new Headers(res.headers);
+      headers.delete('content-length');
+      headers.delete('content-encoding');
+      return new Response(out, { status: res.status, statusText: res.statusText, headers: headers });
+    });
+  } catch (err) { return res; }
 }
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
@@ -34,12 +52,14 @@ self.addEventListener('fetch', function (e) {
   if (url.origin !== self.location.origin) return;
   if (req.mode === 'navigate') {
     /* Never show the offline page for a hiccup: retry the page twice, and only
-       fall back to offline.html when the device itself reports no connection. */
-    e.respondWith(fetchRetry(req, 2).catch(function (err) {
+       fall back to offline.html when the device itself reports no connection.
+       HTML pages also get the sitewide Share + web app Back/Home script if the
+       page itself does not already load it (Dec 26, 2026). */
+    e.respondWith(fetchRetry(req, 2).then(injectChrome).catch(function (err) {
       if (self.navigator && self.navigator.onLine === false) {
         return caches.match('/offline.html').then(function (r) { return r || Response.error(); });
       }
-      return fetch(req, { cache: 'reload' });
+      return fetch(req, { cache: 'reload' }).then(injectChrome);
     }));
     return;
   }

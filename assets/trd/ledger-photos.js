@@ -82,7 +82,7 @@
     viewBox.className='ldock-view';
     viewBox.id='ldockView';
     viewBox.setAttribute('role','tablist');
-    viewBox.setAttribute('aria-label','Ledger view');
+    viewBox.setAttribute('aria-label','Q Drop Ledger view');
     viewBox.innerHTML=
       '<button type="button" id="viewDrops" role="tab" aria-selected="true" aria-pressed="true" data-view="drops">Drops</button>'+
       '<button type="button" id="viewPhotos" role="tab" aria-selected="false" aria-pressed="false" data-view="photos">Photos</button>';
@@ -121,6 +121,7 @@
   function placeholder(){
     if(!query) return;
     if(state.view==='photos') query.setAttribute('placeholder', isPhone()?PH_SHORT:PH_LONG);
+    else if(query.parentElement && query.parentElement.querySelector('.arc-ph')) query.setAttribute('placeholder',''); /* rolling prompts own the hint; a native placeholder here paints a second copy under them */
     else query.setAttribute('placeholder', isPhone()?'Search the Q drops':DROP_LONG);
   }
   function setViewButtons(){
@@ -328,7 +329,7 @@
     if(el.querySelector('.dlb-links')) return el.querySelector('.dlb-links');
     var nav=document.createElement('nav');
     nav.className='dlb-links';
-    nav.innerHTML='<a class="dlb-ledger" href="#">This drop in the Ledger</a><a class="dlb-page" href="#">Open the drop page</a>';
+    nav.innerHTML='<a class="dlb-ledger" href="#">This drop in the Q Drop Ledger</a><a class="dlb-page" href="#">Open the drop page</a>';
     var fig=el.querySelector('.dlb-fig');
     if(fig) fig.appendChild(nav);
     else el.appendChild(nav);
@@ -399,7 +400,7 @@
     if(cap) cap.innerHTML=state.view==='photos'?markText(text || lab, state.hl):esc(text || lab);
     var nav=ensureLinks(el);
     var a1=nav.querySelector('.dlb-ledger'), a2=nav.querySelector('.dlb-page');
-    if(a1){ a1.href='/ledger.html#drop-'+n; a1.setAttribute('data-ph-ledger', String(n)); a1.textContent='Q drop #'+n+' in the Ledger'; }
+    if(a1){ a1.href='/ledger.html#drop-'+n; a1.setAttribute('data-ph-ledger', String(n)); a1.textContent='Q drop #'+n+' in the Q Drop Ledger'; }
     if(a2){ a2.href='/drops/'+n+'/'; a2.textContent='Open drop #'+n; }
     if(state.view==='photos'){
       fillShare(n,i);

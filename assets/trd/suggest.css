@@ -270,3 +270,142 @@ html.trs-lock{overflow:hidden}
 /* the pod's minimized pill leaves no spacer below the page; on phones the pill and the
    support duck share the bottom corners, so the box keeps its own clearance */
 @media (max-width:560px){#trd-suggest:has(~ #trd-pod[data-view="pill"]){padding-bottom:92px}}
+
+/* ===== Navy-and-gold debriefing card (Duck approved Dec 26, 2026) =====
+   Matches the Visitor Debriefing / Exit Interview card: deep navy panel,
+   gold border and double outline, Cinzel headings, cream text. */
+.trs-dlg{
+  --trs-navy-deep:#0C1020;
+  --trs-navy:#151B33;
+  --trs-navy-mid:#1C2444;
+  --trs-gold:#D0AF6C;
+  --trs-gold-bright:#E4C98A;
+  --trs-cream:#F6F1E4;
+  --trs-soft:#C9C0A8;
+  font-family:'EB Garamond',Georgia,'Times New Roman',serif;
+}
+.trs-dlg::backdrop{background:rgba(8,12,28,.74); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
+.trs-dlg .trs-x{
+  color:var(--trs-gold-bright);
+  border:1px solid var(--trs-gold);
+  border-bottom:1px solid var(--trs-gold);
+  padding:8px 10px;
+  letter-spacing:.16em;
+  background:transparent;
+}
+.trs-dlg .trs-x:hover{color:var(--trs-navy-deep); background:var(--trs-gold); border-color:var(--trs-gold-bright)}
+.trs-dlg .trs-share{
+  --border:rgba(208,175,108,.55); --text:#F6F1E4; --muted:#C9C0A8; --accent:#D0AF6C; --accent-ink:#0C1020;
+  --surface-1:rgba(12,16,32,.72);
+}
+.trs-dlg .trs-share .shr-compact .shr-b{color:var(--trs-cream); background:rgba(12,16,32,.72); border-color:rgba(208,175,108,.55)}
+.trs-dlg .trs-share .shr-compact .shr-b:hover,.trs-dlg .trs-share .shr-compact .shr-b:focus-visible{color:var(--trs-navy-deep); border-color:var(--trs-gold-bright); background:var(--trs-gold)}
+.trs-dlg .trs-share .shr-compact .shr-b:focus-visible{outline:2px solid var(--trs-gold-bright); outline-offset:2px}
+.trs-dlg .trs-share .shr-compact .shr-hint{background:#0C1020; border-color:var(--trs-gold); color:var(--trs-cream)}
+.trs-dlg .trs-card{
+  transform:none;
+  border-radius:0;
+  padding:0 0 16px;
+  color:var(--trs-cream);
+  background:linear-gradient(180deg,#1C2444 0%,#151B33 42%,#0C1020 100%);
+  border:1px solid var(--trs-gold);
+  box-shadow:0 0 0 4px #0C1020, 0 0 0 5px var(--trs-gold), 0 24px 60px rgba(0,0,0,.55);
+  overflow:hidden;
+}
+.trs-dlg .trs-card::before{
+  content:"DECLASSIFIED   ·   SUGGESTION BOX   ·   VISITOR CARD";
+  display:block;
+  background:var(--trs-gold);
+  color:var(--trs-navy-deep);
+  font-family:'TRS Cinzel','Cinzel','Times New Roman',serif;
+  font-weight:700;
+  font-size:11px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  text-align:center;
+  padding:6px 12px;
+  margin:0 0 12px;
+}
+.trs-dlg .trs-form > :not(.trs-head),
+.trs-dlg .trs-thanks > *{margin-left:20px; margin-right:20px}
+.trs-dlg .trs-head{
+  margin:0 20px 12px;
+  padding-bottom:8px;
+  border-bottom:1px solid rgba(208,175,108,.45);
+}
+.trs-dlg .trs-title{
+  font-family:'TRS Cinzel','Cinzel','Times New Roman',serif;
+  font-weight:700;
+  font-size:20px;
+  letter-spacing:.08em;
+  color:var(--trs-cream);
+}
+.trs-dlg .trs-date{color:var(--trs-gold-bright); font-family:'TRS Cinzel','Cinzel',serif; letter-spacing:.12em}
+.trs-dlg .trs-to{color:var(--trs-gold-bright); font-style:italic; font-size:15px}
+.trs-dlg .trs-l{color:var(--trs-gold); font-family:'TRS Cinzel','Cinzel',serif; letter-spacing:.12em}
+.trs-dlg .trs-l em{color:var(--trs-soft)}
+.trs-dlg .trs-l em.trs-req{color:var(--trs-gold-bright)}
+.trs-dlg textarea,.trs-dlg input{
+  background:#0C1020;
+  color:var(--trs-cream);
+  border:1px solid var(--trs-gold);
+  border-radius:2px;
+  font-family:'EB Garamond',Georgia,serif;
+  font-size:16px;
+  padding:7px 9px;
+}
+.trs-dlg textarea{
+  height:112px;
+  background:#0C1020;
+  line-height:1.4;
+}
+.trs-dlg input{height:38px; border-bottom:1px solid var(--trs-gold)}
+.trs-dlg textarea:focus,.trs-dlg input:focus{background-color:#0C1020; box-shadow:0 0 0 2px rgba(228,201,138,.55)}
+.trs-dlg ::placeholder{color:#8e93a8}
+.trs-dlg .trs-note{color:var(--trs-soft)}
+.trs-dlg .trs-msg{color:var(--trs-gold-bright)}
+.trs-dlg .trs-btn{
+  border:1px solid var(--trs-gold-bright);
+  border-radius:2px;
+  background:var(--trs-gold);
+  color:var(--trs-navy-deep);
+  font-family:'TRS Cinzel','Cinzel',serif;
+  letter-spacing:.1em;
+  box-shadow:none;
+}
+.trs-dlg .trs-btn:hover{filter:brightness(1.06)}
+.trs-dlg .trs-btn:active{transform:none; box-shadow:none}
+.trs-dlg .trs-btn.trs-ghost{background:transparent; color:var(--trs-gold-bright); border-color:var(--trs-gold); box-shadow:none}
+.trs-dlg .trs-btn:focus-visible,.trs-dlg .trs-x:focus-visible{outline:2px solid var(--trs-gold-bright); outline-offset:3px}
+.trs-dlg a.trs-btn:visited{color:var(--trs-navy-deep)}
+.trs-dlg .trs-home{
+  border:1px solid rgba(208,175,108,.55);
+  background:rgba(12,16,32,.45);
+  border-radius:2px;
+}
+.trs-dlg .trs-home-t{color:var(--trs-cream); font-family:'EB Garamond',Georgia,serif; font-weight:400}
+.trs-dlg .trs-stamp{
+  border:2px solid var(--trs-gold);
+  color:var(--trs-gold-bright);
+  font-family:'TRS Cinzel','Cinzel',serif;
+  mix-blend-mode:normal;
+  transform:none;
+  letter-spacing:.2em;
+}
+.trs-dlg .trs-ty{color:var(--trs-cream)}
+.trs-dlg .trs-ty2{color:var(--trs-gold-bright); font-style:italic}
+.trs-dlg .trs-art{display:none}
+.trs-dlg .trs-debrief{
+  display:block; width:calc(100% - 40px); margin:12px 20px 0; padding:8px 10px;
+  background:transparent; color:var(--trs-gold-bright); border:1px solid var(--trs-gold);
+  font-family:'TRS Cinzel','Cinzel',serif; font-size:11px; letter-spacing:.12em; text-transform:uppercase; cursor:pointer;
+}
+.trs-dlg .trs-thanks .trs-debrief{width:auto; margin-left:auto; margin-right:auto}
+@media (max-width:440px){
+  .trs-dlg .trs-form > :not(.trs-head),
+  .trs-dlg .trs-thanks > *{margin-left:14px; margin-right:14px}
+  .trs-dlg .trs-head{margin-left:14px; margin-right:14px}
+  .trs-dlg .trs-card::before{font-size:9px; letter-spacing:.1em; padding:5px 8px}
+  .trs-dlg .trs-title{font-size:17px}
+  .trs-dlg .trs-debrief{width:calc(100% - 28px); margin-left:14px; margin-right:14px}
+}

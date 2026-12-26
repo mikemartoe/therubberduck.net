@@ -242,14 +242,14 @@
     st.id = 'tn-full-css';
     st.textContent = [
       '@media (min-width:821px){',
-      '.tn-res .tn-full{margin-top:4px;border-top:1px solid #3a2814;padding-top:4px}',
+      '.tn-res .tn-full{margin-top:4px;border-top:1px solid #2A3358;padding-top:4px}',
       '.tn-res .tn-full-h{padding:4px 10px 2px;color:#e3a82b;font:700 10px/1.4 "TRN Courier","Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}',
       '.tn-res .tn-full .tn-d{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
       '.tn-res .tn-full mark{background:#ffd54a;color:#000;padding:0 1px}',
       '.tn-res .tn-full-all{color:#ffd77a;font-weight:700}',
       '}',
       '@media (max-width:820px){',
-      '.tn-res .tn-full{margin-top:6px;border-top:1px solid #3a2814;padding-top:6px}',
+      '.tn-res .tn-full{margin-top:6px;border-top:1px solid #2A3358;padding-top:6px}',
       '.tn-res .tn-full-h{padding:6px 10px 4px;color:#e3a82b;font:700 11px/1.4 "TRN Courier","Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}',
       '.tn-res .tn-full a{padding:10px 10px}',
       '.tn-res .tn-full .tn-d{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13px}',
@@ -272,7 +272,7 @@
   }
   /* Search intents (assets/trd/search-intents.js): whole-query questions like "is q real" get an answer card and a
      better search. A query that matches no intent runs exactly as before. */
-  var INTENTS = '/assets/trd/search-intents.js?v=20261219qdl', intP = null;
+  var INTENTS = '/assets/trd/search-intents.js?v=20261226qdl', intP = null;
   function intents() {
     if (W.trdIntents) return Promise.resolve(W.trdIntents);
     if (intP) return intP;

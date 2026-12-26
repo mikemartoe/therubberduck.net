@@ -1,4 +1,4 @@
-/* Rubber Duck Gear & Swap Shop - shared + PHONE/base styles (under 900px rules live here).
+/* Rubber Duck Merch & Exchange Mall - shared + PHONE/base styles (under 900px rules live here).
    Desktop (900px and up) overrides live ONLY in swap-shop-desktop.css. The two are independent. */
 @font-face{font-family:'Cinzel';src:url('/assets/trd/fonts/Cinzel-var.woff2') format('woff2');font-weight:400 900;font-display:swap}
 @font-face{font-family:'Oswald';src:url('/assets/trd/fonts/Oswald-VariableFont_wght.woff2') format('woff2');font-weight:200 700;font-display:swap}

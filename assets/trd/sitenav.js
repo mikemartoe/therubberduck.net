@@ -18,7 +18,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fold(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'"); }
   /* search intents (assets/trd/search-intents.js): a whole-query question like "who is q" runs a better title search */
-  var INTENTS = '/assets/trd/search-intents.js?v=20261219qdl';
+  var INTENTS = '/assets/trd/search-intents.js?v=20261226qdl';
   /* power syntax (assets/trd/search-syntax.js): quotes, OR, -word, dates and ranges, #10-20 lists; plain queries never touch it */
   var SYNTAX = '/assets/trd/search-syntax.js?v=d2c4c4598c';
   /* The title index URL carries a content hash (?h=) read from a tiny pointer file, so the big file can be kept for a long time
@@ -112,17 +112,17 @@
   /* the Ledger has the full drop text and the same syntax: hand it the query (NOT x becomes -x, which it reads) */
   function ledgerRow(q, P) {
     var lq = q.replace(/\bNOT\s+("[^"]*"|\S+)/g, '-$1');
-    return '<a class="tn-lg" role="option" href="/ledger.html?q=' + encodeURIComponent(lq) + '"><span class="tn-k">Ledger</span><span class="tn-t">Every Q drop for ' + esc(W.trdSyntax.describe(P)) + ' \u203a</span><span class="tn-d">Full drop text, in The Q-drop Ledger</span></a>';
+    return '<a class="tn-lg" role="option" href="/ledger.html?q=' + encodeURIComponent(lq) + '"><span class="tn-k">Q Drop Ledger</span><span class="tn-t">Every Q drop for ' + esc(W.trdSyntax.describe(P)) + ' \u203a</span><span class="tn-d">Full drop text, in The Q-drop Ledger</span></a>';
   }
   function tipsCss() {
     if ($('tn-tips-css')) return;
     var st = D.createElement('style'); st.id = 'tn-tips-css';
     st.textContent = '.tn-res .tn-howto{display:block;width:100%;margin:2px 0 0;padding:7px 10px;border:0;background:none;color:#9a8f7a;font:600 11.5px/1.3 "TRN Courier","Courier New",monospace;letter-spacing:.06em;text-align:left;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}' +
       '.tn-res .tn-howto:hover,.tn-res .tn-howto:focus-visible{color:#ffd77a}' +
-      '.tn-res .tn-tips{margin:4px 0 6px;padding:8px 10px;border:1px solid #3a2814;border-radius:6px;background:rgba(0,0,0,.35);color:#d8cfbd;font-size:12.5px;line-height:1.4}' +
+      '.tn-res .tn-tips{margin:4px 0 6px;padding:8px 10px;border:1px solid #2A3358;border-radius:6px;background:rgba(0,0,0,.35);color:#d8cfbd;font-size:12.5px;line-height:1.4}' +
       '.tn-res .tn-tips-h{display:block;margin:0 0 4px;color:#e3a82b;font:700 10.5px/1.4 "TRN Courier","Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}' +
       '.tn-res .tn-tips ul{list-style:none;margin:0;padding:0}.tn-res .tn-tips li{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding:3px 0}' +
-      '.tn-res .tn-tips .tn-try{padding:1px 6px;border:1px solid #5a4020;border-radius:4px;background:#140d05;color:#ffd77a;font:600 12px/1.5 "TRN Courier","Courier New",monospace;cursor:pointer}' +
+      '.tn-res .tn-tips .tn-try{padding:1px 6px;border:1px solid #3A4570;border-radius:4px;background:#0C1020;color:#ffd77a;font:600 12px/1.5 "TRN Courier","Courier New",monospace;cursor:pointer}' +
       '.tn-res .tn-tips p{margin:6px 0 0;color:#9a8f7a;font-size:11.5px}' +
       '@media (max-width:820px){.tn-res .tn-howto{padding:12px 10px;font-size:12.5px}.tn-res .tn-tips{font-size:13.5px}.tn-res .tn-tips li{padding:5px 0}.tn-res .tn-tips .tn-try{font-size:13px;padding:4px 8px}}';
     (D.head || D.documentElement).appendChild(st);
@@ -151,7 +151,7 @@
   function ledgerBackRow() {
     var href = ledgerReturnHref();
     if (!href) return '';
-    return '<a class="tn-ledger-back" href="' + esc(href) + '">\u2190 Back to the Ledger</a>';
+    return '<a class="tn-ledger-back" href="' + esc(href) + '">\u2190 Back to the Q Drop Ledger</a>';
   }
   function ensureLedgerBackStyle() {
     if (D.getElementById('tn-ledger-back-css')) return;
@@ -226,7 +226,7 @@
       }
     } else { inDocs(q, b); fullText(q, b); }
   }
-  var FULL = '/assets/trd/fulltext-search.js?v=f42b78b478', fullP = null, fseq = 0;
+  var FULL = '/assets/trd/fulltext-search.js?v=20261226ng', fullP = null, fseq = 0;
   function fullLoad() {
     if (W.trdFulltext) return Promise.resolve(W.trdFulltext);
     if (fullP) return fullP;

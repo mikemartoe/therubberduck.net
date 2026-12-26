@@ -555,8 +555,8 @@
       R.forEach(function(r){ if(want[r.n]) rowsN.push(r); });
       info.kind='numbers'; info.order='list'; info.rows=rowsN; info.list=NL;
       info.label='Drops '+fmtList(NL)+', in number order.';
-      if(missing) info.note='The ledger runs from #1 to #'+LAST.n.toLocaleString('en-US')+'.';
-      if(!rowsN.length) info.empty='No drops in '+fmtList(NL)+'. The ledger runs from #1 to #'+LAST.n.toLocaleString('en-US')+'.';
+      if(missing) info.note='The Q Drop Ledger runs from #1 to #'+LAST.n.toLocaleString('en-US')+'.';
+      if(!rowsN.length) info.empty='No drops in '+fmtList(NL)+'. The Q Drop Ledger runs from #1 to #'+LAST.n.toLocaleString('en-US')+'.';
       return info;
     }
     /* Questions: strip filler words, then AND the remaining terms through the same engine.
@@ -679,7 +679,7 @@
     if(n!==null){
       info.kind='number'; info.jump=n;
       if(BYN[n]){ info.rows=[BYN[n]]; info.label='Drop #'+n+'.'; }
-      else { info.rows=[]; info.label='No drop #'+n+'.'; info.empty='The ledger runs from #1 to #'+LAST.n.toLocaleString('en-US')+' — there is no drop #'+n+'.'; info.alt={label:'Show #'+(n>LAST.n?LAST.n:1), q:'#'+(n>LAST.n?LAST.n:1)}; }
+      else { info.rows=[]; info.label='No drop #'+n+'.'; info.empty='The Q Drop Ledger runs from #1 to #'+LAST.n.toLocaleString('en-US')+' — there is no drop #'+n+'.'; info.alt={label:'Show #'+(n>LAST.n?LAST.n:1), q:'#'+(n>LAST.n?LAST.n:1)}; }
       return info;
     }
 

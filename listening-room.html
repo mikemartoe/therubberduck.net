@@ -14,7 +14,7 @@
 @font-face{font-family:'EB Garamond';src:url('/assets/trd/fonts/EBGaramond-Italic-var.woff2') format('woff2'),url('/assets/trd/fonts/EBGaramond-Italic-var.ttf') format('truetype');font-weight:400 800;font-style:italic;font-display:block}
 @font-face{font-family:'Oswald';src:url('/assets/trd/fonts/Oswald-VariableFont_wght.woff2') format('woff2'),url('/assets/trd/fonts/Oswald-VariableFont_wght.ttf') format('truetype');font-weight:200 700;font-display:block}
 :root{
-  --room:#120a06; --wood:#2c180e; --wood2:#3d2213; --wood-hi:#6b4126; --paper:#f3e7cc; --paper2:#e8d8b4; --ink:#2a1c12; --ink2:#5b4632;
+  --room:#0C1020; --wood:#151B33; --wood2:#3d2213; --wood-hi:#6b4126; --paper:#f3e7cc; --paper2:#e8d8b4; --ink:#2a1c12; --ink2:#5b4632;
   --gold:#d8b25e; --gold-hi:#f4e1a0; --gold-dk:#9a7330; --brass:#c79a45; --green:#1d5a3c; --lamp:#ffd894;
   --oxblood:#5c1a1d; --forest:#1e3d2c; --navy:#1b2747; --tan:#8c6b45;
   --w:1320px;
@@ -40,9 +40,8 @@ button{font:inherit;color:inherit}
 
 /* ---- the room: dark walnut paneling, warm lamplight ---- */
 .room{position:relative;overflow:hidden;padding:44px 0 56px;
-  background:radial-gradient(ellipse 900px 560px at 50% 210px,rgba(255,206,120,.16),transparent 70%),
-             linear-gradient(rgba(10,5,2,.55),rgba(10,5,2,.2) 30%,rgba(10,5,2,.6)),
-             url('/assets/trd/listening/walnut.jpg') center top/640px auto,var(--wood)}
+  background:radial-gradient(ellipse 900px 560px at 50% 210px,rgba(208,175,108,.12),transparent 70%),
+             linear-gradient(180deg,#0C1020,#0E1224 50%,#0C1020),var(--wood)} /* navy-and-gold (Duck, Dec 26, 2026: end the brown color scheme) */
 .room:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
 .room > *{position:relative}
 .room-head{text-align:center;margin:0 auto 26px}
@@ -80,7 +79,7 @@ button{font:inherit;color:inherit}
 .page h4{font-family:'Cinzel',serif;font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#7a2a1c;margin:20px 0 6px}
 .summary{margin:0;font-size:21px;line-height:1.5}
 .post{margin:10px 0 0;padding-left:14px;border-left:3px solid #cdb88f;font-style:italic;font-size:19px;color:var(--ink2)}
-.drawn{margin:10px 0 0;font-size:16px;font-style:italic;color:#7a6248}
+.drawn{margin:10px 0 0;font-size:16px;font-style:italic;#2E261E}
 /* overview (Rumble volumes with a transcript): collapsible under the summary */
 .overview[hidden]{display:none}
 .overview{margin:14px 0 0;border:1px solid #cdb88f;border-radius:4px;background:rgba(239,224,191,.35)}
@@ -88,7 +87,7 @@ button{font:inherit;color:inherit}
 .overview>summary::-webkit-details-marker{display:none}
 .overview>summary::before{content:'\25B8';font-size:13px;transition:transform .15s;display:inline-block}
 .overview[open]>summary::before{transform:rotate(90deg)}
-.overview>summary small{font-family:'EB Garamond',serif;font-weight:400;font-size:16px;letter-spacing:0;text-transform:none;color:#7a6248;font-style:italic}
+.overview>summary small{font-family:'EB Garamond',serif;font-weight:400;font-size:16px;letter-spacing:0;text-transform:none;#2E261E;font-style:italic}
 .overview>summary:focus-visible{outline:2px solid #7a2a1c;outline-offset:2px}
 .overview>.attend,.overview>.minutes,.overview>.closing{margin-left:12px;margin-right:12px}
 .overview>.attend{margin-top:2px}
@@ -99,7 +98,7 @@ button{font:inherit;color:inherit}
 .clips{margin:16px 0 0}
 .clips h4{margin:0 0 8px}
 .clips figure{margin:0 0 14px}
-.clips video{display:block;width:100%;max-width:420px;aspect-ratio:1/1;background:#120a06;border:1px solid #6b4126;border-radius:4px}
+.clips video{display:block;width:100%;max-width:420px;aspect-ratio:1/1;background:#0C1020;border:1px solid #2A3358;border-radius:4px}
 .clips figcaption{margin-top:6px;font-size:17px;line-height:1.35;color:var(--ink)}
 .clips figcaption small{display:block;font-size:15px;color:var(--ink2)}
 /* minutes (Rumble volumes with a transcript) */
@@ -120,7 +119,7 @@ button{font:inherit;color:inherit}
 .tag{border:1px solid #b99b6a;background:#efe0bf;color:#3a2716;border-radius:3px;padding:1px 10px;font-size:17px;line-height:1.5;cursor:pointer}
 .tag:hover{background:#e6d0a2}
 /* right page: the quiet player */
-.player{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#1a110b;box-shadow:inset 0 0 0 1px #000,0 0 0 6px #3a2416,0 0 0 7px #a98247,0 10px 24px rgba(42,28,18,.35);margin-top:6px}
+.player{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#121833;box-shadow:inset 0 0 0 1px #000,0 0 0 6px #1C2444,0 0 0 7px #D0AF6C,0 10px 24px rgba(0,0,0,.45);margin-top:6px}
 .player .art{position:absolute;inset:0;background-size:cover;background-position:center;filter:sepia(.55) brightness(.55) saturate(.8)}
 .player .veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(20,12,6,.2),rgba(20,12,6,.75))}
 .player .idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:#f1e2c0;padding:18px}
@@ -147,7 +146,7 @@ button{font:inherit;color:inherit}
 .pctl .quietbtn:hover{background:#efe0bf}
 .pctl .pic[hidden],.pctl[hidden]{display:none}
 .pnote:empty{display:none}
-.pnote{margin:14px 0 0;font-size:17px;font-style:italic;color:#7a6248}
+.pnote{margin:14px 0 0;font-size:17px;font-style:italic;#2E261E}
 .mates{margin-top:18px}
 .mates[hidden]{display:none}
 .mates h4{margin:0 0 4px}
@@ -183,14 +182,14 @@ button{font:inherit;color:inherit}
 /* ---- the stacks ---- */
 .stacks{max-width:var(--w);margin:0 auto;padding:0 24px}
 .wall{display:flex;flex-direction:column;gap:0;border:14px solid transparent;border-image:none;border-radius:6px;
-  background:linear-gradient(#24130b,#1a0d07);box-shadow:0 0 0 1px #000,0 0 0 14px #3a2114,0 0 0 15px #6b4126,0 30px 60px rgba(0,0,0,.6)}
+  background:linear-gradient(#151B33,#0E1224);box-shadow:0 0 0 1px #000,0 0 0 14px #1C2444,0 0 0 15px #D0AF6C,0 30px 60px rgba(0,0,0,.6)}
 .row{display:flex;gap:0}
 .bay{position:relative;min-width:0;display:flex;flex-direction:column}
-.bay + .bay{border-left:16px solid #3a2114;box-shadow:inset 1px 0 0 #6b4126}
+.bay + .bay{border-left:16px solid #1C2444;box-shadow:inset 1px 0 0 #D0AF6C}
 .line{position:relative;height:300px;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:0 14px 30px;
-  background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.15) 30%,rgba(0,0,0,.35)),url('/assets/trd/listening/walnut.jpg') 0 0/480px auto}
+  background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.05) 30%,rgba(0,0,0,.25)),linear-gradient(180deg,#151B33,#1C2444)}
 .line:after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;z-index:2;pointer-events:none;
-  background:linear-gradient(#7a4b2a,#5a3520 18%,#3f2414 70%,#2c180e),url('/assets/trd/listening/walnut.jpg');box-shadow:0 -6px 12px rgba(0,0,0,.45),0 4px 8px rgba(0,0,0,.5)}
+  background:linear-gradient(#2A3358,#1C2444 18%,#151B33 70%,#0E1224);box-shadow:0 -6px 12px rgba(0,0,0,.45),0 4px 8px rgba(0,0,0,.5)}
 .shelfwrap{position:relative}
 .line + .line{border-top:0}
 /* brass plaque on the shelf lip */
@@ -215,7 +214,7 @@ button{font:inherit;color:inherit}
 .spine .ttl span{writing-mode:vertical-rl;font-family:'Cinzel',serif;font-weight:700;font-size:15px;line-height:1.15;letter-spacing:.06em;text-align:center;max-height:100%;
   background:linear-gradient(90deg,#f6e3a1,#c99a3c 50%,#f1d78a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.7))}
 .spine .ttl span em{font-style:normal;font-weight:500;font-size:13px;display:block}
-.spine.tan .ttl{left:7px;right:7px;top:30px;bottom:78px;background:#2c170f;border:1px solid #c99a45;border-radius:2px;box-shadow:inset 0 0 0 2px #2c170f,inset 0 0 0 3px rgba(201,154,69,.6)}
+.spine.tan .ttl{left:7px;right:7px;top:30px;bottom:78px;background:#151B33;border:1px solid #c99a45;border-radius:2px;box-shadow:inset 0 0 0 2px #151B33,inset 0 0 0 3px rgba(201,154,69,.6)}
 .spine .dt{position:absolute;left:2px;right:2px;bottom:27px;height:40px;display:flex;align-items:center;justify-content:center}
 .spine .dt span{font-family:'Cinzel',serif;font-weight:700;font-size:12px;letter-spacing:.02em;line-height:1.2;text-align:center;color:#e8cd85;text-shadow:0 1px 0 rgba(0,0,0,.7);white-space:nowrap}
 .spine .dt:before{content:"";position:absolute;left:8px;right:8px;top:-6px;border-top:1px solid rgba(232,196,110,.55)}
@@ -273,15 +272,15 @@ footer a{margin:0 6px;white-space:nowrap;color:#e9d8b2}
   .catalog{margin:28px auto 22px}
   .catalog-in{flex-direction:column;align-items:stretch;gap:10px;padding:12px}
   .sort{justify-content:space-between}.sort select{flex:1}
-  .wall{border-width:8px;box-shadow:0 0 0 1px #000,0 0 0 8px #3a2114,0 0 0 9px #6b4126,0 20px 40px rgba(0,0,0,.6)}
+  .wall{border-width:8px;box-shadow:0 0 0 1px #000,0 0 0 8px #1C2444,0 0 0 9px #D0AF6C,0 20px 40px rgba(0,0,0,.6)}
   .row{flex-direction:column}
-  .bay + .bay{border-left:0;border-top:10px solid #3a2114;box-shadow:none}
+  .bay + .bay{border-left:0;border-top:10px solid #1C2444;box-shadow:none}
   .line{height:auto;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;padding:28px 12px 30px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#a98247 transparent}
   .line .spine{scroll-snap-align:start}
   .line:after{position:sticky;display:none}
   .shelfwrap{position:relative}
   .shelfwrap:after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;pointer-events:none;
-    background:linear-gradient(#7a4b2a,#5a3520 18%,#3f2414 70%,#2c180e);box-shadow:0 -6px 12px rgba(0,0,0,.45)}
+    background:linear-gradient(#2A3358,#1C2444 18%,#151B33 70%,#0E1224);box-shadow:0 -6px 12px rgba(0,0,0,.45)}
   .shelfwrap .plaque{bottom:-6px;white-space:normal;min-width:0;width:calc(100% - 24px)}
   .plaque b{font-size:14px;white-space:normal}
   .legend{flex-wrap:wrap;gap:6px 20px}
@@ -289,10 +288,10 @@ footer a{margin:0 6px;white-space:nowrap;color:#e9d8b2}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-<link rel="icon" href="/favicon-duck-white.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-duck-white-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/trd/suggest.css?v=20261103d" data-trd-keep>
-<script src="/assets/trd/suggest.js?v=20261103d" data-trd-keep></script>
-<link rel="stylesheet" href="/assets/trd/bookbanner.css?v=20261215hc" data-trd-keep>
-<script src="/assets/trd/bookbanner.js?v=20261215ss" data-trd-keep></script>
+<link rel="icon" href="/favicon-duck-white.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-duck-white-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/trd/suggest.css?v=20261226g" data-trd-keep>
+<script src="/assets/trd/suggest.js?v=20261226g" data-trd-keep></script>
+<link rel="stylesheet" href="/assets/trd/bookbanner.css?v=20261226ng" data-trd-keep>
+<script src="/assets/trd/bookbanner.js?v=20261226d" data-trd-keep></script>
 <link rel="stylesheet" href="/assets/trd/duckpod.css?v=20261123p" data-trd-keep>
 <script src="/assets/trd/duckpod.js?v=20261123p" data-trd-keep></script>
 <script src="/assets/trd/track.js" data-trd-keep></script>
@@ -322,9 +321,9 @@ footer a{margin:0 6px;white-space:nowrap;color:#e9d8b2}
 <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
 <link rel="preconnect" href="https://hugh.cdn.rumble.cloud" crossorigin>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://therubberduck.net/#org","name":"The Rubber Duck","alternateName":["TRD","The Rubber Duck™","Rubber Duck Gear & Swap Shop","therubberduck","TheRubberDuck","therubberduck.net","TheRubberDuck.net"],"url":"https://therubberduck.net/","logo":{"@type":"ImageObject","url":"https://therubberduck.net/favicon-192.png","width":192,"height":192},"image":"https://therubberduck.net/images/brand/trd-share-2026.jpg","description":"An open archive of Trump and Q-era research: every Q drop, videos, X Spaces, PDFs, memes and the X archive, plus Rubber Duck Gear & Swap Shop and the book anon mission.","sameAs":["https://x.com/TheRubberDuck79","https://x.com/TheRubberDuck78","https://rumble.com/user/TheRubberDuck78","https://rubberduck41.gumroad.com/","https://therubberduck78.substack.com/","https://t.me/therubberducknet"]},{"@type":"WebSite","@id":"https://therubberduck.net/#website","url":"https://therubberduck.net/","name":"The Rubber Duck","alternateName":["TRD","therubberduck.net","therubberduck","TheRubberDuck","TheRubberDuck.net","The Rubber Duck net"],"publisher":{"@id":"https://therubberduck.net/#org"},"inLanguage":"en","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://therubberduck.net/ledger.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"CollectionPage","@id":"https://therubberduck.net/listening-room.html#page","about":{"@id":"https://therubberduck.net/listen/#podcast"},"url":"https://therubberduck.net/listening-room.html","name":"The Listening Room | X Spaces and Shows | The Rubber Duck™","description":"X Spaces and Rumble conversations with The Rubber Duck, shelved by series, each with a summary. Take down a volume, read about it and listen.","isPartOf":{"@id":"https://therubberduck.net/#website"},"publisher":{"@id":"https://therubberduck.net/#org"},"inLanguage":"en","breadcrumb":{"@id":"https://therubberduck.net/listening-room.html#crumbs"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://therubberduck.net/"},{"@type":"ListItem","position":2,"name":"Listening Room","item":"https://therubberduck.net/listening-room.html"}],"@id":"https://therubberduck.net/listening-room.html#crumbs"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://therubberduck.net/#org","name":"The Rubber Duck","alternateName":["TRD","The Rubber Duck™","Rubber Duck Merch & Exchange Mall","therubberduck","TheRubberDuck","therubberduck.net","TheRubberDuck.net"],"url":"https://therubberduck.net/","logo":{"@type":"ImageObject","url":"https://therubberduck.net/favicon-192.png","width":192,"height":192},"image":"https://therubberduck.net/images/brand/trd-share-2026.jpg","description":"An open archive of Trump and Q-era research: every Q drop, videos, X Spaces, PDFs, memes and the X archive, plus Rubber Duck Merch & Exchange Mall and the book anon mission.","sameAs":["https://x.com/TheRubberDuck79","https://x.com/TheRubberDuck78","https://rumble.com/user/TheRubberDuck78","https://rubberduck41.gumroad.com/","https://therubberduck78.substack.com/","https://t.me/therubberducknet"]},{"@type":"WebSite","@id":"https://therubberduck.net/#website","url":"https://therubberduck.net/","name":"The Rubber Duck","alternateName":["TRD","therubberduck.net","therubberduck","TheRubberDuck","TheRubberDuck.net","The Rubber Duck net"],"publisher":{"@id":"https://therubberduck.net/#org"},"inLanguage":"en","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://therubberduck.net/ledger.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"CollectionPage","@id":"https://therubberduck.net/listening-room.html#page","about":{"@id":"https://therubberduck.net/listen/#podcast"},"url":"https://therubberduck.net/listening-room.html","name":"The Listening Room | X Spaces and Shows | The Rubber Duck™","description":"X Spaces and Rumble conversations with The Rubber Duck, shelved by series, each with a summary. Take down a volume, read about it and listen.","isPartOf":{"@id":"https://therubberduck.net/#website"},"publisher":{"@id":"https://therubberduck.net/#org"},"inLanguage":"en","breadcrumb":{"@id":"https://therubberduck.net/listening-room.html#crumbs"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://therubberduck.net/"},{"@type":"ListItem","position":2,"name":"Listening Room","item":"https://therubberduck.net/listening-room.html"}],"@id":"https://therubberduck.net/listening-room.html#crumbs"}]}</script>
 <!-- seo:end -->
-<link rel="stylesheet" href="/assets/trd/sitenav.css?v=20261126sl">
+<link rel="stylesheet" href="/assets/trd/sitenav.css?v=20261226ng">
 <script src="/assets/trd/analytics.js?v=20261221sb" data-trd-keep></script>
 </head>
 <body>
@@ -335,20 +334,8 @@ footer a{margin:0 6px;white-space:nowrap;color:#e9d8b2}
 <button class="tn-btn tn-menu" id="tn-menu" type="button" aria-expanded="false" aria-controls="tn-links" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 <button class="tn-btn tn-sb" id="tn-sbtn" type="button" aria-expanded="false" aria-label="Search the archive"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 </div></header>
-<script>window.trdNav||(function(){var s=document.createElement('script');s.src='/assets/trd/sitenav.js?v=20261221sb';s.setAttribute('data-trd-keep','');document.head.appendChild(s);})();</script>
-<header class="banner">
-  <div class="banner-in">
-    <img src="/assets/trd/img/duck-banner.webp" alt="The Rubber Duck">
-    <h1 class="wm"><a href="/">THE RUBBER DUCK<sup>&trade;</sup></a></h1>
-    <div class="meta">
-      <a class="handle" href="https://x.com/TheRubberDuck79">@TheRubberDuck79</a>
-      <a href="/ledger.html">The Q-drop Ledger</a>
-      <a href="/album.html">The Red Pill Album</a>
-      <a href="/sponsor.html">Rubberduck Business &amp;<br>Service Sponsors</a>
-    </div>
-  </div>
-</header>
-
+<script>window.trdNav||(function(){var s=document.createElement('script');s.src='/assets/trd/sitenav.js?v=20261226qdl';s.setAttribute('data-trd-keep','');document.head.appendChild(s);})();</script>
+<h1 class="wm" style="position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important"><a href="/" tabindex="-1">THE RUBBER DUCK<sup>&trade;</sup></a></h1>
 <main class="room">
   <div class="room-head wrap">
     <h2>The Listening Room</h2>
@@ -429,7 +416,7 @@ footer a{margin:0 6px;white-space:nowrap;color:#e9d8b2}
     </nav>
     <nav class="sf-col" aria-label="support the mission">
       <h2>Support</h2>
-      <ul><li><a href="/sponsor.html">Rubberduck Business &amp;<br>Service Sponsors</a></li><li><a href="/#stores">Rubber Duck Gear &amp; Swap Shop</a></li><li><a href="https://rubberduck41.gumroad.com/l/ttmhx" target="_blank" rel="noopener">The book (Gumroad)</a></li><li><a href="https://buymeacoffee.com/re7l3hzgju/membership" target="_blank" rel="noopener">become a member</a></li><li><a href="https://buymeacoffee.com/re7l3hzgju" target="_blank" rel="noopener">support the mission</a></li></ul>
+      <ul><li><a href="/sponsor.html">Rubberduck Business &amp;<br>Service Sponsors</a></li><li><a href="/#stores">Rubber Duck Merch &amp; Exchange Mall</a></li><li><a href="https://rubberduck41.gumroad.com/l/ttmhx" target="_blank" rel="noopener">The book (Gumroad)</a></li><li><a href="https://buymeacoffee.com/re7l3hzgju/membership" target="_blank" rel="noopener">become a member</a></li><li><a href="https://buymeacoffee.com/re7l3hzgju" target="_blank" rel="noopener">support the mission</a></li></ul>
     </nav>
     <div class="sf-col">
       <h2>Contact</h2>
@@ -768,6 +755,8 @@ addEventListener('hashchange', () => {
   if (cue.t && v.src === 'rumble') startRumble(v, cue.t);
 });
 </script>
-<script src="/assets/trd/onair.js?v=20261221l" defer data-trd-keep></script>
+<script src="/assets/trd/onair.js?v=20261226ng" defer data-trd-keep></script>
+<script src="/assets/trd/app-nav.js?v=20261226f" defer data-trd-keep></script>
+<script src="/assets/trd/site-chrome.js?v=20261226n" defer data-trd-keep></script>
 </body>
 </html>

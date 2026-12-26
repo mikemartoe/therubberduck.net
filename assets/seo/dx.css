@@ -8,8 +8,8 @@
 .dx-month h3{margin:0 0 8px;font-size:15px;letter-spacing:.04em;color:var(--ink)}
 .dx-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
 .dx-days a,.dx-days span{display:flex;align-items:center;justify-content:center;height:28px;border-radius:4px;font-size:13px;font-variant-numeric:tabular-nums}
-.dx-days a{background:#2a2012;color:var(--gold);text-decoration:none;font-weight:700}.dx-days a:hover{background:var(--gold);color:#140e05}
-.dx-days span{color:#5d5040}
+.dx-days a{background:#1C2444;color:var(--gold);text-decoration:none;font-weight:700}.dx-days a:hover{background:var(--gold);color:#0C1020}
+.dx-days span{color:#8A8270}
 .dx-year h2{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:4px}
 .dx-list{list-style:none;padding:0;margin:8px 0 0}
 .dx-list li{padding:10px 0;border-bottom:1px solid var(--line)}

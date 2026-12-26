@@ -46,7 +46,7 @@ html.stk-drag #trd-face-portal{display:none!important}
 .stk-tip::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#f4ead2}
 /* the live lyric line under the deck */
 .stk-lyric{position:relative;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:5px;width:100%;height:70px;margin-top:10px;padding:8px 10px 9px;border-radius:5px;
-  background:linear-gradient(180deg,#140c06,#22150b);border:1px solid rgba(227,168,43,.55);box-shadow:inset 0 2px 8px rgba(0,0,0,.7),0 0 0 2px #2a190e}
+  background:linear-gradient(180deg,#151B33,#0E1224);border:1px solid rgba(208,175,108,.55);box-shadow:inset 0 2px 8px rgba(0,0,0,.7),0 0 0 2px #1C2444}
 .stk-ly-k{display:flex;justify-content:space-between;gap:8px;font:700 10px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mustard);white-space:nowrap;overflow:hidden}
 .stk-ly-k b{overflow:hidden;text-overflow:ellipsis;font-weight:700}
 .stk-ly-k i{flex:none;font-style:normal;opacity:.85}

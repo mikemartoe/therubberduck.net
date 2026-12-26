@@ -206,14 +206,14 @@
     "ja": "本文へ",
     "en-au": "Skip to content"
   },
-  "Search the ledger": {
-    "es": "Buscar en el ledger",
-    "fr": "Chercher dans le ledger",
-    "fr-ca": "Chercher dans le ledger",
-    "de": "Das Ledger durchsuchen",
-    "nl": "Zoek in de ledger",
-    "ja": "Ledgerを検索",
-    "en-au": "Search the ledger"
+  "Search the Q Drop Ledger": {
+    "es": "Buscar en el Q Drop Ledger",
+    "fr": "Chercher dans le Q Drop Ledger",
+    "fr-ca": "Chercher dans le Q Drop Ledger",
+    "de": "Das Q-Drop-Ledger durchsuchen",
+    "nl": "Zoek in de Q Drop Ledger",
+    "ja": "Q Drop Ledgerを検索",
+    "en-au": "Search the Q Drop Ledger"
   },
   "Video Room": {
     "es": "Sala de vídeo",
@@ -1412,14 +1412,14 @@
     "ja": "The Rubber Duckのマーチ店：キャップ、Tシャツ、マグ、パッチ、ステッカーは$5から。手書きで署名・番号入りのキャップとTシャツは500点限定。",
     "en-au": "The Rubber Duck merch store: caps, tees, mugs, patches and stickers from $5, plus signed caps and tees numbered by hand out of 500."
   },
-  "Rubber Duck Gear & Swap Shop, the shop on The Rubber Duck: caps, tees and signed pieces, made to order and shipped in the US.": {
-    "es": "Rubber Duck Gear & Swap Shop, la tienda en The Rubber Duck: gorras, camisetas y piezas firmadas, hechas por encargo y enviadas en EE. UU.",
-    "fr": "Rubber Duck Gear & Swap Shop, la boutique sur The Rubber Duck : casquettes, t-shirts et pièces signées, faites à la commande et expédiées aux États-Unis.",
-    "fr-ca": "Rubber Duck Gear & Swap Shop, la boutique sur The Rubber Duck : casquettes, chandails et pièces signées, faites sur commande et expédiées aux États-Unis.",
-    "de": "Rubber Duck Gear & Swap Shop, der Shop auf The Rubber Duck: Kappen, Shirts und signierte Stücke, auf Bestellung gefertigt und in den USA versandt.",
-    "nl": "Rubber Duck Gear & Swap Shop, de winkel op The Rubber Duck: petten, T-shirts en gesigneerde stukken, op bestelling gemaakt en in de VS verzonden.",
-    "ja": "Rubber Duck Gear & Swap ShopはThe Rubber Duckのショップです。キャップ、Tシャツ、サイン入りアイテムを受注生産し、米国内に発送します。",
-    "en-au": "Rubber Duck Gear & Swap Shop, the shop on The Rubber Duck: caps, tees and signed pieces, made to order and shipped in the US."
+  "Rubber Duck Merch & Exchange Mall, the shop on The Rubber Duck: caps, tees and signed pieces, made to order and shipped in the US.": {
+    "es": "Rubber Duck Merch & Exchange Mall, la tienda en The Rubber Duck: gorras, camisetas y piezas firmadas, hechas por encargo y enviadas en EE. UU.",
+    "fr": "Rubber Duck Merch & Exchange Mall, la boutique sur The Rubber Duck : casquettes, t-shirts et pièces signées, faites à la commande et expédiées aux États-Unis.",
+    "fr-ca": "Rubber Duck Merch & Exchange Mall, la boutique sur The Rubber Duck : casquettes, chandails et pièces signées, faites sur commande et expédiées aux États-Unis.",
+    "de": "Rubber Duck Merch & Exchange Mall, der Shop auf The Rubber Duck: Kappen, Shirts und signierte Stücke, auf Bestellung gefertigt und in den USA versandt.",
+    "nl": "Rubber Duck Merch & Exchange Mall, de winkel op The Rubber Duck: petten, T-shirts en gesigneerde stukken, op bestelling gemaakt en in de VS verzonden.",
+    "ja": "Rubber Duck Merch & Exchange MallはThe Rubber Duckのショップです。キャップ、Tシャツ、サイン入りアイテムを受注生産し、米国内に発送します。",
+    "en-au": "Rubber Duck Merch & Exchange Mall, the shop on The Rubber Duck: caps, tees and signed pieces, made to order and shipped in the US."
   },
   "The Rubber Duck Christmas Bundle: TRD-MVP. White Rubber Duck hoodie, tee, baseball cap, mug, koozie, patch and 3 stickers, plus a $50 site ad for 90 days, $179 shipping included": {
     "es": "The Rubber Duck Christmas Bundle: TRD-MVP. Sudadera, camiseta, gorra de béisbol, taza, koozie, parche y 3 pegatinas Rubber Duck en blanco, más un anuncio de 50 $ en el sitio durante 90 días, 179 $ envío incluido",
@@ -2591,176 +2591,176 @@
     "ja": "Duck Magnet。手に持ったところと、冷蔵庫に付けたところ",
     "en-au": "Duck Magnet, shown in hand and on a fridge"
   },
-  "Duck Koozie 6-Pack from Rubber Duck Gear & Swap Shop.": {
-    "es": "Duck Koozie 6-Pack de Rubber Duck Gear & Swap Shop.",
-    "fr": "Duck Koozie 6-Pack de Rubber Duck Gear & Swap Shop.",
-    "fr-ca": "Duck Koozie 6-Pack de Rubber Duck Gear & Swap Shop.",
-    "de": "Duck Koozie 6-Pack von Rubber Duck Gear & Swap Shop.",
-    "nl": "Duck Koozie 6-Pack van Rubber Duck Gear & Swap Shop.",
-    "ja": "Rubber Duck Gear & Swap ShopのDuck Koozie 6-Pack。",
-    "en-au": "Duck Koozie 6-Pack from Rubber Duck Gear & Swap Shop."
+  "Duck Koozie 6-Pack from Rubber Duck Merch & Exchange Mall.": {
+    "es": "Duck Koozie 6-Pack de Rubber Duck Merch & Exchange Mall.",
+    "fr": "Duck Koozie 6-Pack de Rubber Duck Merch & Exchange Mall.",
+    "fr-ca": "Duck Koozie 6-Pack de Rubber Duck Merch & Exchange Mall.",
+    "de": "Duck Koozie 6-Pack von Rubber Duck Merch & Exchange Mall.",
+    "nl": "Duck Koozie 6-Pack van Rubber Duck Merch & Exchange Mall.",
+    "ja": "Rubber Duck Merch & Exchange MallのDuck Koozie 6-Pack。",
+    "en-au": "Duck Koozie 6-Pack from Rubber Duck Merch & Exchange Mall."
   },
-  "Trucker Hat from Rubber Duck Gear & Swap Shop.": {
-    "es": "Trucker Hat de Rubber Duck Gear & Swap Shop.",
-    "fr": "Trucker Hat de Rubber Duck Gear & Swap Shop.",
-    "fr-ca": "Trucker Hat de Rubber Duck Gear & Swap Shop.",
-    "de": "Trucker Hat von Rubber Duck Gear & Swap Shop.",
-    "nl": "Trucker Hat van Rubber Duck Gear & Swap Shop.",
-    "ja": "Rubber Duck Gear & Swap ShopのTrucker Hat。",
-    "en-au": "Trucker Hat from Rubber Duck Gear & Swap Shop."
+  "Trucker Hat from Rubber Duck Merch & Exchange Mall.": {
+    "es": "Trucker Hat de Rubber Duck Merch & Exchange Mall.",
+    "fr": "Trucker Hat de Rubber Duck Merch & Exchange Mall.",
+    "fr-ca": "Trucker Hat de Rubber Duck Merch & Exchange Mall.",
+    "de": "Trucker Hat von Rubber Duck Merch & Exchange Mall.",
+    "nl": "Trucker Hat van Rubber Duck Merch & Exchange Mall.",
+    "ja": "Rubber Duck Merch & Exchange MallのTrucker Hat。",
+    "en-au": "Trucker Hat from Rubber Duck Merch & Exchange Mall."
   },
-  "Duck Magnet from Rubber Duck Gear & Swap Shop.": {
-    "es": "Duck Magnet de Rubber Duck Gear & Swap Shop.",
-    "fr": "Duck Magnet de Rubber Duck Gear & Swap Shop.",
-    "fr-ca": "Duck Magnet de Rubber Duck Gear & Swap Shop.",
-    "de": "Duck Magnet von Rubber Duck Gear & Swap Shop.",
-    "nl": "Duck Magnet van Rubber Duck Gear & Swap Shop.",
-    "ja": "Rubber Duck Gear & Swap ShopのDuck Magnet。",
-    "en-au": "Duck Magnet from Rubber Duck Gear & Swap Shop."
+  "Duck Magnet from Rubber Duck Merch & Exchange Mall.": {
+    "es": "Duck Magnet de Rubber Duck Merch & Exchange Mall.",
+    "fr": "Duck Magnet de Rubber Duck Merch & Exchange Mall.",
+    "fr-ca": "Duck Magnet de Rubber Duck Merch & Exchange Mall.",
+    "de": "Duck Magnet von Rubber Duck Merch & Exchange Mall.",
+    "nl": "Duck Magnet van Rubber Duck Merch & Exchange Mall.",
+    "ja": "Rubber Duck Merch & Exchange MallのDuck Magnet。",
+    "en-au": "Duck Magnet from Rubber Duck Merch & Exchange Mall."
   },
-  "Duck Patch from Rubber Duck Gear & Swap Shop.": {
-    "es": "Duck Patch de Rubber Duck Gear & Swap Shop.",
-    "fr": "Duck Patch de Rubber Duck Gear & Swap Shop.",
-    "fr-ca": "Duck Patch de Rubber Duck Gear & Swap Shop.",
-    "de": "Duck Patch von Rubber Duck Gear & Swap Shop.",
-    "nl": "Duck Patch van Rubber Duck Gear & Swap Shop.",
-    "ja": "Rubber Duck Gear & Swap ShopのDuck Patch。",
-    "en-au": "Duck Patch from Rubber Duck Gear & Swap Shop."
+  "Duck Patch from Rubber Duck Merch & Exchange Mall.": {
+    "es": "Duck Patch de Rubber Duck Merch & Exchange Mall.",
+    "fr": "Duck Patch de Rubber Duck Merch & Exchange Mall.",
+    "fr-ca": "Duck Patch de Rubber Duck Merch & Exchange Mall.",
+    "de": "Duck Patch von Rubber Duck Merch & Exchange Mall.",
+    "nl": "Duck Patch van Rubber Duck Merch & Exchange Mall.",
+    "ja": "Rubber Duck Merch & Exchange MallのDuck Patch。",
+    "en-au": "Duck Patch from Rubber Duck Merch & Exchange Mall."
   },
-  "More from Rubber Duck Gear & Swap Shop": {
-    "es": "Más de Rubber Duck Gear & Swap Shop",
-    "fr": "Plus de Rubber Duck Gear & Swap Shop",
-    "fr-ca": "Plus de Rubber Duck Gear & Swap Shop",
-    "de": "Mehr von Rubber Duck Gear & Swap Shop",
-    "nl": "Meer van Rubber Duck Gear & Swap Shop",
-    "ja": "Rubber Duck Gear & Swap Shopのその他のアイテム",
-    "en-au": "More from Rubber Duck Gear & Swap Shop"
+  "More from Rubber Duck Merch & Exchange Mall": {
+    "es": "Más de Rubber Duck Merch & Exchange Mall",
+    "fr": "Plus de Rubber Duck Merch & Exchange Mall",
+    "fr-ca": "Plus de Rubber Duck Merch & Exchange Mall",
+    "de": "Mehr von Rubber Duck Merch & Exchange Mall",
+    "nl": "Meer van Rubber Duck Merch & Exchange Mall",
+    "ja": "Rubber Duck Merch & Exchange Mallのその他のアイテム",
+    "en-au": "More from Rubber Duck Merch & Exchange Mall"
   },
-  "Premium Wool Cap, Coming Soon | Rubber Duck Gear & Swap Shop | The Rubber Duck™": {
-    "es": "Premium Wool Cap, próximamente | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr": "Premium Wool Cap, bientôt | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr-ca": "Premium Wool Cap, bientôt | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "de": "Premium Wool Cap, in Kürze | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "nl": "Premium Wool Cap, binnenkort | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "ja": "Premium Wool Cap、近日公開 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "en-au": "Premium Wool Cap, Coming Soon | Rubber Duck Gear & Swap Shop | The Rubber Duck™"
+  "Premium Wool Cap, Coming Soon | Rubber Duck Merch & Exchange Mall | The Rubber Duck™": {
+    "es": "Premium Wool Cap, próximamente | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr": "Premium Wool Cap, bientôt | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr-ca": "Premium Wool Cap, bientôt | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "de": "Premium Wool Cap, in Kürze | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "nl": "Premium Wool Cap, binnenkort | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "ja": "Premium Wool Cap、近日公開 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "en-au": "Premium Wool Cap, Coming Soon | Rubber Duck Merch & Exchange Mall | The Rubber Duck™"
   },
-  "Signed Duck Tee, $40 and up | Rubber Duck Gear & Swap Shop | The Rubber Duck™": {
-    "es": "Signed Duck Tee, desde 40 $ | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr": "Signed Duck Tee, dès 40 $ | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr-ca": "Signed Duck Tee, dès 40 $ | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "de": "Signed Duck Tee, ab 40 $ | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "nl": "Signed Duck Tee, vanaf $40 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "ja": "Signed Duck Tee、$40〜 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "en-au": "Signed Duck Tee, $40 and up | Rubber Duck Gear & Swap Shop | The Rubber Duck™"
+  "Signed Duck Tee, $40 and up | Rubber Duck Merch & Exchange Mall | The Rubber Duck™": {
+    "es": "Signed Duck Tee, desde 40 $ | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr": "Signed Duck Tee, dès 40 $ | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr-ca": "Signed Duck Tee, dès 40 $ | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "de": "Signed Duck Tee, ab 40 $ | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "nl": "Signed Duck Tee, vanaf $40 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "ja": "Signed Duck Tee、$40〜 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "en-au": "Signed Duck Tee, $40 and up | Rubber Duck Merch & Exchange Mall | The Rubber Duck™"
   },
-  "Red Pill Tee, $25 and up | Rubber Duck Gear & Swap Shop | The Rubber Duck™": {
-    "es": "Red Pill Tee, desde 25 $ | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr": "Red Pill Tee, dès 25 $ | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr-ca": "Red Pill Tee, dès 25 $ | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "de": "Red Pill Tee, ab 25 $ | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "nl": "Red Pill Tee, vanaf $25 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "ja": "Red Pill Tee、$25〜 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "en-au": "Red Pill Tee, $25 and up | Rubber Duck Gear & Swap Shop | The Rubber Duck™"
+  "Red Pill Tee, $25 and up | Rubber Duck Merch & Exchange Mall | The Rubber Duck™": {
+    "es": "Red Pill Tee, desde 25 $ | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr": "Red Pill Tee, dès 25 $ | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr-ca": "Red Pill Tee, dès 25 $ | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "de": "Red Pill Tee, ab 25 $ | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "nl": "Red Pill Tee, vanaf $25 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "ja": "Red Pill Tee、$25〜 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "en-au": "Red Pill Tee, $25 and up | Rubber Duck Merch & Exchange Mall | The Rubber Duck™"
   },
-  "Rubber Duck Gear & Swap Shop | Signed Caps, Tees and Merch | The Rubber Duck™": {
-    "es": "Rubber Duck Gear & Swap Shop | Gorras, camisetas y merchandising firmados | The Rubber Duck™",
-    "fr": "Rubber Duck Gear & Swap Shop | Casquettes, t-shirts et merchandising signés | The Rubber Duck™",
-    "fr-ca": "Rubber Duck Gear & Swap Shop | Casquettes, chandails et merchandising signés | The Rubber Duck™",
-    "de": "Rubber Duck Gear & Swap Shop | Signierte Kappen, Shirts und Merch | The Rubber Duck™",
-    "nl": "Rubber Duck Gear & Swap Shop | Gesigneerde petten, T-shirts en merch | The Rubber Duck™",
-    "ja": "Rubber Duck Gear & Swap Shop | サイン入りキャップ・Tシャツほか | The Rubber Duck™",
-    "en-au": "Rubber Duck Gear & Swap Shop | Signed Caps, Tees and Merch | The Rubber Duck™"
+  "Rubber Duck Merch & Exchange Mall | Signed Caps, Tees and Merch | The Rubber Duck™": {
+    "es": "Rubber Duck Merch & Exchange Mall | Gorras, camisetas y merchandising firmados | The Rubber Duck™",
+    "fr": "Rubber Duck Merch & Exchange Mall | Casquettes, t-shirts et merchandising signés | The Rubber Duck™",
+    "fr-ca": "Rubber Duck Merch & Exchange Mall | Casquettes, chandails et merchandising signés | The Rubber Duck™",
+    "de": "Rubber Duck Merch & Exchange Mall | Signierte Kappen, Shirts und Merch | The Rubber Duck™",
+    "nl": "Rubber Duck Merch & Exchange Mall | Gesigneerde petten, T-shirts en merch | The Rubber Duck™",
+    "ja": "Rubber Duck Merch & Exchange Mall | サイン入りキャップ・Tシャツほか | The Rubber Duck™",
+    "en-au": "Rubber Duck Merch & Exchange Mall | Signed Caps, Tees and Merch | The Rubber Duck™"
   },
-  "Duck Koozie 6-Pack, $48 | Rubber Duck Gear & Swap Shop | The Rubber Duck™": {
-    "es": "Duck Koozie 6-Pack, $48 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr": "Duck Koozie 6-Pack, $48 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr-ca": "Duck Koozie 6-Pack, $48 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "de": "Duck Koozie 6-Pack, $48 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "nl": "Duck Koozie 6-Pack, $48 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "ja": "Duck Koozie 6-Pack、$48 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "en-au": "Duck Koozie 6-Pack, $48 | Rubber Duck Gear & Swap Shop | The Rubber Duck™"
+  "Duck Koozie 6-Pack, $48 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™": {
+    "es": "Duck Koozie 6-Pack, $48 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr": "Duck Koozie 6-Pack, $48 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr-ca": "Duck Koozie 6-Pack, $48 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "de": "Duck Koozie 6-Pack, $48 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "nl": "Duck Koozie 6-Pack, $48 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "ja": "Duck Koozie 6-Pack、$48 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "en-au": "Duck Koozie 6-Pack, $48 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™"
   },
-  "Duck Coffee Mug, $16 | Rubber Duck Gear & Swap Shop | The Rubber Duck™": {
-    "es": "Duck Coffee Mug, $16 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr": "Duck Coffee Mug, $16 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr-ca": "Duck Coffee Mug, $16 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "de": "Duck Coffee Mug, $16 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "nl": "Duck Coffee Mug, $16 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "ja": "Duck Coffee Mug、$16 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "en-au": "Duck Coffee Mug, $16 | Rubber Duck Gear & Swap Shop | The Rubber Duck™"
+  "Duck Coffee Mug, $16 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™": {
+    "es": "Duck Coffee Mug, $16 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr": "Duck Coffee Mug, $16 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr-ca": "Duck Coffee Mug, $16 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "de": "Duck Coffee Mug, $16 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "nl": "Duck Coffee Mug, $16 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "ja": "Duck Coffee Mug、$16 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "en-au": "Duck Coffee Mug, $16 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™"
   },
-  "Signed Baseball Cap, $45 | Rubber Duck Gear & Swap Shop | The Rubber Duck™": {
-    "es": "Signed Baseball Cap, $45 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr": "Signed Baseball Cap, $45 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr-ca": "Signed Baseball Cap, $45 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "de": "Signed Baseball Cap, $45 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "nl": "Signed Baseball Cap, $45 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "ja": "Signed Baseball Cap、$45 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "en-au": "Signed Baseball Cap, $45 | Rubber Duck Gear & Swap Shop | The Rubber Duck™"
+  "Signed Baseball Cap, $45 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™": {
+    "es": "Signed Baseball Cap, $45 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr": "Signed Baseball Cap, $45 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr-ca": "Signed Baseball Cap, $45 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "de": "Signed Baseball Cap, $45 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "nl": "Signed Baseball Cap, $45 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "ja": "Signed Baseball Cap、$45 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "en-au": "Signed Baseball Cap, $45 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™"
   },
-  "Signed Trucker, $48 | Rubber Duck Gear & Swap Shop | The Rubber Duck™": {
-    "es": "Signed Trucker, $48 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr": "Signed Trucker, $48 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr-ca": "Signed Trucker, $48 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "de": "Signed Trucker, $48 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "nl": "Signed Trucker, $48 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "ja": "Signed Trucker、$48 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "en-au": "Signed Trucker, $48 | Rubber Duck Gear & Swap Shop | The Rubber Duck™"
+  "Signed Trucker, $48 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™": {
+    "es": "Signed Trucker, $48 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr": "Signed Trucker, $48 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr-ca": "Signed Trucker, $48 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "de": "Signed Trucker, $48 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "nl": "Signed Trucker, $48 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "ja": "Signed Trucker、$48 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "en-au": "Signed Trucker, $48 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™"
   },
-  "Duck Baseball Cap, $28 | Rubber Duck Gear & Swap Shop | The Rubber Duck™": {
-    "es": "Duck Baseball Cap, $28 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr": "Duck Baseball Cap, $28 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr-ca": "Duck Baseball Cap, $28 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "de": "Duck Baseball Cap, $28 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "nl": "Duck Baseball Cap, $28 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "ja": "Duck Baseball Cap、$28 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "en-au": "Duck Baseball Cap, $28 | Rubber Duck Gear & Swap Shop | The Rubber Duck™"
+  "Duck Baseball Cap, $28 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™": {
+    "es": "Duck Baseball Cap, $28 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr": "Duck Baseball Cap, $28 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr-ca": "Duck Baseball Cap, $28 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "de": "Duck Baseball Cap, $28 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "nl": "Duck Baseball Cap, $28 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "ja": "Duck Baseball Cap、$28 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "en-au": "Duck Baseball Cap, $28 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™"
   },
-  "Trucker Hat, $32 | Rubber Duck Gear & Swap Shop | The Rubber Duck™": {
-    "es": "Trucker Hat, $32 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr": "Trucker Hat, $32 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr-ca": "Trucker Hat, $32 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "de": "Trucker Hat, $32 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "nl": "Trucker Hat, $32 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "ja": "Trucker Hat、$32 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "en-au": "Trucker Hat, $32 | Rubber Duck Gear & Swap Shop | The Rubber Duck™"
+  "Trucker Hat, $32 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™": {
+    "es": "Trucker Hat, $32 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr": "Trucker Hat, $32 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr-ca": "Trucker Hat, $32 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "de": "Trucker Hat, $32 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "nl": "Trucker Hat, $32 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "ja": "Trucker Hat、$32 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "en-au": "Trucker Hat, $32 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™"
   },
-  "Duck Sticker, $5 | Rubber Duck Gear & Swap Shop | The Rubber Duck™": {
-    "es": "Duck Sticker, $5 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr": "Duck Sticker, $5 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr-ca": "Duck Sticker, $5 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "de": "Duck Sticker, $5 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "nl": "Duck Sticker, $5 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "ja": "Duck Sticker、$5 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "en-au": "Duck Sticker, $5 | Rubber Duck Gear & Swap Shop | The Rubber Duck™"
+  "Duck Sticker, $5 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™": {
+    "es": "Duck Sticker, $5 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr": "Duck Sticker, $5 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr-ca": "Duck Sticker, $5 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "de": "Duck Sticker, $5 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "nl": "Duck Sticker, $5 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "ja": "Duck Sticker、$5 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "en-au": "Duck Sticker, $5 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™"
   },
-  "Duck Koozie, $9 | Rubber Duck Gear & Swap Shop | The Rubber Duck™": {
-    "es": "Duck Koozie, $9 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr": "Duck Koozie, $9 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr-ca": "Duck Koozie, $9 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "de": "Duck Koozie, $9 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "nl": "Duck Koozie, $9 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "ja": "Duck Koozie、$9 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "en-au": "Duck Koozie, $9 | Rubber Duck Gear & Swap Shop | The Rubber Duck™"
+  "Duck Koozie, $9 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™": {
+    "es": "Duck Koozie, $9 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr": "Duck Koozie, $9 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr-ca": "Duck Koozie, $9 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "de": "Duck Koozie, $9 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "nl": "Duck Koozie, $9 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "ja": "Duck Koozie、$9 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "en-au": "Duck Koozie, $9 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™"
   },
-  "Duck Patch, $18 | Rubber Duck Gear & Swap Shop | The Rubber Duck™": {
-    "es": "Duck Patch, $18 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr": "Duck Patch, $18 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr-ca": "Duck Patch, $18 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "de": "Duck Patch, $18 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "nl": "Duck Patch, $18 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "ja": "Duck Patch、$18 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "en-au": "Duck Patch, $18 | Rubber Duck Gear & Swap Shop | The Rubber Duck™"
+  "Duck Patch, $18 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™": {
+    "es": "Duck Patch, $18 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr": "Duck Patch, $18 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr-ca": "Duck Patch, $18 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "de": "Duck Patch, $18 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "nl": "Duck Patch, $18 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "ja": "Duck Patch、$18 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "en-au": "Duck Patch, $18 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™"
   },
-  "Duck Magnet, $8 | Rubber Duck Gear & Swap Shop | The Rubber Duck™": {
-    "es": "Duck Magnet, $8 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr": "Duck Magnet, $8 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "fr-ca": "Duck Magnet, $8 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "de": "Duck Magnet, $8 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "nl": "Duck Magnet, $8 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "ja": "Duck Magnet、$8 | Rubber Duck Gear & Swap Shop | The Rubber Duck™",
-    "en-au": "Duck Magnet, $8 | Rubber Duck Gear & Swap Shop | The Rubber Duck™"
+  "Duck Magnet, $8 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™": {
+    "es": "Duck Magnet, $8 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr": "Duck Magnet, $8 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "fr-ca": "Duck Magnet, $8 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "de": "Duck Magnet, $8 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "nl": "Duck Magnet, $8 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "ja": "Duck Magnet、$8 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™",
+    "en-au": "Duck Magnet, $8 | Rubber Duck Merch & Exchange Mall | The Rubber Duck™"
   },
   "Signed Duck Tee, signed and numbered by hand out of 500.": {
     "es": "Signed Duck Tee, firmada y numerada a mano sobre 500.",
@@ -4391,13 +4391,13 @@
     "ja": "<span class=\"btd-k\">月額</span>",
     "en-au": "<span class=\"btd-k\">monthly</span>"
   },
-  "Welcome, curious minds. The Rubber Duck's open archive of the Q era: every Q drop, videos, X Spaces, PDFs, memes and 100,000+ Twitter/X posts, plus Rubber Duck Gear & Swap Shop and the book anon mission.": {
-    "es": "Bienvenidas, mentes curiosas. El archivo abierto de la era Q de The Rubber Duck: cada Q drop, vídeos, X Spaces, PDF, memes y más de 100.000 publicaciones de Twitter/X, además de Rubber Duck Gear & Swap Shop y el libro anon mission.",
-    "fr": "Bienvenue, esprits curieux. L’archive ouverte de The Rubber Duck sur l’ère Q : chaque Q drop, des vidéos, des X Spaces, des PDF, des mèmes et plus de 100 000 publications Twitter/X, ainsi que Rubber Duck Gear & Swap Shop et le livre anon mission.",
-    "fr-ca": "Bienvenue, esprits curieux. L’archive ouverte de The Rubber Duck sur l’ère Q : chaque Q drop, des vidéos, des X Spaces, des PDF, des mèmes et plus de 100 000 publications Twitter/X, ainsi que Rubber Duck Gear & Swap Shop et le livre anon mission.",
-    "de": "Willkommen, neugierige Köpfe. Das offene Archiv der Q-Ära von The Rubber Duck: jeder Q drop, Videos, X Spaces, PDFs, Memes und über 100.000 Twitter/X-Posts, dazu Rubber Duck Gear & Swap Shop und das Buch anon mission.",
-    "nl": "Welkom, nieuwsgierige geesten. Het open archief van het Q-tijdperk van The Rubber Duck: elke Q drop, video’s, X Spaces, pdf’s, memes en meer dan 100.000 Twitter/X-posts, plus Rubber Duck Gear & Swap Shop en het boek anon mission.",
-    "ja": "ようこそ、好奇心あふれる皆さん。The Rubber DuckによるQの時代の公開アーカイブ。すべてのQ drop、動画、X Spaces、PDF、ミーム、10万件を超えるTwitter/X投稿に加え、Rubber Duck Gear & Swap Shopと書籍『anon mission』もそろっています。"
+  "Welcome, curious minds. The Rubber Duck's open archive of the Q era: every Q drop, videos, X Spaces, PDFs, memes and 100,000+ Twitter/X posts, plus Rubber Duck Merch & Exchange Mall and the book anon mission.": {
+    "es": "Bienvenidas, mentes curiosas. El archivo abierto de la era Q de The Rubber Duck: cada Q drop, vídeos, X Spaces, PDF, memes y más de 100.000 publicaciones de Twitter/X, además de Rubber Duck Merch & Exchange Mall y el libro anon mission.",
+    "fr": "Bienvenue, esprits curieux. L’archive ouverte de The Rubber Duck sur l’ère Q : chaque Q drop, des vidéos, des X Spaces, des PDF, des mèmes et plus de 100 000 publications Twitter/X, ainsi que Rubber Duck Merch & Exchange Mall et le livre anon mission.",
+    "fr-ca": "Bienvenue, esprits curieux. L’archive ouverte de The Rubber Duck sur l’ère Q : chaque Q drop, des vidéos, des X Spaces, des PDF, des mèmes et plus de 100 000 publications Twitter/X, ainsi que Rubber Duck Merch & Exchange Mall et le livre anon mission.",
+    "de": "Willkommen, neugierige Köpfe. Das offene Archiv der Q-Ära von The Rubber Duck: jeder Q drop, Videos, X Spaces, PDFs, Memes und über 100.000 Twitter/X-Posts, dazu Rubber Duck Merch & Exchange Mall und das Buch anon mission.",
+    "nl": "Welkom, nieuwsgierige geesten. Het open archief van het Q-tijdperk van The Rubber Duck: elke Q drop, video’s, X Spaces, pdf’s, memes en meer dan 100.000 Twitter/X-posts, plus Rubber Duck Merch & Exchange Mall en het boek anon mission.",
+    "ja": "ようこそ、好奇心あふれる皆さん。The Rubber DuckによるQの時代の公開アーカイブ。すべてのQ drop、動画、X Spaces、PDF、ミーム、10万件を超えるTwitter/X投稿に加え、Rubber Duck Merch & Exchange Mallと書籍『anon mission』もそろっています。"
   },
   "The Rubber Duck on other platforms": {
     "es": "The Rubber Duck en otras plataformas",

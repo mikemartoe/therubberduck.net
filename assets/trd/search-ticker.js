@@ -45,7 +45,10 @@
     '.arc-ph-line.is-in{transform:translateY(1.32em);opacity:0}' +
     '.arc-ph-line.is-in.is-up{transform:translateY(0);opacity:1}' +
     '.arc-ph.is-off{opacity:0;visibility:hidden}' +
-    '@media (prefers-reduced-motion:reduce){.arc-ph{display:none!important}}';
+    '@media (prefers-reduced-motion:reduce){.arc-ph{display:none!important}}' +
+    /* Belt and braces: while the rolling prompt is painted, never paint a native placeholder under it. */
+    ':is(.arc-search,.app-search-wrap):has(> .arc-ph:not(.is-off)) input::placeholder{color:transparent!important;opacity:0!important;-webkit-text-fill-color:transparent!important}' +
+    ':is(.arc-search,.app-search-wrap):has(> .arc-ph:not(.is-off)) input::-webkit-input-placeholder{color:transparent!important;opacity:0!important;-webkit-text-fill-color:transparent!important}';
 
   function ensureCSS() {
     var d = document;
