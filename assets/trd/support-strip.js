@@ -42,7 +42,7 @@
       file: SITE + '/images/brand/room-q-drop-ledger-20261219.jpg',
       fileName: 'q-drop-ledger.jpg',
       compact: true, only: SHARE_ONLY,
-      groupLabel: 'Share the Ledger'
+      groupLabel: 'Share the Q Drop Ledger'
     }));
   }
 

@@ -18,7 +18,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fold(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'"); }
   /* search intents (assets/trd/search-intents.js): a whole-query question like "who is q" runs a better title search */
-  var INTENTS = '/assets/trd/search-intents.js?v=20261219qdl';
+  var INTENTS = '/assets/trd/search-intents.js?v=20261226qdl';
   /* power syntax (assets/trd/search-syntax.js): quotes, OR, -word, dates and ranges, #10-20 lists; plain queries never touch it */
   var SYNTAX = '/assets/trd/search-syntax.js?v=d2c4c4598c';
   /* The title index URL carries a content hash (?h=) read from a tiny pointer file, so the big file can be kept for a long time
@@ -112,7 +112,7 @@
   /* the Ledger has the full drop text and the same syntax: hand it the query (NOT x becomes -x, which it reads) */
   function ledgerRow(q, P) {
     var lq = q.replace(/\bNOT\s+("[^"]*"|\S+)/g, '-$1');
-    return '<a class="tn-lg" role="option" href="/ledger.html?q=' + encodeURIComponent(lq) + '"><span class="tn-k">Ledger</span><span class="tn-t">Every Q drop for ' + esc(W.trdSyntax.describe(P)) + ' \u203a</span><span class="tn-d">Full drop text, in The Q-drop Ledger</span></a>';
+    return '<a class="tn-lg" role="option" href="/ledger.html?q=' + encodeURIComponent(lq) + '"><span class="tn-k">Q Drop Ledger</span><span class="tn-t">Every Q drop for ' + esc(W.trdSyntax.describe(P)) + ' \u203a</span><span class="tn-d">Full drop text, in The Q-drop Ledger</span></a>';
   }
   function tipsCss() {
     if ($('tn-tips-css')) return;
@@ -151,7 +151,7 @@
   function ledgerBackRow() {
     var href = ledgerReturnHref();
     if (!href) return '';
-    return '<a class="tn-ledger-back" href="' + esc(href) + '">\u2190 Back to the Ledger</a>';
+    return '<a class="tn-ledger-back" href="' + esc(href) + '">\u2190 Back to the Q Drop Ledger</a>';
   }
   function ensureLedgerBackStyle() {
     if (D.getElementById('tn-ledger-back-css')) return;

@@ -272,7 +272,7 @@
   }
   /* Search intents (assets/trd/search-intents.js): whole-query questions like "is q real" get an answer card and a
      better search. A query that matches no intent runs exactly as before. */
-  var INTENTS = '/assets/trd/search-intents.js?v=20261219qdl', intP = null;
+  var INTENTS = '/assets/trd/search-intents.js?v=20261226qdl', intP = null;
   function intents() {
     if (W.trdIntents) return Promise.resolve(W.trdIntents);
     if (intP) return intP;

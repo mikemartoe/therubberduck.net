@@ -206,14 +206,14 @@
     "ja": "本文へ",
     "en-au": "Skip to content"
   },
-  "Search the ledger": {
-    "es": "Buscar en el ledger",
-    "fr": "Chercher dans le ledger",
-    "fr-ca": "Chercher dans le ledger",
-    "de": "Das Ledger durchsuchen",
-    "nl": "Zoek in de ledger",
-    "ja": "Ledgerを検索",
-    "en-au": "Search the ledger"
+  "Search the Q Drop Ledger": {
+    "es": "Buscar en el Q Drop Ledger",
+    "fr": "Chercher dans le Q Drop Ledger",
+    "fr-ca": "Chercher dans le Q Drop Ledger",
+    "de": "Das Q-Drop-Ledger durchsuchen",
+    "nl": "Zoek in de Q Drop Ledger",
+    "ja": "Q Drop Ledgerを検索",
+    "en-au": "Search the Q Drop Ledger"
   },
   "Video Room": {
     "es": "Sala de vídeo",

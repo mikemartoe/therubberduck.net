@@ -76,7 +76,7 @@
     { id: 'qanon-epstein', t: 'epstein', ft: ['epstein'], rooms: ['drop', 'scif', 'ducksauce', 'lyric'],
       k: ['qanon epstein', 'q anon epstein', 'epstein qanon', 'qanon epstein files', 'what is qanon saying about epstein', 'what is qanon saying about the epstein files', 'q epstein', 'q drops epstein'],
       q: 'QAnon and Epstein',
-      rec: [['37 drops name Epstein', 'open the Ledger filtered to them', '/ledger.html?q=epstein'],
+      rec: [['37 drops name Epstein', 'open the Q Drop Ledger filtered to them', '/ledger.html?q=epstein'],
             ['DUCK SAUCE \u00b7 Why was a dentist chair found inside Epstein\u2019s mansion?', 'Daily Mail, 2016', '/newsroom/epstein-dentist-chair-daily-mail-2016/'],
             ['Song \u00b7 Welcome To Epstein Island', 'The Red Pill Album', '/album/welcome-to-epstein-island/']],
       out: [['Wikipedia', 'mainstream overview of QAnon and its claims', 'https://en.wikipedia.org/wiki/QAnon']],
