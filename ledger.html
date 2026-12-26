@@ -868,6 +868,7 @@ html.lrail #lrail #ldock .lx-media .chip{padding:0 4px;font-size:10px;letter-spa
 .e3-footer-editorial form textarea{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-1);color:var(--text);font:inherit;font-size:15px;resize:vertical}
 </style>
 <script src="data/drops.js?v=d04045c10c" defer></script>
+<script src="data/orig-links.js?v=20261103" defer></script>
 <script src="data/drop-proofs.js?v=20261128b" defer></script>
 <script src="data/drop-images.js?v=20261030a" defer></script>
 <script src="data/drop-image-text.js?v=20261218a" defer></script>
@@ -1599,6 +1600,15 @@ function __trdLedgerMain(){
   function srcLabel(u){
     return 'original drop source';
   }
+  /* Verified original posts (data/orig-links.js, built from a scan on 2026-11-03): for a drop listed there the
+     original-post link goes straight to the post on 8kun.top (8ch.net's threads are served from the same servers
+     under 8kun.top). The label stays 'original drop source' and host text keeps the original board host. */
+  var ORIG_OK=(function(){ var o={}, s=window.TRD_ORIG_OK||''; s.split(',').forEach(function(p){ if(!p) return; var a=p.split('-'), x=+a[0], y=a.length>1?+a[1]:x; for(var i=x;i<=y;i++) o[i]=1; }); return o; })();
+  function origOf(r){
+    if(!r.l || !ORIG_OK[r.n]) return '';
+    var m=/^https?:\/\/(?:www\.)?(?:8ch\.net|8kun\.top)\/+([a-z]+)\/res\/(\d+)(?:\.html)?(?:#(\d+))?$/.exec(r.l);
+    return m ? 'https://8kun.top/'+m[1]+'/res/'+m[2]+'.html#'+(m[3]||m[2]) : '';
+  }
   /* The thread a drop was posted in, derived from its source URL by dropping the '#reply' fragment.
      A 4plebs thread archive is normalised to end with '/'. Returns '' when nothing can be derived. */
   function threadOf(u){
@@ -1921,12 +1931,14 @@ function __trdLedgerMain(){
       ? '<div class="ex fmt">'+fmtBlock(r.e)+'</div>'+pics
       : (pics || '<span class="nobody">No body text in the capture — an image-only post.</span>');
     var src = '<span class="srcrow">';
-    var post = r.l ? openOf(r.l) : '';
+    var verified = origOf(r);
+    var post = verified || (r.l ? openOf(r.l) : '');
     if(post){
-      src += '<a class="src src-post" href="'+esc(post)+'" target="_blank" rel="noopener noreferrer" title="The post this drop was made in, as captured"><span class="src-arrow" aria-hidden="true">↗</span><span class="src-lbl">'+esc(srcLabel(post))+'</span><span class="src-host">'+esc(hostOf(post))+'</span></a>';
-      var th = openOf(threadOf(r.l));
+      var hostTxt = verified ? hostOf(r.l) : hostOf(post);
+      src += '<a class="src src-post" href="'+esc(post)+'" target="_blank" rel="noopener noreferrer" title="The post this drop was made in, as captured"><span class="src-arrow" aria-hidden="true">↗</span><span class="src-lbl">'+esc(srcLabel(post))+'</span><span class="src-host">'+esc(hostTxt)+'</span></a>';
+      var th = verified ? threadOf(verified) : openOf(threadOf(r.l));
       if(th && th!==post){
-        src += '<a class="src src-thread" href="'+esc(th)+'" target="_blank" rel="noopener noreferrer" title="Open the whole reply thread this drop started"><span class="src-arrow" aria-hidden="true">⤷</span><span class="src-lbl">See original anon research</span><span class="src-host">'+esc(hostOf(th))+'</span></a>';
+        src += '<a class="src src-thread" href="'+esc(th)+'" target="_blank" rel="noopener noreferrer" title="Open the whole reply thread this drop started"><span class="src-arrow" aria-hidden="true">⤷</span><span class="src-lbl">See original anon research</span><span class="src-host">'+esc(hostTxt)+'</span></a>';
       }
     } else {
       src += '<span class="src src-none">No source link captured for this drop.</span>';
@@ -2654,7 +2666,7 @@ html.lrail.lx-photos .arc-wrap,html.lx-photos.lrail .arc-wrap{grid-template-colu
   .dlb{padding:60px 8px 150px}
 }
 </style>
-<script src="assets/trd/ledger-photos.js?v=20261221s" defer></script>
+<script src="assets/trd/ledger-photos.js?v=20261226p" defer></script>
 <script src="/assets/trd/onair.js?v=20261221l" defer data-trd-keep></script>
 <style id="ledger-search-top">
 /* Ledger-only layout pass, 2026-11-20: slim the masthead into the ON AIR row,
@@ -2955,7 +2967,7 @@ html.lrail #lrail{grid-column:1!important}
 })();
 </script>
 <script src="/assets/trd/sitenav.js?v=20261221sb" data-trd-keep></script>
-<script src="/assets/trd/search-ticker.js?v=20261121c" data-trd-keep></script>
+<script src="/assets/trd/search-ticker.js?v=20261226p" data-trd-keep></script>
 <script>
 /* Rolling typable prompts (shared TRDSearchTicker), then a site-wide fallback
    that reuses the existing header-search engine (trdNav.hits). */
