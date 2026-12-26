@@ -12,7 +12,7 @@ body{background-color:var(--brw-bg)!important;background-image:radial-gradient(1
 .beanie-push-k{color:#ff5a64!important}
 .beanie-push-h{font-family:'Roboto',Arial,sans-serif!important;font-weight:900!important;letter-spacing:.01em;color:#fff!important}
 .beanie-push-s{color:var(--brw-silver)!important}
-.beanie-push-cta{background:linear-gradient(180deg,#f0353f,#c81e2a)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px rgba(220,38,38,.35)}
+.beanie-push-cta{background:linear-gradient(180deg,#C81E28,#c81e2a)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px rgba(220,38,38,.35)}
 
 /* store sign */
 .sign{background:linear-gradient(180deg,#171a20 0%,#0d0f13 55%,#0a0b0e 100%)!important;border:1px solid var(--brw-line2)!important;border-radius:20px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04),0 24px 60px rgba(0,0,0,.65)!important}
@@ -52,7 +52,7 @@ body{background-color:var(--brw-bg)!important;background-image:radial-gradient(1
 .face{box-shadow:0 14px 30px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.35)!important}
 .face::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)!important;background-image:none!important}
 .photo{border:1px solid #e1e4e9!important;background:#f6f7f9!important}
-.brass{color:#fff!important;background:linear-gradient(180deg,#f0353f,#c81e2a)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px rgba(0,0,0,.45)!important}
+.brass{color:#fff!important;background:linear-gradient(180deg,#C81E28,#c81e2a)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px rgba(0,0,0,.45)!important}
 .team{color:#b91c1c!important}
 .signed .team{color:#b91c1c!important}
 .nm{color:#0b0c0f!important}
@@ -85,9 +85,9 @@ body{background-color:var(--brw-bg)!important;background-image:radial-gradient(1
 .sw.on{border-color:var(--brw-red)!important;box-shadow:inset 0 0 0 2px #fff,0 0 0 2px var(--brw-red)!important}
 select.size,select.csel{border-color:#c9ced6!important}
 .fix{color:#111318!important;border-color:#9ca3af!important}
-.buy{background:linear-gradient(180deg,#f0353f 0%,#dc2626 55%,#c81e2a 100%)!important;color:#fff!important;border-bottom:3px solid #8f1420!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px rgba(220,38,38,.28)!important;font-weight:800}
+.buy{background:linear-gradient(180deg,#C81E28 0%,#dc2626 55%,#c81e2a 100%)!important;color:#fff!important;border-bottom:3px solid #8f1420!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px rgba(220,38,38,.28)!important;font-weight:800}
 .buy:hover{background:linear-gradient(180deg,#f74a53,#e11d2a)!important}
-.signed .buy{background:linear-gradient(180deg,#f0353f 0%,#dc2626 55%,#c81e2a 100%)!important;color:#fff!important;border-bottom-color:#8f1420!important}
+.signed .buy{background:linear-gradient(180deg,#C81E28 0%,#dc2626 55%,#c81e2a 100%)!important;color:#fff!important;border-bottom-color:#8f1420!important}
 .signed .buy:hover{background:linear-gradient(180deg,#f74a53,#e11d2a)!important}
 
 /* christmas bundles */
@@ -96,7 +96,7 @@ select.size,select.csel{border-color:#c9ced6!important}
 .xbl-card,.xb-in{background:linear-gradient(180deg,#15181e,#0c0e12)!important;color:#fff!important;border:1px solid var(--brw-line2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 34px rgba(0,0,0,.5)!important}
 .xbl-card i,.xb-box{color:var(--brw-silver)!important}
 .xb-price small{color:#fff!important}
-.xbl-card span,.xb-buy{background:linear-gradient(180deg,#f0353f,#c81e2a)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)!important}
+.xbl-card span,.xb-buy{background:linear-gradient(180deg,#C81E28,#c81e2a)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)!important}
 .xb-thumbs button[aria-pressed="true"]{border-color:#fff!important}
 .xb-ad{background:#ffffff!important;color:#111318!important}
 .xb-live{background:#7f1520!important}
@@ -114,7 +114,7 @@ select.size,select.csel{border-color:#c9ced6!important}
 .hr-tx span em{color:var(--brw-muted)!important}
 .soon{background:linear-gradient(180deg,#171a20,#0e1014)!important;border-color:var(--brw-line)!important}
 .soon .ph{border-color:var(--brw-line)!important;background:#0a0b0e!important}
-.soon .badge{color:#fff!important;background:linear-gradient(180deg,#f0353f,#c81e2a)!important}
+.soon .badge{color:#fff!important;background:linear-gradient(180deg,#C81E28,#c81e2a)!important}
 .soon .tl{color:#dfe3e9!important}
 .soon .cl{color:var(--brw-muted)!important}
 .soon .cl b{color:#fff!important}

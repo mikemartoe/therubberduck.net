@@ -2,7 +2,7 @@
    Self-contained; every rule is scoped to #trd-book so page styles and these never collide.
    Larger (still calm) version: #trd-book.trb-big (set per page in bookbanner.js CONFIG.BIG).
    Include once per page, in <head>, before duckpod:
-     <link rel="stylesheet" href="/assets/trd/bookbanner.css" data-trd-keep>
+     <link rel="stylesheet" href="/assets/trd/bookbanner.css?v=20261226ng" data-trd-keep>
      <script src="/assets/trd/bookbanner.js" data-trd-keep></script>
    Sizes: desktop ~84px tall, landscape phone ~56px, portrait phone ~90px. Contents flush left.          */
 

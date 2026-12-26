@@ -4,7 +4,7 @@
    Survives the Duck Pod's soft navigation: the same node is put back under the
    header after every body swap.
    Include once per page, in <head>, BEFORE duckpod.js:
-     <link rel="stylesheet" href="/assets/trd/bookbanner.css" data-trd-keep>
+     <link rel="stylesheet" href="/assets/trd/bookbanner.css?v=20261226ng" data-trd-keep>
      <script src="/assets/trd/bookbanner.js" data-trd-keep></script>          */
 (function () {
   'use strict';

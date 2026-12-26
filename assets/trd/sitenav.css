@@ -15,7 +15,7 @@
 .tn-links a:hover,.tn-links a:focus-visible{color:#ffd77a;border-bottom-color:#e3a82b}
 .tn-links a[aria-current="page"]{color:#ffd77a;border-bottom-color:#e3a82b}
 .tn-search{flex:none;position:relative;display:flex;align-items:center;margin:0}
-.tn-q{width:220px;height:34px;padding:0 12px 0 34px;border:1px solid #3A4570;border-radius:999px;background:#151B33;color:#fff;font:400 14px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;outline:none}
+.tn-q{width:220px;height:34px;padding:0 12px 0 34px;border:1px solid #6B78A8;border-radius:999px;background:#151B33;color:#fff;font:400 14px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;outline:none}
 .tn-q::placeholder{color:#b9ab8c}
 .tn-q:focus{border-color:#e3a82b;box-shadow:0 0 0 2px rgba(227,168,43,.25)}
 .tn-q::-webkit-search-cancel-button{filter:invert(1) sepia(1) saturate(3)}

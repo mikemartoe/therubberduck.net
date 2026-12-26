@@ -226,7 +226,7 @@
       }
     } else { inDocs(q, b); fullText(q, b); }
   }
-  var FULL = '/assets/trd/fulltext-search.js?v=f42b78b478', fullP = null, fseq = 0;
+  var FULL = '/assets/trd/fulltext-search.js?v=20261226ng', fullP = null, fseq = 0;
   function fullLoad() {
     if (W.trdFulltext) return Promise.resolve(W.trdFulltext);
     if (fullP) return fullP;
