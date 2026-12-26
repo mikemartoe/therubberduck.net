@@ -4,7 +4,7 @@
      offline page is shown instead. Drop pages are never cached here.
    - Everything else goes straight to the network (normal HTTP caching).
    - Handles push alerts (new drops, daily Deltas digest). */
-var VERSION = 'trd-shell-20261226m';
+var VERSION = 'trd-shell-20261226n';
 var SHELL = [
   '/offline.html',
   '/assets/trd/pwa.css?v=20261030a',
@@ -20,7 +20,7 @@ function fetchRetry(req, n) {
   });
 }
 
-var CHROME_TAG = '<script src="/assets/trd/site-chrome.js?v=20261226m" defer data-trd-keep></script>';
+var CHROME_TAG = '<script src="/assets/trd/site-chrome.js?v=20261226n" defer data-trd-keep></script>';
 function injectChrome(res) {
   try {
     var ct = (res.headers.get('content-type') || '');

@@ -293,14 +293,44 @@
     }, true);
   }
 
+
+  /* The share rail and the web app Back/Home bar sit above the page header.
+     The floating ON AIR sign is placed before those bars exist, so its fixed
+     top stays where the header used to be and lands on the Rubber Duck logo
+     (gear and other rooms) or is hidden behind the new top bar (Q Drop Ledger,
+     album). Move only the floating sign down to just under the header. The
+     sign itself stays, and stays unlit. */
+  function nudgeOnAir() {
+    var rail = D.querySelector('.trd-appnav') || D.querySelector('.trd-sharebar');
+    if (!rail) return;
+    var strip = D.querySelector('.trd-onair-strip');
+    if (strip && W.getComputedStyle(strip).position === 'absolute') {
+      var st = Math.round(rail.getBoundingClientRect().bottom) + (W.scrollY || W.pageYOffset || 0);
+      strip.style.setProperty('top', Math.max(0, st) + 'px', 'important');
+    }
+    var sign = D.querySelector('body > .trd-onair');
+    if (!sign || sign.classList.contains('in-nav') || sign.classList.contains('in-strip')) return;
+    var pos = W.getComputedStyle(sign).position;
+    if (pos !== 'fixed' && pos !== 'absolute') return;
+    var nav = D.querySelector('header.trd-nav');
+    var top;
+    if (nav) top = Math.round(nav.getBoundingClientRect().bottom) + 10;
+    else top = Math.round(rail.getBoundingClientRect().bottom) + 8;
+    if (pos === 'absolute') top += W.scrollY || W.pageYOffset || 0;
+    sign.style.setProperty('top', Math.max(0, top) + 'px', 'important');
+    if (sign.classList.contains('no-nav')) sign.style.setProperty('transform', 'none', 'important');
+  }
+
   function boot() {
     if (!D.body) return;
     addCss();
     bindMasthead();
     placeShare();
+    nudgeOnAir();
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot); else boot();
   W.addEventListener('load', function () {
+    nudgeOnAir();
     /* app-nav.js may add its bar on DOMContentLoaded; if it arrived after us, move Share onto that bar. */
     if (!inApp() || onAppHome) return;
     var btn = D.querySelector('.trd-sharebtn');
