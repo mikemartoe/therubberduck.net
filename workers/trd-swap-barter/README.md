@@ -1,23 +1,21 @@
 # trd-swap-barter (NOT DEPLOYED)
 
-Preview adapters for Swap Shop Barter v1. Do not deploy until the owner reviews the pull request.
+Preview adapters for Swap Shop v2. Do not deploy until the owner reviews the pull request.
+
+Day-1 trades are peer-to-peer. This Worker does not open, fund, hold, or release escrow. Optional high-value protection, if members want it, is arranged outside therubberduck.net with a third-party service such as Escrow.com or Veriswap.
 
 ## Routes (after a later approved deploy)
 
-- `POST /api/swap/rates` — Shippo if `SHIPPO_API_KEY` is set, else EasyPost if `EASYPOST_API_KEY` is set, else preview estimates
-- `POST /api/swap/labels` — sandbox labels until live keys exist
+- `POST /api/swap/rates` — Shippo/EasyPost if keys exist, else preview estimates
 - `POST /api/swap/webhooks/tracking` — carrier tracking webhook scaffolding
-- `POST /api/swap/escrow/quote` — Escrow.com fee quote; PayKeeper remains quote-only
-- `POST /api/swap/escrow/holds` — sandbox hold until live escrow keys exist
-- `GET /api/swap/health` — which keys are present (booleans only)
+- `POST /api/swap/messages` — stores ciphertext only; rejects plaintext
+- `GET /api/swap/health` — key presence booleans; `escrow: false`
+- `/api/swap/escrow/*` — returns 410
+
+Anti-scraping: rate-limit hook, strict CORS, `X-Robots-Tag: noindex, noarchive`, Turnstile secret hook ready.
 
 ## Secrets (never commit)
 
 - `SHIPPO_API_KEY`
 - `EASYPOST_API_KEY`
-- `ESCROW_COM_EMAIL`
-- `ESCROW_COM_API_KEY`
-- `PAYKEEPER_API_KEY`
-- `SHIPPO_WEBHOOK_SECRET`
-
-The interactive preview works without these keys. The browser estimator and escrow sandbox run locally.
+- `TURNSTILE_SECRET_KEY`

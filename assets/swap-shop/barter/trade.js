@@ -112,7 +112,7 @@
   var state = load();
 
   function tierOf(s) {
-    return (Number(s.agreedValue) >= TIER2 || s.chooseEscrow) ? 2 : 1;
+    return 1;
   }
   function other(p) { return p === 'A' ? 'B' : 'A'; }
   function recordReady(r) {
@@ -173,7 +173,7 @@
       '<p>These demo trades use Swap Shop photos so every step can be tested before live keys are connected.</p>' +
       '<div class="bb-actions">' +
       '<button type="button" class="ss-btn primary" data-demo="tier1">Tier 1 demo · $125 agreed value</button>' +
-      '<button type="button" class="ss-btn" data-demo="tier2">Tier 2 demo · $750 agreed value</button>' +
+      '<button type="button" class="ss-btn" data-demo="tier2">High-value peer-to-peer demo · $750</button>' +
       '</div></section>';
   }
 
@@ -202,9 +202,8 @@
     return partyToggle() +
       '<section class="bb-card"><h2>Step 1 · Digital Upfront Record</h2>' +
       '<p>Both traders submit photos, a video, condition notes, packed weight and dimensions, and origin ZIP <b>before committing</b>. Clauses 3A, 3B, and 3C apply.</p>' +
-      '<p>Agreed value: <b>' + money(state.agreedValue) + '</b> · Tier ' + tierOf(state) +
-      (tierOf(state) === 1 ? ' Standard Verified Swap' : ' Escrow-Protected Swap') + '</p>' +
-      '<label class="bb-check"><input type="checkbox" id="bb-escrow-opt"' + (state.chooseEscrow ? ' checked' : '') + (Number(state.agreedValue) >= TIER2 ? ' disabled' : '') + '> Both traders choose escrow on this trade</label>' +
+      '<p>Agreed value: <b>' + money(state.agreedValue) + '</b> · Peer-to-peer trade</p>' +
+      '<p class="bb-muted">therubberduck.net does not hold items or money. Optional high-value protection, if both members want it, is arranged outside this site with a third-party service such as Escrow.com or Veriswap.</p>' +
       recordForm(p) +
       '<p>' + (recordReady(state.records.A) ? '<span class="bb-ok">Party A record complete.</span>' : '<span class="bb-warn">Party A record incomplete.</span>') +
       ' · ' + (recordReady(state.records.B) ? '<span class="bb-ok">Party B record complete.</span>' : '<span class="bb-warn">Party B record incomplete.</span>') + '</p>' +
@@ -233,17 +232,14 @@
   function costTable(p) {
     var opt = selectedOption(p);
     var t = tierOf(state);
-    var fees = t === 2 ? TrdSwapEscrow.quoteFees(state.agreedValue, 'ach') : { feePerLeg: 0, collateralPerParty: 0 };
     var ship = opt ? opt.price : 0;
-    var total = ship + (t === 2 ? fees.feePerLeg + fees.collateralPerParty : 0);
     return '<table class="bb-cost"><tbody>' +
       '<tr><th>Item you send</th><td>' + esc(state.records[p].title) + '</td></tr>' +
       '<tr><th>Item you receive</th><td>' + esc(state.records[other(p)].title) + '</td></tr>' +
-      '<tr><th>Refundable escrow collateral</th><td>' + (t === 2 ? money(fees.collateralPerParty) : 'None') + '</td></tr>' +
-      '<tr><th>Escrow fee for your leg</th><td>' + money(fees.feePerLeg) + '</td></tr>' +
       '<tr><th>Your shipping option</th><td>' + (opt ? esc(opt.carrier + ' ' + opt.service) + ' · ' + money(opt.price) : 'Select an option') + '</td></tr>' +
       '<tr><th>Site commission</th><td>0%</td></tr>' +
-      '<tr><th>Total due at commit</th><td><b>' + money(total) + '</b></td></tr>' +
+      '<tr><th>Listing / swap fee</th><td>$0</td></tr>' +
+      '<tr><th>Your shipping cost</th><td><b>' + money(ship) + '</b></td></tr>' +
       '</tbody></table>';
   }
 
@@ -280,29 +276,12 @@
       '<div class="bb-actions"><button type="button" class="ss-btn primary" id="bb-agree-commit">I Agree and Commit</button></div>' +
       '<p>' + (state.committed.A ? '<span class="bb-ok">Party A committed.</span>' : 'Party A has not committed.') +
       ' · ' + (state.committed.B ? '<span class="bb-ok">Party B committed.</span>' : 'Party B has not committed.') + '</p>' +
-      (tierOf(state) === 2 ? renderEscrowBox() : '<p>Tier 1: $0 escrow fee, $0 site commission. Labels release after both traders commit.</p>') +
+      '<p>$0 site commission. Labels release after both traders commit. No escrow checkout on this site.</p>' +
       '<button type="button" class="ss-btn primary" id="bb-to-shipstep"' + (canReleaseLabels() ? '' : ' disabled') + '>Open the shipping checklist</button></section>';
   }
 
-  function renderEscrowBox() {
-    var hold = state.escrowHold;
-    var fees = TrdSwapEscrow.quoteFees(state.agreedValue, 'ach');
-    return '<div class="bb-sandbox"><h3>Tier 2 sandbox escrow hold</h3>' +
-      '<p>Licensed third-party hold. The site never touches the money. Preview mode uses Escrow.com paired-transaction math: ' +
-      money(fees.feePerLeg) + ' per leg, ' + money(fees.feeBothLegs) + ' both legs, bank/ACH estimate. PayKeeper remains adapter-ready.</p>' +
-      (hold ? '<p>Hold <b>' + esc(hold.id) + '</b> · status <b>' + esc(hold.status) + '</b></p>' +
-        '<p>Party A deposit: ' + esc(hold.legs.A.status) + ' · Party B deposit: ' + esc(hold.legs.B.status) + '</p>'
-        : '<p>Create the sandbox hold after both traders commit.</p>') +
-      '<div class="bb-actions">' +
-      '<button type="button" class="ss-btn" id="bb-escrow-create"' + (state.committed.A && state.committed.B && !state.escrowHold ? '' : ' disabled') + '>Create sandbox hold</button>' +
-      '<button type="button" class="ss-btn" id="bb-escrow-fund"' + (hold ? '' : ' disabled') + '>Fund Party ' + state.party + ' deposit (sandbox)</button>' +
-      '</div></div>';
-  }
-
   function canReleaseLabels() {
-    if (!(state.committed.A && state.committed.B)) return false;
-    if (tierOf(state) === 2) return !!(state.escrowHold && state.escrowHold.status === 'funded');
-    return true;
+    return !!(state.committed.A && state.committed.B);
   }
 
   function renderShip() {
@@ -352,7 +331,7 @@
       '<button type="button" class="ss-btn" id="bb-dispute">Open a dispute (preview)</button>' +
       '<button type="button" class="ss-btn" id="bb-fast-forward">Fast-forward 72 hours (preview)</button>' +
       '</div>' +
-      (state.dispute ? '<p class="bb-warn">Dispute open. Mike compares the delivered item only against the agreed Upfront Record and decides within 5 business days. Tier 2 collaterals stay held.</p>' : '') +
+      (state.dispute ? '<p class="bb-warn">Dispute open. Moderation compares the delivered item only against the agreed Upfront Record.</p>' : '') +
       '<p>Confirmations: A ' + (state.confirmed.A ? 'yes' : 'waiting') + ' · B ' + (state.confirmed.B ? 'yes' : 'waiting') + '</p>' +
       '<button type="button" class="ss-btn primary" id="bb-to-done"' + ((state.confirmed.A && state.confirmed.B) || state.completed ? '' : ' disabled') + '>Close the window</button></section>';
   }
@@ -360,9 +339,7 @@
   function renderDone() {
     return '<section class="bb-card"><h2>Step 7 · Auto-release and completion</h2>' +
       '<p class="bb-ok">Trade complete. No positive-feedback gate is required to release funds or close a swap.</p>' +
-      '<p>Tier ' + tierOf(state) + '. Site commission 0%.</p>' +
-      (tierOf(state) === 2 ? '<p>Sandbox escrow status: ' + esc(state.escrowHold ? state.escrowHold.status : 'n/a') + '. Each party\'s collateral returns when the item they sent clears inspection.</p>'
-        : '<p>Tier 1 held no collateral. The one-strike ban still applies if a trader ghosts or sends an item that does not match the Upfront Record.</p>') +
+      '<p>Peer-to-peer trade complete. Site commission 0%. The one-strike ban still applies if a trader ghosts or sends an item that does not match the Upfront Record.</p>' +
       '<div class="bb-actions"><button type="button" class="ss-btn" id="bb-reset">Reset this preview trade</button>' +
       '<a class="ss-btn primary" href="/swap-shop/barter/">Back to Barter beta</a></div></section>';
   }
@@ -515,16 +492,6 @@
       state.acceptances.push({ party: p, version: 'attorney-review-draft', at: new Date().toISOString() });
       save(state); render();
     });
-    var createHold = $('bb-escrow-create');
-    if (createHold) createHold.addEventListener('click', function () {
-      state.escrowHold = TrdSwapEscrow.createSandboxHold({ agreedValue: state.agreedValue, provider: 'escrow.com' });
-      save(state); render();
-    });
-    var fund = $('bb-escrow-fund');
-    if (fund) fund.addEventListener('click', function () {
-      state.escrowHold = TrdSwapEscrow.fundLeg(state.escrowHold, state.party);
-      save(state); render();
-    });
     var toShipStep = $('bb-to-shipstep');
     if (toShipStep) toShipStep.addEventListener('click', function () { state.step = 'ship'; save(state); render(); });
     var rel = $('bb-release-labels');
@@ -580,7 +547,6 @@
     if (toDone) toDone.addEventListener('click', function () {
       state.completed = true;
       state.step = 'done';
-      if (state.escrowHold) state.escrowHold = TrdSwapEscrow.releaseOnComplete(state.escrowHold);
       save(state); render();
     });
     function reset() {
@@ -593,9 +559,9 @@
   }
 
   var params = new URLSearchParams(location.search);
-  if (params.get('demo') === 'tier1' || params.get('demo') === 'tier2') {
+  if (params.get('demo') === 'tier1' || params.get('demo') === 'tier2' || params.get('demo') === 'p2p') {
     if (!member()) localStorage.setItem(MEMBER, JSON.stringify({ name: 'Preview Owner', email: 'preview@therubberduck.net', handle: 'TheRubberDuck79', zip: '33101', verified: true }));
-    applyDemo(params.get('demo'));
+    applyDemo(params.get('demo') === 'p2p' ? 'tier1' : params.get('demo'));
     state.step = params.get('step') || 'upfront';
     save(state);
   } else if (params.get('step')) {

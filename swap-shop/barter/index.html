@@ -3,19 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Swap Shop Barter v1 Beta Preview | Duck&#39;s Swap Shop&trade;</title>
-<meta name="description" content="Interactive beta preview of Duck&#39;s Swap Shop barter trades: two-tier swaps, digital Upfront Record, shipping quotes, and Founding Swappers.">
-<meta name="robots" content="noindex, nofollow">
+<title>Swap Shop v2 Beta | HAVE, For Sale, and Want Lists</title>
+<meta name="description" content="Peer-to-peer Swap Shop beta with barter listings, sale listings, and reverse Want Lists.">
+<meta name="robots" content="noindex, noarchive">
 <link rel="canonical" href="https://therubberduck.net/swap-shop/barter/">
 <meta name="theme-color" content="#0E1224">
-<link rel="icon" href="/favicon-duck-white.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-duck-white-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon-duck-white.ico" sizes="any">
 <link rel="stylesheet" href="/assets/trd/sitenav.css?v=20261126sl">
-<link rel="stylesheet" href="/assets/trd/suggest.css?v=20261103d" media="print" onload="this.media='all'" data-trd-keep><noscript><link rel="stylesheet" href="/assets/trd/suggest.css?v=20261103d"></noscript>
 <link rel="stylesheet" href="/assets/swap-shop/swap-shop.css?v=4">
 <link rel="stylesheet" href="/assets/swap-shop/swap-shop-desktop.css?v=4" media="(min-width:900px)">
-<link rel="stylesheet" href="/assets/swap-shop/barter/barter.css?v=2">
-<link rel="stylesheet" href="/assets/swap-shop/barter/barter-desktop.css?v=2" media="(min-width:900px)">
-<script src="/assets/trd/analytics.js?v=20261221sb" data-trd-keep></script>
+<link rel="stylesheet" href="/assets/swap-shop/barter/barter.css?v=3">
+<link rel="stylesheet" href="/assets/swap-shop/barter/barter-desktop.css?v=3" media="(min-width:900px)">
 </head>
 <body class="ss">
 <header class="trd-nav" id="trd-nav"><div class="tn-in">
@@ -26,72 +24,44 @@
 <button class="tn-btn tn-sb" id="tn-sbtn" type="button" aria-expanded="false" aria-label="Search the archive"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 </div></header>
 <script>window.trdNav||(function(){var s=document.createElement('script');s.src='/assets/trd/sitenav.js?v=20261221sb';s.setAttribute('data-trd-keep','');document.head.appendChild(s);})();</script>
-<div class="bb-preview"><b>BETA PREVIEW</b> · Owner review only · Not live · No real escrow deposits or shipping labels</div>
+<div class="bb-preview"><b>BETA PREVIEW</b> · Owner review only · Peer-to-peer trades · therubberduck.net does not hold items or money</div>
 <div class="ss-head"><div class="ss-wrap ss-head-in">
 <a class="ss-logo" href="/swap-shop/" aria-label="Rubber Duck Gear &amp; Swap Shop"><span class="ll"><span class="k-gold">R</span><span class="k-coral">u</span><span class="k-teal">b</span><span class="k-gold">b</span><span class="k-coral">e</span><span class="k-teal">r</span>&nbsp;<span class="k-teal">D</span><span class="k-gold">u</span><span class="k-coral">c</span><span class="k-teal">k</span>&nbsp;<span class="k-coral">G</span><span class="k-teal">e</span><span class="k-gold">a</span><span class="k-coral">r</span><span class="amp k-gold">&amp;</span><span class="k-violet">S</span><span class="k-rose">w</span><span class="k-sky">a</span><span class="k-violet">p</span>&nbsp;<span class="k-sky">S</span><span class="k-violet">h</span><span class="k-rose">o</span><span class="k-sky">p</span></span><span class="sub">The Rubber Duck&trade; presents</span></a>
-<form class="ss-search" role="search" action="/swap-shop/" method="get"><label class="ss-sr" for="ss-q">Search Duck&#39;s Swap Shop</label><input id="ss-q" name="q" type="search" placeholder="Search the Swap Shop" autocomplete="off"><label class="ss-sr" for="ss-cat">Category</label><select id="ss-cat" name="cat"><option value="all">All categories</option><option value="cards">Sports Cards</option><option value="books">Books</option><option value="other">Other Items</option></select><button type="submit">Search</button></form>
-<div class="ss-head-links"><a href="/#stores">Store entrance</a><a href="/gear.html">Gear Store</a><a href="/swap-shop/barter/" aria-current="page">Barter beta</a></div>
+<form class="ss-search" role="search" action="/swap-shop/" method="get"><label class="ss-sr" for="ss-q">Search Duck&#39;s Swap Shop</label><input id="ss-q" name="q" type="search" placeholder="Search the Swap Shop" autocomplete="off"><button type="submit">Search</button></form>
+<div class="ss-head-links"><a href="/#stores">Store entrance</a><a href="/gear.html">Gear Store</a><a href="/swap-shop/barter/" aria-current="page">Swap Shop beta</a></div>
 </div></div>
-<nav class="ss-cats" aria-label="Swap Shop categories"><ul><li><a href="/swap-shop/">All items<span class="n">28</span></a></li><li><a href="/swap-shop/sports-cards/">Sports Cards<span class="n">22</span></a></li><li><a href="/swap-shop/books/">Books<span class="n">4</span></a></li><li><a href="/swap-shop/other-items/">Other Items<span class="n">2</span></a></li><li><a href="/swap-shop/?swap=1">Swap eligible<span class="n">14</span></a></li><li><a href="/swap-shop/barter/" aria-current="page">Barter beta</a></li><li><a href="/gear.html">Rubber Duck Gear Store</a></li></ul></nav>
+<nav class="ss-cats" aria-label="Swap Shop categories"><ul>
+<li><a href="/swap-shop/barter/?tab=have">For Barter (HAVE)</a></li>
+<li><a href="/swap-shop/barter/?tab=sale">For Sale</a></li>
+<li><a href="/swap-shop/barter/?tab=want">Want Lists</a></li>
+<li><a href="/swap-shop/barter/post/">Post a listing</a></li>
+<li><a href="/swap-shop/barter/messages/">Messages</a></li>
+<li><a href="/swap-shop/barter/rules/">Rules</a></li>
+<li><a href="/swap-shop/">Classic catalog</a></li>
+</ul></nav>
 <main class="ss-wrap">
-<nav class="ss-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">&rsaquo;</span> <a href="/swap-shop/">Duck&#39;s Swap Shop&trade;</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Barter v1 Beta</span></nav>
+<nav class="ss-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/swap-shop/">Duck&#39;s Swap Shop™</a> › <span aria-current="page">Swap Shop v2 Beta</span></nav>
 
 <section class="bb-hero">
-<p class="bb-kicker">Duck&#39;s Swap Shop · Barter Escrow v1 Beta</p>
-<h1>Verified swaps, digital upfront, no site custody</h1>
-<p>Trade with other Founding Swappers. Both sides upload photos, video, condition notes, packed size, and ZIP before anyone commits. The site never holds an item or a trader&#39;s money.</p>
-<p>0% site commission during the beta. Flat membership later only if the beta succeeds.</p>
+<p class="bb-kicker">Duck&#39;s Swap Shop · v2 Beta</p>
+<h1>HAVE, For Sale, and Want Lists</h1>
+<p>A peer-to-peer marketplace for physical items and local skills. Browse live demand, post what you have or want, and trade directly with other members.</p>
+<p>$0 listing, swap, and membership fees. No points or tokens. The site never holds an item or a trader&#39;s money.</p>
 </section>
-<div class="bb-grid two">
-<article class="bb-card bb-tier">
-<h2>Tier 1 · Standard Verified Swap</h2>
-<p>Under $500 agreed value.</p>
-<ul class="bb-list">
-<li>$0 escrow fee and $0 site commission</li>
-<li>Founding Swappers verification</li>
-<li>Digital Upfront Record and Expectation Cap</li>
-<li>Tracked shipping, 72-hour post-delivery window</li>
-<li>One-strike permanent ban</li>
-</ul>
-<a class="ss-btn primary" href="/swap-shop/barter/trade/?demo=tier1">Try a Tier 1 demo trade</a>
-</article>
-<article class="bb-card bb-tier t2">
-<h2>Tier 2 · Escrow-Protected Swap</h2>
-<p>$500 or more, or optional on any trade if both traders choose it.</p>
-<ul class="bb-list">
-<li>Same Upfront Record and shipping flow as Tier 1</li>
-<li>Licensed third-party escrow hold (Escrow.com / PayKeeper adapter-ready)</li>
-<li>Sandbox mode so every step can be tested before live API keys</li>
-<li>Collateral released after delivery and the 72-hour window</li>
-</ul>
-<a class="ss-btn primary" href="/swap-shop/barter/trade/?demo=tier2">Try a Tier 2 demo trade</a>
-</article>
-</div>
+<div id="bb-market"></div>
 <section class="bb-card">
-<h2>Seven-step guided checklist</h2>
-<ol class="bb-list">
-<li>Upfront Record</li>
-<li>Shipping options</li>
-<li>Mutual commit, plus escrow hold on Tier 2</li>
-<li>3-business-day first-scan ship deadline</li>
-<li>Live tracking</li>
-<li>Delivery and 72-hour inspection window</li>
-<li>Auto-release / completion, with no positive-feedback gate</li>
-</ol>
+<h2>Day-1 trade modes</h2>
+<ul class="bb-list">
+<li>1-for-1 barter</li>
+<li>Bundles</li>
+<li>Giveaways</li>
+<li>Optional direct buy</li>
+</ul>
 <div class="bb-actions">
-<a class="ss-btn primary" href="/swap-shop/barter/founding/">Apply as a Founding Swapper</a>
-<a class="ss-btn" href="/swap-shop/barter/trade/">Open the trade preview</a>
-<a class="ss-btn" href="/swap-shop/barter/agreement.txt">Read the draft agreement</a>
+<a class="ss-btn primary" href="/swap-shop/barter/post/">Post a listing</a>
+<a class="ss-btn" href="/swap-shop/barter/trade/?demo=p2p">Try a peer-to-peer trade checklist</a>
+<a class="ss-btn" href="/swap-shop/barter/rules/">Read the rules</a>
 </div>
-</section>
-<section class="bb-card">
-<h2>What the site never does</h2>
-<ul class="bb-list">
-<li>Take physical custody of a trade item</li>
-<li>Hold trader money</li>
-<li>Charge a commission during the beta</li>
-<li>Require positive feedback to close a swap</li>
-</ul>
 </section>
 
 </main>
@@ -100,29 +70,19 @@
     <div class="sf-brand">
       <a class="sf-logo" href="/"><img src="/assets/trd/img/duck-banner.webp" width="268" height="230" alt="The Rubber Duck, site logo, link to home" loading="lazy" decoding="async">THE RUBBER DUCK&trade;</a>
       <p>An open archive of the Q era: every Q drop, the shows, X Space recordings, PDFs, memes and 63,722 X posts.</p>
-      <a class="sf-x" href="https://x.com/TheRubberDuck79" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4zm-1.2 17.9h1.9L7.1 4.2H5.1z"/></svg>Follow @TheRubberDuck79</a>
     </div>
-    <nav class="sf-col" aria-label="The archive">
-      <h2>The archive</h2>
-      <ul><li><a href="/videos.html">Videos</a></li><li><a href="/listening-room.html">Recordings</a></li><li><a href="/pdfs.html">PDFs</a></li><li><a href="/eo-library/">EO Library</a></li><li><a href="/ledger.html">Q-drop Ledger</a></li><li><a href="/ledger.html?view=photos">Photo Search</a></li><li><a href="/memes.html">Memes</a></li><li><a href="/x/">X Archive</a></li><li><a href="/newsroom.html">DUCK SAUCE</a></li><li><a href="/album.html">The Red Pill Album</a></li></ul>
+    <nav class="sf-col" aria-label="The archive"><h2>The archive</h2>
+      <ul><li><a href="/videos.html">Videos</a></li><li><a href="/swap-shop/">Swap Shop catalog</a></li><li><a href="/swap-shop/barter/">Swap Shop beta</a></li></ul>
     </nav>
-    <nav class="sf-col" aria-label="support the mission">
-      <h2>Support</h2>
-      <ul><li><a href="/sponsor.html">Sponsor the Site</a></li><li><a href="/#stores">Rubber Duck Gear &amp; Swap Shop</a></li><li><a href="https://rubberduck41.gumroad.com/l/ttmhx" target="_blank" rel="noopener">The book (Gumroad)</a></li><li><a href="https://buymeacoffee.com/re7l3hzgju/membership" target="_blank" rel="noopener">become a member</a></li><li><a href="https://buymeacoffee.com/re7l3hzgju" target="_blank" rel="noopener">support the mission</a></li></ul>
-    </nav>
-    <div class="sf-col">
-      <h2>Contact</h2>
-      <ul><li><a href="https://x.com/TheRubberDuck79" target="_blank" rel="noopener">Message @TheRubberDuck79 on X</a></li><li><a href="mailto:therubberduk@gmail.com">Email: therubberduk@gmail.com</a></li><li><a href="https://x.com/TheRubberDuck79" target="_blank" rel="noopener">Order and sponsor questions on X</a></li><li><button class="sf-btn" type="button" data-sug-open>Suggestion box</button></li></ul>
-    </div>
   </div>
-  <div class="sf-legal">
-    <p>Disclaimer: this is an independent archive of public posts, documents and recordings, kept for research and commentary. Third-party material belongs to its owners and is shown for reference. Nothing here is financial, legal or medical advice. Not affiliated with X, Spotify, Rumble, Gumroad or Buy Me a Coffee.</p>
-    <p>&copy; 2026 The Rubber Duck&trade;. All rights reserved.</p>
-  </div>
+  <div class="sf-legal"><p>&copy; 2026 The Rubber Duck&trade;. All rights reserved.</p></div>
 </footer>
-<script src="/assets/trd/suggest.js?v=20261103d" defer data-trd-keep></script>
 <script src="/assets/trd/onair.js?v=20261221l" defer data-trd-keep></script>
 
-
+<script src="/assets/swap-shop/barter/listings.js?v=3"></script>
+<script src="/assets/swap-shop/barter/session.js?v=3"></script>
+<script src="/assets/swap-shop/barter/store.js?v=3"></script>
+<script src="/assets/swap-shop/barter/e2ee.js?v=3"></script>
+<script src="/assets/swap-shop/barter/marketplace.js?v=3"></script>
 </body>
 </html>

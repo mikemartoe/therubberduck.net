@@ -84,6 +84,7 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_response(status)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
         self.send_header('Cache-Control', 'no-store')
+        self.send_header('X-Robots-Tag', 'noindex, noarchive')
         self.send_header('Content-Length', str(len(data)))
         self.end_headers()
         self.wfile.write(data)
@@ -96,8 +97,12 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         path = urlparse(self.path).path
         if path == '/api/swap/health':
-            return self._json({'ok': True, 'mode': 'preview', 'shippo': False, 'escrowCom': False})
+            return self._json({'ok': True, 'mode': 'preview', 'shippo': False, 'escrow': False})
         return super().do_GET()
+
+    def _headers_extra(self):
+        self.send_header('X-Robots-Tag', 'noindex, noarchive')
+        self.send_header('Access-Control-Allow-Origin', 'http://127.0.0.1:8765')
 
     def do_POST(self):
         path = urlparse(self.path).path
@@ -108,12 +113,15 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json({'source': 'preview', 'labelId': 'preview-' + uuid.uuid4().hex[:8], 'tracking': 'PREVIEW123'})
         if path == '/api/swap/webhooks/tracking':
             return self._json({'received': True})
-        if path == '/api/swap/escrow/quote':
-            v = float(body.get('agreedValue') or 0)
-            per = money(max(50, v * 0.026))
-            return self._json({'provider': 'escrow.com', 'mode': 'sandbox', 'feePerLeg': per, 'feeBothLegs': money(per * 2)})
-        if path == '/api/swap/escrow/holds':
-            return self._json({'id': 'sbx-' + uuid.uuid4().hex[:8], 'mode': 'sandbox', 'status': 'awaiting_funding'})
+        if path == '/api/swap/messages':
+            envl = body.get('envelope') or {}
+            if body.get('plaintext') or envl.get('plaintext'):
+                return self._json({'error': 'plaintext rejected'}, 400)
+            if not envl.get('ciphertext') or not envl.get('iv'):
+                return self._json({'error': 'ciphertext required'}, 400)
+            return self._json({'stored': True, 'ciphertextOnly': True, 'id': 'msg-' + uuid.uuid4().hex[:8]})
+        if path.startswith('/api/swap/escrow'):
+            return self._json({'error': 'Swap Shop does not operate escrow'}, 410)
         return self._json({'error': 'not found'}, 404)
 
     def log_message(self, fmt, *args):

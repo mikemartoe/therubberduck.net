@@ -54,3 +54,16 @@
 .bb-founding-meter{height:10px;background:#efe7d2;border-radius:999px;overflow:hidden;margin:8px 0}
 .bb-founding-meter span{display:block;height:100%;background:linear-gradient(90deg,#2EC4B6,#1a2140)}
 .ss-btn[disabled]{opacity:.55;cursor:not-allowed}
+.bb-tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px}
+.bb-tabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer}
+.bb-tabs button[aria-selected=true]{background:var(--navy2);color:var(--gold);border-color:var(--navy2)}
+.bb-filters{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 12px}
+.bb-filters label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.bb-filters input,.bb-filters select{font:16px system-ui,sans-serif;padding:8px;border:1px solid #cfc6ae;border-radius:6px}
+.bb-listing-pic{height:120px;background:#f1ecdf;border-radius:6px;display:flex;align-items:center;justify-content:center;margin:0 0 8px;overflow:hidden}
+.bb-listing-pic img{width:100%;height:100%;object-fit:contain}
+.bb-ph{color:var(--muted);font-weight:700}
+.bb-thread{display:grid;gap:8px;margin:10px 0}
+.bb-msg{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.bb-msg.me{background:#eef4ff}
+

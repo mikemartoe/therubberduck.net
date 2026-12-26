@@ -1,20 +1,47 @@
-/* Swap Shop Barter adapters. NOT DEPLOYED until the owner reviews the preview.
-   Secrets (Wrangler only, never committed):
-     SHIPPO_API_KEY, EASYPOST_API_KEY,
-     ESCROW_COM_EMAIL, ESCROW_COM_API_KEY,
-     PAYKEEPER_API_KEY, SHIPPO_WEBHOOK_SECRET
+/* Swap Shop v2 adapters. NOT DEPLOYED until the owner reviews the preview.
+   Day-1 trades are peer-to-peer. This Worker does not open, fund, or hold escrow.
+   Secrets (Wrangler only): SHIPPO_API_KEY, EASYPOST_API_KEY, TURNSTILE_SECRET_KEY
 */
 import { previewRates } from './preview-rates.js';
 
-const json = (obj, status = 200) =>
+const ALLOWED_ORIGIN = 'https://therubberduck.net';
+const hits = new Map();
+
+function corsHeaders(request) {
+  const origin = request.headers.get('Origin') || '';
+  const allow = origin === ALLOWED_ORIGIN || origin.startsWith('http://127.0.0.1') || origin.startsWith('http://localhost');
+  return {
+    'access-control-allow-origin': allow ? origin || ALLOWED_ORIGIN : ALLOWED_ORIGIN,
+    'access-control-allow-methods': 'GET,POST,OPTIONS',
+    'access-control-allow-headers': 'content-type,x-swap-member,cf-turnstile-response',
+    'x-robots-tag': 'noindex, noarchive',
+    'referrer-policy': 'no-referrer',
+    'x-content-type-options': 'nosniff',
+  };
+}
+
+const json = (request, obj, status = 200) =>
   new Response(JSON.stringify(obj), {
     status,
     headers: {
       'content-type': 'application/json; charset=utf-8',
       'cache-control': 'no-store',
-      'x-robots-tag': 'noindex, nofollow',
+      ...corsHeaders(request),
     },
   });
+
+function rateLimit(request) {
+  const ip = request.headers.get('CF-Connecting-IP') || 'local';
+  const now = Date.now();
+  const row = hits.get(ip) || { n: 0, t: now };
+  if (now - row.t > 60_000) {
+    row.n = 0;
+    row.t = now;
+  }
+  row.n += 1;
+  hits.set(ip, row);
+  return row.n <= 60;
+}
 
 async function readJson(request) {
   const text = await request.text();
@@ -22,178 +49,121 @@ async function readJson(request) {
   return JSON.parse(text);
 }
 
-async function shippoRates(env, body) {
-  const parcel = body.parcel || {};
-  const payload = {
-    address_from: { zip: String(body.fromZip || ''), country: 'US' },
-    address_to: { zip: String(body.toZip || ''), country: 'US' },
-    parcels: [{
-      length: String(parcel.lengthIn || 1),
-      width: String(parcel.widthIn || 1),
-      height: String(parcel.heightIn || 1),
-      distance_unit: 'in',
-      weight: String(parcel.weightLb || 1),
-      mass_unit: 'lb',
-    }],
-    async: false,
-  };
-  const res = await fetch('https://api.goshippo.com/shipments/', {
-    method: 'POST',
-    headers: {
-      Authorization: `ShippoToken ${env.SHIPPO_API_KEY}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(payload),
-  });
-  if (!res.ok) throw new Error('shippo ' + res.status);
-  const data = await res.json();
-  const rates = Array.isArray(data.rates) ? data.rates : [];
-  return {
-    source: 'live',
-    provider: 'shippo',
-    fromZip: body.fromZip,
-    toZip: body.toZip,
-    quotedAt: new Date().toISOString(),
-    expiresAt: new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString(),
-    options: rates.map((r) => ({
-      id: r.object_id,
-      carrier: r.provider,
-      service: r.servicelevel && r.servicelevel.name,
-      days: Number(r.estimated_days) || null,
-      eta: r.duration_terms || '',
-      price: Number(r.amount),
-      tracked: true,
-      preview: false,
-    })),
-  };
+function memberOf(request) {
+  return (request.headers.get('x-swap-member') || '').replace(/^@+/, '').trim();
 }
 
-async function easypostRates(env, body) {
-  const parcel = body.parcel || {};
-  const res = await fetch('https://api.easypost.com/v2/shipments', {
-    method: 'POST',
-    headers: {
-      Authorization: 'Basic ' + btoa(env.EASYPOST_API_KEY + ':'),
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      shipment: {
-        from_address: { zip: String(body.fromZip || ''), country: 'US' },
-        to_address: { zip: String(body.toZip || ''), country: 'US' },
-        parcel: {
-          length: Number(parcel.lengthIn) || 1,
-          width: Number(parcel.widthIn) || 1,
-          height: Number(parcel.heightIn) || 1,
-          weight: (Number(parcel.weightLb) || 1) * 16,
-        },
-      },
-    }),
-  });
-  if (!res.ok) throw new Error('easypost ' + res.status);
-  const data = await res.json();
-  const rates = Array.isArray(data.rates) ? data.rates : [];
-  return {
-    source: 'live',
-    provider: 'easypost',
-    fromZip: body.fromZip,
-    toZip: body.toZip,
-    quotedAt: new Date().toISOString(),
-    expiresAt: new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString(),
-    options: rates.map((r) => ({
-      id: r.id,
-      carrier: r.carrier,
-      service: r.service,
-      days: r.delivery_days,
-      eta: r.delivery_days ? r.delivery_days + ' days' : '',
-      price: Number(r.rate),
-      tracked: true,
-      preview: false,
-    })),
+function publicListing(listing, member) {
+  const out = {
+    id: listing.id,
+    kind: listing.kind,
+    category: listing.category,
+    title: listing.title,
+    handle: listing.handle,
+    estimatedValue: listing.estimatedValue,
+    fulfillment: listing.fulfillment,
+    tradeModes: listing.tradeModes || [],
   };
+  if (member) {
+    out.summary = listing.summary;
+    out.conditionOrScope = listing.conditionOrScope;
+    out.acceptsInTrade = listing.acceptsInTrade;
+  } else {
+    out.gated = true;
+  }
+  return out;
 }
 
-function escrowComFeePerLeg(agreedValue, payMethod) {
-  const v = Number(agreedValue) || 0;
-  let fee = Math.max(50, v * 0.026);
-  if (payMethod === 'card' || payMethod === 'paypal') fee += v * 0.0305;
-  return Math.round(fee * 100) / 100;
-}
+const memory = { messages: [] };
 
 export default {
   async fetch(request, env) {
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: corsHeaders(request) });
+    }
+    if (!rateLimit(request)) return json(request, { error: 'rate limited' }, 429);
+
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '') || '/';
 
     if (request.method === 'GET' && path === '/api/swap/health') {
-      return json({
+      return json(request, {
         ok: true,
         mode: env.SWAP_BARTER_MODE || 'preview',
         shippo: !!env.SHIPPO_API_KEY,
         easypost: !!env.EASYPOST_API_KEY,
-        escrowCom: !!(env.ESCROW_COM_EMAIL && env.ESCROW_COM_API_KEY),
-        paykeeper: !!env.PAYKEEPER_API_KEY,
+        turnstile: !!env.TURNSTILE_SECRET_KEY,
+        escrow: false,
       });
     }
 
     if (request.method === 'POST' && path === '/api/swap/rates') {
       const body = await readJson(request);
       try {
-        if (env.SHIPPO_API_KEY) return json(await shippoRates(env, body));
-        if (env.EASYPOST_API_KEY) return json(await easypostRates(env, body));
+        if (env.SHIPPO_API_KEY) {
+          const parcel = body.parcel || {};
+          const res = await fetch('https://api.goshippo.com/shipments/', {
+            method: 'POST',
+            headers: {
+              Authorization: `ShippoToken ${env.SHIPPO_API_KEY}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              address_from: { zip: String(body.fromZip || ''), country: 'US' },
+              address_to: { zip: String(body.toZip || ''), country: 'US' },
+              parcels: [{
+                length: String(parcel.lengthIn || 1),
+                width: String(parcel.widthIn || 1),
+                height: String(parcel.heightIn || 1),
+                distance_unit: 'in',
+                weight: String(parcel.weightLb || 1),
+                mass_unit: 'lb',
+              }],
+              async: false,
+            }),
+          });
+          if (res.ok) {
+            const data = await res.json();
+            return json(request, { source: 'live', provider: 'shippo', options: data.rates || [] });
+          }
+        }
       } catch (err) {
         console.error(JSON.stringify({ msg: 'live rates failed, using preview', err: String(err) }));
       }
-      return json(previewRates(body));
-    }
-
-    if (request.method === 'POST' && path === '/api/swap/labels') {
-      const body = await readJson(request);
-      if (!env.SHIPPO_API_KEY && !env.EASYPOST_API_KEY) {
-        return json({
-          source: 'preview',
-          labelId: 'preview-label-' + crypto.randomUUID(),
-          tracking: 'PREVIEW' + Math.floor(Math.random() * 1e10),
-          party: body.party || '',
-          note: 'Sandbox label. Connect SHIPPO_API_KEY or EASYPOST_API_KEY for live labels.',
-        });
-      }
-      return json({ error: 'Live label purchase is wired after owner approval.' }, 501);
+      return json(request, previewRates(body));
     }
 
     if (request.method === 'POST' && path === '/api/swap/webhooks/tracking') {
       const body = await readJson(request);
       console.log(JSON.stringify({ msg: 'tracking webhook', event: body.event || body.tracking_status || 'unknown' }));
-      return json({ received: true, mapped: body.tracking_status || body.event || null });
+      return json(request, { received: true });
     }
 
-    if (request.method === 'POST' && path === '/api/swap/escrow/quote') {
+    if (request.method === 'GET' && path === '/api/swap/listings') {
+      return json(request, { error: 'listings preview uses the static seed; member session required for details' }, 401);
+    }
+
+    if (request.method === 'POST' && path === '/api/swap/messages') {
+      const member = memberOf(request);
+      if (!member) return json(request, { error: 'member session required' }, 401);
       const body = await readJson(request);
-      const perLeg = escrowComFeePerLeg(body.agreedValue, body.payMethod || 'ach');
-      return json({
-        provider: body.provider || 'escrow.com',
-        mode: env.ESCROW_COM_API_KEY ? 'live-ready' : 'sandbox',
-        feePerLeg: perLeg,
-        feeBothLegs: Math.round(perLeg * 200) / 100,
-        collateralPerParty: Number(body.agreedValue) || 0,
-        paykeeper: 'Quote-only until a PayKeeper demo is booked.',
-      });
+      const envelope = body.envelope || {};
+      if (!envelope.ciphertext || !envelope.iv) return json(request, { error: 'ciphertext required' }, 400);
+      if (body.plaintext || envelope.plaintext) return json(request, { error: 'plaintext rejected' }, 400);
+      const stored = {
+        id: crypto.randomUUID(),
+        from: member,
+        to: String(body.to || ''),
+        envelope: { alg: envelope.alg, iv: envelope.iv, ciphertext: envelope.ciphertext },
+      };
+      memory.messages.push(stored);
+      return json(request, { stored: true, id: stored.id, ciphertextOnly: true });
     }
 
-    if (request.method === 'POST' && path === '/api/swap/escrow/holds') {
-      const body = await readJson(request);
-      if (env.ESCROW_COM_EMAIL && env.ESCROW_COM_API_KEY) {
-        return json({ error: 'Live Escrow.com hold creation waits for owner approval and partner setup.' }, 501);
-      }
-      return json({
-        id: 'sbx-' + crypto.randomUUID(),
-        mode: 'sandbox',
-        provider: body.provider || 'escrow.com',
-        status: 'awaiting_funding',
-        agreedValue: Number(body.agreedValue) || 0,
-        note: 'Sandbox hold. Site never receives funds.',
-      });
+    if (path.startsWith('/api/swap/escrow')) {
+      return json(request, { error: 'Swap Shop does not operate escrow. Optional protection is arranged outside therubberduck.net.' }, 410);
     }
 
-    return json({ error: 'not found' }, 404);
+    return json(request, { error: 'not found' }, 404);
   },
 };
