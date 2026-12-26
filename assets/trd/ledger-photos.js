@@ -121,6 +121,7 @@
   function placeholder(){
     if(!query) return;
     if(state.view==='photos') query.setAttribute('placeholder', isPhone()?PH_SHORT:PH_LONG);
+    else if(query.parentElement && query.parentElement.querySelector('.arc-ph')) query.setAttribute('placeholder',''); /* rolling prompts own the hint; a native placeholder here paints a second copy under them */
     else query.setAttribute('placeholder', isPhone()?'Search the Q drops':DROP_LONG);
   }
   function setViewButtons(){
