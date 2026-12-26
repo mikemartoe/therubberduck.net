@@ -1,0 +1,125 @@
+/* Rubber Duck Swap Shop & Exchange - Apple-style web app skin (mobile + PC), loaded only by /swap-shop/.
+   SF/Inter system type, obsidian background, frosted dark glass, ultra-thin chrome hairlines, liquid chrome / silver-white titles,
+   Rubber Duck avatar crimson accents (#E50914 / #DC143C). Zero yellow or gold. */
+body.ss{--ax-font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif;--ob-0:#000000;--ob-1:#0A0A0D;--ch-1:#1C1D24;--ch-2:#8E929E;--ch-3:#D8DCE3;--ruby:#E50914;--ruby-2:#DC143C;--hair:rgba(216,220,227,.16);--hair-hi:rgba(255,255,255,.26);background:radial-gradient(90% 50% at 50% 0%,#14151B 0%,#0A0A0D 55%,#000000 100%) fixed,#0A0A0D;color:#F5F5F7;font-family:var(--ax-font);-webkit-font-smoothing:antialiased}
+body.ss a{color:#E6E9EF}
+body.ss .ss-wrap{max-width:1240px}
+
+/* header: frosted glass bar */
+body.ss .ss-head{background:rgba(10,10,13,.72);border-bottom:1px solid var(--hair);box-shadow:0 1px 0 rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.45);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+body.ss .ss-logo .ll{font-family:var(--ax-font);font-weight:700;letter-spacing:-.025em}
+body.ss .ss-logo .ll span{color:#F5F5F7}
+body.ss .ss-logo .ll span.k-gold{color:#FFFFFF}
+body.ss .ss-logo .ll span.k-coral,body.ss .ss-logo .ll span.k-teal{color:#D8DCE3}
+body.ss .ss-logo .ll span.k-violet,body.ss .ss-logo .ll span.k-rose,body.ss .ss-logo .ll span.k-sky{color:#FFFFFF}
+body.ss .ss-logo .ll span.amp{color:var(--ruby)}
+body.ss .ss-logo .sub{font-family:var(--ax-font);font-weight:500;letter-spacing:.16em;color:var(--ch-2)}
+body.ss .ss-head-links a,body.ss .ss-cart-btn{color:#F5F5F7;font-family:var(--ax-font);font-weight:500;border:1px solid var(--hair-hi);border-radius:980px;background:rgba(255,255,255,.06);padding:7px 13px}
+body.ss .ss-head-links a[aria-current]{background:rgba(255,255,255,.12);border-color:var(--hair-hi)}
+body.ss .ss-head-links a:hover,body.ss .ss-cart-btn:hover{background:rgba(255,255,255,.12)}
+body.ss .ss-cart-count{background:rgba(255,255,255,.16);color:#fff}
+body.ss .ss-cart-count.has{background:var(--ruby);color:#fff}
+
+/* search: rounded Apple field */
+body.ss .ss-search{border:1px solid var(--hair-hi);border-radius:980px;background:rgba(255,255,255,.08);overflow:hidden}
+body.ss .ss-search input[type=search]{background:transparent;color:#fff;font-family:var(--ax-font)}
+body.ss .ss-search input[type=search]::placeholder{color:#9BA0AB}
+body.ss .ss-search select{background:#1C1D24;color:#F5F5F7;border-left:1px solid var(--hair)}
+body.ss .ss-search button{background:linear-gradient(180deg,#ffffff,#E3E6EC);color:#0A0A0D;font-family:var(--ax-font);font-weight:600;border-left:0}
+
+/* category bar: segmented, pill-like */
+body.ss .ss-cats{background:rgba(10,10,13,.6);border-bottom:1px solid var(--hair);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+body.ss .ss-cats a{color:#C7CBD4;font-family:var(--ax-font);font-weight:500;letter-spacing:-.01em;border-bottom:2px solid transparent}
+body.ss .ss-cats a:hover{color:#fff}
+body.ss .ss-cats a[aria-current]{color:#fff;border-bottom-color:var(--ruby);font-weight:600}
+
+/* breadcrumbs, titles */
+body.ss .ss-crumbs{color:#9BA0AB;font-family:var(--ax-font)}
+body.ss .ss-crumbs a{color:#D8DCE3}
+body.ss .ss-crumbs [aria-current]{color:#fff}
+body.ss h1.ss-h1{font-family:var(--ax-font);font-weight:700;font-size:clamp(28px,4.2vw,44px);line-height:1.06;letter-spacing:-.035em;margin:18px 0 6px;color:#fff;background:linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 38%,#C9CED8 52%,#EEF0F4 70%,#FFFFFF 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+body.ss .ss-lead{color:#C7CBD4;letter-spacing:-.01em}
+body.ss .ss-count{color:#AEB4C0}
+
+/* category tiles: glass cards */
+body.ss .ss-tile{background:linear-gradient(180deg,rgba(28,29,36,.82),rgba(10,10,13,.9));color:#fff;border-radius:18px;border:1px solid var(--hair);box-shadow:0 10px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .15s ease,border-color .15s ease}
+body.ss .ss-tile:hover{transform:translateY(-1px);border-color:var(--hair-hi)}
+body.ss .ss-tile img,body.ss .ss-tile .ti{border-radius:12px;background:rgba(255,255,255,.06)}
+body.ss .ss-tile b{font-family:var(--ax-font);font-weight:600;letter-spacing:-.02em;color:#fff;font-size:18px}
+body.ss .ss-tile span{color:#C7CBD4}
+
+/* notes */
+body.ss .ss-note{background:rgba(255,255,255,.05);border:1px solid var(--hair);border-left:3px solid var(--ruby);border-radius:14px;color:#E6E9EF}
+body.ss .ss-note b{color:#fff}
+body.ss .ss-note a{color:#fff}
+
+/* toolbar + sort */
+body.ss .ss-sort{color:#C7CBD4}
+body.ss .ss-sort select{font-family:var(--ax-font);border:1px solid var(--hair-hi);border-radius:10px;background:#1C1D24;color:#F5F5F7}
+
+/* listing cards */
+body.ss .ss-card{background:linear-gradient(180deg,rgba(28,29,36,.78),rgba(10,10,13,.92));border:1px solid var(--hair);border-radius:18px;color:#F5F5F7;box-shadow:0 8px 22px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .15s ease,border-color .15s ease}
+body.ss .ss-card:hover{box-shadow:0 12px 30px rgba(0,0,0,.5);border-color:var(--hair-hi);transform:translateY(-1px)}
+body.ss .ss-pic{background:#14151B}
+body.ss .ss-ct{color:#F5F5F7;letter-spacing:-.01em}
+body.ss .ss-cp{color:#fff}
+body.ss .ss-cp.soon{color:#C7CBD4}
+body.ss .ss-cc,body.ss .ss-cs{color:#AEB4C0}
+body.ss .ss-swap{background:rgba(229,9,20,.14);color:#fff;border:1px solid rgba(229,9,20,.7)}
+body.ss .ss-pic .ss-swap{background:rgba(28,5,7,.88)}
+body.ss .ss-badge-soon{background:rgba(255,255,255,.08);color:#E6E9EF;border:1px solid var(--hair)}
+body.ss .ss-soldsec{border-top:1px solid var(--hair)}
+
+/* cart drawer */
+body.ss .ss-cart{background:#0F0F13;color:#F5F5F7;font-family:var(--ax-font)}
+body.ss .ss-cart-top{background:rgba(28,29,36,.9);border-bottom:1px solid var(--hair)}
+body.ss .ss-cart-top h2{font-family:var(--ax-font);font-weight:700;letter-spacing:-.025em;color:#fff}
+body.ss .ss-cart-x{border:1px solid var(--hair-hi);color:#fff}
+body.ss .ss-cart-msg{background:rgba(255,255,255,.06);border:1px solid var(--hair);color:#F5F5F7}
+body.ss .ss-cart-row{border-bottom:1px solid var(--hair)}
+body.ss .ss-cart-thumb img{background:#1C1D24}
+body.ss .ss-cart-info a,body.ss .ss-cart-price{color:#F5F5F7}
+body.ss .ss-cart-empty{color:#AEB4C0}
+body.ss .ss-cart-foot{background:#0A0A0D;border-top:1px solid var(--hair)}
+body.ss .ss-cart-ship,body.ss .ss-cart-min{color:#AEB4C0}
+body.ss .ss-cart-bar{background:#1C1D24}
+body.ss .ss-cart-bar span{background:linear-gradient(90deg,#B0060F,#E50914)}
+body.ss .ss-cart-prog-t{color:#F5F5F7}
+body.ss .ss-cart-prog-t.ok{color:#7BD88F}
+body.ss .ss-btn.primary,body.ss .ss-cart-checkout{background:linear-gradient(180deg,#ffffff,#E3E6EC);color:#0A0A0D;border-color:transparent;border-radius:980px}
+body.ss .ss-cart-checkout:disabled{background:#2A2B33;color:#8E929E;border-color:#2A2B33}
+body.ss .ss-cart-keep{color:#D8DCE3}
+
+/* XRP announcement bar on this page: chrome + crimson instead of gold */
+body.ss .xrp-bar{box-shadow:0 0 0 1px rgba(216,220,227,.38),0 0 0 2px rgba(255,255,255,.06),inset 0 1px 0 rgba(255,255,255,.12),0 10px 28px rgba(0,0,0,.55)!important}
+body.ss .xrp-bar::before{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(232,236,242,.02))!important}
+body.ss .xrp-bar::after{background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.18) 35%,rgba(255,255,255,.5) 50%,rgba(232,236,242,.22) 65%,rgba(255,255,255,0) 100%)}
+body.ss .xrp-bar-a{color:#FFFFFF!important;text-decoration-color:#D8DCE3!important}
+body.ss .xrp-bar-pill,body.ss .xrp-ico{color:#FFFFFF!important;background:linear-gradient(180deg,#E50914,#B0060F)!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 10px rgba(229,9,20,.35)!important;text-shadow:none}
+body.ss .xrp-bar-pill i{background:#fff!important;box-shadow:0 0 0 2px rgba(255,255,255,.5)!important}
+body.ss .xrp-pay{border:1px solid rgba(216,220,227,.45)!important;border-bottom:2px solid #8E929E!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 16px rgba(0,0,0,.45)!important}
+body.ss .xrp-pay,body.ss .xrp-pay:link,body.ss .xrp-pay:visited{color:#FFFFFF!important}
+
+@media (max-width:600px){
+  body.ss .ss-logo .ll{font-size:21px}
+  body.ss h1.ss-h1{margin-top:14px}
+}
+
+/* shared site chrome on this page only: nav, footer and signup pop-up moved from gold to chrome / silver-white */
+body.ss .tn-links a:hover,body.ss .tn-links a:focus-visible,body.ss .tn-links a[aria-current="page"]{color:#FFFFFF;border-bottom-color:#D8DCE3}
+body.ss .tn-q:focus{border-color:#D8DCE3;box-shadow:0 0 0 2px rgba(216,220,227,.25)}
+body.ss .tn-mag{color:#D8DCE3}
+body.ss .tn-btn{border-color:rgba(216,220,227,.35);background:#14151B;color:#F5F5F7}
+body.ss .tn-btn[aria-expanded="true"]{background:#1C1D24;border-color:#D8DCE3}
+body.ss .tn-res .tn-k{background:#1C1D24;color:#F5F5F7}
+body.ss .tn-res .tn-x{border-top-color:rgba(216,220,227,.2);color:#F5F5F7}
+body.ss .sf-col h2{color:#D8DCE3;font-family:var(--ax-font);letter-spacing:.12em}
+body.ss footer.site-foot a:hover,body.ss footer.site-foot a:focus-visible,body.ss .sf-btn:hover,body.ss .sf-btn:focus-visible{color:#FFFFFF;border-bottom-color:#D8DCE3}
+body.ss footer.site-foot a.sf-x:hover,body.ss footer.site-foot a.sf-x:focus-visible{border-color:#D8DCE3}
+body.ss :focus-visible.sf-btn,body.ss footer.site-foot a:focus-visible{outline-color:#FFFFFF}
+body.ss .trd-signup-card{background-image:radial-gradient(120% 60% at 20% 0%,rgba(216,220,227,.12),rgba(0,0,0,0) 52%);box-shadow:rgba(216,220,227,.28) 0 0 0 1px inset,rgba(10,10,13,.88) 0 0 0 7px inset}
+body.ss .trd-signup-k,body.ss .trd-signup-x,body.ss .trd-signup-ok,body.ss .trd-signup-ok-h,body.ss .trd-signup-err{color:#E6E9EF}
+body.ss .trd-signup-x:hover{background:rgba(216,220,227,.12);color:#FFFFFF}
+body.ss .trd-signup-email{box-shadow:inset 0 0 0 1px rgba(216,220,227,.45)}
+body.ss .trd-signup-email:focus{box-shadow:inset 0 0 0 2px #D8DCE3}
+body.ss .trd-signup-go:focus-visible{outline-color:#FFFFFF}
