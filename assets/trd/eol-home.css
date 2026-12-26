@@ -614,3 +614,200 @@ body.eol-home .hb-spon::before{
   height:2px;
   background:linear-gradient(90deg,rgba(208,175,108,.15),#D0AF6C 22%,#E4C98A 50%,#D0AF6C 78%,rgba(208,175,108,.15));
 }
+
+/* 2026-12-26 PREVIEW v2 (preview/homepage-hero-clean): Mike 2:44 PM ET markups.
+   XRP pill moves beside the Commander-in-Chief coin, coin becomes the mission button
+   with a shimmer and shadowed hover card, PC Walkman folds Side A into the lyrics header,
+   PC stack hint moves to the bottom of the rack, PC sponsors tile matches the shop tiles.
+   Preview only, not merged to main. */
+
+/* Coin is the mission button. */
+body.eol-home .hello-btn.hello-coin{cursor:pointer}
+body.eol-home .coin-mission-tip{
+  position:absolute;left:50%;top:calc(100% + 10px);z-index:8;
+  transform:translateX(-50%) translateY(4px);
+  padding:7px 12px 6px;border-radius:8px;
+  background:rgba(6,9,20,.94);
+  border:1px solid rgba(214,175,96,.55);
+  color:#F6F1E4;
+  font-family:var(--eo-body, var(--body, sans-serif));
+  font-size:12px;font-weight:700;letter-spacing:.02em;line-height:1.2;
+  white-space:nowrap;text-transform:none;
+  box-shadow:0 10px 28px rgba(0,0,0,.72),0 2px 6px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.35);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .18s ease,transform .18s ease,visibility .18s ease;
+}
+@media (hover:hover) and (pointer:fine){
+  body.eol-home .hello-btn.hello-coin:hover .coin-mission-tip,
+  body.eol-home .hello-btn.hello-coin:focus-visible .coin-mission-tip{
+    opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);
+  }
+}
+body.eol-home .hello-btn.hello-coin:focus-visible .coin-mission-tip{
+  opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);
+}
+/* The old beside-coin captions are replaced by the hover card, and on the English homepage by the XRP pill. */
+body.eol-home.xrp-by-coin .hello-hint,
+body.eol-home.xrp-by-coin .hello-coin-cap{display:none!important}
+
+/* Slight metallic shimmer, already clipped to the coin face. Keep it subtle. */
+body.eol-home .hello-btn-shine::after{
+  background:linear-gradient(105deg,
+    transparent 0%,
+    rgba(255,248,220,0) 32%,
+    rgba(255,252,240,.78) 48%,
+    rgba(228,201,138,.28) 58%,
+    transparent 74%);
+}
+
+/* Mission oath dialog: deeper shadowed backdrop and gold-bordered card shadow. */
+body.eol-home .mission-dlg::backdrop{
+  background:rgba(4,7,16,.86);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+body.eol-home .mission-dlg-card{
+  box-shadow:0 0 0 1px rgba(228,201,138,.95),0 0 0 3px rgba(8,10,22,.9),0 28px 80px rgba(0,0,0,.78),0 8px 24px rgba(0,0,0,.55);
+}
+
+/* Mobile: one tight row [INSTALL APP] (COIN) [XRP pill]. */
+@media (max-width:899px){
+  body.eol-home.xrp-by-coin .hello > .xrp-bar.xrp-top.xrp-top-mob{
+    position:absolute;
+    left:calc(50% + (var(--coin) / 2) + 8px);
+    right:auto;
+    top:50%;
+    transform:translateY(-50%);
+    margin:0;
+    width:max-content;
+    max-width:calc(50% - (var(--coin) / 2) - 12px);
+    z-index:6;
+  }
+  body.eol-home.xrp-by-coin .hello > .xrp-bar.xrp-top.xrp-top-mob .xrp-bar-pill{
+    font-size:10px;
+    letter-spacing:.03em;
+    padding:5px 9px;
+    gap:4px;
+    max-width:100%;
+    box-sizing:border-box;
+    white-space:normal;
+    line-height:1.05;
+  }
+  body.eol-home .xrp-lines{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05}
+  body.eol-home .xrp-l1,body.eol-home .xrp-l2{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  body.eol-home .xrp-l1 i{flex:none}
+}
+@media (max-width:379px){
+  body.eol-home.xrp-by-coin .hello > .xrp-bar.xrp-top.xrp-top-mob{
+    left:calc(50% + (var(--coin) / 2) + 6px);
+    max-width:calc(50% - (var(--coin) / 2) - 8px);
+  }
+  body.eol-home.xrp-by-coin .hello > .xrp-bar.xrp-top.xrp-top-mob .xrp-bar-pill{
+    font-size:8.6px;
+    letter-spacing:.01em;
+    padding:5px 6px;
+  }
+  body.eol-home .xrp-l1,body.eol-home .xrp-l2{gap:3px}
+}
+@media (max-width:359px){
+  body.eol-home.xrp-by-coin .hello > .xrp-bar.xrp-top.xrp-top-mob .xrp-bar-pill{
+    font-size:8px;
+    letter-spacing:0;
+    padding:4px 5px;
+  }
+}
+
+/* PC: XRP pill sits beside the coin in the left banner slot. */
+@media (min-width:900px){
+  body.eol-home .banner .hb-left{
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:12px;
+  }
+  body.eol-home .banner .hb-left > .xrp-bar.xrp-top.xrp-top-desk{
+    position:relative!important;
+    left:auto!important;
+    top:auto!important;
+    right:auto!important;
+    width:max-content!important;
+    margin:0;
+    flex:none;
+  }
+  body.eol-home .banner .hb-left > .xrp-bar.xrp-top.xrp-top-desk .xrp-bar-pill{
+    font-size:11px;
+    letter-spacing:.06em;
+    padding:6px 12px;
+  }
+
+  /* Fold Side A into the lyrics header and drop the separate plaque. */
+  body.eol-home.xrp-by-coin .b-bay1 .b-plaque{display:none!important}
+  body.eol-home.xrp-by-coin .b-bay1 .stk-lyric{margin-top:0}
+
+  /* Move the stack hint to the bottom of the center rack, paired with Twelve rooms. */
+  body.eol-home .b-bay2 .tcase-wrap{position:relative}
+  body.eol-home .b-bay2 .stk-bar.stk-bar-bottom{
+    position:static;
+    top:auto;
+    bottom:auto;
+    left:auto;
+    right:auto;
+    transform:none;
+    height:auto;
+    width:max-content;
+    max-width:100%;
+    margin:8px auto 2px;
+    justify-content:center;
+  }
+  body.eol-home .b-bay2 .tc-cap{margin-top:2px;margin-bottom:8px}
+}
+
+/* PC sponsors tile matches the two neighboring shop tiles. */
+body.eol-home .hb-spon-go{display:none}
+@media (min-width:900px){
+  body.eol-home .banner .hb-right > .hb-spon{
+    height:88px;
+    --sh:88px;
+    width:168px;
+    --sw:168px;
+    border-radius:8px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding:8px 6px 6px;
+    box-sizing:border-box;
+    background:radial-gradient(80% 50% at 50% 58%,rgba(228,201,138,.10),rgba(0,0,0,0) 70%),linear-gradient(160deg,#1C2448 0%,#151B33 50%,#0E1224 100%);
+    box-shadow:inset 0 0 0 1px rgba(208,175,108,.55),0 0 0 1px #0a0d1c,0 6px 16px rgba(0,0,0,.55);
+  }
+  body.eol-home .banner .hb-right > .hb-spon .hb-sign-n{
+    font-size:11px;
+    line-height:1.05;
+  }
+  body.eol-home .banner .hb-right > .hb-spon .hb-spon-go{
+    display:inline-flex;
+    align-items:center;
+    gap:3px;
+    margin-top:auto;
+    padding:3px 8px 3px 9px;
+    border-radius:4px;
+    background:linear-gradient(160deg,#1C2448 0%,#151B33 55%,#0E1224 100%);
+    border:1px solid rgba(208,175,108,.85);
+    color:#E4C98A;
+    font-family:var(--eo-body, var(--body, sans-serif));
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    line-height:1;
+    white-space:nowrap;
+  }
+  body.eol-home .banner .hb-right > .hb-spon .hb-spon-go svg{width:12px;height:12px}
+  body.eol-home .banner .hb-right > .hb-spon .hb-sign-k{font-size:10px;letter-spacing:.1em}
+  body.eol-home .banner .hb-right > .hb-spon .hb-sign-n{font-size:12px;line-height:1.02}
+}
+
+@media (prefers-reduced-motion:reduce){
+  body.eol-home .coin-mission-tip{transition:none}
+  body.eol-home .hello-btn-shine::after{animation:none;display:none}
+}
