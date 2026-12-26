@@ -300,6 +300,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .foot{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font:600 12px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .foot nav{display:flex;gap:22px;flex-wrap:wrap}.foot a:hover{color:var(--gold-bright)}
 
+/* 2026-12-26: Back + Home buttons inside the web app (Duck: 'we need a back button and a home button inside the web app') */
+.appnav{border-top:1px solid rgba(208,175,108,.22)}
+.appnav-in{max-width:1200px;margin:0 auto;padding:8px 24px;display:flex;align-items:center;gap:10px}
+.appnav .btn{min-height:44px;min-width:44px;white-space:nowrap}
+.appnav .appnav-home{border-color:var(--gold-bright)}
+@media (max-width:900px){.appnav-in{padding:8px 16px}}
+@media (max-width:380px){.appnav .btn{padding:0 12px}}
+
 /* responsive */
 @media (max-width:1100px){
   .feat,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -358,7 +366,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <a class="btn alerts" id="alertsBtn" href="/alerts/" aria-label="Alerts and push notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg><span class="lbl">Alerts</span><i class="dot" aria-hidden="true"></i></a>
 <button class="btn gold" id="installTop" type="button" aria-label="Install App"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg><span class="lbl-sm">Install App</span></button>
 </div>
-</div></header>
+</div>
+<nav class="appnav" aria-label="Web app navigation"><div class="appnav-in">
+<button class="btn appnav-back" id="appBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Back</span></button>
+<a class="btn appnav-home" id="appHome" href="/app/" aria-label="Home, web app home screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5.5h4V20"/></svg><span>Home</span></a>
+</div></nav>
+</header>
 
 <main class="page">
 <div class="head"><h1>Q DROPS. DATES. RESEARCH.</h1><p id="dateLine"></p></div>
@@ -602,4 +615,33 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 })();
 })();
 </script>
+<script>
+/* Back + Home inside the web app (Dec 26, 2026). Marks this tab as coming from the web app so rooms
+   opened from here show the same Back + Home bar (assets/trd/app-nav.js). */
+(function(){
+  try{sessionStorage.setItem('trd-app-nav','1');}catch(e){}
+  var back=document.getElementById('appBack'),home=document.getElementById('appHome');
+  function sameOriginReferrer(){try{return !!document.referrer&&new URL(document.referrer).origin===location.origin&&document.referrer!==location.href;}catch(e){return false;}}
+  function toTop(){
+    var q=document.getElementById('q');
+    if(q&&q.value){q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));}
+    var wrap=document.getElementById('appSearchWrap');if(wrap)wrap.classList.remove('has-value');
+    if(location.search||location.hash){try{history.replaceState(null,'','/app/');}catch(e){}}
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  if(back)back.addEventListener('click',function(){
+    if(window.history.length>1&&sameOriginReferrer()){
+      var before=location.href;window.history.back();
+      setTimeout(function(){if(location.href===before)toTop();},700);
+      return;
+    }
+    toTop();
+  });
+  if(home)home.addEventListener('click',function(e){
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+    e.preventDefault();toTop();
+  });
+})();
+</script>
+<script src="/assets/trd/app-nav.js?v=20261226f" defer data-trd-keep></script>
 </body></html>
