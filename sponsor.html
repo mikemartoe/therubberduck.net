@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rubberduck Business &amp; Service Sponsors | Business-Card Ads, $50 a Month | The Rubber Duck&trade;</title>
-<meta name="theme-color" content="#262a2f">
+<meta name="theme-color" content="#0C1020">
 <style>
 
 @font-face{font-family:'Bungee';src:url('/assets/trd/fonts/Bungee-Regular.woff2') format('woff2'),url('/assets/trd/fonts/Bungee-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
@@ -1439,5 +1439,37 @@ var SPONSOR = {
 <script src="/assets/trd/onair.js?v=20261221l" defer data-trd-keep></script>
 <script src="/assets/xrp/xrp-buttons.js?v=1" defer></script>
 <script src="/assets/trd/app-nav.js?v=20261226f" defer data-trd-keep></script>
+<style id="trd-navy-gold-sponsor">
+/* Sponsor page in the standard navy-and-gold site theme. Duck, Dec 26, 2026: "I thought we got rid of all the browns end that color scheme". Page chrome only; sponsor ad artwork untouched. */
+:root{
+  --bg:#0C1020; --bg-deep:#0A0D1A; --topbar:#0A0D1A;
+  --surface-1:#151B33; --surface-2:#1C2444; --well:#121833;
+  --border:#2A3358; --rule:rgba(208,175,108,.22);
+  --text:#F6F1E4; --head:#F6F1E4; --muted:#C9C0A8;
+  --accent:#D0AF6C; --accent-hover:#E4C98A; --accent-text:#E4C98A;
+}
+html{background:#0C1020}
+body{background:#0C1020!important;background-image:none!important;color:var(--text)}
+body::before{background:radial-gradient(120% 70% at 50% 0%,#151B33 0%,#0C1020 55%,#0A0D1A 100%)!important}
+header.top{background:#0A0D1A!important;border-bottom:1px solid #2A3358!important}
+header.top .brand::after{background:#D0AF6C!important}
+header.top .sp-room-back{color:#E4C98A}
+header.top .sp-room-back .sep{color:#8f835f}
+header.top .sp-room-back:hover{color:#fff;background:#151B33}
+main a{color:#E4C98A}
+main a:hover{color:#F2DFA8}
+.plaques li,.rc,.rc.gold{background:#151B33!important;border-color:#2A3358!important}
+.qd-post{border-color:#2A3358;border-left-color:#D0AF6C;background:#151B33}
+.qd-media{background:#121833}
+::selection{background:#D0AF6C;color:#0C1020}
+/* Phone only: keep the room title and the "the rubber duck" line from colliding. Desktop unchanged. */
+@media (max-width:699px){
+  header.top .nav{padding:10px 16px;align-items:center;gap:10px}
+  header.top .brand{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:0;padding:2px 0 6px}
+  header.top .brand b{font-size:1.18rem;line-height:1.18}
+  header.top .brand span{white-space:nowrap}
+  header.top .sp-room-back{flex:0 0 auto;white-space:nowrap}
+}
+</style>
 </body>
 </html>
