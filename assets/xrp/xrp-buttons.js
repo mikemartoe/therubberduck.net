@@ -114,7 +114,7 @@
       return;
     }
     var tg = document.querySelector('a.btn.tg-ob'); // tee pages with color/size selects
-    var plain = tg || document.querySelector('main a[href*="buy.stripe.com"]') || document.querySelector('a[href*="buy.stripe.com"]');
+    var plain = tg || document.querySelector('main a[href*="paypal.com"], main a[href*="buy.stripe.com"]') || document.querySelector('a[href*="paypal.com"], a[href*="buy.stripe.com"]');
     if (!plain || plain.parentNode.querySelector('.xrp-pay')) return;
     var b = xrpButton('xrp-pay-shop');
     function sync2() {
@@ -148,7 +148,7 @@
     if (!actions || actions.querySelector('.xrp-pay')) return;
     var a = xrpButton('xrp-pay-swap');
     a.href = url({ type: 'swap', cart: [{ id: id, qty: 1 }] });
-    var stripe = actions.querySelector('a.ss-btn.primary[href*="buy.stripe.com"]');
+    var stripe = actions.querySelector('a.ss-btn.primary[href*="paypal.com"], a.ss-btn.primary[href*="buy.stripe.com"]');
     if (stripe) actions.insertBefore(a, stripe.nextSibling); else actions.appendChild(a);
     if (cat[id].c < 2500) actions.parentNode.appendChild(note('Swap Shop orders have a $25 minimum. Add this to your cart with other items to pay with XRP.'));
     if (cat[id].c < 2500) a.hidden = true;
@@ -174,11 +174,11 @@
   // ---------- Sponsor ----------
   function sponsor() {
     if (!/^\/sponsor\.html$/.test(location.pathname)) return;
-    var map = { '3cI8wP4Xq34s0qj7rN9IQ1i': 'sponsor-monthly', '9B628r3Tm6gE0qj6nJ9IQ1l': 'sponsor-3-months', '6oUaEXahK0Wk1unbI39IQ1m': 'sponsor-6-months', 'dRm6oH4Xq8oM6OHaDZ9IQ1j': 'sponsor-year' };
-    document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function (buy) {
-      var id = (buy.getAttribute('href').match(/buy\.stripe\.com\/([A-Za-z0-9]+)/) || [])[1];
-      if (!map[id] || buy.parentNode.querySelector('.xrp-pay')) return;
-      var a = xrpButton('xrp-pay-sponsor'); a.href = url({ type: 'sponsor', item: map[id] });
+    var map = { 'monthly': 'sponsor-monthly', '3-months': 'sponsor-3-months', '6-months': 'sponsor-6-months', 'year': 'sponsor-year' };
+    document.querySelectorAll('#rate .buy[data-plan]').forEach(function (buy) {
+      var plan = buy.getAttribute('data-plan');
+      if (!map[plan] || buy.parentNode.querySelector('.xrp-pay')) return;
+      var a = xrpButton('xrp-pay-sponsor'); a.href = url({ type: 'sponsor', item: map[plan] });
       buy.parentNode.insertBefore(a, buy.nextSibling);
     });
   }

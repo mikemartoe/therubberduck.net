@@ -31,9 +31,9 @@ def pending(name):
     return 'https://buy.stripe.com/PENDING-' + name
 
 # Live manual-capture special-order links, created Oct 26 2026 on acct_1NvT2xGC9fEXRvQS (see trd-merch/stripe-links.json)
-SIGNED_TEE_SP_SXL = 'https://buy.stripe.com/bJefZhahKgVi5KD6nJ9IQ1a'   # plink_1UUrumGC9fEXRvQSXijL69MJ
-SIGNED_TEE_SP_2XL = 'https://buy.stripe.com/14A8wPcpSbAY5KD9zV9IQ1b'   # plink_1UUrv4GC9fEXRvQSq9AYflZc
-SIGNED_TEE_SP_3XL = 'https://buy.stripe.com/4gM5kDblO7kI4Gz9zV9IQ1c'   # plink_1UUrvCGC9fEXRvQS3MjhbEb9
+SIGNED_TEE_SP_SXL = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=mjmartoe%40gmail.com&item_name=Signed+Duck+Tee+Special+Order+%28S-XL%29&item_number=signed-tee-special-s-xl&amount=40.00&currency_code=USD&no_shipping=2&shipping=8.95&return=https%3A%2F%2Ftherubberduck.net%2Fgear.html&cancel_return=https%3A%2F%2Ftherubberduck.net%2Fgear.html'   # plink_1UUrumGC9fEXRvQSXijL69MJ
+SIGNED_TEE_SP_2XL = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=mjmartoe%40gmail.com&item_name=Signed+Duck+Tee+Special+Order+%282XL%29&item_number=signed-tee-special-2xl&amount=42.00&currency_code=USD&no_shipping=2&shipping=8.95&return=https%3A%2F%2Ftherubberduck.net%2Fgear.html&cancel_return=https%3A%2F%2Ftherubberduck.net%2Fgear.html'   # plink_1UUrv4GC9fEXRvQSq9AYflZc
+SIGNED_TEE_SP_3XL = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=mjmartoe%40gmail.com&item_name=Signed+Duck+Tee+Special+Order+%283XL%29&item_number=signed-tee-special-3xl&amount=44.00&currency_code=USD&no_shipping=2&shipping=8.95&return=https%3A%2F%2Ftherubberduck.net%2Fgear.html&cancel_return=https%3A%2F%2Ftherubberduck.net%2Fgear.html'   # plink_1UUrvCGC9fEXRvQS3MjhbEb9
 
 # Signed listings: which lineup colors are special orders today and why (Printful variant mapping, checked Oct 26 2026
 # against trd-merch/printful-map.json and the Printful catalog dumps).
@@ -41,12 +41,12 @@ SIGNED = {
     'signed-dad-hat': {
         # Yupoong 6245CM in Printful has Black, White and Navy; it has no Gold, Tiffany Blue or Hot Pink.
         'special': ['Gold', 'Tiffany Blue', 'Hot Pink'],
-        'special_link': 'https://buy.stripe.com/8x2fZh9dG8oMdd5bI39IQ1d',  # plink_1UUrvKGC9fEXRvQSK5Zmr6An
+        'special_link': 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=mjmartoe%40gmail.com&item_name=Signed+TRD+Red+Pill+Hat+-+Baseball+Cap+%28Special+Order%29&item_number=signed-dad-hat-special&amount=45.00&currency_code=USD&no_shipping=2&shipping=8.95&return=https%3A%2F%2Ftherubberduck.net%2Fgear.html&cancel_return=https%3A%2F%2Ftherubberduck.net%2Fgear.html',  # plink_1UUrvKGC9fEXRvQSK5Zmr6An
     },
     'signed-trucker-hat': {
         # Richardson 112 in Printful: only "Black / White" (black front, white mesh) matches the lineup, shown as Black.
         'special': ['White', 'Navy', 'Gold', 'Tiffany Blue', 'Hot Pink'],
-        'special_link': 'https://buy.stripe.com/6oU9ATahKbAYdd56nJ9IQ1e',  # plink_1UUrvRGC9fEXRvQSdmlmIAGr
+        'special_link': 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=mjmartoe%40gmail.com&item_name=Signed+TRD+Red+Pill+Hat+-+Trucker+Hat+%28Special+Order%29&item_number=signed-trucker-hat-special&amount=48.00&currency_code=USD&no_shipping=2&shipping=8.95&return=https%3A%2F%2Ftherubberduck.net%2Fgear.html&cancel_return=https%3A%2F%2Ftherubberduck.net%2Fgear.html',  # plink_1UUrvRGC9fEXRvQSdmlmIAGr
     },
     'signed-tee': {
         # Bella+Canvas 3001 has Gold (the Red Pill Tee already sells it), but the Signed Tee's Printful product (483809952)
@@ -64,7 +64,7 @@ UNSIGNED = {
     'duck-dad-hat': {
         'special': ['Gold', 'Tiffany Blue', 'Hot Pink'],
         'img': 'duck-dad-hat_%s_product',
-        'special_link': 'https://buy.stripe.com/00wfZh2PidJ62yraDZ9IQ1f',  # plink_1UUrvYGC9fEXRvQSDH1GFaLj
+        'special_link': 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=mjmartoe%40gmail.com&item_name=TRD+Red+Pill+Hat+-+Baseball+Cap+%28Special+Order%29&item_number=duck-dad-hat-special&amount=28.00&currency_code=USD&no_shipping=2&shipping=4.95&return=https%3A%2F%2Ftherubberduck.net%2Fgear.html&cancel_return=https%3A%2F%2Ftherubberduck.net%2Fgear.html',  # plink_1UUrvYGC9fEXRvQSDH1GFaLj
     },
 }
 # Unsigned Trucker Hat (Oct 26 2026, hat colors): the listing's demo shows the six lineup colors, so all six are sold.
@@ -76,7 +76,7 @@ TRUCKER = {
     'duck-trucker-hat': {
         'special': ['White', 'Navy', 'Gold', 'Tiffany Blue', 'Hot Pink'],
         'img': 'duck-trucker-hat-sp_%s',     # tools/make_trucker_special_photos.py (recolored Printful mockup, no pill)
-        'special_link': 'https://buy.stripe.com/aFa5kD61uawUb4XdQb9IQ1h',  # plink_1UUzh0GC9fEXRvQS7z44aKlu
+        'special_link': 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=mjmartoe%40gmail.com&item_name=TRD+Red+Pill+Hat+-+Trucker+Hat+%28Special+Order%29&item_number=duck-trucker-hat-special&amount=32.00&currency_code=USD&no_shipping=2&shipping=4.95&return=https%3A%2F%2Ftherubberduck.net%2Fgear.html&cancel_return=https%3A%2F%2Ftherubberduck.net%2Fgear.html',  # plink_1UUzh0GC9fEXRvQS7z44aKlu
         'demo_label': {'black': 'Black / White'},
     },
 }

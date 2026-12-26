@@ -63,7 +63,7 @@
 
     if (a.closest('#trd-ambook, #trd-book')) return ['click/book-gumroad', 'Book: anon mission Volume 1 (Gumroad)'];
     if (/(^|\.)gumroad\.com$/.test(host) || host === 'gum.co') return ['click/out/gumroad/' + slug(seg[seg.length - 1] || host), 'Gumroad: ' + (txt(a) || u.href).slice(0, 80)];
-    if (host === 'buy.stripe.com' || host === 'checkout.stripe.com' || host === 'donate.stripe.com') {
+    if (host === 'www.paypal.com' || host === 'paypal.com' || host === 'buy.stripe.com' || host === 'checkout.stripe.com' || host === 'donate.stripe.com') {
       var item = a.closest('[data-slug]');
       if (item) {
         var nm = item.querySelector('.bk-nm'), col = item.querySelector('.cname'), sz = item.querySelector('select.size');

@@ -251,7 +251,7 @@ def order_block(slug, sizes):
           'function sl(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}'
           'function sync(){var co=c.options[c.selectedIndex],so=z.options[z.selectedIndex],sp=co.hasAttribute("data-special"),'
           'l=(sp&&so.getAttribute("data-special-link"))||so.getAttribute("data-link");n.hidden=!sp;'
-          'b.href=l+"?client_reference_id="+encodeURIComponent(["%s",sl(co.textContent.replace(" (special order)","")),sl(z.value)].join("_"));}'
+          'b.href=l+"&custom="+encodeURIComponent(["%s",sl(co.textContent.replace(" (special order)","")),sl(z.value)].join("_"));}'
           'c.addEventListener("change",function(){var t=g&&g.querySelector(\'.tg-t[data-c="\'+c.value+\'"]\');if(t&&t.getAttribute("aria-selected")!=="true")t.click();sync();});'
           'z.addEventListener("change",sync);if(g)g._pick=function(k){if(c.value!==k){c.value=k;}sync();};sync();})();</script>') % slug
     return (css + '<div class="tg-o" aria-label="Order this tee"><label>Color<select class="tg-oc">%s</select></label>'
@@ -349,7 +349,7 @@ def hat_order_block(slug, it):
           'function pick(p,fd){ps.forEach(function(q){q.setAttribute("aria-checked",String(q===p))});var l=p.getAttribute("data-l"),sp=p.hasAttribute("data-sp"),'
           'k=p.getAttribute("data-img"),d=p.getAttribute("data-d"),h=parseFloat(o.getAttribute(sp?"data-sp-ship":"data-ship")),'
           'lk=o.getAttribute(sp?"data-sp-base":"data-base");'
-          'b.href=lk+"?client_reference_id="+encodeURIComponent([s,sl(l),"one-size"].join("_"));b.setAttribute("data-link",lk);'
+          'b.href=lk+"&custom="+encodeURIComponent([s,sl(l),"one-size"].join("_"));b.setAttribute("data-link",lk);'
           'cn.textContent=l;nc.textContent=l;tg.hidden=!sp;n.hidden=!sp;sh.textContent="+ "+m(h)+" US shipping"+(sp?" (special order)":"");'
           'tt.textContent="Total "+m(Math.round((pr+h)*100)/100)+" with shipping";w.textContent=o.getAttribute(sp?"data-sp-when":"data-when");'
           'if(im&&k){so.srcset="/store-img/"+k+".webp";im.src="/store-img/"+k+".jpg";im.alt=nm+" - "+l}'
@@ -366,7 +366,7 @@ def hat_order_block(slug, it):
             '<h2 class="ho-k" id="ho-%s">Choose your color</h2>'
             '<p class="ho-sel">Color: <b class="ho-cn">%s</b><span class="ho-tag" hidden>Special order</span></p>%s'
             '<div class="ho-buy"><p class="ho-p"><span class="ho-amt">$%s</span> <span class="ho-sh">+ $%s US shipping</span><span class="ho-t">Total $%s with shipping</span></p>'
-            '<a class="btn ho-b" href="%s?client_reference_id=%s" rel="noopener">%s</a></div>'
+            '<a class="btn ho-b" href="%s&custom=%s" rel="noopener">%s</a></div>'
             '<p class="ho-n" role="note" hidden>%s</p>'
             '<p class="ho-w"><span class="ho-wt">%s</span> &middot; One size, %s. <a href="/merch.html">See it in the store</a></p></section>'
             % (slug, slug, html.escape(it['name']), it['price'], it['ship'], sp_ship, html.escape(it['buy']), html.escape(it.get('special_base') or it['buy']),

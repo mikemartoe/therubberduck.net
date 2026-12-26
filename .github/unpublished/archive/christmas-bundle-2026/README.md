@@ -10,9 +10,9 @@ Last updated Tuesday, November 17, 2026 (America/New_York, ET). No passwords, to
 - Store lineup: https://therubberduck.net/merch.html#christmas-bundles (bundle rows unchanged)
 - Old URLs (redirect to /christmas/): /christmas-preview-x7q4/ (keeps #hash), /christmas-bundle/ -> /christmas/#christmas-bundle
 - Stripe checkouts:
-  - $79: https://buy.stripe.com/4gMbJ189CcF2fldcM79IQ1n
-  - $129 Big Duck: https://buy.stripe.com/7sY00j2PicF21un5jF9IQ1o
-  - $179 TRD-MVP: https://buy.stripe.com/fZu3cv1Le7kI1un13p9IQ1p
+  - $79: https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=mjmartoe%40gmail.com&item_name=Christmas+Bundle&item_number=christmas-bundle&amount=79.00&currency_code=USD&no_shipping=2&return=https%3A%2F%2Ftherubberduck.net%2Fchristmas%2F&cancel_return=https%3A%2F%2Ftherubberduck.net%2Fchristmas%2F
+  - $129 Big Duck: https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=mjmartoe%40gmail.com&item_name=Christmas+Bundle%3A+Big+Duck&item_number=christmas-bundle-big-duck&amount=129.00&currency_code=USD&no_shipping=2&return=https%3A%2F%2Ftherubberduck.net%2Fchristmas%2F&cancel_return=https%3A%2F%2Ftherubberduck.net%2Fchristmas%2F
+  - $179 TRD-MVP: https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=mjmartoe%40gmail.com&item_name=Christmas+Bundle%3A+TRD-MVP&item_number=christmas-bundle-trd-mvp&amount=179.00&currency_code=USD&no_shipping=2&return=https%3A%2F%2Ftherubberduck.net%2Fchristmas%2F&cancel_return=https%3A%2F%2Ftherubberduck.net%2Fchristmas%2F
 
 ## Stripe (live account acct_1NvT2xGC9fEXRvQS)
 | Tier | Product | Price | Payment link |
