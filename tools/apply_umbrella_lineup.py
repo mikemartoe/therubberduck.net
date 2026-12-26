@@ -109,7 +109,7 @@ new_js = ("    function sync(){\n"
           "      /* a special-order link that isn't live in Stripe yet (tools/umbrella_lineup.py) can't be clicked */\n"
           "      var pend=link.indexOf('/PENDING-')>=0;if(!buy._t)buy._t=buy.textContent;buy.classList.toggle('pending',pend);\n"
           "      if(pend){buy.removeAttribute('href');buy.setAttribute('aria-disabled','true');buy.textContent='Link not live yet'}\n"
-          "      else{buy.removeAttribute('aria-disabled');buy.textContent=buy._t;buy.href=link+(link.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(ref.join('_'))}\n"
+          "      else{buy.removeAttribute('aria-disabled');buy.textContent=buy._t;buy.href=link+(link.indexOf('?')<0?'?':'&')+'custom='+encodeURIComponent(ref.join('_'))}\n"
           "    }\n")
 h = h.replace(old_js, new_js, 1)
 h = re.sub(r"var bs=card\.querySelector\('\.bk-ship'\);if\(bs(?:&&card\.querySelector\('\.bk-pic'\))?\)\{if\(!bs\._t\)bs\._t=bs\.textContent;bs\.textContent=special\?'[^']*':bs\._t\}",

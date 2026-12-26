@@ -99,25 +99,37 @@ back.addEventListener('click', close);
 document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !drawer.hidden) close(); });
 window.addEventListener('storage', function(e){ if(e.key===KEY) render(); });
 
+function paypalCartUrl(ids){
+  var p=new URLSearchParams();
+  p.set('cmd','_cart');
+  p.set('upload','1');
+  p.set('business','mjmartoe@gmail.com');
+  p.set('currency_code','USD');
+  p.set('no_shipping','2');
+  p.set('handling_cart','4.95');
+  p.set('return','https://therubberduck.net/swap-shop/?checkout=success');
+  p.set('cancel_return','https://therubberduck.net/swap-shop/?checkout=cancel');
+  ids.forEach(function(id,i){
+    var n=i+1, it=CAT[id];
+    var name=String(it.t||id);
+    if(name.length>127) name=name.slice(0,127);
+    p.set('item_name_'+n, name);
+    p.set('item_number_'+n, id);
+    p.set('amount_'+n, (it.c/100).toFixed(2));
+    p.set('quantity_'+n, '1');
+  });
+  return 'https://www.paypal.com/cgi-bin/webscr?'+p.toString();
+}
+
 go.addEventListener('click', function(){
   if(go.disabled || busy) return;
+  cart=load();
+  if(!cart.length || subtotal()<MIN){ render(); return; }
   busy=true; render(); go.textContent='Opening checkout...'; showErr('');
-  fetch(API+'/checkout', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({items:cart})})
-    .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, status:r.status, j:j}; }); })
-    .then(function(res){
-      if(res.ok && res.j && res.j.url){ window.location.href=res.j.url; return; }
-      busy=false; go.textContent='Checkout';
-      var j=res.j||{};
-      if(j.error==='sold' && Array.isArray(j.items)){
-        j.items.forEach(function(id){ sold[id]=1; });
-        cart=load(); save(cart); render();
-      } else render();
-      showErr(j.message || 'Checkout could not start. Please try again, or use Message to buy.');
-    })
-    .catch(function(){ busy=false; go.textContent='Checkout'; render(); showErr('Checkout could not start. Please check your connection and try again, or use Message to buy.'); });
+  window.location.href=paypalCartUrl(cart);
 });
 
-// thank-you and cancel states after Stripe checkout
+// thank-you and cancel states after PayPal checkout
 var q=new URLSearchParams(location.search);
 var state=q.get('checkout');
 if(state==='success'){
