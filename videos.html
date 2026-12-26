@@ -784,7 +784,7 @@ function showReel(v) {
     '<div class="reelbar"><div class="side"><span class="pick">Pick a feature below<small>or play tonight\'s feature now</small></span></div>' +
     '<div class="side"><button class="reelplay" type="button" id="reelplay" aria-label="Play tonight\'s feature: ' + esc(v.t) + '"><i></i><span>Play feature</span></button></div></div></div>';
   setupClip($('stage').querySelector('video'));
-  $('reelplay').addEventListener('click', () => { history.pushState(null, '', '#v=' + v.id); select(v, true); });
+  $('reelplay').addEventListener('click', () => { const ds = dsOobTarget(v.id); if (ds) { location.href = dsOobUrl(ds); return; } history.pushState(null, '', '#v=' + v.id); select(v, true); });
   clearFeature();
 }
 function showPoster(v) {
@@ -1096,9 +1096,29 @@ $('shuffle').addEventListener('click', () => {
 $('replist').innerHTML = REPS.sort((a, b) => b.ts - a.ts).map(v => '<li><a href="#v=' + v.id + '" data-id="' + v.id + '">' + esc(v.t) + '</a><span>' +
   esc(v.d) + (v.dur ? ' | ' + esc(v.dur) : '') + (v.v ? ' | Rumble views: ' + esc(v.v) : '') + '</span></li>').join('');
 
+/* David Straight / Out of Babylon -> the dedicated Out of Babylon room (Duck, Dec 26, 2026:
+   "when user clicks existing link in video room, have that link take them into the out of Babylon room",
+   opened right on the exact part clicked, with a Back to Video Room button there). Every David Straight
+   entry stays visible in the grid as-is; only where the click leads changes. Loose Change is untouched.
+   The 8-part series is one card (id l3696eadb94); its old per-part ids and #v=l3696eadb94&ch=N links map
+   to the matching part. David Straight 1, David Straight 2 and Utah Seminar 3 go to the room too, where
+   they play in the same player. Share rows under the tickets are separate buttons and are not affected. */
+const DS_OOB_PARTS = ['l3696eadb94', 'lbb9f6044e3', 'l0025601c7a', 'l187c536690', 'l42ee3d0b37', 'l40d8630968', 'l2c31d2962f', 'l3d167ed6ea'];
+const DS_OOB_EXTRA = ['ldfa22a1c14', 'l5abb4e0264', 'lfb7522f80a'];
+function dsOobTarget(id, ch) {
+  if (!id) return '';
+  id = String(id).toLowerCase();
+  if (id === DS_OOB_PARTS[0]) { const n = +ch; return DS_OOB_PARTS[n >= 1 && n <= 8 ? n - 1 : 0]; }
+  if (DS_OOB_PARTS.indexOf(id) > 0 || DS_OOB_EXTRA.indexOf(id) !== -1) return id;
+  const al = REEL_ALIAS[id];
+  if (al && al[0] === DS_OOB_PARTS[0]) return DS_OOB_PARTS[Math.max(0, Math.min(7, al[1] - 1))];
+  return '';
+}
+function dsOobUrl(vid) { return '/out-of-babylon/?v=' + vid + '&from=videos#seminar'; }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#v="]'); if (!a) return;
   e.preventDefault(); const v = BY[a.dataset.id]; if (!v) return;
+  const ds = dsOobTarget(a.dataset.id); if (ds) { location.href = dsOobUrl(ds); return; }
   history.pushState(null, '', '#v=' + v.id); select(v, true);
   $('player').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
 });
@@ -1118,6 +1138,8 @@ let landed = false;
 function fromHash(autoplay) {
   const m = location.hash.match(/v=([a-z0-9]+)/i);
   let id = m && m[1], ch = (location.hash.match(/[&?]ch=(\d+)/) || [])[1];
+  const dsIn = dsOobTarget(id, ch);
+  if (dsIn) { location.replace(dsOobUrl(dsIn)); return; }   // a David Straight #v= link opens that exact video in the Out of Babylon room
   const al = id && REEL_ALIAS[id];
   if (al && (al[0] !== id || !BY[id] || !BY[id].reels)) { id = al[0]; ch = al[1]; }
   if (al && BY[id] && BY[id].reels) {   // canonical form of the link
