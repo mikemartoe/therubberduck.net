@@ -85,11 +85,11 @@ body.eol-home .hb-sign{
   box-shadow:inset 0 0 0 1px rgba(208,175,108,.28),inset 0 0 0 5px rgba(14,18,36,.88),0 8px 18px rgba(0,0,0,.45);
 }
 body.eol-home .hb-sign::before{
-  background:linear-gradient(90deg,#fff 0 28%,var(--af1-gold-leaf) 28% 40%,var(--af1-red) 40% 62%,var(--af1-navy) 62% 100%);
+  background:linear-gradient(90deg,#D0AF6C,#E4C98A);
   height:6px;
 }
 body.eol-home .hb-spon::before{
-  background:linear-gradient(90deg,#fff 0 28%,var(--af1-gold-leaf) 28% 40%,var(--af1-red) 40% 62%,var(--af1-navy) 62% 100%);
+  background:linear-gradient(90deg,#D0AF6C,#E4C98A);
 }
 body.eol-home .hb-sign-k{font-family:var(--eo-display);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:var(--af1-gold-leaf)}
 body.eol-home .hb-sign-n{font-family:var(--eo-display);font-weight:700;color:var(--af1-white);text-shadow:none;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
@@ -214,7 +214,7 @@ body.eol-home .sup-card,body.eol-home .sup-btd,body.eol-home .sc-sign{
   box-shadow:inset 0 0 0 1px rgba(208,175,108,.28),0 8px 20px rgba(0,0,0,.5);
 }
 body.eol-home .sup-card::before,body.eol-home .sup-btd::before,body.eol-home .sc-spon::before{
-  background:linear-gradient(90deg,#fff 0 28%,var(--af1-gold-leaf) 28% 40%,var(--af1-red) 40% 62%,var(--af1-navy) 62% 100%);
+  background:linear-gradient(90deg,#D0AF6C,#E4C98A);
 }
 body.eol-home .sc-sign{border-color:var(--af1-gold-leaf);box-shadow:inset 0 0 0 3px rgba(14,18,36,.88)}
 body.eol-home .sc-k,body.eol-home .sc-sign small,body.eol-home .sc-go{color:var(--af1-gold-leaf)}
