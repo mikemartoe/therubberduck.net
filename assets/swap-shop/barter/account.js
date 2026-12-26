@@ -1,0 +1,25 @@
+/* Membership tiers. Founding Contributor uses PayPal Personal only. */
+(function () {
+  'use strict';
+  var root = document.getElementById('rx-account');
+  if (!root) return;
+  var KEY = 'rx.founding.contributors';
+  function count() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '[]').length; } catch (e) { return 0; }
+  }
+  var member = window.TrdSwapSession && TrdSwapSession.get();
+  var paypal = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=mjmartoe%40gmail.com&item_name=Rubber+Duck+Swap+Shop+Founding+Contributor+Pass&item_number=ssx-founding&amount=100.00&currency_code=USD&no_shipping=1&return=https%3A%2F%2Ftherubberduck.net%2Fswap-shop%2Fbarter%2Faccount%2F&cancel_return=https%3A%2F%2Ftherubberduck.net%2Fswap-shop%2Fbarter%2Faccount%2F';
+  root.innerHTML =
+    '<section class="rx-card"><h2>Account</h2>' +
+    (member ? '<p>Signed in as <b>@' + member.handle + '</b>.</p>' : '<p>Community chat is open to visitors. Posting and encrypted messages use a member handle.</p><button type="button" class="rx-btn primary" id="rx-login">Continue as preview member</button>') +
+    '</section>' +
+    '<div class="rx-tier">' +
+    '<article class="rx-card"><h3>Low Monthly Membership</h3><p class="rx-muted">Supports therubberduck.net. Closed-beta price is confirmed before live checkout.</p></article>' +
+    '<article class="rx-card"><h3>Lower Annual Pass</h3><p class="rx-muted">A lower yearly rate for members who stay with the Exchange.</p></article>' +
+    '<article class="rx-card"><h3>Founding Contributor Pass</h3><p>$100+ one-time. First 50 Founding Contributors. Free lifetime Swap Shop & Exchange membership, plus a free 1-year ad on Rubberduck Business & Service Sponsors.</p>' +
+    '<p class="rx-muted">' + count() + ' of 50 preview seats marked in this browser.</p>' +
+    '<a class="rx-btn primary block" href="' + paypal + '" rel="noopener">Pay with PayPal Personal</a>' +
+    '<p class="rx-muted">PayPal Personal only: mjmartoe@gmail.com. No Stripe, Cash App, or Zelle.</p></article></div>';
+  var login = document.getElementById('rx-login');
+  if (login) login.onclick = function () { TrdSwapSession.demoLogin('previewduck'); location.reload(); };
+})();

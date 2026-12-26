@@ -1,33 +1,34 @@
 /* Create HAVE / SALE / WANT listings. No PII in listing fields. */
 (function () {
   'use strict';
-  var form = document.getElementById('bb-post-form');
+  var form = document.getElementById('bb-post-form') || document.getElementById('rx-post-form');
   if (!form) return;
-  var member = TrdSwapSession.requireMember();
-  var status = document.getElementById('bb-post-status');
+  var status = document.getElementById('bb-post-status') || document.getElementById('rx-post-status');
+  var guide = document.getElementById('rx-want-guide');
   var params = new URLSearchParams(location.search);
-  if (params.get('kind')) form.kind.value = params.get('kind');
+  if (params.get('kind') && form.kind) form.kind.value = params.get('kind');
   TrdSwapListings.CATEGORIES.forEach(function (c) {
     var opt = document.createElement('option');
     opt.value = c; opt.textContent = c;
     form.category.appendChild(opt);
   });
+  function syncKind() {
+    if (guide) guide.hidden = form.kind.value !== 'want';
+  }
   function syncBulky() {
+    if (!form.bulky) return;
     if (form.bulky.checked) form.fulfillment.value = 'local';
-    else if (form.fulfillment.value === 'local') form.fulfillment.value = 'either';
     form.fulfillment.disabled = form.bulky.checked;
   }
-  form.bulky.addEventListener('change', syncBulky);
+  form.kind.addEventListener('change', syncKind);
+  if (form.bulky) form.bulky.addEventListener('change', syncBulky);
   form.category.addEventListener('change', function () {
     form.itemOrService.value = form.category.value === 'Local Services & Skills' ? 'service' : 'item';
   });
-  if (!member) {
-    status.hidden = false;
-    status.textContent = 'Sign in as a member to post a listing.';
-  }
+  syncKind();
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    member = TrdSwapSession.requireMember() || TrdSwapSession.demoLogin('previewduck');
+    var member = TrdSwapSession.requireMember() || TrdSwapSession.demoLogin('previewduck');
     var listing = TrdSwapListings.normalizeListing({
       kind: form.kind.value,
       category: form.category.value,
@@ -37,15 +38,20 @@
       estimatedValue: form.estimatedValue.value,
       acceptsInTrade: form.acceptsInTrade.value,
       openToOffers: form.openToOffers.value === 'yes',
-      bulky: form.bulky.checked,
+      bulky: form.bulky && form.bulky.checked,
       fulfillment: form.fulfillment.value,
-      tradeModes: Array.prototype.filter.call(form.querySelectorAll('input[name=mode]:checked'), Boolean).map(function (i) { return i.value; }),
+      tradeModes: Array.prototype.map.call(form.querySelectorAll('input[name=mode]:checked'), function (i) { return i.value; }),
       itemOrService: form.itemOrService.value,
       handle: member.handle,
-      ownershipPhoto: form.ownershipPhoto.checked,
+      ownershipPhoto: form.ownershipPhoto && form.ownershipPhoto.checked,
+      location: form.location ? form.location.value : '',
       completedTrades: 0
     });
+    listing.createdAt = new Date().toISOString();
     var errors = TrdSwapListings.validateListing(listing);
+    if (listing.kind === 'want') {
+      errors = errors.filter(function (e) { return e.indexOf('ownership photo') < 0; });
+    }
     if (errors.length) {
       status.hidden = false;
       status.textContent = errors.join('. ');
@@ -53,8 +59,9 @@
     }
     TrdSwapStore.addListing(listing).then(function () {
       status.hidden = false;
-      status.innerHTML = 'Listing saved in this preview. <a href="/swap-shop/barter/listing/?id=' + encodeURIComponent(listing.id) + '">Open listing</a>';
+      status.innerHTML = 'Listing saved in this closed beta. <a href="/swap-shop/barter/listing/?id=' + encodeURIComponent(listing.id) + '">Open listing</a>';
       form.reset();
+      syncKind();
     });
   });
 })();

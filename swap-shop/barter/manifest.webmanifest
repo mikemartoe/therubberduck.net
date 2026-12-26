@@ -1,0 +1,15 @@
+{
+  "name": "Rubber Duck Swap Shop & Exchange",
+  "short_name": "Swap Exchange",
+  "description": "Closed beta peer-to-peer Swap Shop and Exchange. TRADE NOT COMMERCE.",
+  "start_url": "/swap-shop/barter/?source=pwa",
+  "scope": "/swap-shop/barter/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "en",
+  "icons": [
+    { "src": "/assets/trd/img/duck-banner.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

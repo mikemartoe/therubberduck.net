@@ -69,8 +69,12 @@ assert(listings.nextLifecycle('delivered', 'confirm') === 'completed', 'lifecycl
 
 const landing = fs.readFileSync(path.join(__dirname, '../swap-shop/barter/index.html'), 'utf8');
 assert(landing.includes('/assets/trd/onair.js'), 'landing includes ON AIR');
-assert(landing.includes('For Barter (HAVE)'), 'HAVE tab present');
-assert(landing.includes('Want Lists'), 'WANT tab present');
+assert(landing.includes('Rubber Duck Swap Shop &amp; Exchange'), 'app renamed');
+assert(landing.includes('TRADE NOT COMMERCE'), 'tagline present');
+const exchangeJs = fs.readFileSync(path.join(__dirname, '../assets/swap-shop/barter/exchange.js'), 'utf8');
+assert(exchangeJs.includes('For Barter'), 'barter tab present');
+assert(landing.includes('Wanted') || exchangeJs.includes('Wanted'), 'wanted tab present');
+assert(!/#E4C98A|#D0AF6C|k-gold|--gold/.test(landing), 'landing has no gold tokens');
 assert(!landing.includes('gc.zgo.at'), 'no goatcounter on beta landing');
 assert(!landing.includes('sandbox escrow'), 'no escrow checkout on landing');
 assert(!/Tier 2/.test(landing), 'no Tier 2 escrow flow on landing');

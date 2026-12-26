@@ -83,6 +83,7 @@
       fulfillment: input.bulky ? 'local' : (input.fulfillment || 'either'),
       tradeModes: (input.tradeModes && input.tradeModes.length) ? input.tradeModes : ['barter'],
       itemOrService: input.category === 'Local Services & Skills' ? 'service' : (input.itemOrService || 'item'),
+      location: String(input.location || '').trim(),
       handle: String(input.handle || '').replace(/^@+/, ''),
       completedTrades: Number(input.completedTrades) || 0,
       ownershipPhoto: !!input.ownershipPhoto,

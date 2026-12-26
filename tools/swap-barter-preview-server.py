@@ -113,6 +113,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json({'source': 'preview', 'labelId': 'preview-' + uuid.uuid4().hex[:8], 'tracking': 'PREVIEW123'})
         if path == '/api/swap/webhooks/tracking':
             return self._json({'received': True})
+        if path == '/api/swap/chat':
+            return self._json({'ok': True, 'stored': True})
         if path == '/api/swap/messages':
             envl = body.get('envelope') or {}
             if body.get('plaintext') or envl.get('plaintext'):

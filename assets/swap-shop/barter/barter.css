@@ -67,3 +67,11 @@
 .bb-msg{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
 .bb-msg.me{background:#eef4ff}
 
+
+/* Closed-beta compatibility: old trade/founding markup on the obsidian canvas. */
+body.rx .ss-wrap, body.rx main{color:#F5F6F8}
+body.rx .bb-card, body.rx .ss-note, body.rx .bb-hero{background:#1C1D24;color:#F5F6F8;border-color:rgba(216,220,227,.16)}
+body.rx .bb-hero h1, body.rx .bb-card h2, body.rx .ss-h1{color:#F5F6F8;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif}
+body.rx .bb-muted, body.rx .ss-lead{color:#D8DCE3}
+body.rx .ss-btn.primary, body.rx .bb-preview{background:#E50914;color:#fff;border-color:#E50914}
+body.rx .trd-nav, body.rx .ss-head, body.rx .ss-cats, body.rx .site-foot{display:none}
