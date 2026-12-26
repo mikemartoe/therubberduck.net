@@ -102,9 +102,19 @@ assert(ratings.moderate(held, 'reject', 'Unverified').ok && held.status === 'rej
 
 const adminHtml = fs.readFileSync(path.join(__dirname, '../swap-shop/barter/admin/index.html'), 'utf8');
 assert(adminHtml.includes('Admin Review Moderation Queue'), 'admin queue page exists');
+assert(adminHtml.includes('noindex, nofollow'), 'admin page is noindex, nofollow');
+const accountJs = fs.readFileSync(path.join(__dirname, '../assets/swap-shop/barter/account.js'), 'utf8');
+assert(accountJs.includes('$5/month'), 'monthly price is $5');
+assert(accountJs.includes('$49/year'), 'annual price is $49');
+assert(accountJs.includes('18%'), 'annual pass notes the savings');
+assert(accountJs.includes('$100+'), 'founding pass stays $100+');
+assert(accountJs.includes('mjmartoe%40gmail.com') || accountJs.includes('mjmartoe@gmail.com'), 'checkout uses PayPal Personal');
+assert(accountJs.includes('amount=') || accountJs.includes("'5.00'") && accountJs.includes("'49.00'") && accountJs.includes("'100.00'"), 'PayPal amounts are wired');
+assert(!/cash\.app|zelle|paypal business/i.test(accountJs.replace('No Cash App, Zelle, or PayPal Business', '')), 'no alternate checkout rails');
 
 const landing = fs.readFileSync(path.join(__dirname, '../swap-shop/barter/index.html'), 'utf8');
 assert(landing.includes('/assets/trd/onair.js'), 'landing includes ON AIR');
+assert(landing.includes('noindex, nofollow'), 'barter landing is noindex, nofollow');
 assert(landing.includes('Rubber Duck Swap Shop &amp; Exchange'), 'app renamed');
 assert(landing.includes('TRADE NOT COMMERCE'), 'tagline present');
 assert(landing.includes('rx-tagline'), 'header tagline is prominent');
