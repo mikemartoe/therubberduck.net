@@ -46,6 +46,64 @@
 <link rel="stylesheet" href="/assets/trd/scripture-signup.css?v=20261204c">
 <script src="/assets/trd/scripture-signup.js?v=20261204c" defer></script>
 <link rel="stylesheet" href="/assets/trd/i18n.css?v=20261126sl">
+<style id="trd-tiers-css">
+/* PREVIEW: supporter tiers $10/month and $100/year (Substack). Phone and desktop rules are separate. */
+.trd-tiers{box-sizing:border-box;text-align:center}
+.trd-tiers *,.trd-tiers *::before{box-sizing:border-box}
+.trd-tiers-k{margin:0 0 6px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.trd-tiers-h{margin:0 0 8px;line-height:1.05}
+.trd-tiers-free{margin:0 auto 16px;max-width:640px;line-height:1.45}
+.trd-tiers-grid{display:grid;gap:14px;margin:0 auto}
+.trd-tier{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px 16px 18px;border-radius:12px;text-decoration:none;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.trd-tier-name{font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.trd-tier-price{display:flex;align-items:baseline;justify-content:center;gap:4px;line-height:1;white-space:nowrap}
+.trd-tier-price b{font-weight:800;line-height:1}
+.trd-tier-go{display:inline-block;margin-top:6px;padding:10px 18px;border-radius:8px;font-weight:700;line-height:1.1;letter-spacing:.02em}
+.trd-tier-go i{font-style:normal;display:inline-block}
+.trd-tiers-note{margin:12px auto 0;line-height:1.4}
+/* Phone and tablet (under 900px) */
+@media (max-width:899px){
+  .trd-tiers{margin:18px auto;padding:20px 14px 18px;border-radius:12px}
+  .trd-tiers-k{font-size:12px}
+  .trd-tiers-h{font-size:30px}
+  .trd-tiers-free{font-size:15px}
+  .trd-tiers-grid{grid-template-columns:1fr;max-width:420px;gap:12px}
+  .trd-tier-name{font-size:13px}
+  .trd-tier-price b{font-size:46px}
+  .trd-tier-price span{font-size:18px}
+  .trd-tier-go{font-size:15px;width:100%;max-width:260px}
+  .trd-tiers-note{font-size:13px}
+}
+/* Desktop (900px and up) */
+@media (min-width:900px){
+  .trd-tiers{margin:22px auto;padding:26px 28px 22px;border-radius:14px;max-width:980px}
+  .trd-tiers-k{font-size:13px}
+  .trd-tiers-h{font-size:38px}
+  .trd-tiers-free{font-size:17px}
+  .trd-tiers-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;gap:18px}
+  .trd-tier-name{font-size:14px}
+  .trd-tier-price b{font-size:56px}
+  .trd-tier-price span{font-size:20px}
+  .trd-tier-go{font-size:16px}
+  .trd-tiers-note{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.trd-tier{transition:none}}
+
+/* Warm dark theme with gold (join page and sponsor page) */
+.trd-tiers-dark{background:linear-gradient(180deg,#1d150b,#120d07);border:1px solid #6b5122;box-shadow:inset 0 0 0 1px rgba(227,168,43,.18),0 8px 20px rgba(0,0,0,.5);color:#f6ecd4}
+.trd-tiers-dark .trd-tiers-k{color:#e3a82b}
+.trd-tiers-dark .trd-tiers-h{color:#fff}
+.trd-tiers-dark .trd-tiers-free{color:#f1e6cf}
+.trd-tiers-dark .trd-tier{background:linear-gradient(180deg,#2a1c0d,#1a1108);border:2px solid #e3a82b;color:#f6ecd4;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.trd-tiers-dark .trd-tier::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:repeating-linear-gradient(90deg,#C8302B 0 14px,#E2652A 14px 28px,#E3A82B 28px 42px,#7A4A24 42px 56px)}
+.trd-tiers-dark .trd-tier-name{color:#e3a82b}
+.trd-tiers-dark .trd-tier-price b{color:#fff}
+.trd-tiers-dark .trd-tier-price span{color:#f1e6cf}
+.trd-tiers-dark .trd-tier-go{background:#ffd77a;color:#2a170b}
+.trd-tiers-dark .trd-tier:hover,.trd-tiers-dark .trd-tier:focus-visible{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.7),0 0 0 2px #ffd77a}
+.trd-tiers-dark .trd-tier:focus-visible{outline:3px solid #ffd77a;outline-offset:3px}
+.trd-tiers-dark .trd-tiers-note{color:#d8c9a6}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="/">THE RUBBER DUCK&trade;</a>
@@ -63,6 +121,26 @@
 <p class="signup-msg" role="status" aria-live="polite"></p>
 <p class="signup-fine">Tick the emails you want. We use your address only for those emails. You confirm the signup before anything is sent (double opt-in). Unsubscribe any time with one click. We never sell or share your email.</p></div><ul class="join-points"><li><b>One field.</b> Just your email address.</li><li><b>finish on substack.</b> a new tab opens so you can press subscribe there.</li><li><b>Leave any time.</b> Every email has a one-click unsubscribe link.</li></ul><p class="join-more">Not ready? Browse <a href="/drops/">every Q drop by month</a>, the <a href="/library/">PDF library</a> or <a href="/watch/">the video archive</a>.</p></section>
 </main>
+<div class="wrap">
+<section class="trd-tiers trd-tiers-dark" id="supporter-tiers" aria-labelledby="trd-tiers-h">
+  <p class="trd-tiers-k">Optional supporter subscriptions on Substack</p>
+  <h3 class="trd-tiers-h" id="trd-tiers-h">Support the mission</h3>
+  <p class="trd-tiers-free">Every broadcast, every drop, and all content stay 100% free. No paywall. A paid subscription is simply an optional way to support the mission.</p>
+  <div class="trd-tiers-grid">
+    <a class="trd-tier" href="https://therubberduck78.substack.com/subscribe" target="_blank" rel="noopener" aria-label="Monthly supporter, $10 a month, on Substack (opens in a new tab)">
+      <span class="trd-tier-name">Monthly supporter</span>
+      <span class="trd-tier-price"><b>$10</b><span>/month</span></span>
+      <span class="trd-tier-go">Support the mission <i aria-hidden="true">&rsaquo;</i></span>
+    </a>
+    <a class="trd-tier" href="https://therubberduck78.substack.com/subscribe" target="_blank" rel="noopener" aria-label="Yearly supporter, $100 a year, on Substack (opens in a new tab)">
+      <span class="trd-tier-name">Yearly supporter</span>
+      <span class="trd-tier-price"><b>$100</b><span>/year</span></span>
+      <span class="trd-tier-go">Support the mission <i aria-hidden="true">&rsaquo;</i></span>
+    </a>
+  </div>
+  <p class="trd-tiers-note">Choose monthly or yearly on the Substack subscribe page. Cancel any time.</p>
+</section>
+</div>
 <aside class="wrap support" aria-label="support the mission">
 <p>Keep the archive running: pick up a signed cap or tee at <a href="/#stores">Rubber Duck Gear &amp; Swap Shop</a>, or get the book <a href="/book/anon-mission/">anon mission, Volume 1</a> ($19.99 on Gumroad).</p>
 </aside>

@@ -1993,6 +1993,64 @@ body .sc-spon .sc-sign b{font-size:12px;line-height:1.1}
 @media (min-width:900px) and (max-width:1279px){body .hb-sign.hb-spon .hb-sign-n{font-size:10.5px}}
 @media (max-width:899px){body .hb-sign.hb-spon .hb-sign-n{font-size:12px}}
 </style>
+<style id="trd-tiers-css">
+/* PREVIEW: supporter tiers $10/month and $100/year (Substack). Phone and desktop rules are separate. */
+.trd-tiers{box-sizing:border-box;text-align:center}
+.trd-tiers *,.trd-tiers *::before{box-sizing:border-box}
+.trd-tiers-k{margin:0 0 6px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.trd-tiers-h{margin:0 0 8px;line-height:1.05}
+.trd-tiers-free{margin:0 auto 16px;max-width:640px;line-height:1.45}
+.trd-tiers-grid{display:grid;gap:14px;margin:0 auto}
+.trd-tier{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px 16px 18px;border-radius:12px;text-decoration:none;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.trd-tier-name{font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.trd-tier-price{display:flex;align-items:baseline;justify-content:center;gap:4px;line-height:1;white-space:nowrap}
+.trd-tier-price b{font-weight:800;line-height:1}
+.trd-tier-go{display:inline-block;margin-top:6px;padding:10px 18px;border-radius:8px;font-weight:700;line-height:1.1;letter-spacing:.02em}
+.trd-tier-go i{font-style:normal;display:inline-block}
+.trd-tiers-note{margin:12px auto 0;line-height:1.4}
+/* Phone and tablet (under 900px) */
+@media (max-width:899px){
+  .trd-tiers{margin:18px auto;padding:20px 14px 18px;border-radius:12px}
+  .trd-tiers-k{font-size:12px}
+  .trd-tiers-h{font-size:30px}
+  .trd-tiers-free{font-size:15px}
+  .trd-tiers-grid{grid-template-columns:1fr;max-width:420px;gap:12px}
+  .trd-tier-name{font-size:13px}
+  .trd-tier-price b{font-size:46px}
+  .trd-tier-price span{font-size:18px}
+  .trd-tier-go{font-size:15px;width:100%;max-width:260px}
+  .trd-tiers-note{font-size:13px}
+}
+/* Desktop (900px and up) */
+@media (min-width:900px){
+  .trd-tiers{margin:22px auto;padding:26px 28px 22px;border-radius:14px;max-width:980px}
+  .trd-tiers-k{font-size:13px}
+  .trd-tiers-h{font-size:38px}
+  .trd-tiers-free{font-size:17px}
+  .trd-tiers-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;gap:18px}
+  .trd-tier-name{font-size:14px}
+  .trd-tier-price b{font-size:56px}
+  .trd-tier-price span{font-size:20px}
+  .trd-tier-go{font-size:16px}
+  .trd-tiers-note{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.trd-tier{transition:none}}
+
+/* Homepage theme: navy, gold leaf, white (matches the support cards) */
+.trd-tiers-navy{background:linear-gradient(160deg,#1C2448 0%,#151B33 50%,#0E1224 100%);border:1px solid #2A3358;box-shadow:inset 0 0 0 1px rgba(208,175,108,.28),0 8px 20px rgba(0,0,0,.5);color:#fff}
+.trd-tiers-navy .trd-tiers-k{color:#D0AF6C}
+.trd-tiers-navy .trd-tiers-h{color:#fff;font-family:var(--eo-display,inherit)}
+.trd-tiers-navy .trd-tiers-free{color:#E6E9EF}
+.trd-tiers-navy .trd-tier{background:linear-gradient(180deg,#11162B,#0B0E1C);border:2px solid #D0AF6C;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.trd-tiers-navy .trd-tier::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#fff 0 28%,#D0AF6C 28% 40%,#C8302B 40% 62%,#1C2448 62% 100%)}
+.trd-tiers-navy .trd-tier-name{color:#D0AF6C}
+.trd-tiers-navy .trd-tier-price b{color:#fff}
+.trd-tiers-navy .trd-tier-price span{color:#E6E9EF}
+.trd-tiers-navy .trd-tier-go{background:#D0AF6C;color:#0C1020}
+.trd-tiers-navy .trd-tier:hover,.trd-tiers-navy .trd-tier:focus-visible{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.7),0 0 0 2px #D0AF6C}
+.trd-tiers-navy .trd-tier:focus-visible{outline:3px solid #ffd77a;outline-offset:3px}
+.trd-tiers-navy .trd-tiers-note{color:#C9CEDA}
+</style>
 </head>
 <body class="eol-home">
 <header class="trd-nav" id="trd-nav"><div class="tn-in">
@@ -2182,6 +2240,24 @@ lists.forEach(function(l,i){l.forEach(function(k){if(m[k])N[i].appendChild(m[k])
     <header class="sup-head">
       <h2 class="sup-h" id="support-h">support the mission</h2>
     </header>
+<section class="trd-tiers trd-tiers-navy" id="supporter-tiers" aria-labelledby="trd-tiers-h">
+  <p class="trd-tiers-k">Optional supporter subscriptions on Substack</p>
+  <h3 class="trd-tiers-h" id="trd-tiers-h">Support the mission</h3>
+  <p class="trd-tiers-free">Every broadcast, every drop, and all content stay 100% free. No paywall. A paid subscription is simply an optional way to support the mission.</p>
+  <div class="trd-tiers-grid">
+    <a class="trd-tier" href="https://therubberduck78.substack.com/subscribe" target="_blank" rel="noopener" aria-label="Monthly supporter, $10 a month, on Substack (opens in a new tab)">
+      <span class="trd-tier-name">Monthly supporter</span>
+      <span class="trd-tier-price"><b>$10</b><span>/month</span></span>
+      <span class="trd-tier-go">Support the mission <i aria-hidden="true">&rsaquo;</i></span>
+    </a>
+    <a class="trd-tier" href="https://therubberduck78.substack.com/subscribe" target="_blank" rel="noopener" aria-label="Yearly supporter, $100 a year, on Substack (opens in a new tab)">
+      <span class="trd-tier-name">Yearly supporter</span>
+      <span class="trd-tier-price"><b>$100</b><span>/year</span></span>
+      <span class="trd-tier-go">Support the mission <i aria-hidden="true">&rsaquo;</i></span>
+    </a>
+  </div>
+  <p class="trd-tiers-note">Choose monthly or yearly on the Substack subscribe page. Cancel any time.</p>
+</section>
     <a class="sup-btd" href="https://buymeacoffee.com/re7l3hzgju/membership" target="_blank" rel="noopener" aria-label="support the mission">
       <span class="btd-copy">
         <span class="btd-k">monthly</span>
