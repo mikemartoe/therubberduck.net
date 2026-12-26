@@ -212,8 +212,8 @@ a.trd-shopsign{flex:none; position:relative; display:inline-flex; flex-direction
   background:linear-gradient(180deg,#1C2444,#121833); border:2px solid #D0AF6C;
   box-shadow:0 0 0 1px #0C1020,0 6px 14px rgba(0,0,0,.55),0 0 18px rgba(227,168,43,.18);
   transition:transform .22s cubic-bezier(.16,1,.3,1), box-shadow .22s ease}
-a.trd-shopsign::before{content:""; align-self:stretch; height:9px; margin-bottom:6px;
-  background:repeating-linear-gradient(90deg,#C8302B 0 10px,#E2652A 10px 20px,#E3A82B 20px 30px,#7A4A24 30px 40px)}
+a.trd-shopsign::before{content:""; align-self:stretch; height:3px; margin-bottom:8px;
+  background:linear-gradient(90deg,#D0AF6C,#E4C98A,#D0AF6C)}
 .trd-shopsign-k{font-family:'Yellowtail','Brush Script MT',cursive; font-size:15px; color:#FFD77A; padding:0 14px}
 .trd-shopsign-n{font-family:'Bungee','Arial Black',Impact,sans-serif; font-size:15px; letter-spacing:.02em; color:#F6ECD4; padding:2px 14px 0;
   text-shadow:0 1px 0 #C8302B,0 2px 0 #7A1D16; white-space:nowrap}
@@ -228,8 +228,8 @@ a.trd-shopsign:focus-visible{outline:2px solid #FFD77A; outline-offset:3px}
 @media (max-width:1179px) and (min-width:1100px){ .banner .banner-in{flex-wrap:wrap; row-gap:8px} }
 @media (max-width:1099px) and (min-width:761px){ a.trd-shopsign .trd-shopsign-k{font-size:13px} a.trd-shopsign .trd-shopsign-n{font-size:13px} }
 @media (max-width:760px){
-  a.trd-shopsign{flex-direction:row; align-items:center; gap:8px; padding:5px 12px 5px 0; border-radius:999px; border-width:1.5px}
-  a.trd-shopsign::before{align-self:stretch; width:22px; height:auto; margin:-5px 0; background:repeating-linear-gradient(180deg,#C8302B 0 6px,#E2652A 6px 12px,#E3A82B 12px 18px,#7A4A24 18px 24px)}
+  a.trd-shopsign{flex-direction:row; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; border-width:1.5px; background:linear-gradient(180deg,#1C2444,#121833); border-color:#D0AF6C}
+  a.trd-shopsign::before{display:none}
   .trd-shopsign-k{padding:0; font-size:15px}
   .trd-shopsign-n{padding:0; font-size:13px}
 }
