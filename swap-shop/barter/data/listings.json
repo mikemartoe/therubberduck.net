@@ -1,10 +1,27 @@
 {
   "members": [
-    { "handle": "duckcards", "completedTrades": 16, "feedback": { "positive": 14, "neutral": 2, "negative": 0 } },
-    { "handle": "booknook", "completedTrades": 6, "feedback": { "positive": 5, "neutral": 1, "negative": 0 } },
-    { "handle": "toolbench", "completedTrades": 2, "feedback": { "positive": 2, "neutral": 0, "negative": 0 } },
-    { "handle": "gardenshare", "completedTrades": 51, "feedback": { "positive": 48, "neutral": 2, "negative": 1 } },
-    { "handle": "localfix", "completedTrades": 8, "feedback": { "positive": 7, "neutral": 1, "negative": 0 } }
+    { "handle": "duckcards", "completedTrades": 16, "feedback": { "positive": 14, "neutral": 2, "negative": 0 }, "ratings": { "seller": { "stars": 4.9, "count": 7, "deals": 7 }, "buyer": { "stars": 4.8, "count": 4, "deals": 4 }, "barter": { "stars": 4.9, "count": 12, "deals": 12 } } },
+    { "handle": "booknook", "completedTrades": 6, "feedback": { "positive": 5, "neutral": 1, "negative": 0 }, "ratings": { "seller": { "stars": 4.7, "count": 3, "deals": 3 }, "buyer": { "stars": 4.6, "count": 2, "deals": 2 }, "barter": { "stars": 4.8, "count": 4, "deals": 4 } } },
+    { "handle": "toolbench", "completedTrades": 2, "feedback": { "positive": 2, "neutral": 0, "negative": 0 }, "ratings": { "seller": { "stars": 4.5, "count": 1, "deals": 1 }, "buyer": { "stars": 5.0, "count": 1, "deals": 1 }, "barter": { "stars": 4.5, "count": 2, "deals": 2 } } },
+    { "handle": "gardenshare", "completedTrades": 51, "feedback": { "positive": 48, "neutral": 2, "negative": 1 }, "ratings": { "seller": { "stars": 4.8, "count": 10, "deals": 10 }, "buyer": { "stars": 4.9, "count": 9, "deals": 9 }, "barter": { "stars": 4.9, "count": 32, "deals": 32 } } },
+    { "handle": "localfix", "completedTrades": 8, "feedback": { "positive": 7, "neutral": 1, "negative": 0 }, "ratings": { "seller": { "stars": 4.6, "count": 2, "deals": 2 }, "buyer": { "stars": 4.7, "count": 2, "deals": 2 }, "barter": { "stars": 4.8, "count": 6, "deals": 6 } } }
+  ],
+  "deals": [
+    {
+      "id": "deal-preview-review",
+      "listingId": "have-gooden",
+      "title": "1984 Fleer Update Dwight Gooden RC",
+      "mode": "barter",
+      "state": "awaiting_reviews",
+      "participants": ["duckcards", "previewduck"],
+      "roles": { "duckcards": "barter", "previewduck": "barter" }
+    }
+  ],
+  "reviews": [
+    { "id": "rv-approved-1", "dealId": "deal-seed-1", "from": "booknook", "to": "duckcards", "role": "barter", "stars": 5, "text": "Cards matched the photos and shipped on time.", "status": "approved", "adminNote": "Looks consistent with the deal record.", "seeded": true },
+    { "id": "rv-pending-1", "dealId": "deal-seed-2", "from": "toolbench", "to": "gardenshare", "role": "seller", "stars": 4, "text": "Plants arrived healthy. Pickup window was clear.", "status": "pending", "adminNote": "" },
+    { "id": "rv-flagged-1", "dealId": "deal-seed-3", "from": "localfix", "to": "toolbench", "role": "buyer", "stars": 1, "text": "This review needs a closer look before it is published.", "status": "flagged", "adminNote": "Held for possible retaliation after a disputed pickup." },
+    { "id": "rv-rejected-1", "dealId": "deal-seed-4", "from": "previewduck", "to": "booknook", "role": "seller", "stars": 1, "text": "Fake complaint with no completed deal attached.", "status": "rejected", "adminNote": "Rejected as unverified and abusive." }
   ],
   "listings": [
     {

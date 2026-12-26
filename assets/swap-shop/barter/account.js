@@ -7,11 +7,19 @@
   function count() {
     try { return JSON.parse(localStorage.getItem(KEY) || '[]').length; } catch (e) { return 0; }
   }
-  var member = window.TrdSwapSession && TrdSwapSession.get();
   var paypal = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=mjmartoe%40gmail.com&item_name=Rubber+Duck+Swap+Shop+Founding+Contributor+Pass&item_number=ssx-founding&amount=100.00&currency_code=USD&no_shipping=1&return=https%3A%2F%2Ftherubberduck.net%2Fswap-shop%2Fbarter%2Faccount%2F&cancel_return=https%3A%2F%2Ftherubberduck.net%2Fswap-shop%2Fbarter%2Faccount%2F';
+  function render() {
+  var member = window.TrdSwapSession && TrdSwapSession.get();
+  var standing = '';
+  if (member && window.TrdSwapRatings) {
+    var pending = TrdSwapRatings.pendingFor(member.handle, TrdSwapStore.loadDeals(), TrdSwapStore.loadReviews());
+    standing = pending.length
+      ? '<p class="rx-note">Not in good standing. Submit the mandatory Admin-Monitored Review for the completed deal.</p>'
+      : '<p class="rx-muted">Good standing. No mandatory reviews are waiting.</p>';
+  }
   root.innerHTML =
     '<section class="rx-card"><h2>Account</h2>' +
-    (member ? '<p>Signed in as <b>@' + member.handle + '</b>.</p>' : '<p>Community chat is open to visitors. Posting and encrypted messages use a member handle.</p><button type="button" class="rx-btn primary" id="rx-login">Continue as preview member</button>') +
+    (member ? '<p>Signed in as <b>@' + member.handle + '</b>.</p>' + standing + '<p><a href="/swap-shop/barter/member/?handle=' + encodeURIComponent(member.handle) + '">View Seller, Buyer, and Barter ratings</a></p><p><a href="/swap-shop/barter/admin/?admin=1">Open Admin Review Moderation Queue</a></p>' : '<p>Community chat is open to visitors. Posting and encrypted messages use a member handle.</p><button type="button" class="rx-btn primary" id="rx-login">Continue as preview member</button>') +
     '</section>' +
     '<div class="rx-tier">' +
     '<article class="rx-card"><h3>Low Monthly Membership</h3><p class="rx-muted">Supports therubberduck.net. Closed-beta price is confirmed before live checkout.</p></article>' +
@@ -22,4 +30,6 @@
     '<p class="rx-muted">PayPal Personal only: mjmartoe@gmail.com. No Stripe, Cash App, or Zelle.</p></article></div>';
   var login = document.getElementById('rx-login');
   if (login) login.onclick = function () { TrdSwapSession.demoLogin('previewduck'); location.reload(); };
+  }
+  TrdSwapStore.ensureTrustSeed().then(render);
 })();

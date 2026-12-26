@@ -2,6 +2,7 @@
 'use strict';
 const shipping = require('../assets/swap-shop/barter/shipping.js');
 const listings = require('../assets/swap-shop/barter/listings.js');
+const ratings = require('../assets/swap-shop/barter/ratings.js');
 const e2ee = require('../assets/swap-shop/barter/e2ee.js');
 const fs = require('fs');
 const path = require('path');
@@ -67,10 +68,46 @@ assert(listings.nextLifecycle('listed', 'offer') === 'offer', 'lifecycle offer')
 assert(listings.nextLifecycle('negotiation', 'accept') === 'locked', 'lifecycle lock');
 assert(listings.nextLifecycle('delivered', 'confirm') === 'completed', 'lifecycle complete');
 
+const duck = seed.members.find(m => m.handle === 'duckcards');
+const duckAgg = ratings.aggregate('duckcards', seed.reviews, duck);
+assert(duckAgg.seller.deals === 7 && duckAgg.buyer.deals === 4 && duckAgg.barter.deals === 12, 'seed role deal counts');
+assert(duckAgg.overall > 4.5, 'overall score uses seller buyer and barter');
+assert(ratings.publicReviews(seed.reviews).every(r => r.status === 'approved'), 'only approved reviews are public');
+assert(!ratings.publicReviews(seed.reviews).some(r => r.id === 'rv-pending-1'), 'pending review stays off public scores');
+
+const saleRoles = ratings.dealRoles({ handle: 'booknook', kind: 'sale' }, 'previewduck');
+assert(saleRoles.roles.booknook === 'seller' && saleRoles.roles.previewduck === 'buyer', 'sale deal assigns seller and buyer');
+const barterRoles = ratings.dealRoles({ handle: 'duckcards', kind: 'have' }, 'previewduck');
+assert(barterRoles.roles.duckcards === 'barter' && barterRoles.roles.previewduck === 'barter', 'barter deal assigns barter role');
+
+const openDeal = seed.deals[0];
+assert(ratings.pendingFor('previewduck', seed.deals, seed.reviews).length === 1, 'completed deal requires a review');
+assert(ratings.goodStanding('previewduck', seed.deals, seed.reviews) === false, 'missing review blocks good standing');
+assert(ratings.validateReview({ dealId: 'd', from: 'a', to: 'b', role: 'barter', stars: 5, text: '' }).length > 0, 'written review is mandatory');
+assert(ratings.validateReview({ dealId: 'd', from: 'a', to: 'b', role: 'seller', stars: 0, text: 'Clear and fair deal.' }).length > 0, 'star rating is mandatory');
+
+const both = [
+  { dealId: openDeal.id, from: 'duckcards', to: 'previewduck', role: 'barter', stars: 5, text: 'Fair swap.', status: 'pending' },
+  { dealId: openDeal.id, from: 'previewduck', to: 'duckcards', role: 'barter', stars: 4, text: 'Item matched photos.', status: 'pending' }
+];
+assert(ratings.bothReviewed(openDeal, both), 'both participants reviewed');
+assert(ratings.closeDealIfReady(Object.assign({}, openDeal), both).state === 'closed', 'deal closes only after both reviews');
+assert(ratings.goodStanding('previewduck', seed.deals, both) === true, 'submitted review restores good standing');
+
+const held = { id: 'rv-x', status: 'pending', adminNote: '' };
+assert(ratings.moderate(held, 'hold', '').ok === false, 'hold requires a moderation reason');
+assert(ratings.moderate(held, 'approve', 'ok').ok && held.status === 'approved', 'admin can approve');
+assert(ratings.moderate(held, 'hold', 'Possible retaliation').ok && held.status === 'flagged', 'admin can hold');
+assert(ratings.moderate(held, 'reject', 'Unverified').ok && held.status === 'rejected', 'admin can reject');
+
+const adminHtml = fs.readFileSync(path.join(__dirname, '../swap-shop/barter/admin/index.html'), 'utf8');
+assert(adminHtml.includes('Admin Review Moderation Queue'), 'admin queue page exists');
+
 const landing = fs.readFileSync(path.join(__dirname, '../swap-shop/barter/index.html'), 'utf8');
 assert(landing.includes('/assets/trd/onair.js'), 'landing includes ON AIR');
 assert(landing.includes('Rubber Duck Swap Shop &amp; Exchange'), 'app renamed');
 assert(landing.includes('TRADE NOT COMMERCE'), 'tagline present');
+assert(landing.includes('rx-tagline'), 'header tagline is prominent');
 const exchangeJs = fs.readFileSync(path.join(__dirname, '../assets/swap-shop/barter/exchange.js'), 'utf8');
 assert(exchangeJs.includes('For Barter'), 'barter tab present');
 assert(landing.includes('Wanted') || exchangeJs.includes('Wanted'), 'wanted tab present');

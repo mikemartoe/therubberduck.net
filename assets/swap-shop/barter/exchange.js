@@ -46,11 +46,15 @@
       ? '<img src="' + esc(l.photos[0]) + '" alt="">'
       : '<span class="rx-ph">' + esc(l.itemOrService === 'service' ? 'Skill' : 'Item') + '</span>';
   }
+  function rating(l) {
+    return TrdSwapTrust.ratingHtml(TrdSwapTrust.aggFor(state.data, l.handle));
+  }
   function card(l) {
     return '<article class="rx-card"><div class="rx-thumb">' + thumb(l) + '</div>' +
       '<span class="rx-badge">' + esc(kindLabel(l.kind)) + '</span>' +
       '<h3>' + esc(l.title) + '</h3>' +
-      '<p class="rx-meta">@' + esc(l.handle) + ' · ' + esc(l.category) + ' · ' + esc(l.location || 'Location on request') + '</p>' +
+      '<p class="rx-meta"><a href="/swap-shop/barter/member/?handle=' + encodeURIComponent(l.handle) + '">@' + esc(l.handle) + '</a> · ' + esc(l.category) + ' · ' + esc(l.location || 'Location on request') + '</p>' +
+      rating(l) +
       '<p class="rx-muted">' + esc(l.summary || '') + '</p>' +
       '<p><b>$' + esc(l.estimatedValue) + '</b> · ' + esc(l.fulfillment) + '</p>' +
       '<a class="rx-btn primary block" href="/swap-shop/barter/listing/?id=' + encodeURIComponent(l.id) + '">' +
@@ -59,7 +63,7 @@
   function row(l) {
     return '<tr><td>' + thumb(l) + '</td><td><a href="/swap-shop/barter/listing/?id=' + encodeURIComponent(l.id) + '">' + esc(l.title) + '</a></td>' +
       '<td>' + esc(kindLabel(l.kind)) + '</td><td>' + esc(l.category) + '</td><td>$' + esc(l.estimatedValue) + '</td>' +
-      '<td>' + esc(l.location || '—') + '</td><td>@' + esc(l.handle) + '</td></tr>';
+      '<td>' + esc(l.location || '—') + '</td><td><a href="/swap-shop/barter/member/?handle=' + encodeURIComponent(l.handle) + '">@' + esc(l.handle) + '</a>' + rating(l) + '</td></tr>';
   }
   function render() {
     document.body.classList.toggle('rx-rows-on', state.view === 'rows');
@@ -110,7 +114,7 @@
   }
   var search = document.getElementById('rx-q');
   if (search) search.addEventListener('input', function () { state.q = search.value.trim().toLowerCase(); render(); });
-  TrdSwapStore.loadListings().then(function (data) {
+  TrdSwapStore.ensureTrustSeed().then(function (data) {
     data.listings.forEach(function (l, i) {
       if (!l.location) l.location = ['Miami, FL', 'Brooklyn, NY', 'Austin, TX', 'Portland, OR', 'Tampa, FL'][i % 5];
       if (!l.createdAt) l.createdAt = '2026-12-' + String(10 + (i % 16)).padStart(2, '0');

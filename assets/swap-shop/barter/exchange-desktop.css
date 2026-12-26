@@ -1,13 +1,15 @@
 /* Rubber Duck Swap Shop & Exchange — desktop / laptop */
 .rx-top{padding:12px 28px;gap:18px}
 .rx-brand strong{font-size:16px}
+.rx-tagline{flex:0 0 auto;order:0;font-size:15px;letter-spacing:.28em;padding:0 8px;text-align:left}
 .rx-desk-nav{display:flex;gap:6px;align-items:center}
 .rx-desk-nav a{
   min-height:36px;padding:0 12px;border-radius:999px;text-decoration:none;
   color:var(--rx-silver);font-size:13px;font-weight:650;display:inline-flex;align-items:center;
 }
 .rx-desk-nav a[aria-current=page]{background:var(--rx-ruby);color:#fff}
-.rx-search{display:block;margin-left:auto;flex:1;max-width:280px}
+.rx-search{display:block;margin-left:auto;flex:0 1 180px;min-width:120px;max-width:180px}
+.rx-desk-nav a{padding:0 8px}
 .rx-top{padding-left:124px}
 .rx-main{padding:28px 28px 48px}
 .rx-hero h1{font-size:48px}

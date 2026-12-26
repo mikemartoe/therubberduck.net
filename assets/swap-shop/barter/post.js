@@ -26,9 +26,15 @@
     form.itemOrService.value = form.category.value === 'Local Services & Skills' ? 'service' : 'item';
   });
   syncKind();
+  TrdSwapStore.ensureTrustSeed();
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var member = TrdSwapSession.requireMember() || TrdSwapSession.demoLogin('previewduck');
+    if (window.TrdSwapRatings && !TrdSwapRatings.goodStanding(member.handle, TrdSwapStore.loadDeals(), TrdSwapStore.loadReviews())) {
+      status.hidden = false;
+      status.textContent = 'Submit your mandatory Admin-Monitored Review before posting again.';
+      return;
+    }
     var listing = TrdSwapListings.normalizeListing({
       kind: form.kind.value,
       category: form.category.value,

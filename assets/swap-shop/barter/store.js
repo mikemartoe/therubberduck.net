@@ -1,10 +1,12 @@
 /* Local preview store for listings, onboarding counts, trades, and ciphertext messages. */
 (function (root) {
   'use strict';
-  var LIST_KEY = 'trd.swapBarter.listings.v2';
-  var TRADE_KEY = 'trd.swapBarter.lifecycle.v2';
+  var LIST_KEY = 'trd.swapBarter.listings.v3';
+  var TRADE_KEY = 'trd.swapBarter.lifecycle.v3';
   var MSG_KEY = 'trd.swapBarter.messages.v2';
   var KEYS_KEY = 'trd.swapBarter.e2ee.v2';
+  var REVIEW_KEY = 'trd.swapBarter.reviews.v1';
+  var DEAL_KEY = 'trd.swapBarter.deals.v1';
 
   function read(key, fallback) {
     try { return JSON.parse(localStorage.getItem(key) || 'null') || fallback; } catch (e) { return fallback; }
@@ -20,6 +22,8 @@
     if (saved && saved.listings) return Promise.resolve(saved);
     return seed().then(function (data) {
       write(LIST_KEY, data);
+      if (!read(REVIEW_KEY, null)) write(REVIEW_KEY, data.reviews || []);
+      if (!read(DEAL_KEY, null)) write(DEAL_KEY, data.deals || []);
       return data;
     });
   }
@@ -55,7 +59,18 @@
     loadMessages: function () { return read(MSG_KEY, []); },
     saveMessages: function (m) { write(MSG_KEY, m); },
     loadKeys: function () { return read(KEYS_KEY, {}); },
-    saveKeys: function (k) { write(KEYS_KEY, k); }
+    saveKeys: function (k) { write(KEYS_KEY, k); },
+    loadReviews: function () { return read(REVIEW_KEY, []); },
+    saveReviews: function (rows) { write(REVIEW_KEY, rows); },
+    loadDeals: function () { return read(DEAL_KEY, []); },
+    saveDeals: function (rows) { write(DEAL_KEY, rows); },
+    ensureTrustSeed: function () {
+      return loadListings().then(function (data) {
+        if (!read(REVIEW_KEY, null)) write(REVIEW_KEY, data.reviews || []);
+        if (!read(DEAL_KEY, null)) write(DEAL_KEY, data.deals || []);
+        return data;
+      });
+    }
   };
   root.TrdSwapStore = api;
 })(typeof window !== 'undefined' ? window : globalThis);
