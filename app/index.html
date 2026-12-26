@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="The Rubber Duck">
 <meta property="og:url" content="https://therubberduck.net/app/">
 <meta property="og:title" content="The Rubber Duck Web App — Free, No App Store">
-<meta property="og:description" content="Install The Rubber Duck free on Windows PC, Mac, iPhone, iPad, or Android. Search the Q Drop Ledger, Today's Deltas, 515 Executive Orders, Q Proofs, and 14 stackable cassette rooms — with live alerts.">
+<meta property="og:description" content="Install The Rubber Duck free on Windows PC, Mac, iPhone, iPad, or Android. Search the Q Drop Ledger, Today's Deltas, 515 Executive Orders, Q Proofs, and 13 stackable cassette rooms — with live alerts.">
 <meta property="og:image" content="https://therubberduck.net/assets/trd/img/webapp-launch-card-20261219.jpg">
 <meta property="og:image:secure_url" content="https://therubberduck.net/assets/trd/img/webapp-launch-card-20261219.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="The Rubber Duck Web App on PC and phone with step-by-step install guide for Windows, Mac, iPhone, iPad, and Android">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Rubber Duck Web App — Free, No App Store">
-<meta name="twitter:description" content="Install The Rubber Duck free on Windows PC, Mac, iPhone, iPad, or Android. Search the Q Drop Ledger, Today's Deltas, 515 Executive Orders, Q Proofs, and 14 stackable cassette rooms — with live alerts.">
+<meta name="twitter:description" content="Install The Rubber Duck free on Windows PC, Mac, iPhone, iPad, or Android. Search the Q Drop Ledger, Today's Deltas, 515 Executive Orders, Q Proofs, and 13 stackable cassette rooms — with live alerts.">
 <meta name="twitter:image" content="https://therubberduck.net/assets/trd/img/webapp-launch-card-20261219.jpg">
 <meta name="twitter:image:alt" content="The Rubber Duck Web App on PC and phone with step-by-step install guide for Windows, Mac, iPhone, iPad, and Android">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://therubberduck.net/app/#webapp","name":"The Rubber Duck Web App","url":"https://therubberduck.net/app/","description":"The Rubber Duck as an installable web app for Windows PC, Mac, iPhone, iPad and Android. Search The Q Drop Ledger, open Today's Deltas, read all 518 executive orders and the Q Proofs, and browse every room as a stackable cassette rack, with push alerts for new drops. Installs from the browser, with no app store.","applicationCategory":"ReferenceApplication","operatingSystem":"Windows, macOS, iOS, iPadOS, Android","browserRequirements":"Requires JavaScript and a modern browser. Chrome or Edge on Windows and Android, Safari on Mac, iPhone and iPad.","inLanguage":"en","image":"https://therubberduck.net/assets/trd/img/webapp-launch-card-20261219.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://therubberduck.net/#org"},"publisher":{"@id":"https://therubberduck.net/#org"},"isPartOf":{"@id":"https://therubberduck.net/#website"},"featureList":["Q Drop Ledger search","Today's Deltas","518 Executive Orders","Q Proofs","All 14 rooms in a stackable cassette rack","Push alerts for new drops and the daily Deltas","Installs on PC, Mac, iPhone, iPad and Android without an app store"]}]}</script>
@@ -116,11 +116,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   .app-art{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0C1020;border-bottom:1px solid var(--line);aspect-ratio:2/1}
   .app-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
   .app-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 30%),linear-gradient(0deg,rgba(12,16,32,.45),rgba(12,16,32,0) 30%)}
-  .app-ledger .app-art img{object-fit:contain;padding:8px 0}
+  .app-ledger .app-art img{object-fit:cover;padding:0}
   .app-ledger .app-art{background:radial-gradient(70% 80% at 50% 45%,rgba(40,120,60,.22),transparent 70%),linear-gradient(160deg,#141a30,#070a14)}
   .app-ledger .app-art img{filter:drop-shadow(0 8px 16px rgba(0,0,0,.6));border-radius:4px}
-  .app-news .app-art{background:#fff}
-  .app-news .app-art img{object-fit:contain;padding:8px}
+  .app-news .app-art{background:#0C1020}
+  .app-news .app-art img{object-fit:cover;padding:0}
   .app-news .app-art::after,.app-ledger .app-art::after{background:none}
   .app-deltas .app-art{background:radial-gradient(60% 80% at 50% 50%,rgba(208,175,108,.22),transparent 70%),linear-gradient(160deg,#1C2444,#0C1020)}
   .app-deltas .app-art::after{background:none}
@@ -398,6 +398,60 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .shopcard .shop-open{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#F1D38A}
 .shopcard .shop-open i{width:7px;height:7px;border-radius:50%;background:#3CCB7F;box-shadow:0 0 0 2px rgba(60,203,127,.22);flex:none}
 @media (max-width:620px){.shopcard .shopcard-txt{align-items:flex-start}.shopcard .shop-open{font-size:12px}}
+
+/* Q Drop Ledger Matrix video (web app only) */
+.app-ledger .app-ic,.app-ledger .app-art{position:relative;overflow:hidden}
+.app-ledger video.mx-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;z-index:1;background:#020806}
+
+/* flagship showcase: merch, exchange mall, subscriptions, sponsors */
+.flag{margin:22px auto 36px;max-width:520px}
+.flag-card{border-radius:18px;overflow:hidden;border:1px solid rgba(228,201,138,.7);border-top:3px solid #D0AF6C;
+  background:linear-gradient(165deg,#1E2750 0%,#12182E 55%,#0C1020 100%);
+  box-shadow:0 16px 36px rgba(0,0,0,.42),inset 0 0 0 1px rgba(208,175,108,.12)}
+.flag-main{display:block;color:inherit}
+.flag-goods{position:relative;display:grid;grid-template-columns:1fr 1fr;height:168px;background:
+  radial-gradient(70% 80% at 25% 40%,rgba(208,175,108,.16),transparent 70%),
+  radial-gradient(70% 80% at 78% 45%,rgba(80,110,190,.16),transparent 70%),
+  linear-gradient(180deg,#162044,#0C1020)}
+.flag-merch,.flag-swap{position:relative;overflow:hidden}
+.flag-merch{border-right:1px solid rgba(208,175,108,.35)}
+.flag-goods img{position:absolute;display:block;width:auto;max-width:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.55))}
+.fg-tee{left:6%;bottom:12px;height:112px;z-index:1}
+.fg-hoodie{right:3%;bottom:10px;height:124px;z-index:2}
+.fg-hat{left:26%;bottom:4px;height:64px;z-index:3;transform:rotate(-10deg)}
+.fg-enemy{left:3%;top:8px;height:96px;transform:rotate(-7deg);z-index:2}
+.fg-secret{right:2%;top:10px;height:92px;transform:rotate(7deg);z-index:2}
+.fg-crb{left:31%;top:4px;height:104px;z-index:3}
+.fg-cards{left:50%;bottom:2px;width:96% !important;height:auto;transform:translateX(-50%);z-index:4}
+.flag-copy{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:14px 16px 12px}
+.flag-k{font:600 11px/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:#D0AF6C}
+.flag-t{font:700 22px/1.15 var(--display);letter-spacing:.04em;color:#fff;text-transform:uppercase}
+.flag-d{font:400 16px/1.3 var(--body);color:#C9C0A8}
+.flag-go{display:inline-flex;align-items:center;gap:8px;margin-top:6px;min-height:40px;padding:0 18px;border-radius:999px;
+  font:700 13px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#1a1405;
+  background:linear-gradient(180deg,#E4C98A,#D0AF6C);border:1px solid #E4C98A}
+.flag-go svg{width:16px;height:16px}
+.flag-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 14px}
+.flag-links a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 8px;border-radius:10px;
+  border:1px solid rgba(228,201,138,.65);background:rgba(12,16,32,.55);
+  font:700 11px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#E4C98A}
+.flag-main:focus-visible,.flag-links a:focus-visible{outline:3px solid #E4C98A;outline-offset:2px}
+@media (min-width:768px){
+  .flag{max-width:1140px;margin:8px auto 40px}
+  .flag-goods{height:340px}
+  .fg-tee{left:14%;bottom:28px;height:230px}
+  .fg-hoodie{right:12%;bottom:24px;height:250px}
+  .fg-hat{left:36%;bottom:10px;height:128px}
+  .fg-enemy{left:10%;top:22px;height:210px}
+  .fg-secret{right:8%;top:26px;height:200px}
+  .fg-crb{left:36%;top:12px;height:230px}
+  .fg-cards{bottom:-8px;width:78% !important}
+  .flag-copy{padding:18px 24px 14px;gap:8px}
+  .flag-t{font-size:34px}
+  .flag-d{font-size:20px}
+  .flag-links{gap:14px;padding:0 22px 20px}
+  .flag-links a{font-size:14px;min-height:48px}
+}
 </style>
 <script src="/assets/trd/analytics.js?v=20261221sb" data-trd-keep></script>
 </head>
@@ -422,16 +476,46 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 
 <section class="sec" aria-labelledby="h-daily"><h2 id="h-daily">Daily</h2>
 <div class="apps">
-<a class="app app-ledger" href="/ledger.html"><svg class="app-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="app-ic"><img src="/images/icons/drop-ledger.webp" width="160" height="160" alt=""></span><span class="app-n">Q Drop Ledger</span><span class="app-art"><img src="/assets/trd/img/app-grid/tile-q-drop-ledger.webp" width="560" height="771" alt="" loading="lazy" decoding="async"></span><span class="app-tx"><span class="app-k">Search</span><span class="app-t">Q Drop Ledger</span><span class="app-d">Every Q drop, dated and searchable</span></span></a>
+<a class="app app-ledger" href="/ledger.html"><svg class="app-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="app-ic"><img src="/assets/trd/img/app-grid/icon-q-drop-ledger.webp" width="480" height="480" alt=""><video class="mx-vid mx-vid-m" autoplay muted loop playsinline preload="none" poster="/assets/trd/img/app-grid/icon-q-drop-ledger.webp" aria-hidden="true"></video></span><span class="app-n">Q Drop Ledger</span><span class="app-art"><img src="/assets/trd/img/app-grid/tile-q-drop-ledger.webp" width="1400" height="700" alt="" loading="lazy" decoding="async"><video class="mx-vid mx-vid-d" autoplay muted loop playsinline preload="none" poster="/assets/trd/img/app-grid/tile-q-drop-ledger.webp" aria-hidden="true"></video></span><span class="app-tx"><span class="app-k">Search</span><span class="app-t">Q Drop Ledger</span><span class="app-d">Every Q drop, dated and searchable</span></span></a>
 <a class="app app-deltas" id="today" href="/deltas/"><svg class="app-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="app-ic"><svg class="cal17" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><linearGradient id="cal17top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A5E"/><stop offset="1" stop-color="#E8322A"/></linearGradient><linearGradient id="cal17pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1EEE6"/></linearGradient><linearGradient id="cal17rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F4F6"/><stop offset="1" stop-color="#A7A9B0"/></linearGradient><clipPath id="cal17clip"><rect x="3" y="9" width="94" height="88" rx="19"/></clipPath></defs><g clip-path="url(#cal17clip)"><rect x="3" y="9" width="94" height="88" fill="url(#cal17pg)"/><rect x="3" y="9" width="94" height="27" fill="url(#cal17top)"/><rect x="3" y="35" width="94" height="1.6" fill="rgba(0,0,0,.18)"/></g><rect x="3.5" y="9.5" width="93" height="87" rx="18.5" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1"/><rect x="27" y="1.5" width="7" height="17" rx="3.5" fill="url(#cal17rg)" stroke="#7C7E86" stroke-width=".8"/><rect x="66" y="1.5" width="7" height="17" rx="3.5" fill="url(#cal17rg)" stroke="#7C7E86" stroke-width=".8"/><text x="50" y="80" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="600" font-size="47" fill="#1C1C1E">17</text></svg></span><span class="app-n">Today&rsquo;s Deltas</span><span class="app-art"><svg class="cal17" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><linearGradient id="cal17topb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A5E"/><stop offset="1" stop-color="#E8322A"/></linearGradient><linearGradient id="cal17pgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1EEE6"/></linearGradient><linearGradient id="cal17rgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F4F6"/><stop offset="1" stop-color="#A7A9B0"/></linearGradient><clipPath id="cal17clipb"><rect x="3" y="9" width="94" height="88" rx="19"/></clipPath></defs><g clip-path="url(#cal17clipb)"><rect x="3" y="9" width="94" height="88" fill="url(#cal17pgb)"/><rect x="3" y="9" width="94" height="27" fill="url(#cal17topb)"/><rect x="3" y="35" width="94" height="1.6" fill="rgba(0,0,0,.18)"/></g><rect x="3.5" y="9.5" width="93" height="87" rx="18.5" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1"/><rect x="27" y="1.5" width="7" height="17" rx="3.5" fill="url(#cal17rgb)" stroke="#7C7E86" stroke-width=".8"/><rect x="66" y="1.5" width="7" height="17" rx="3.5" fill="url(#cal17rgb)" stroke="#7C7E86" stroke-width=".8"/><text x="50" y="80" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif" font-weight="600" font-size="47" fill="#1C1C1E">17</text></svg></span><span class="app-tx"><span class="app-k">Today</span><span class="app-t">Today&rsquo;s Deltas</span><span class="app-d">Read what Q posted on this exact date</span></span></a>
 <a class="app app-eo" href="/eo-library/"><svg class="app-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="app-ic"><img src="/images/icons/eo-library.webp" width="160" height="160" alt=""></span><span class="app-n">EO Library</span><span class="app-art"><img src="/assets/trd/img/app-grid/tile-eo-library.webp" width="900" height="506" alt="" loading="lazy" decoding="async"></span><span class="app-tx"><span class="app-k">Library</span><span class="app-t">EO Library</span><span class="app-d"><i id="eoCount">518</i> signed Executive Orders, both terms</span></span></a>
 <a class="app app-sauce" href="/newsroom.html"><svg class="app-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="app-ic"><img src="/images/icons/ducksauce.webp" width="168" height="168" alt=""></span><span class="app-n">Duck Sauce</span><span class="app-art"><img src="/assets/trd/img/app-grid/tile-duck-sauce.webp" width="1000" height="625" alt="" loading="lazy" decoding="async"></span><span class="app-tx"><span class="app-k">Newsroom</span><span class="app-t">Duck Sauce</span><span class="app-d">Field dispatches &amp; morning newsroom</span></span></a>
-<a class="app app-news" href="https://therubberduck78.substack.com/" target="_blank" rel="noopener"><svg class="app-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="app-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.8 7.5 8.2 6 8.2-6"/></svg></span><span class="app-n">Newsletter</span><span class="app-art"><img src="/assets/trd/img/app-grid/tile-newsletter.webp" width="700" height="700" alt="" loading="lazy" decoding="async"></span><span class="app-tx"><span class="app-k">Substack</span><span class="app-t">Newsletter</span><span class="app-d">Substack dispatches straight to your inbox</span></span></a>
-<a class="app app-sponsor" href="/sponsor.html"><svg class="app-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="app-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></span><span class="app-n">Sponsors</span><span class="app-art"><img src="/assets/trd/img/app-grid/tile-sponsors.webp" width="1000" height="460" alt="" loading="lazy" decoding="async"></span><span class="app-tx"><span class="app-k">Sponsor</span><span class="app-t">Sponsors</span><span class="app-d">Rubber Duck Business &amp; Service Sponsors</span></span></a>
+<a class="app app-news" href="https://therubberduck78.substack.com/" target="_blank" rel="noopener"><svg class="app-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="app-ic"><img src="/assets/trd/img/app-grid/icon-newsletter.webp" width="512" height="512" alt=""></span><span class="app-n">Newsletter</span><span class="app-art"><img src="/assets/trd/img/app-grid/tile-newsletter.webp" width="1400" height="700" alt="" loading="lazy" decoding="async"></span><span class="app-tx"><span class="app-k">Substack</span><span class="app-t">Newsletter</span><span class="app-d">Substack dispatches straight to your inbox</span></span></a>
+<a class="app app-redpill" href="/album.html"><svg class="app-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="app-ic"><img src="/assets/trd/img/app-grid/icon-red-pill.webp" width="512" height="512" alt=""></span><span class="app-n">Red Pill<br>Room</span><span class="app-art"><img src="/assets/trd/img/app-grid/tile-red-pill.webp" width="1400" height="700" alt="" loading="lazy" decoding="async"></span><span class="app-tx"><span class="app-k">Album</span><span class="app-t">Red Pill Room</span><span class="app-d">The Red Pill Album, 22 tracks</span></span></a>
 </div></section>
 
+<section class="flag" aria-labelledby="flag-h">
+  <div class="flag-card">
+    <a class="flag-main" href="/gear.html">
+      <span class="flag-goods" aria-hidden="true">
+        <span class="flag-merch">
+          <img class="fg-tee" src="/assets/trd/img/collectibles/tee-white-front.webp" width="520" height="596" alt="">
+          <img class="fg-hoodie" src="/assets/trd/img/collectibles/hoodie-white-front.webp" width="600" height="776" alt="">
+          <img class="fg-hat" src="/assets/trd/img/collectibles/trucker-black-white-front.webp" width="600" height="553" alt="">
+        </span>
+        <span class="flag-swap">
+          <img class="fg-bk fg-enemy" src="/assets/swap-shop/img/home-card/book-real-the-enemy-unmasked.webp" width="551" height="900" alt="">
+          <img class="fg-bk fg-crb" src="/assets/swap-shop/img/home-card/book-real-citizens-rule-book.webp" width="466" height="900" alt="">
+          <img class="fg-bk fg-secret" src="/assets/swap-shop/img/home-card/book-real-the-secret-terrorists.webp" width="550" height="900" alt="">
+          <img class="fg-cards" src="/assets/swap-shop/img/home-card/swap-shop-collage-cards-v4-960.webp" width="960" height="519" alt="">
+        </span>
+      </span>
+      <span class="flag-copy">
+        <span class="flag-k">The Rubber Duck&trade; presents</span>
+        <span class="flag-t" id="flag-h">Rubber Duck Merch &amp; Exchange Mall</span>
+        <span class="flag-d">Signed caps, tees, books and collectibles</span>
+        <span class="flag-go">Shop the mall <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </span>
+    </a>
+    <div class="flag-links">
+      <a href="/join.html#supporter-tiers">Paid subscriptions</a>
+      <a href="/sponsor.html">Business &amp; Service Sponsors</a>
+    </div>
+  </div>
+</section>
+
 <section class="sec" aria-labelledby="h-rooms"><h2 id="h-rooms">All rooms</h2>
-<div class="tower arr-off" id="tower"><div class="lid"><span class="lid-tag">The tape rack <i>&middot;</i> 14 tapes</span><span class="lid-btns"><button type="button" class="stk-reset" id="stkReset" hidden aria-label="Reset the tapes to the original order">Reset order</button><button type="button" class="stk-tab" id="stkTab" aria-pressed="false" aria-label="Stack your tapes. Show move up and move down buttons on each tape"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10V2M1 4.5l2.5-2.5L6 4.5M8.5 2v8M6 7.5l2.5 2.5L11 7.5"/></svg>Stack your tapes</button></span></div><p class="hint" id="stkHint" hidden>Drag a tape up or down, or tap its arrows. Your order is saved on this device.</p><div class="rack" id="rack">
+<div class="tower arr-off" id="tower"><div class="lid"><span class="lid-tag">The tape rack <i>&middot;</i> 13 tapes</span><span class="lid-btns"><button type="button" class="stk-reset" id="stkReset" hidden aria-label="Reset the tapes to the original order">Reset order</button><button type="button" class="stk-tab" id="stkTab" aria-pressed="false" aria-label="Stack your tapes. Show move up and move down buttons on each tape"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 10V2M1 4.5l2.5-2.5L6 4.5M8.5 2v8M6 7.5l2.5 2.5L11 7.5"/></svg>Stack your tapes</button></span></div><p class="hint" id="stkHint" hidden>Drag a tape up or down, or tap its arrows. Your order is saved on this device.</p><div class="rack" id="rack">
 <div class="tape t20" data-id="q-proofs"><a class="spine" href="/q-proofs/"><span class="sp"><span class="sp-cat" aria-hidden="true">PROOF</span><span class="sp-ic"><img src="/images/icons/q-proofs-84.webp" width="84" height="84" alt=""></span><span class="sp-t"><span class="sp-n">Q Proofs</span><span class="sp-s">Each drop set beside its proof &middot; <span id="qpCount">87</span> proofs</span></span><span class="sp-end"><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
 <div class="tape t1" data-id="video-room"><a class="spine" href="/videos.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-001</span><span class="sp-ic"><img src="/images/icons/videos-84.webp" width="84" height="84" alt=""></span><span class="sp-t"><span class="sp-n">Video Room</span><span class="sp-s">Clips, movies, shows</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" loading="lazy" decoding="async">Stereo</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
 <div class="tape t2" data-id="listening-room"><a class="spine" href="/listening-room.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-002</span><span class="sp-ic"><img src="/images/icons/listening-room-84.webp" width="84" height="84" alt=""></span><span class="sp-t"><span class="sp-n">Listening Room</span><span class="sp-s">Recordings, with summaries</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" loading="lazy" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
@@ -443,7 +527,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <div class="tape t15" data-id="photo-search"><a class="spine" href="/ledger.html?view=photos"><span class="sp"><span class="sp-cat" aria-hidden="true">PHOTOS</span><span class="sp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg></span><span class="sp-t"><span class="sp-n">Photo Search</span><span class="sp-s">Find drops by their images</span></span><span class="sp-end"><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
 <div class="tape t12" data-id="kennedy-eo-library"><a class="spine" href="/jfk-eo-library/"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-012</span><span class="sp-ic"><img src="/images/icons/jfk-eo-library-84.webp" width="84" height="84" alt=""></span><span class="sp-t"><span class="sp-n">Kennedy EO Library</span><span class="sp-s">Signed orders, 1961 to 1963</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" loading="lazy" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
 <div class="tape t10" data-id="out-of-babylon"><a class="spine" href="/out-of-babylon/"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-010</span><span class="sp-ic"><img src="/images/videos/out-of-babylon-banner-160.webp" width="160" height="160" alt=""></span><span class="sp-t"><span class="sp-n">Out of Babylon</span><span class="sp-s">David Straight &middot; 94 docs</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" loading="lazy" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
-<div class="tape t9" data-id="red-pill-room"><a class="spine" href="/album.html"><span class="sp"><span class="sp-cat" aria-hidden="true">TRD-009</span><span class="sp-ic"><img src="/images/icons/red-pill-album.webp" width="160" height="160" alt=""></span><span class="sp-t"><span class="sp-n">Red Pill Room</span><span class="sp-s">The album, 22 tracks</span></span><span class="sp-end"><span class="sp-mk" aria-hidden="true"><img src="/assets/trd/img/duck-banner-80.webp" alt="" width="26" height="22" loading="lazy" decoding="async">Type II</span><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
 <div class="tape t16" data-id="evening-scripture"><a class="spine" href="/scripture.html"><span class="sp"><span class="sp-cat" aria-hidden="true">VERSE</span><span class="sp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.3 8 4.8 4.5 5v13c3.5-.2 5.8.3 7.5 1.5 1.7-1.2 4-1.7 7.5-1.5V5c-3.5-.2-5.8.3-7.5 1.5zM12 6.5v13"/></svg></span><span class="sp-t"><span class="sp-n">Evening Scripture</span><span class="sp-s">A verse to close the day</span></span><span class="sp-end"><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
 <div class="tape t18" data-id="the-book"><a class="spine" href="/gear.html#anon-mission"><span class="sp"><span class="sp-cat" aria-hidden="true">BOOK</span><span class="sp-ic"><img src="/assets/trd/img/anon-mission-cover.webp" width="120" height="160" alt=""></span><span class="sp-t"><span class="sp-n">The Book</span><span class="sp-s">The Anon Mission</span></span><span class="sp-end"><span class="sp-go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span></a><span class="mv"><button type="button" class="up"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8L6 4l3.5 4"/></svg></button><button type="button" class="dn"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4L6 8l3.5-4"/></svg></button></span></div>
 </div><p class="stk-sr" id="stkLive" role="status" aria-live="polite"></p></div>
@@ -687,4 +770,43 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 })();
 </script>
 <script src="/assets/trd/app-nav.js?v=20261226f" defer data-trd-keep></script>
+
+<script>
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('.app-ledger video.mx-vid'));
+  if(!vids.length) return;
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+  var desk=window.matchMedia&&matchMedia('(min-width: 768px)');
+  function wanted(v){
+    var isDesk=v.classList.contains('mx-vid-d');
+    return desk && desk.matches ? isDesk : !isDesk;
+  }
+  function sync(){
+    var reduce=rm && rm.matches;
+    vids.forEach(function(v){
+      var use=wanted(v);
+      if(!use){
+        v.pause();
+        if(v.getAttribute('src')){ v.removeAttribute('src'); v.load(); }
+        return;
+      }
+      var src=v.classList.contains('mx-vid-d') ? '/assets/trd/img/app-grid/q-drop-ledger-desktop.mp4' : '/assets/trd/img/app-grid/q-drop-ledger-mobile.mp4';
+      if(v.getAttribute('src')!==src){ v.setAttribute('src', src); v.load(); }
+      v.muted=true;
+      v.defaultMuted=true;
+      v.playsInline=true;
+      v.setAttribute('playsinline','');
+      v.setAttribute('muted','');
+      if(reduce || document.hidden){ v.pause(); return; }
+      var p=v.play();
+      if(p && p.catch) p.catch(function(){});
+    });
+  }
+  sync();
+  document.addEventListener('visibilitychange', sync);
+  window.addEventListener('pageshow', sync);
+  if(desk && desk.addEventListener) desk.addEventListener('change', sync);
+  if(rm && rm.addEventListener) rm.addEventListener('change', sync);
+})();
+</script>
 </body></html>
