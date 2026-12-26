@@ -14,7 +14,7 @@
 @font-face{font-family:'EB Garamond';src:url('/assets/trd/fonts/EBGaramond-Italic-var.woff2') format('woff2'),url('/assets/trd/fonts/EBGaramond-Italic-var.ttf') format('truetype');font-weight:400 800;font-style:italic;font-display:block}
 @font-face{font-family:'Oswald';src:url('/assets/trd/fonts/Oswald-VariableFont_wght.woff2') format('woff2'),url('/assets/trd/fonts/Oswald-VariableFont_wght.ttf') format('truetype');font-weight:200 700;font-display:block}
 :root{
-  --room:#120a06; --wood:#2c180e; --wood2:#3d2213; --wood-hi:#6b4126; --paper:#f3e7cc; --paper2:#e8d8b4; --ink:#2a1c12; --ink2:#5b4632;
+  --room:#0C1020; --wood:#151B33; --wood2:#3d2213; --wood-hi:#6b4126; --paper:#f3e7cc; --paper2:#e8d8b4; --ink:#2a1c12; --ink2:#5b4632;
   --gold:#d8b25e; --gold-hi:#f4e1a0; --gold-dk:#9a7330; --brass:#c79a45; --green:#1d5a3c; --lamp:#ffd894;
   --oxblood:#5c1a1d; --forest:#1e3d2c; --navy:#1b2747; --tan:#8c6b45;
   --w:1320px;
@@ -40,9 +40,8 @@ button{font:inherit;color:inherit}
 
 /* ---- the room: dark walnut paneling, warm lamplight ---- */
 .room{position:relative;overflow:hidden;padding:44px 0 56px;
-  background:radial-gradient(ellipse 900px 560px at 50% 210px,rgba(255,206,120,.16),transparent 70%),
-             linear-gradient(rgba(10,5,2,.55),rgba(10,5,2,.2) 30%,rgba(10,5,2,.6)),
-             url('/assets/trd/listening/walnut.jpg') center top/640px auto,var(--wood)}
+  background:radial-gradient(ellipse 900px 560px at 50% 210px,rgba(208,175,108,.12),transparent 70%),
+             linear-gradient(180deg,#0C1020,#0E1224 50%,#0C1020),var(--wood)} /* navy-and-gold (Duck, Dec 26, 2026: end the brown color scheme) */
 .room:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
 .room > *{position:relative}
 .room-head{text-align:center;margin:0 auto 26px}
@@ -183,14 +182,14 @@ button{font:inherit;color:inherit}
 /* ---- the stacks ---- */
 .stacks{max-width:var(--w);margin:0 auto;padding:0 24px}
 .wall{display:flex;flex-direction:column;gap:0;border:14px solid transparent;border-image:none;border-radius:6px;
-  background:linear-gradient(#24130b,#1a0d07);box-shadow:0 0 0 1px #000,0 0 0 14px #3a2114,0 0 0 15px #6b4126,0 30px 60px rgba(0,0,0,.6)}
+  background:linear-gradient(#151B33,#0E1224);box-shadow:0 0 0 1px #000,0 0 0 14px #1C2444,0 0 0 15px #D0AF6C,0 30px 60px rgba(0,0,0,.6)}
 .row{display:flex;gap:0}
 .bay{position:relative;min-width:0;display:flex;flex-direction:column}
-.bay + .bay{border-left:16px solid #3a2114;box-shadow:inset 1px 0 0 #6b4126}
+.bay + .bay{border-left:16px solid #1C2444;box-shadow:inset 1px 0 0 #D0AF6C}
 .line{position:relative;height:300px;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:0 14px 30px;
-  background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.15) 30%,rgba(0,0,0,.35)),url('/assets/trd/listening/walnut.jpg') 0 0/480px auto}
+  background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.05) 30%,rgba(0,0,0,.25)),linear-gradient(180deg,#151B33,#1C2444)}
 .line:after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;z-index:2;pointer-events:none;
-  background:linear-gradient(#7a4b2a,#5a3520 18%,#3f2414 70%,#2c180e),url('/assets/trd/listening/walnut.jpg');box-shadow:0 -6px 12px rgba(0,0,0,.45),0 4px 8px rgba(0,0,0,.5)}
+  background:linear-gradient(#2A3358,#1C2444 18%,#151B33 70%,#0E1224);box-shadow:0 -6px 12px rgba(0,0,0,.45),0 4px 8px rgba(0,0,0,.5)}
 .shelfwrap{position:relative}
 .line + .line{border-top:0}
 /* brass plaque on the shelf lip */

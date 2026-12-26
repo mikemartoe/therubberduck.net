@@ -212,7 +212,7 @@ function shareHtml(it) {
 <script type="application/ld+json">${ld}</script>
 <meta http-equiv="refresh" content="0; url=${esc(dest)}">
 <script>location.replace("/memes.html"+location.search+${JSON.stringify('#' + mid)});</script>
-<style>body{margin:0;background:#140e09;color:#f6e3b4;font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}a{color:#e3a82b}</style>
+<style>body{margin:0;background:#0C1020;color:#f6e3b4;font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}a{color:#e3a82b}</style>
 </head><body><p>Opening the meme in <a href="${esc(dest)}">The Meme Dump</a>.</p></body></html>
 `;
 }

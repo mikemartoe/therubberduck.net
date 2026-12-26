@@ -12,7 +12,7 @@
 @font-face{font-family:'Fraktur';src:url('/assets/trd/fonts/UnifrakturMaguntia-Book.woff2') format('woff2'),url('/assets/trd/fonts/UnifrakturMaguntia-Book.ttf') format('truetype');font-weight:400;font-display:block}
 
 :root{
-  --room:#14120c;
+  --room:#0C1020;
   --paper:#e8dcc0;
   --paper2:#d9c8a0;
   --ink:#1c1912;
@@ -49,14 +49,14 @@ a{color:inherit}
 .nr-room{position:relative;isolation:isolate;padding:40px 0 56px;min-height:60vh}
 .nr-bg{
   position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background:#1a1810 url('/images/newsroom/collage-desktop.webp') center center / cover no-repeat;
+  background:#0C1020 radial-gradient(120% 80% at 50% 0%,#151B33 0%,#0C1020 60%,#0A0D1A 100%); /* navy-and-gold (Duck, Dec 26, 2026: end the brown color scheme); battlefield collage kept in /images/newsroom/ */
   transform:translateZ(0); /* promote layer; avoid iOS jank */
 }
 .nr-room:before{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
     radial-gradient(ellipse 900px 520px at 50% 18%,rgba(212,180,106,.10),transparent 70%),
-    linear-gradient(180deg,rgba(10,9,6,.42) 0%,rgba(10,9,6,.50) 45%,rgba(10,9,6,.68) 100%);
+    linear-gradient(180deg,rgba(8,10,22,.30) 0%,rgba(8,10,22,.40) 45%,rgba(8,10,22,.60) 100%);
   box-shadow:inset 0 0 180px rgba(0,0,0,.75);
 }
 .nr-wrap{max-width:1288px;margin:0 auto;padding:0 24px;position:relative}
@@ -257,7 +257,7 @@ a{color:inherit}
   .banner img{height:62px}
   .wm{font-size:58px}
   .meta{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 14px;width:100%}
-  .nr-bg{background-image:url('/images/newsroom/collage-mobile.webp');background-size:cover;background-position:center top}
+  .nr-bg{background-image:radial-gradient(120% 80% at 50% 0%,#151B33 0%,#0C1020 60%,#0A0D1A 100%);background-size:cover;background-position:center top}
   .nr-room{padding:22px 0 36px}
   .nr-wrap{padding:0 12px}
   .nr-head{padding:14px 16px 18px;margin-bottom:26px;outline-offset:3px}
