@@ -573,7 +573,7 @@ body.eol-home footer.site-foot{
   contain-intrinsic-size:auto 900px;
 }
 
-/* 2026-12-21 PREVIEW (preview/swap-shop-open-badge): homepage header "Visit Rubber Duck Gear & Swap Shop" sign
+/* 2026-12-21 PREVIEW (preview/swap-shop-open-badge): homepage header "Visit Rubber Duck Merch & Exchange Mall" sign
    gets a quiet, steady "Now open · Fresh finds" line with a small green open dot. Same sign size, navy, border and
    top stripe; the existing two text lines only move up 5px (phones 6px) to make room. No animation. */
 body.eol-home .hb-shop .hb-sign-k,body.eol-home .hb-shop .hb-sign-n{transform:translateY(-5px)}
