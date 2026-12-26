@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/assets/trd/drop-view.css?v=20261112b" media="print" onload="this.media='all'" data-trd-drop-view data-trd-keep>
 <noscript><link rel="stylesheet" href="/assets/trd/drop-view.css?v=20261112b"></noscript>
 <link rel="preload" as="style" href="/assets/trd/sitenav.css?v=20261226ng">
-<link rel="preload" as="style" href="/assets/trd/eol-home.css?v=20261226ng">
+<link rel="preload" as="style" href="/assets/trd/eol-home.css?v=20261226hc">
 <link rel="preload" as="style" href="/assets/trd/i18n.css?v=20261127bt">
 <link rel="preload" as="font" type="font/woff2" href="/assets/trd/fonts/Steelfish-Bd.woff2" crossorigin media="(min-width:700px)">
 <link rel="preload" as="font" type="font/woff2" href="/assets/trd/fonts/phone/Steelfish-Bd-latin.woff2" crossorigin media="(max-width:699px)">
@@ -791,7 +791,7 @@ button.spine{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;
 <script src="/assets/trd/track.js" defer data-trd-keep></script>
 <script src="/assets/trd/visit.js?v=20261025s1" defer data-trd-keep></script>
 <link rel="stylesheet" href="/assets/trd/sitenav.css?v=20261226ng">
-<link rel="stylesheet" href="/assets/trd/eol-home.css?v=20261226ng">
+<link rel="stylesheet" href="/assets/trd/eol-home.css?v=20261226hc">
 <!-- SEO and share preview -->
 <meta name="description" content="Welcome, curious minds. The Rubber Duck&#x27;s open archive of the Q era: every Q drop, videos, X Spaces, PDFs, memes and 100,000+ Twitter/X posts, plus Rubber Duck Merch &amp; Exchange Mall and the book anon mission.">
 <link rel="canonical" href="https://therubberduck.net/">
@@ -3278,7 +3278,7 @@ lists.forEach(function(l,i){l.forEach(function(k){if(m[k])N[i].appendChild(m[k])
     bar.href='/pay-xrp/';
     bar.setAttribute('aria-label','Now accepting XRP on everything. How it works');
     var pill=bar.querySelector('.xrp-bar-pill');
-    if(pill && pill.textContent.indexOf('Now Accepting XRP on everything')<0) pill.innerHTML='<i></i>Now Accepting XRP on everything';
+    if(pill && !pill.querySelector('.xrp-w')) pill.innerHTML='<i></i>Now Accepting <span class="xrp-w">XRP</span> on everything';
     bar.classList.remove('xrp-compact');
     if(mq.matches) placeDesk(bar); else placeMob(bar);
   }
@@ -3346,5 +3346,42 @@ lists.forEach(function(l,i){l.forEach(function(k){if(m[k])N[i].appendChild(m[k])
   window.addEventListener('load',function(){arrange();setTimeout(arrange,400);});
 })();
 </script>
+<style id="homepage-hero-clean-css">
+/* 2026-12-26 PREVIEW (preview/homepage-hero-clean): XRP notice and INSTALL APP become dark-navy glass with a gold hairline,
+   so the gold Commander-in-Chief coin is the centerpiece. Links, handlers and visibility rules unchanged. Preview only. */
+.xrp-bar.xrp-top .xrp-bar-pill{
+  background:rgba(15,22,46,.85)!important;
+  border:1px solid rgba(214,175,96,.35)!important;
+  color:#F6F1E4!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 4px 14px rgba(0,0,0,.35)!important;
+  text-shadow:none!important;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font-weight:700!important;
+}
+.xrp-bar.xrp-top .xrp-bar-pill::after{display:none!important}
+.xrp-bar.xrp-top .xrp-bar-pill i{background:#E3B857!important;box-shadow:0 0 6px rgba(227,184,87,.55)!important}
+.xrp-bar.xrp-top .xrp-bar-pill .xrp-w{color:#E3B857;font-weight:800}
+.xrp-bar.xrp-top:hover .xrp-bar-pill{filter:none;border-color:rgba(214,175,96,.6)!important}
+.trd-install-home{
+  background:rgba(15,22,46,.85);
+  border:1px solid rgba(214,175,96,.45);
+  color:#F6F1E4;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 4px 14px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.trd-install-home svg{color:#E3B857}
+.trd-install-home:hover{background:rgba(24,32,64,.92);border-color:rgba(214,175,96,.7)}
+body.eol-home .hello-hint,body.eol-home .hello-coin-cap{color:#E9D49A}
+/* Mobile: keep INSTALL APP at least 16px from the left edge on narrow phones. */
+@media (max-width:899px){
+  .hello .trd-install-home{border-radius:999px}
+}
+@media (max-width:379px){
+  .hello .trd-install-home{padding:0 8px;gap:5px;letter-spacing:.05em}
+}
+@media (max-width:339px){
+  .hello .trd-install-home{padding:0 4px;gap:4px;font-size:10px;letter-spacing:.02em}
+}
+</style>
 </body>
 </html>

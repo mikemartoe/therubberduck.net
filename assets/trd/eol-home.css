@@ -588,3 +588,29 @@ body.eol-home .hb-shop .hb-open-sep{color:#D0AF6C;opacity:.8}
 /* narrow signs (small laptops 900-1279px, small phones under 345px): just "Now open" so nothing clips */
 @media (min-width:900px) and (max-width:1279px){body.eol-home .hb-shop .hb-open-more{display:none}}
 @media (max-width:344px){body.eol-home .hb-shop .hb-open-more{display:none}}
+
+/* 2026-12-26 PREVIEW (preview/homepage-hero-clean): calm the stacked gold above the Walkman on the homepage,
+   English and translated. Gold becomes thin jewelry lines instead of solid slabs. Preview only, not merged to main. */
+/* 1. Stray white/gold/red presidential flag stripe (.eol-cheat) that ran behind the Commander-in-Chief coin. */
+body.eol-home .eol-cheat{display:none!important}
+/* 2. Thick 10px solid-gold bar across the top of the Walkman cabinet becomes a 1px gold hairline. */
+body.eol-home .b-unit{
+  border-top:1px solid rgba(214,175,96,.55);
+  box-shadow:0 0 0 1px #2A3358,0 0 0 2px rgba(208,175,108,.22),0 22px 40px rgba(0,0,0,.6);
+}
+/* 3. Solid-gold "Side A · The Red Pill Album" plaque becomes a champagne-gold eyebrow on the navy card. */
+body.eol-home .b-plaque{
+  background:none;
+  color:#E3B857;
+  box-shadow:none;
+  border:0;
+  padding:4px 6px 2px;
+  letter-spacing:.14em;
+  text-shadow:0 1px 2px rgba(0,0,0,.6);
+}
+/* 4. Header shop cards: 7px solid-gold top accent becomes a 2px soft gold hairline. */
+body.eol-home .hb-sign::before,
+body.eol-home .hb-spon::before{
+  height:2px;
+  background:linear-gradient(90deg,rgba(208,175,108,.15),#D0AF6C 22%,#E4C98A 50%,#D0AF6C 78%,rgba(208,175,108,.15));
+}
