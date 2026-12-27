@@ -183,6 +183,32 @@ body.rx-rows-on .rx-rows-wrap{display:block}
 .rx-chat{display:grid;gap:8px;margin:12px 0}
 .rx-bubble{background:var(--rx-card);border:1px solid var(--rx-line);border-radius:16px;padding:10px 12px}
 .rx-bubble b{color:var(--rx-white)}
+.rx-nego-toast{
+  position:fixed;left:12px;right:88px;bottom:calc(var(--rx-tab) + 52px);z-index:46;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  padding:12px;border-radius:16px;border:1px solid rgba(216,220,227,.28);
+  background:rgba(18,19,24,.94);backdrop-filter:blur(22px);
+  box-shadow:0 12px 32px rgba(0,0,0,.4);
+}
+.rx-nego-toast[hidden]{display:none!important}
+.rx-nego-toast p{margin:0;flex:1 1 160px;color:var(--rx-white);font-size:14px}
+.rx-nego{
+  position:fixed;left:0;right:0;bottom:0;z-index:52;
+  max-height:min(78vh,640px);overflow:auto;
+  background:rgba(12,13,18,.96);backdrop-filter:blur(24px) saturate(160%);
+  border-top:1px solid var(--rx-line);border-radius:18px 18px 0 0;
+  padding:14px 14px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:0 -16px 40px rgba(0,0,0,.45);
+}
+.rx-nego[hidden]{display:none!important}
+.rx-nego-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin:0 0 8px}
+.rx-nego-head h2{margin:0;font-size:20px}
+.rx-nego-log{max-height:28vh;overflow:auto;margin:8px 0}
+.rx-nego-mine{border-color:rgba(229,9,20,.35)}
+.rx-nego-terms{margin:6px 0 0;color:var(--rx-silver);font-size:13px}
+.rx-nego-propose{border:1px solid var(--rx-line);border-radius:12px;padding:8px 10px;color:var(--rx-silver)}
+.rx-nego-propose summary{cursor:pointer;font-weight:650;color:var(--rx-white)}
+.rx-nego .rx-badge{margin-left:6px}
 .rx-tier{display:grid;gap:10px}
 .rx-tier article{padding:14px}
 .rx-check{display:flex;gap:8px;align-items:flex-start;color:var(--rx-silver)}

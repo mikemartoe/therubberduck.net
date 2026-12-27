@@ -129,6 +129,18 @@ assert(!/Tier 2/.test(landing), 'no Tier 2 escrow flow on landing');
 const tradeHtml = fs.readFileSync(path.join(__dirname, '../swap-shop/barter/trade/index.html'), 'utf8');
 assert(!tradeHtml.includes('escrow.js'), 'trade page does not load escrow adapter');
 
+const listingHtml = fs.readFileSync(path.join(__dirname, '../swap-shop/barter/listing/index.html'), 'utf8');
+const listingJs = fs.readFileSync(path.join(__dirname, '../assets/swap-shop/barter/listing.js'), 'utf8');
+const negotiateJs = fs.readFileSync(path.join(__dirname, '../assets/swap-shop/barter/negotiate.js'), 'utf8');
+const negotiateCss = fs.readFileSync(path.join(__dirname, '../assets/swap-shop/barter/exchange.css'), 'utf8');
+assert(listingHtml.includes('negotiate.js'), 'listing page loads the Negotiating Room');
+assert(listingHtml.includes('noindex, nofollow'), 'listing page stays noindex, nofollow');
+assert(listingJs.includes('Open Negotiating Room'), 'listing can open the Negotiating Room');
+assert(negotiateJs.includes('Negotiating Room'), 'Negotiating Room UI is named');
+assert(negotiateJs.includes('encryptMessage'), 'Negotiating Room encrypts in the browser');
+assert(!/#E4C98A|#D0AF6C|k-gold|--gold/.test(negotiateCss), 'Negotiating Room CSS has no gold tokens');
+assert(negotiateCss.includes('--rx-ruby'), 'Negotiating Room keeps the ruby theme');
+
 const rules = fs.readFileSync(path.join(__dirname, '../swap-shop/barter/rules/index.html'), 'utf8');
 assert(rules.includes('entirely outside therubberduck.net'), 'rules frame outside escrow only');
 assert(rules.includes('Escrow.com or Veriswap'), 'rules name optional external services');

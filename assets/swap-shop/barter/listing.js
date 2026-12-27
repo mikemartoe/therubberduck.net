@@ -28,6 +28,11 @@
 
   TrdSwapStore.ensureTrustSeed().then(function (data) {
     return TrdSwapApi.get('/api/swap/listings/' + encodeURIComponent(id)).then(function (detail) {
+      return TrdSwapApi.get('/api/swap/negotiate/rooms?listingId=' + encodeURIComponent(id)).then(function (roomData) {
+        detail.rooms = roomData.rooms || [];
+        return detail;
+      }).catch(function () { detail.rooms = []; return detail; });
+    }).then(function (detail) {
       var listing = detail.listing;
       var member = TrdSwapSession.get();
       if (!listing) {
@@ -56,8 +61,32 @@
         '<button class="rx-btn primary" type="submit">I have this</button></form>' +
         '<p><a class="rx-btn" href="/swap-shop/barter/post/?kind=have&want=' + encodeURIComponent(listing.id) + '">List it for this request</a></p>' +
         '<p class="rx-note" id="rx-offer-status" hidden></p></section>' : '';
+      var ownerRooms = '';
+      if (listing.handle === member.handle) {
+        var offers = detail.offers || [];
+        var tradesHere = trades.filter(function (t) { return t.listingId === listing.id || t.listing_id === listing.id; });
+        var peers = [];
+        offers.forEach(function (o) { if (o.from_handle && peers.indexOf(o.from_handle) < 0) peers.push(o.from_handle); });
+        tradesHere.forEach(function (t) {
+          var other = (t.actorHandle || t.actor_handle) === member.handle ? (t.ownerHandle || t.owner_handle) : (t.actorHandle || t.actor_handle);
+          if (other && peers.indexOf(other) < 0) peers.push(other);
+        });
+        if (deal && deal.participants) {
+          deal.participants.forEach(function (h) { if (h !== member.handle && peers.indexOf(h) < 0) peers.push(h); });
+        }
+        (detail.rooms || []).forEach(function (r) {
+          var other = r.partyA === member.handle ? r.partyB : r.partyA;
+          if (other && peers.indexOf(other) < 0) peers.push(other);
+        });
+        ownerRooms = '<section class="rx-card"><h2>Negotiating Room</h2>' +
+          '<p class="rx-muted">Open a private live room with a member who offered, traded, or already started a negotiation on this listing.</p>' +
+          (peers.length ? peers.map(function (h) {
+            return '<p><button type="button" class="rx-btn primary" data-nego-peer="' + esc(h) + '">Open with @' + esc(h) + '</button></p>';
+          }).join('') : '<p class="rx-muted">When another member offers or opens a room, it will appear here.</p>') +
+          '</section>';
+      }
       root.innerHTML = (owes || params.get('review') === '1' ? reviewForm(owes || deal || { mode: listing.kind === 'sale' ? 'sale' : 'barter', participants: [listing.handle, member.handle], roles: {} }, member.handle) : '') +
-        wantOffer +
+        wantOffer + ownerRooms +
         '<article class="rx-card' + (listing.kind === 'want' ? ' rx-card-want' : '') + '">' + photo +
         '<span class="rx-badge' + (listing.kind === 'want' ? ' rx-wanted' : '') + '">' + esc(kindLabel(listing.kind)) + '</span>' +
         '<h1>' + esc(listing.title) + '</h1>' +
@@ -72,7 +101,8 @@
         '<tr><th>Would trade for</th><td>' + esc(listing.acceptsInTrade || 'Open to a fair trade') + '</td></tr>' +
         '<tr><th>Pickup or shipping</th><td>' + esc(TrdSwapCards.fulfillmentLabel(listing.fulfillment)) + '</td></tr>' +
         '</tbody></table>' +
-        (listing.handle === member.handle ? '' : '<a class="rx-btn primary block" id="rx-offer" href="/swap-shop/barter/messages/?with=' + encodeURIComponent(listing.handle) + '&listing=' + encodeURIComponent(listing.id) + '">' +
+        (listing.handle === member.handle ? '' : '<button type="button" class="rx-btn primary block" id="rx-nego-open">Open Negotiating Room</button>' +
+        '<a class="rx-btn block" id="rx-offer" href="/swap-shop/barter/messages/?with=' + encodeURIComponent(listing.handle) + '&listing=' + encodeURIComponent(listing.id) + '">' +
         (listing.kind === 'want' ? 'Message the member who posted this want' : 'Propose a peer-to-peer trade') + '</a>') +
         '</article>' +
         (matches.length ? '<section class="rx-match-block"><h2>' + esc(matchTitle) + '</h2><div class="rx-grid">' + matches.slice(0, 5).map(function (m) {
@@ -84,7 +114,7 @@
         '<p>Current state: <b>' + esc((deal && deal.state) || trade.state || 'listed') + '</b></p>' +
         '<div class="rx-toolbar">' +
         '<button type="button" class="rx-btn" data-act="offer">Send offer</button>' +
-        '<button type="button" class="rx-btn" data-act="negotiate">Negotiate</button>' +
+        '<button type="button" class="rx-btn" data-act="negotiate" id="rx-nego-lifecycle">Negotiate</button>' +
         '<button type="button" class="rx-btn" data-act="accept">Both accept</button>' +
         '<button type="button" class="rx-btn" data-act="ship">Ship or pickup</button>' +
         '<button type="button" class="rx-btn" data-act="deliver">Delivered</button>' +
@@ -103,9 +133,25 @@
         });
       });
 
+      var negoOpen = document.getElementById('rx-nego-open');
+      if (negoOpen) negoOpen.addEventListener('click', function () {
+        TrdNegotiate.open({ listingId: listing.id, peer: listing.handle, tradeId: trade.id && String(trade.id).indexOf('tr-') === 0 ? trade.id : '', dealId: deal && deal.id });
+      });
+      root.querySelectorAll('[data-nego-peer]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          TrdNegotiate.open({ listingId: listing.id, peer: btn.getAttribute('data-nego-peer') });
+        });
+      });
+
       root.querySelectorAll('[data-act]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          TrdSwapApi.post('/api/swap/trades', { listingId: listing.id, action: btn.getAttribute('data-act') }).then(function (res) {
+          var act = btn.getAttribute('data-act');
+          if (act === 'negotiate') {
+            TrdNegotiate.open({ listingId: listing.id, peer: listing.handle, tradeId: trade.id && String(trade.id).indexOf('tr-') === 0 ? trade.id : '', dealId: deal && deal.id });
+            TrdSwapApi.post('/api/swap/trades', { listingId: listing.id, action: 'negotiate' }).then(function () {});
+            return;
+          }
+          TrdSwapApi.post('/api/swap/trades', { listingId: listing.id, action: act }).then(function (res) {
             if (!res._ok) { alert(res.error || 'Trade update failed'); return; }
             location.reload();
           });

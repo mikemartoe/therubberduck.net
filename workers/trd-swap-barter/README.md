@@ -8,9 +8,29 @@ Day-1 trades are peer-to-peer. This Worker does not open, fund, hold, or release
 
 ## What it stores
 
-- D1: members, sessions, invites, allowlist, listings (Wanted / For Barter / For Sale in one table), listing photos, want offers, trades, deals, reviews, blog, chat backup, ciphertext messages, public message keys, passkeys, recovery codes
+- D1: members, sessions, invites, allowlist, listings (Wanted / For Barter / For Sale in one table), listing photos, want offers, trades, deals, reviews, blog, chat backup, ciphertext messages, public message keys, passkeys, recovery codes, Negotiating Room metadata and ciphertext
 - Durable Object `CommunityRoom`: live community chat over WebSocket
+- Durable Object `NegotiateRoom`: live Negotiating Room fanout for the two parties
+- Durable Object `MemberInbox`: live notice when a negotiation starts or a new room message arrives
 - Listing photos live in D1 for the closed beta so R2 does not need to be enabled
+
+## Negotiating Room
+
+Paid members can open a private Negotiating Room from a Wanted, For Barter, or For Sale listing, or from an existing offer, trade, or deal. Only the two parties can read or join a room. Chat and proposed terms are encrypted in the browser with the same ECDH P-256 + AES-GCM model as private messages. The Worker stores ciphertext, room membership, and flow state (`open`, `proposed`, `agreed`). It does not store plaintext negotiation content. Accepting terms can lock the existing peer-to-peer trade. There is no escrow.
+
+## Database migration (production D1)
+
+This change is additive. It creates new tables and indexes only. It does not drop, rewrite, or delete existing rows.
+
+After the Worker code is reviewed, apply the migration to the already-deployed `trd-swap-barter` D1 database **before or with** the Worker deploy that serves the Negotiating Room:
+
+```
+npx wrangler d1 execute trd-swap-barter --remote --file=migrations/0002_negotiating_room.sql
+```
+
+The Worker also runs `CREATE TABLE IF NOT EXISTS` for these tables on request, so a missed remote execute still creates empty tables without touching existing data. Prefer the explicit migration so production schema is in place before traffic arrives.
+
+Durable Object classes `NegotiateRoom` and `MemberInbox` are added by Wrangler migration tag `v2`. That migration runs with the Worker deploy. Do not deploy from this branch without an explicit owner request.
 
 Production starts empty. Seed JSON in `swap-shop/barter/data/listings.json` is for unit tests only and is not loaded into D1.
 
@@ -57,5 +77,6 @@ npx wrangler dev --local --port 8787
 node tools/swap-barter-dev.mjs
 # Passkeys need http://localhost:8080. An IP address is not a valid WebAuthn relying party.
 node tools/swap-barter-e2e.mjs
+node tools/swap-barter-negotiate-test.mjs
 node tools/swap-barter-passkey.mjs
 ```
