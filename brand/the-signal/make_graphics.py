@@ -326,7 +326,15 @@ def render_hero(spec=None, size=(1600, 900)):
         y += h_step
 
     y += 8
-    for ln in wrap(d, spec["dek"], sub, W - 180):
+    dek_size = 32
+    dek_lines = wrap(d, spec["dek"], sub, W - 180)
+    # Long deks push the status boxes into the footer. Keep the dek to two lines.
+    while len(dek_lines) > 2 and dek_size > 22:
+        dek_size -= 2
+        sub = garamond(dek_size, 500)
+        sub_step = _line_box(sub) + 8
+        dek_lines = wrap(d, spec["dek"], sub, W - 180)
+    for ln in dek_lines:
         center(d, ln, sub, y, GOLD2, W)
         y += sub_step
 
@@ -342,27 +350,49 @@ def render_hero(spec=None, size=(1600, 900)):
     x0, gap = 80, 24
     cw = (W - 160 - gap * (len(cards) - 1)) // len(cards)
     top = y
-    title_font = garamond(30, 700)
-    body_font = garamond(23, 500)
-    title_step = _line_box(title_font) + 4
-    body_step = _line_box(body_font) + 4
-    label_h = _line_box(courier(18, True))
-    wrapped = []
-    max_h = 0
-    for label, title, body in cards:
-        tlines = wrap(d, title, title_font, cw - 48)
-        blines = wrap(d, body, body_font, cw - 48)
-        h = 18 + label_h + 10 + len(tlines) * title_step + 8 + len(blines) * body_step + 16
-        wrapped.append((label, tlines, blines, h))
-        max_h = max(max_h, h)
+    # Keep the boxes above the footer line at y=842, with a clear gap.
+    max_bot = 824
+    label_font = courier(18, True)
+    label_h = _line_box(label_font)
+
+    def card_layout(title_size, body_size):
+        title_font = garamond(title_size, 700)
+        body_font = garamond(body_size, 500)
+        title_step = _line_box(title_font) + 4
+        body_step = _line_box(body_font) + 4
+        wrapped = []
+        max_h = 0
+        for label, title, body in cards:
+            tlines = wrap(d, title, title_font, cw - 48)
+            blines = wrap(d, body, body_font, cw - 48)
+            h = 18 + label_h + 10 + len(tlines) * title_step + 8 + len(blines) * body_step + 18
+            wrapped.append((label, tlines, blines, h))
+            max_h = max(max_h, h)
+        return wrapped, max_h, title_font, body_font, title_step, body_step
+
+    title_size, body_size = 30, 23
+    wrapped, max_h, title_font, body_font, title_step, body_step = card_layout(title_size, body_size)
+    while top + max_h > max_bot and (title_size > 22 or body_size > 16):
+        if title_size > 22:
+            title_size -= 2
+        if body_size > 16:
+            body_size -= 1
+        wrapped, max_h, title_font, body_font, title_step, body_step = card_layout(title_size, body_size)
+    # Do not lift the boxes over the dateline or note. Shrink until they fit below.
+    while top + max_h > max_bot and (title_size > 18 or body_size > 14):
+        if title_size > 18:
+            title_size -= 1
+        if body_size > 14:
+            body_size -= 1
+        wrapped, max_h, title_font, body_font, title_step, body_step = card_layout(title_size, body_size)
+    if top + max_h > max_bot:
+        raise SystemExit(f"hero cards do not fit above the footer: top={top} height={max_h}")
     bot = top + max_h
-    if bot > 824:
-        bot = 824
     for i, (label, tlines, blines, _h) in enumerate(wrapped):
         x = x0 + i * (cw + gap)
         d.rectangle([x, top, x + cw, bot], fill=NAVY2, outline=NAVY3, width=2)
         d.rectangle([x, top, x + cw, top + 6], fill=GOLD)
-        d.text((x + 24, top + 16), label.upper(), font=courier(18, True), fill=GOLD)
+        d.text((x + 24, top + 16), label.upper(), font=label_font, fill=GOLD)
         ty = top + 16 + label_h + 10
         for ln in tlines:
             d.text((x + 24, ty), ln, font=title_font, fill=CREAM)
