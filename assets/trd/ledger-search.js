@@ -776,6 +776,29 @@
         }
       }
     }
+    /* A clock time such as "7:11" or "7:11 pm": when no drop text uses it, show the drops posted at that
+       minute (Eastern time). Without am/pm, both 7:11 AM and 7:11 PM count. */
+    if(!rows.length && !prefix && !opts.asText){
+      var tm=norm(typed).trim().match(/^(?:at\s+)?(\d{1,2}):([0-5]\d)\s*(a\.?m\.?|p\.?m\.?)?$/);
+      if(tm){
+        var th=+tm[1], tmin=+tm[2], tap=(tm[3]||'').replace(/\./g,'');
+        if(th<=23 && !(tap && (th<1 || th>12))){
+          var hours;
+          if(tap==='am') hours=[th%12];
+          else if(tap==='pm') hours=[th%12+12];
+          else if(th===0 || th>12) hours=[th];
+          else hours=[th%12, th%12+12];
+          var trows=R.filter(function(r){ var p=etParts(r.t); return p.M===tmin && hours.indexOf(p.H)>-1; });
+          if(trows.length){
+            var h12=th%12||12;
+            var tname=h12+':'+pad2(tmin)+(tap?' '+tap.toUpperCase():(th>12?' PM':(th===0?' AM':' AM or PM')));
+            info.kind='time'; info.rows=trows; info.hl=[];
+            info.label='No drop uses “'+typed+'” — showing drops posted at '+tname+' (Eastern time): '+trows.length.toLocaleString('en-US')+' drop'+(trows.length===1?'':'s')+'.';
+            return info;
+          }
+        }
+      }
+    }
     info.rows=rows;
     var shown=groups.map(function(g){ return g.map(function(t){ return (t.neg?'not ':'')+'“'+t.w+'”'; }).join(' + '); }).join(' or ');
     var shownSyn=groups.map(function(g){ return g.map(function(t){
