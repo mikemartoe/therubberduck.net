@@ -40,7 +40,7 @@ body.rx .trd-onair,body.rx .trd-onair.rx-onair{
 @media (min-width:900px){
   body.rx .trd-onair,body.rx .trd-onair.rx-onair{right:16px!important;bottom:16px!important}
 }
-.rx-main{padding-bottom:calc(var(--rx-tab) + 72px)}
+.rx-main{padding-bottom:12px}
 .rx-preview{
   background:var(--rx-ruby-deep);
   color:var(--rx-white);
@@ -86,7 +86,23 @@ body.rx .trd-onair,body.rx .trd-onair.rx-onair{
   width:100%;min-height:44px;border-radius:12px;border:1px solid var(--rx-line);
   background:rgba(28,29,36,.9);color:var(--rx-white);font:16px var(--rx-font);padding:10px 12px;
 }
-.rx-main{padding:16px 14px calc(var(--rx-tab) + 48px);max-width:1280px;margin:0 auto}
+.rx-main{padding:16px 14px 12px;max-width:1280px;margin:0 auto}
+.rx-legal{
+  margin:0 auto;
+  max-width:1280px;
+  padding:16px 16px calc(var(--rx-tab) + 52px + env(safe-area-inset-bottom));
+  text-align:center;
+  color:var(--rx-silver);
+  font-size:12px;
+  font-weight:650;
+  letter-spacing:.03em;
+  line-height:1.4;
+  border-top:1px solid var(--rx-line);
+  background:linear-gradient(180deg,rgba(18,19,24,.2),rgba(10,10,13,.92));
+}
+body.rx:not(:has(.rx-tabbar)) .rx-legal{
+  padding:16px 16px 56px;
+}
 .rx-hero{padding:8px 2px 16px}
 .rx-kicker{margin:0 0 6px;color:var(--rx-crimson);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .rx-hero h1,.rx-main h1,.rx-main h2{
