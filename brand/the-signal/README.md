@@ -5,7 +5,7 @@ Two publications share the name **THE SIGNAL**. They are separate.
 | Publication | What it is | Look |
 |---|---|---|
 | **THE SIGNAL** newsroom | the daily morning narrative tracker. Field Dispatches follow how a story's headlines formed and changed. | navy field, cream ink, gold waveform |
-| **THE SIGNAL newsletter** | the weekly letter to subscribers on Substack: a roundup of the week, what's new on the site, merch, the broadcast schedule, and the week's scripture. | cream letter paper, navy type, gold wax seal |
+| **Duck Sauce newsletter** | the weekly letter to subscribers on Substack: a roundup of the week, what's new on the site, merch, the broadcast schedule, and the week's scripture. | cream letter paper, navy type, gold wax seal |
 
 The waveform belongs to the newsroom only. Newsletter art uses a sealed envelope and a gold wax seal. No brown or warm-dark styling.
 
@@ -77,7 +77,7 @@ python3 brand/the-signal/make_graphics.py --newsletter
 python3 brand/the-signal/make_graphics.py --brand --newsletter --site
 ```
 
-`--brand` writes the newsroom kit. `--newsletter` writes THE SIGNAL newsletter art. `--site` writes the app cards, phone icons, and cassette faces. Running the script with no flags writes both brand kits.
+`--brand` writes the newsroom kit. `--newsletter` writes Duck Sauce newsletter art. `--site` writes the app cards, phone icons, and cassette faces. Running the script with no flags writes both brand kits.
 
 ## Make tomorrow’s graphics
 
@@ -90,3 +90,7 @@ python3 brand/the-signal/make_graphics.py --input brand/the-signal/sample-dispat
 The generator writes a 1600×900 hero and a side-by-side consistency card in the navy-and-gold newsroom style. Use `--dispatch newsroom/<slug>` to write `hero.png` and the consistency card into an article folder.
 
 Keep Field Dispatch numbering. Byline is The Rubber Duck. Do not put a personal name on the graphics.
+
+## Breaking news
+
+Breaking items are data in `newsroom/breaking.json`. Rebuild with `python3 tools/newsroom-breaking.py`. See `tools/newsroom-breaking.md`. Morning dispatches, from the 4:15–7:15 AM ET snapshots, remain one part of THE SIGNAL.

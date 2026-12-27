@@ -57,7 +57,7 @@
         '</div>' +
         '<div class="trd-signup-copy">' +
           '<p class="trd-signup-k">The Rubber Duck&trade;</p>' +
-          '<h2 class="trd-signup-h" id="trd-signup-title">THE SIGNAL<br>NEWSLETTER</h2>' +
+          '<h2 class="trd-signup-h" id="trd-signup-title">DUCK SAUCE<br>NEWSLETTER</h2>' +
           '<p class="trd-signup-s">the weekly recap, in your inbox every Sunday night.</p>' +
           '<form class="trd-signup-form" action="' + SUB + '" method="get" target="_blank" novalidate>' +
             '<label class="visually-hidden" for="trd-signup-email" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Email</label>' +

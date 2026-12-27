@@ -35,7 +35,7 @@
 <button class="tn-btn tn-menu" id="tn-menu" type="button" aria-expanded="false" aria-controls="tn-links" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 <button class="tn-btn tn-sb" id="tn-sbtn" type="button" aria-expanded="false" aria-label="Search the archive"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 </div></header>
-<script>window.trdNav||(function(){var s=document.createElement('script');s.src='/assets/trd/sitenav.js?v=nl3';s.setAttribute('data-trd-keep','');document.head.appendChild(s);})();</script>
+<script>window.trdNav||(function(){var s=document.createElement('script');s.src='/assets/trd/sitenav.js?v=20261227ds1';s.setAttribute('data-trd-keep','');document.head.appendChild(s);})();</script>
 <div class="ss-head"><div class="ss-wrap ss-head-in">
 <a class="ss-logo" href="/swap-shop/" aria-label="Rubber Duck Merch &amp; Exchange Mall"><span class="ll"><span class="k-gold">R</span><span class="k-coral">u</span><span class="k-teal">b</span><span class="k-gold">b</span><span class="k-coral">e</span><span class="k-teal">r</span>&nbsp;<span class="k-teal">D</span><span class="k-gold">u</span><span class="k-coral">c</span><span class="k-teal">k</span>&nbsp;<span class="k-coral">G</span><span class="k-teal">e</span><span class="k-gold">a</span><span class="k-coral">r</span><span class="amp k-gold">&amp;</span><span class="k-violet">S</span><span class="k-rose">w</span><span class="k-sky">a</span><span class="k-violet">p</span>&nbsp;<span class="k-sky">S</span><span class="k-violet">h</span><span class="k-rose">o</span><span class="k-sky">p</span></span><span class="sub">The Rubber Duck&trade; presents</span></a>
 <form class="ss-search" role="search" action="/swap-shop/" method="get"><label class="ss-sr" for="ss-q">Search Rubber Duck Swap Shop &amp; Exchange</label><input id="ss-q" name="q" type="search" placeholder="Search the Swap Shop &amp; Exchange" autocomplete="off"><label class="ss-sr" for="ss-cat">Category</label><select id="ss-cat" name="cat"><option value="all">All categories</option><option value="cards">Sports Cards</option><option value="books">Books</option><option value="other">Other Items</option></select><button type="submit">Search</button></form>
@@ -89,7 +89,7 @@
       <li><label><input type="checkbox" name="beta" checked><span><b>Swap Shop Beta Updates</b><small>Be first to hear when the new Swap Shop closed beta opens.</small></span></label></li>
       <li><label><input type="checkbox" name="newsletter"><span><b>The Rubber Duck Newsletter</b><small>The weekly newsletter on Substack.</small></span></label></li>
       <li><label><input type="checkbox" name="prayer"><span><b>Evening Prayer</b><small>Daily Evening Scripture: a King James verse each night.</small></span></label></li>
-      <li><label><input type="checkbox" name="sauce"><span><b>THE SIGNAL</b><small>The weekly THE SIGNAL newsletter.</small></span></label></li>
+      <li><label><input type="checkbox" name="sauce"><span><b>Duck Sauce</b><small>The weekly Duck Sauce newsletter.</small></span></label></li>
     </ul>
     <div class="ssu-row">
       <label class="ssu-sr" for="ssu-email">Email address</label>
@@ -99,7 +99,7 @@
     <label class="hp" aria-hidden="true">Leave this empty<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label>
     <p class="ssu-msg" id="ssu-msg" role="status" aria-live="polite"></p>
   </form>
-  <p class="ssu-links">Prefer to subscribe directly? <a href="https://therubberduck78.substack.com/subscribe" target="_blank" rel="noopener">The Rubber Duck Newsletter / THE SIGNAL on Substack</a> &middot; <a href="/scripture.html">Evening Prayer (Daily Evening Scripture)</a></p>
+  <p class="ssu-links">Prefer to subscribe directly? <a href="https://therubberduck78.substack.com/subscribe" target="_blank" rel="noopener">The Rubber Duck Newsletter / Duck Sauce on Substack</a> &middot; <a href="/scripture.html">Evening Prayer (Daily Evening Scripture)</a></p>
 </section>
   </div>
 </section>
@@ -108,7 +108,7 @@
   var f=document.getElementById('ssu-form'); if(!f) return;
   var msg=document.getElementById('ssu-msg'), busy=false;
   var ENDPOINT='/api/exit'; /* same-origin Worker as the suggestion box, sponsor form, and exit questionnaire */
-  var L={beta:'Swap Shop Beta Updates',newsletter:'The Rubber Duck Newsletter',prayer:'Evening Prayer (Daily Evening Scripture)',sauce:'THE SIGNAL'};
+  var L={beta:'Swap Shop Beta Updates',newsletter:'The Rubber Duck Newsletter',prayer:'Evening Prayer (Daily Evening Scripture)',sauce:'Duck Sauce'};
   f.addEventListener('submit',function(e){
     e.preventDefault(); if(busy) return;
     var E=f.elements, em=E.email.value.trim();
