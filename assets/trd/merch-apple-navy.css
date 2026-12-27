@@ -96,7 +96,7 @@ a.trd-shopsign::before{background:linear-gradient(90deg,var(--gold-2),var(--gold
   color:var(--gold-2)!important;text-shadow:none!important;
 }
 
-/* christmas bundles: navy glass cards, gold pill buttons */
+/* mission bundles: navy glass cards, gold pill buttons */
 .xbl-card,.xb-in{
   background:linear-gradient(180deg,rgba(28,36,68,.86),rgba(12,16,32,.94))!important;
   color:var(--ink-apple)!important;
