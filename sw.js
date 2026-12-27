@@ -4,7 +4,7 @@
      offline page is shown instead. Drop pages are never cached here.
    - Everything else goes straight to the network (normal HTTP caching).
    - Handles push alerts (new drops, daily Deltas digest). */
-var VERSION = 'trd-shell-20261227q';
+var VERSION = 'trd-shell-20261227r';
 var SHELL = [
   '/offline.html',
   '/assets/trd/pwa.css?v=20261030a',
@@ -20,16 +20,21 @@ function fetchRetry(req, n) {
   });
 }
 
+var LAUNCH_TAG = '<script src="/assets/trd/app-launch.js?v=20261227a" defer data-trd-keep></script>';
 var CHROME_TAG = '<script src="/assets/trd/site-chrome.js?v=20261226n" defer data-trd-keep></script>';
 function injectChrome(res) {
   try {
     var ct = (res.headers.get('content-type') || '');
     if (!res.ok || ct.indexOf('text/html') === -1) return res;
     return res.text().then(function (html) {
-      if (html.indexOf('site-chrome.js') !== -1) return new Response(html, { status: res.status, statusText: res.statusText, headers: res.headers });
-      var i = html.toLowerCase().lastIndexOf('</body>');
+      var lower = html.toLowerCase();
+      var i = lower.lastIndexOf('</body>');
       if (i === -1) return new Response(html, { status: res.status, statusText: res.statusText, headers: res.headers });
-      var out = html.slice(0, i) + CHROME_TAG + '\n' + html.slice(i);
+      var add = html.indexOf('site-chrome.js') !== -1 ? '' : CHROME_TAG + '\n';
+      /* installed-app launch counts (Dec 27, 2026): every page gets the small launch script */
+      if (lower.indexOf('app-launch.js') === -1) add += LAUNCH_TAG + '\n';
+      if (!add) return new Response(html, { status: res.status, statusText: res.statusText, headers: res.headers });
+      var out = html.slice(0, i) + add + html.slice(i);
       var headers = new Headers(res.headers);
       headers.delete('content-length');
       headers.delete('content-encoding');
