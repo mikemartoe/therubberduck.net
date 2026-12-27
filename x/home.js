@@ -22,6 +22,11 @@
     const t0 = performance.now();
     try{
       results = await search(st, (a, b) => { $('count').textContent = 'Checking phrase in ' + a + ' of ' + b + ' months'; });
+      /* Words typed apart that posts write as one ("clock work" -> "clockwork"): retry joined, only when nothing matched. */
+      if(!results.length && st.q && /^[A-Za-z]+(?:\s+[A-Za-z]+)+$/.test(st.q.trim())){
+        const joined = await search(Object.assign({}, st, {q: st.q.trim().replace(/\s+/g, '')}), null);
+        if(joined.length) results = joined;
+      }
     }catch(e){ $('count').textContent = 'Search failed: ' + e.message; return; }
     const ms = performance.now() - t0;
     window.__lastSearchMs = ms;

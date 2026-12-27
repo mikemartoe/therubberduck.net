@@ -501,7 +501,9 @@ function filler(n){return '<div class="folder filler" aria-hidden="true"><span c
 function cols(){return getComputedStyle(grid).gridTemplateColumns.split(" ").filter(Boolean).length||1;}
 function render(){
   var t=q.value.trim().toLowerCase();
-  var list=DOCS.filter(function(d){return (filter==="ALL"||d.level===filter)&&(!t||(d.title+" "+d.desc+" "+d.topic+" "+d.id+" "+(d.kw||"")).toLowerCase().indexOf(t)>-1);});
+  /* File numbers typed with a space ("trd 0001", "TRD 1") match the file id "TRD-0001". */
+  var idm=t.match(/^trd[\s-]*0*(\d{1,4})$/), idq=idm?("trd-"+("0000"+idm[1]).slice(-4)):null;
+  var list=DOCS.filter(function(d){return (filter==="ALL"||d.level===filter)&&(!t||(d.title+" "+d.desc+" "+d.topic+" "+d.id+" "+(d.kw||"")).toLowerCase().indexOf(t)>-1||(idq&&d.id.toLowerCase()===idq));});
   var h=list.map(card).join("");
   var c=cols(),r=list.length%c;
   if(list.length&&r&&c>1){for(var i=0;i<c-r;i++)h+=filler(i);}
@@ -582,6 +584,8 @@ function inside(t){
       hres=res;hshown=0;hitsL.innerHTML="";
       if(!res.total){hitsH.textContent=res.terms.length?"Nothing inside the files for that":"Type a longer word to search inside the files";
         hitsEl.hidden=!res.terms.length&&!res.ignored.length;hitsMore.hidden=true;return;}
+      /* Files matched inside their text, so don't also say that no files match. */
+      if(!grid.children.length||$("empty").style.display!=="none") $("empty").style.display="none";
       hitsH.textContent=res.phrases.length?"Files where your exact phrase appears":res.total+(res.total===1?" file contains ":" files contain ")+"your search \u2014 "+res.totalPages.toLocaleString("en-US")+(res.totalPages===1?" page":" pages");
       showMore(my);
     }).catch(function(){if(my===hseq){hitsEl.hidden=true;}});
