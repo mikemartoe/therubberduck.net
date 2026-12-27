@@ -159,9 +159,13 @@ function search(raw){
     info.label = pool.length===EOS.length ? (fmtNum(pool.length)+' executive orders') : (fmtNum(pool.length)+' orders in the current filters');
     return info;
   }
-  // EO number only
-  if (/^#?\d{4,5}$/.test(typed)) {
-    const n = +typed.replace('#','');
+  // EO number only, also written "EO 13848", "E.O. 13848", "Executive Order 13848", "13,848", "No. 13848"
+  const numTyped = typed
+    .replace(/^(?:e\.?\s*o\.?|exec(?:utive)?\.?\s+order|order|no\.?)\s*#?\s*/i, '')
+    .replace(/^(\d{1,2}),(\d{3})$/, '$1$2')
+    .trim();
+  if (/^#?\d{4,5}$/.test(numTyped)) {
+    const n = +numTyped.replace('#','');
     const hit = pool.filter((r)=>r.n===n);
     if (hit.length){ info.rows=hit; info.kind='number'; info.label='Executive Order '+fmtNum(n); info.hl=[String(n)]; return info; }
   }

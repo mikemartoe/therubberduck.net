@@ -167,10 +167,13 @@
     return null;
   }
 
+  function pool0HasRows(dq){ return R.some(function(r){ return r.y===dq.y && r.m===dq.m; }); }
+
   /* ---------- drop numbers ---------- */
   function parseNumber(q){
     var s=norm(q).trim().replace(/\s+/g,' ');
-    var m=s.match(/^(?:#|q\s?|>>|drop\s*#?\s*|no\.?\s*|number\s*)?(\d{1,9})$/);
+    s=s.replace(/(\d),(?=\d{3}(?!\d))/g,'$1');            /* 1,952 -> 1952 */
+    var m=s.match(/^(?:#\s*|q\s*#?\s*|q\s*drop\s*(?:no\.?|number|#)?\s*#?\s*|>>\s*|drops?\s*(?:no\.?|number)?\s*#?\s*|no\.?\s*|number\s*)?(\d{1,9})$/);
     return m ? parseInt(m[1],10) : null;
   }
 
@@ -538,6 +541,10 @@
     opts=opts||{}; q=String(q||'');
     var typed=q.trim();
     var raw=typed.replace(/[?!.,;:]+$/,'');
+    /* Explicit drop references written with a space or extra words ("# 1952", "Q drop 1952",
+       "drop no. 1952", "drop number 1952") become "#1952" so the year inside is never read as a date. */
+    var xr=raw.match(/^(?:#\s+|(?:q\s+)?drops?\s+(?:(?:no\.?|number)\s*)?#?\s*|q\s*drop\s*#?\s*|drop\s+(?:no\.?|number)\s*#?\s*)(\d{1,3}(?:,\d{3})+|\d{1,5})$/i);
+    if(xr && !opts.asText) raw='#'+xr[1].replace(/,/g,'');
     var info={q:typed, kind:'all', rows:R, label:'', note:'', nearest:null, numberDeltas:null, alt:null, used:[], fuzzy:null, captions:null, order:null, jump:null, empty:null, hl:[]};
     if(!typed) return info;
     /* Refine: "storm ; military" searches for storm, then keeps only those that also match military. */
@@ -658,11 +665,30 @@
         label='Drops posted in '+MONF[dq.m-1]+' '+dq.y+'.';
         info.kind='month';
         if(!pool.length){ var g2=gapMessage(dayKey(dq.y,dq.m,1),dayKey(dq.y,dq.m,daysIn(dq.y,dq.m))); empty=g2.text||g2; info.gap=g2; }
+        var rg2=!pool.length && (dq.y<2017 || dq.y>2022) ? norm(raw).trim().match(/^(\d{1,4})\s*-\s*(\d{1,4})$/) : null;
+        if(rg2 && LAST && +rg2[1]>=1 && +rg2[2]>=1 && (+rg2[1]<=LAST.n || +rg2[2]<=LAST.n) && rg2[1]!==rg2[2]){
+          var rr2=search('#'+Math.min(+rg2[1],+rg2[2])+'-'+Math.max(+rg2[1],+rg2[2]), opts); rr2.q=typed; return rr2;
+        }
+      } else if(dq.kind==='year' && !opts.dateOnly && !(dq.y>=2017 && dq.y<=2022) && BYN[dq.y] && /^\d{4}$/.test(norm(raw).trim())){
+        /* A bare four-digit number outside the run's years (2017-2022) is a drop number, not a year. */
+        var yn=dq.y;
+        info.kind='number'; info.jump=yn; info.rows=[BYN[yn]]; info.label='Drop #'+yn+'.';
+        return info;
       } else if(dq.kind==='year'){
         pool=R.filter(function(r){ return r.y===dq.y; });
         label='Drops posted in '+dq.y+'.';
         info.kind='year';
-        if(BYN[dq.y]) info.alt={label:'Did you mean drop #'+dq.y+'?', q:'#'+dq.y};
+        if(BYN[dq.y]){
+          info.alt={label:'Did you mean drop #'+dq.y+'?', q:'#'+dq.y};
+          /* 2017-2022: keep the year's drops, and pin drop #YYYY first (see ledger.html apply()). */
+          if(!opts.dateOnly && /^\d{4}$/.test(norm(raw).trim())){
+            var pinRec=BYN[dq.y];
+            pool=[pinRec].concat(pool.filter(function(r){ return r.n!==pinRec.n; }));
+            info.pin=pinRec.n;
+            label='Drop #'+pinRec.n+' is shown first. Drops posted in '+dq.y+(pool.length>1?': '+(pool.length-1).toLocaleString('en-US')+' drop'+(pool.length===2?'':'s')+'.':': none.');
+            if(!pool.length || pool.length===1){ empty=null; }
+          }
+        }
         if(!pool.length){ var g3=gapMessage(dayKey(dq.y,1,1),dayKey(dq.y,12,31)); empty=g3.text||g3; info.gap=g3; }
       } else if(dq.kind==='range'){
         pool=R.filter(function(r){ return r.key>=dq.from && r.key<=dq.to; });
@@ -672,6 +698,18 @@
       }
       info.rows=pool; info.label=label; info.empty=empty; info.date=dq;
       return info;
+    }
+
+    /* 2b. bare drop-number ranges that cannot be dates: "1-49", "100-200", "drops 1-49", "1 to 49".
+       "10-20" and "7-11" stay dates (month-day), and "1-2018" stays January 2018. */
+    var rg=opts.asText ? null : norm(raw).trim().match(/^(?:drops?\s+)?#?(\d{1,4})\s*(?:-|to|through|thru)\s*#?(\d{1,4})$/);
+    if(rg && LAST){
+      var ra=+rg[1], rb=+rg[2];
+      var dateLike=(dq && !(dq.kind==='month' && !pool0HasRows(dq))) || (/^\d{1,2}$/.test(rg[1]) && /^\d{4}$/.test(rg[2])) || (/^\d{4}$/.test(rg[1]) && /^\d{1,2}$/.test(rg[2]));
+      if(!dateLike && ra>=1 && rb>=1 && (ra<=LAST.n || rb<=LAST.n) && ra!==rb){
+        var nl=parseNumberList('#'+Math.min(ra,rb)+'-'+Math.max(ra,rb));
+        if(nl){ var rr=search('#'+Math.min(ra,rb)+'-'+Math.max(ra,rb), opts); rr.q=typed; return rr; }
+      }
     }
 
     /* 3. drop numbers */
@@ -690,10 +728,10 @@
       for(var cut=Math.min(4,w.length-1); cut>=1; cut--){
         var tail=w.slice(w.length-cut).join(' '), head=w.slice(0,w.length-cut).join(' ');
         var dt=parseDateQuery(tail);
-        if(dt && dt.kind!=='delta'){ var sub=search(tail,opts); pool2=sub.rows; prefix=sub.label.replace(/\.$/,'')+' · '; raw=head; info.date=dt; break; }
+        if(dt && dt.kind!=='delta'){ var sub=search(tail,Object.assign({},opts,{dateOnly:true})); pool2=sub.rows; prefix=sub.label.replace(/\.$/,'')+' · '; raw=head; info.date=dt; break; }
         var hd=w.slice(0,cut).join(' '), rest=w.slice(cut).join(' ');
         var dh=parseDateQuery(hd);
-        if(dh && dh.kind!=='delta'){ var sub2=search(hd,opts); pool2=sub2.rows; prefix=sub2.label.replace(/\.$/,'')+' · '; raw=rest; info.date=dh; break; }
+        if(dh && dh.kind!=='delta'){ var sub2=search(hd,Object.assign({},opts,{dateOnly:true})); pool2=sub2.rows; prefix=sub2.label.replace(/\.$/,'')+' · '; raw=rest; info.date=dh; break; }
       }
     }
 
@@ -708,6 +746,36 @@
       var fg=fuzzyGroups(groups);
       if(fg.changed.length){ rows=textFilterFuzzy(pool2, fg.groups); if(rows.length){ info.fuzzy=fg.changed; fg.changed.forEach(function(f){ (f.alts||[]).forEach(function(a){ if(a && info.hl.indexOf(a)<0) info.hl.push(String(a)); }); }); } }
     }
+    /* Fallbacks, only when nothing matched:
+       a) words typed apart that the drops write as one ("clock work" -> "clockwork");
+       b) a hashtag typo ("#goodbey" -> "#goodbye"), retried without the # so spelling help can work;
+       c) a short last word still being typed ("popcorn fr" -> "popcorn friday"), read as the start of a word. */
+    if(!rows.length && !opts.noSplitFix && groups.length===1 && groups[0].length>=1 && groups[0].every(function(t){ return !t.neg && !t.phrase; })){
+      var gw=groups[0].map(function(t){ return t.w; });
+      if(gw.length===1 && /^[a-z]+-[a-z]+$/.test(gw[0])) gw=gw[0].split('-');   /* "clock-work" */
+      var joined=gw.join('');
+      if(gw.length>=2 && /^[a-z]+$/.test(joined) && vocab().indexOf(joined)>-1){
+        rows=textFilter(pool2, [[{w:joined, neg:false, phrase:false}]], false, null);
+        if(rows.length){ info.splitFix='joined'; info.hl=[joined]; }
+      }
+      if(!rows.length && gw.length===1 && /^#[a-z]{3,}$/.test(norm(raw).trim())){
+        var bare=search(norm(raw).trim().slice(1), Object.assign({}, opts, {noSplitFix:true, asText:true, skipQuestionFix:true}));
+        if(bare.rows && bare.rows.length){ rows=bare.rows; info.fuzzy=bare.fuzzy||null; info.splitFix='hash'; if(bare.hl) info.hl=bare.hl; }
+      }
+      if(!rows.length && gw.length>=2){
+        var lastW=gw[gw.length-1];
+        if(/^[a-z0-9]{1,2}$/.test(lastW)){
+          var pre=vocab().filter(function(v){ return v.length>lastW.length && v.indexOf(lastW)===0; }).slice(0,40);
+          if(pre.length){
+            var head=groups[0].slice(0,-1);
+            var base=textFilter(pool2, [head], !opts.noSyn, null);
+            if(!base.length){ var hfg=fuzzyGroups([head]); if(hfg.changed.length) base=textFilterFuzzy(pool2, hfg.groups); }
+            rows=base.filter(function(r){ return pre.some(function(v){ return altMatch(r, v, true, false); }); });
+            if(rows.length){ info.splitFix='prefix'; pre.forEach(function(v){ if(rows.some(function(r){ return altMatch(r, v, true, false); }) && info.hl.indexOf(v)<0) info.hl.push(v); }); }
+          }
+        }
+      }
+    }
     info.rows=rows;
     var shown=groups.map(function(g){ return g.map(function(t){ return (t.neg?'not ':'')+'“'+t.w+'”'; }).join(' + '); }).join(' or ');
     var shownSyn=groups.map(function(g){ return g.map(function(t){
@@ -715,6 +783,8 @@
       return (t.neg?'not ':'')+'“'+t.w+'”'+(more.length?' (or '+more.join(', ')+')':''); }).join(' + '); }).join(' or ');
     info.label=prefix+'Drops containing '+shownSyn+'.';
     if(info.fuzzy) info.label=prefix+'No exact match — showing close spellings: '+info.fuzzy.map(function(f){return f.alts.join(', ');}).join('; ')+'.';
+    if(info.splitFix==='joined') info.label=prefix+'No drop uses '+shown+' — showing drops that write it as one word, “'+info.hl[0]+'”.';
+    if(info.splitFix==='prefix') info.label=prefix+'No drop uses '+shown+' — showing drops where the last word starts that way.';
     if(!rows.length) info.empty='No drop uses '+shown+(prefix?' in that period':'')+'.';
     return info;
   }
