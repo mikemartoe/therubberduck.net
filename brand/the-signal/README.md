@@ -47,14 +47,19 @@ The newsroom landing page carries a short “how to read this room” key. Artic
 | `og-newsroom.png` | 1200×630 newsroom share image |
 | `sample-hero.png` | sample 1600×900 daily hero |
 | `sample-card.png` | sample side-by-side consistency card |
+| `waveform.svg` | the same noise-to-signal line used on the newsroom |
+| `fonts/` | Cinzel, Oswald, Courier Prime, and EB Garamond, loaded by the generator |
+| `sample-dispatch.json` | sample JSON for `--input` |
 | `make_graphics.py` | reusable generator |
 
 ## Make tomorrow’s graphics
 
 ```bash
-python3 brand/the-signal/make_graphics.py
+python3 brand/the-signal/make_graphics.py --input brand/the-signal/sample-dispatch.json
 ```
 
-Edit the `SAMPLE` dict in `make_graphics.py`, or import `render_hero` and `render_card`. The generator writes a 1600×900 hero and a side-by-side discernment/consistency card in the navy-and-gold style.
+`--input` reads a JSON file with hero and/or card fields. Missing fields fall back to the sample. Fonts load from `brand/the-signal/fonts/` relative to the script, so the generator does not depend on system fonts.
+
+The generator writes a 1600×900 hero and a side-by-side consistency card in the navy-and-gold style. Use `--dispatch newsroom/<slug>` to write `hero.png` and the consistency card into an article folder.
 
 Keep Field Dispatch numbering. Byline is The Rubber Duck. Do not put a personal name on the graphics.
