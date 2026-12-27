@@ -66,6 +66,12 @@ const stolen = await api(null, '/api/swap/auth/passkey/register/options', {
 });
 assert(stolen._status === 403, 'invited user cannot claim the owner email via passkey signup');
 
+const recoverFlag = await api(null, '/api/swap/auth/passkey/register/options', {
+  method: 'POST',
+  body: { handle: 'recoverflag', invite: 'nope', recovery: true }
+});
+assert(recoverFlag._status === 403, 'client cannot set the recover purpose');
+
 const admin = jar();
 const boot = await api(admin, '/api/swap/auth/admin-bootstrap', {
   method: 'POST',

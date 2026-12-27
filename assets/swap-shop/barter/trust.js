@@ -13,13 +13,13 @@
     return out;
   }
   function roleBit(label, role) {
-    if (!role || !role.count) return '<span>' + label + ' New</span>';
+    if (!role || !role.count) return '';
     return '<span>' + label + ' ' + esc(role.stars.toFixed(1)) + ' (' + esc(role.deals) + ')</span>';
   }
   function ratingHtml(agg) {
     if (!agg) return '';
     if (!agg.overallCount) {
-      return '<div class="rx-rating"><b>New</b><span>Seller New</span><span>Buyer New</span><span>Barter New</span></div>';
+      return '<div class="rx-rating"><b>New member</b></div>';
     }
     return '<div class="rx-rating"><b>' + esc(agg.overall.toFixed(1)) + '</b> <span class="rx-stars" aria-label="' + esc(agg.overall.toFixed(1)) + ' stars">' + stars(agg.overall) + '</span>' +
       roleBit('Seller', agg.seller) + roleBit('Buyer', agg.buyer) + roleBit('Barter', agg.barter) + '</div>';

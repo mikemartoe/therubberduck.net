@@ -10,7 +10,7 @@
 .rx-desk-nav a[aria-current=page]{background:var(--rx-ruby);color:#fff}
 .rx-search{display:block;margin-left:auto;flex:0 1 180px;min-width:120px;max-width:180px}
 .rx-desk-nav a{padding:0 8px}
-.rx-top{padding-left:124px}
+.rx-top{padding-left:28px}
 .rx-main{padding:28px 28px 48px}
 .rx-hero h1{font-size:48px}
 .rx-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}

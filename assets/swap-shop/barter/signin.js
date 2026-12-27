@@ -56,16 +56,18 @@
       '<button class="rx-btn primary" type="submit">Create account with a passkey</button></form>' +
       '<p><button type="button" class="rx-btn block" id="rx-passkey-login">Sign in with a passkey</button></p>' +
       (config.emailBound
-        ? '<form class="rx-form" id="rx-start-form"><p class="rx-muted">Or use an email one-time code.</p>' +
+        ? '<form class="rx-form" id="rx-start-form"><p class="rx-muted">Or use an email one-time code. An allowlisted address can join this way after the code is verified.</p>' +
           '<label>Email<input class="rx-field" name="email" type="email" required></label>' +
+          '<label>Invite code, if you have one<input class="rx-field" name="invite" placeholder="optional if your email is allowlisted"></label>' +
           '<button class="rx-btn" type="submit">Email me a one-time code</button></form>'
         : '') +
       '<details class="rx-card"><summary>Owner setup or recover a passkey</summary>' +
-      '<form class="rx-form" id="rx-owner-form"><label>Owner email<input class="rx-field" name="email" type="email"></label>' +
-      '<label>Owner setup secret<input class="rx-field" name="secret" type="password"></label>' +
-      '<button class="rx-btn" type="submit">Start owner setup</button></form>' +
-      '<form class="rx-form" id="rx-recover-form"><label>Handle<input class="rx-field" name="handle"></label>' +
-      '<label>Recovery code<input class="rx-field" name="code"></label>' +
+      '<p class="rx-muted">Owner first setup: enter the owner email and the deploy-time setup secret, then create a passkey on this device. Later visits use Sign in with a passkey.</p>' +
+      '<form class="rx-form" id="rx-owner-form"><label>Owner email<input class="rx-field" name="email" type="email" required></label>' +
+      '<label>Owner setup secret<input class="rx-field" name="secret" type="password" required></label>' +
+      '<button class="rx-btn" type="submit">Create owner passkey</button></form>' +
+      '<form class="rx-form" id="rx-recover-form"><label>Handle<input class="rx-field" name="handle" required></label>' +
+      '<label>Recovery code<input class="rx-field" name="code" required></label>' +
       '<button class="rx-btn" type="submit">Recover with a new passkey</button></form></details>' +
       '<p class="rx-note" id="rx-signin-status"' + (extra.msg ? '' : ' hidden') + '>' + (extra.msg || '') + '</p></section>';
 
@@ -86,6 +88,7 @@
     document.getElementById('rx-passkey-login').onclick = async function () {
       try {
         var opt = await TrdSwapApi.post('/api/swap/auth/passkey/login/options', {});
+        if (!opt._ok) { render({ msg: opt.error || 'Could not start passkey sign-in' }); return; }
         var cred = await navigator.credentials.get({
           publicKey: {
             challenge: b64urlToBuf(opt.publicKey.challenge),
@@ -100,7 +103,8 @@
           response: {
             clientDataJSON: bufToB64url(cred.response.clientDataJSON),
             authenticatorData: bufToB64url(cred.response.authenticatorData),
-            signature: bufToB64url(cred.response.signature)
+            signature: bufToB64url(cred.response.signature),
+            userHandle: cred.response.userHandle ? bufToB64url(cred.response.userHandle) : ''
           }
         });
         if (!res._ok) { render({ msg: res.error || 'Passkey sign-in failed' }); return; }
@@ -112,7 +116,7 @@
     var start = document.getElementById('rx-start-form');
     if (start) start.onsubmit = function (ev) {
       ev.preventDefault();
-      TrdSwapApi.post('/api/swap/auth/start', { email: start.email.value }).then(function (res) {
+      TrdSwapApi.post('/api/swap/auth/start', { email: start.email.value, invite: start.invite.value }).then(function (res) {
         render({ msg: res._ok ? (res.devCode ? 'Local test code: ' + res.devCode : 'If this email can join, a code was sent.') : (res.error || 'Could not start email sign-in') });
       });
     };
@@ -124,11 +128,12 @@
       if (!boot._ok) { render({ msg: boot.error || 'Owner setup rejected' }); return; }
       try {
         var opt = await TrdSwapApi.post('/api/swap/auth/passkey/register/options', {});
+        if (!opt._ok) { render({ msg: opt.error || 'Owner session started, but passkey setup could not begin.' }); return; }
         var res = await createPasskey(opt);
-        if (!res._ok) { render({ msg: 'Owner session started. Add a passkey from this device when ready.' }); return; }
+        if (!res._ok) { render({ msg: res.error || 'Owner passkey was not saved. Try again on this device.' }); return; }
         location.href = '/swap-shop/barter/admin/';
       } catch (err) {
-        location.href = '/swap-shop/barter/admin/';
+        render({ msg: 'Owner passkey was not created. Stay on this page and try again so this device can sign in later.' });
       }
     };
     document.getElementById('rx-recover-form').onsubmit = async function (ev) {

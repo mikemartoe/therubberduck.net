@@ -219,18 +219,28 @@ function isPaid(row) {
   return Date.parse(row.paid_until) > Date.now();
 }
 
+function sessionPepper(env, request) {
+  if (env.SESSION_SECRET) return env.SESSION_SECRET;
+  if (isLocalRequest(request)) return 'dev';
+  return '';
+}
+
 async function memberFromRequest(env, request) {
+  const pepper = sessionPepper(env, request);
+  if (!pepper) return null;
   const token = readCookie(request, 'swap_session');
   if (!token) return null;
-  const hash = await sha256Hex(token + (env.SESSION_SECRET || 'dev'));
+  const hash = await sha256Hex(token + pepper);
   const sess = await env.DB.prepare('SELECT member_id, expires_at FROM sessions WHERE token_hash = ?').bind(hash).first();
   if (!sess || Date.parse(sess.expires_at) < Date.now()) return null;
   return env.DB.prepare('SELECT * FROM members WHERE id = ?').bind(sess.member_id).first();
 }
 
 async function createSession(env, request, memberId) {
+  const pepper = sessionPepper(env, request);
+  if (!pepper) throw new Error('SESSION_SECRET missing');
   const token = randomToken();
-  const hash = await sha256Hex(token + (env.SESSION_SECRET || 'dev'));
+  const hash = await sha256Hex(token + pepper);
   const expires = new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString();
   await env.DB.prepare('INSERT INTO sessions (token_hash, member_id, expires_at) VALUES (?, ?, ?)').bind(hash, memberId, expires).run();
   return sessionCookie(request, token, 30 * 24 * 3600);
@@ -347,9 +357,11 @@ async function sendOtpEmail(env, email, code) {
   return false;
 }
 
-async function issueOtp(env, email, extra = {}) {
+async function issueOtp(env, request, email, extra = {}) {
+  const pepper = sessionPepper(env, request);
+  if (!pepper) throw new Error('SESSION_SECRET missing');
   const code = sixDigit();
-  const hash = await sha256Hex(code + (env.SESSION_SECRET || 'dev'));
+  const hash = await sha256Hex(code + pepper);
   const expires = new Date(Date.now() + 10 * 60 * 1000).toISOString();
   await env.DB.prepare(
     'INSERT OR REPLACE INTO otp_codes (email, code_hash, expires_at, attempts, pending_handle, pending_invite) VALUES (?, ?, ?, 0, ?, ?)'
@@ -359,11 +371,7 @@ async function issueOtp(env, email, extra = {}) {
   return { sent, echo };
 }
 
-async function inviteOk(env, code, email) {
-  if (email) {
-    const allowed = await env.DB.prepare('SELECT email FROM allowlist WHERE email = ?').bind(email).first();
-    if (allowed) return true;
-  }
+async function inviteOk(env, code) {
   if (!code) return false;
   const invite = await env.DB.prepare('SELECT * FROM invites WHERE code = ?').bind(code).first();
   if (!invite) return false;
@@ -372,20 +380,35 @@ async function inviteOk(env, code, email) {
   return true;
 }
 
-async function consumeInvite(env, code, email) {
-  if (!(await inviteOk(env, code, email))) return false;
-  if (email) {
-    const allowed = await env.DB.prepare('SELECT email FROM allowlist WHERE email = ?').bind(email).first();
-    if (allowed) return true;
-  }
-  await env.DB.prepare('UPDATE invites SET uses = uses + 1 WHERE code = ?').bind(code).run();
-  return true;
+async function allowlistOk(env, email) {
+  if (!email) return false;
+  const allowed = await env.DB.prepare('SELECT email FROM allowlist WHERE email = ?').bind(email).first();
+  return !!allowed;
+}
+
+async function consumeInvite(env, code) {
+  if (!code) return false;
+  const result = await env.DB.prepare(
+    `UPDATE invites SET uses = uses + 1
+     WHERE code = ? AND uses < max_uses
+     AND (expires_at IS NULL OR expires_at = '' OR expires_at > ?)`
+  ).bind(code, new Date().toISOString()).run();
+  return !!(result && result.meta && result.meta.changes);
 }
 
 function rpId(env, request) {
+  const origin = request.headers.get('Origin') || '';
+  try {
+    const host = new URL(origin).hostname;
+    if ((host === 'localhost' || host === '127.0.0.1') && isLocalRequest(request)) return 'localhost';
+  } catch (err) { /* use the configured relying party */ }
   const host = new URL(request.url).hostname;
-  if (host === 'localhost' || host === '127.0.0.1') return host;
+  if (host === 'localhost' || host === '127.0.0.1') return 'localhost';
   return env.RP_ID || 'therubberduck.net';
+}
+
+function authBurst(request, env, productionLimit) {
+  return devEchoEnabled(request, env) ? Math.max(productionLimit, 80) : productionLimit;
 }
 
 function originOf(request) {
@@ -402,6 +425,9 @@ export default {
       return new Response(null, { status: 204, headers: corsHeaders(request, env) });
     }
     await ensureSchema(env);
+    if (!env.SESSION_SECRET && !isLocalRequest(request)) {
+      return json(request, env, { error: 'server misconfigured' }, 503);
+    }
     if (request.method !== 'GET' && request.method !== 'HEAD' && request.method !== 'OPTIONS' && !originAllowed(request, env)) {
       return json(request, env, { error: 'origin rejected' }, 403);
     }
@@ -437,8 +463,11 @@ export default {
       if (request.method === 'POST' && path === '/api/swap/auth/logout') {
         const token = readCookie(request, 'swap_session');
         if (token) {
-          const hash = await sha256Hex(token + (env.SESSION_SECRET || 'dev'));
-          await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(hash).run();
+          const pepper = sessionPepper(env, request);
+          if (pepper) {
+            const hash = await sha256Hex(token + pepper);
+            await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(hash).run();
+          }
         }
         return json(request, env, { ok: true }, 200, { 'set-cookie': clearCookie(request) });
       }
@@ -466,11 +495,11 @@ export default {
             if (!HANDLE_RE.test(handle)) return json(request, env, { error: 'handle must be 3-24 letters, numbers, or underscore' }, 400);
             const taken = await env.DB.prepare('SELECT id FROM members WHERE handle = ?').bind(handle).first();
             if (taken) return json(request, env, { error: 'handle taken' }, 409);
-            const invited = await inviteOk(env, invite, email);
+            const invited = (await inviteOk(env, invite)) || (await allowlistOk(env, email));
             if (!invited) return json(request, env, { error: 'invite code or allowlist required' }, 403);
           }
         }
-        const otp = await issueOtp(env, email, { handle: existing ? existing.handle : (email === adminEmail ? (handle || 'owner') : handle), invite, devEcho: devEchoEnabled(request, env) });
+        const otp = await issueOtp(env, request, email, { handle: existing ? existing.handle : (email === adminEmail ? (handle || 'owner') : handle), invite, devEcho: devEchoEnabled(request, env) });
         return json(request, env, {
           ok: true,
           delivery: otp.sent ? 'email' : (otp.echo ? 'dev' : 'pending'),
@@ -487,7 +516,9 @@ export default {
         const row = await env.DB.prepare('SELECT * FROM otp_codes WHERE email = ?').bind(email).first();
         if (!row || Date.parse(row.expires_at) < Date.now()) return json(request, env, { error: 'code expired' }, 400);
         if (row.attempts >= 5) return json(request, env, { error: 'too many attempts' }, 429);
-        const hash = await sha256Hex(code + (env.SESSION_SECRET || 'dev'));
+        const pepper = sessionPepper(env, request);
+        if (!pepper) return json(request, env, { error: 'server misconfigured' }, 503);
+        const hash = await sha256Hex(code + pepper);
         if (!timingSafeEqual(hash, row.code_hash)) {
           await env.DB.prepare('UPDATE otp_codes SET attempts = attempts + 1 WHERE email = ?').bind(email).run();
           return json(request, env, { error: 'invalid code' }, 401);
@@ -499,7 +530,7 @@ export default {
           const handle = email === adminEmail ? handleOf(body.handle || row.pending_handle || 'owner') : handleOf(row.pending_handle);
           if (!HANDLE_RE.test(handle)) return json(request, env, { error: 'handle required' }, 400);
           if (email !== adminEmail) {
-            const invited = await consumeInvite(env, row.pending_invite, email);
+            const invited = (await allowlistOk(env, email)) || (await consumeInvite(env, row.pending_invite));
             if (!invited) return json(request, env, { error: 'invite code or allowlist required' }, 403);
           }
           const id = crypto.randomUUID();
@@ -516,6 +547,7 @@ export default {
       }
 
       if (request.method === 'POST' && path === '/api/swap/auth/passkey/register/options') {
+        if (!(await rateLimit(env, request, 'pkregopt', authBurst(request, env, 10), 60_000))) return json(request, env, { error: 'rate limited' }, 429);
         const body = await readJson(request);
         const member = await memberFromRequest(env, request);
         const email = clip(body.email, 120).toLowerCase();
@@ -528,13 +560,13 @@ export default {
           if (!HANDLE_RE.test(handle)) return json(request, env, { error: 'handle must be 3-24 letters, numbers, or underscore' }, 400);
           const taken = await env.DB.prepare('SELECT id FROM members WHERE handle = ?').bind(handle).first();
           if (taken) return json(request, env, { error: 'handle taken' }, 409);
-          if (!(await inviteOk(env, clip(body.invite, 64), email))) return json(request, env, { error: 'invite code required' }, 403);
+          if (!(await inviteOk(env, clip(body.invite, 64)))) return json(request, env, { error: 'invite code required' }, 403);
         }
         const challenge = randomToken(32);
         const id = crypto.randomUUID();
         await env.DB.prepare(
           'INSERT INTO webauthn_challenges (id, member_id, email, handle, invite, challenge, purpose, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-        ).bind(id, member ? member.id : null, email || null, handleOf(body.handle) || null, clip(body.invite, 64) || null, challenge, body.recovery ? 'recover' : 'register', new Date(Date.now() + 5 * 60 * 1000).toISOString()).run();
+        ).bind(id, member ? member.id : null, null, handleOf(body.handle) || null, clip(body.invite, 64) || null, challenge, member && member.is_admin ? 'admin' : 'register', new Date(Date.now() + 5 * 60 * 1000).toISOString()).run();
         const userHandle = member ? member.handle : handleOf(body.handle);
         return json(request, env, {
           challengeId: id,
@@ -543,13 +575,14 @@ export default {
             rp: { name: 'Rubber Duck Swap Shop', id: rpId(env, request) },
             user: { id: b64url(new TextEncoder().encode(member ? member.id : userHandle || 'new')), name: userHandle || 'member', displayName: userHandle || 'member' },
             pubKeyCredParams: [{ type: 'public-key', alg: -7 }],
-            authenticatorSelection: { residentKey: 'preferred', userVerification: 'preferred' },
+            authenticatorSelection: { residentKey: 'required', requireResidentKey: true, userVerification: 'preferred' },
             timeout: 60000
           }
         });
       }
 
       if (request.method === 'POST' && path === '/api/swap/auth/passkey/register') {
+        if (!(await rateLimit(env, request, 'pkreg', authBurst(request, env, 10), 60_000))) return json(request, env, { error: 'rate limited' }, 429);
         const body = await readJson(request);
         const ch = await env.DB.prepare('SELECT * FROM webauthn_challenges WHERE id = ?').bind(body.challengeId).first();
         if (!ch || (ch.purpose !== 'register' && ch.purpose !== 'recover' && ch.purpose !== 'admin') || Date.parse(ch.expires_at) < Date.now()) return json(request, env, { error: 'challenge expired' }, 400);
@@ -562,20 +595,20 @@ export default {
           member = await env.DB.prepare('SELECT * FROM members WHERE id = ?').bind(ch.member_id).first();
           if (!member) return json(request, env, { error: 'recovery expired' }, 400);
         } else if (ch.purpose === 'admin') {
+          const sessionMember = await memberFromRequest(env, request);
           member = await env.DB.prepare('SELECT * FROM members WHERE id = ?').bind(ch.member_id).first();
-          if (!member || !member.is_admin) return json(request, env, { error: 'owner setup required' }, 403);
+          if (!sessionMember || !member || sessionMember.id !== member.id || !member.is_admin) {
+            return json(request, env, { error: 'owner setup required' }, 403);
+          }
         } else if (!member) {
-          const email = (ch.email || '').toLowerCase();
           const handle = handleOf(ch.handle);
-          const adminEmail = String(env.ADMIN_EMAIL || '').trim().toLowerCase();
-          if (email && adminEmail && email === adminEmail) return json(request, env, { error: 'owner setup required' }, 403);
           if (!HANDLE_RE.test(handle)) return json(request, env, { error: 'handle required' }, 400);
-          const invited = await consumeInvite(env, ch.invite, email);
+          const invited = await consumeInvite(env, ch.invite);
           if (!invited) return json(request, env, { error: 'invite code required' }, 403);
           const id = crypto.randomUUID();
           await env.DB.prepare(
             'INSERT INTO members (id, email, handle, is_admin, created_at) VALUES (?, ?, ?, 0, ?)'
-          ).bind(id, email || null, handle, new Date().toISOString()).run();
+          ).bind(id, null, handle, new Date().toISOString()).run();
           member = await env.DB.prepare('SELECT * FROM members WHERE id = ?').bind(id).first();
         }
         await env.DB.prepare(
@@ -587,6 +620,7 @@ export default {
       }
 
       if (request.method === 'POST' && path === '/api/swap/auth/passkey/login/options') {
+        if (!(await rateLimit(env, request, 'pkloginopt', authBurst(request, env, 20), 60_000))) return json(request, env, { error: 'rate limited' }, 429);
         const challenge = randomToken(32);
         const id = crypto.randomUUID();
         await env.DB.prepare(
@@ -604,6 +638,7 @@ export default {
       }
 
       if (request.method === 'POST' && path === '/api/swap/auth/passkey/login') {
+        if (!(await rateLimit(env, request, 'pklogin', authBurst(request, env, 20), 60_000))) return json(request, env, { error: 'rate limited' }, 429);
         const body = await readJson(request);
         const ch = await env.DB.prepare('SELECT * FROM webauthn_challenges WHERE id = ?').bind(body.challengeId).first();
         if (!ch || ch.purpose !== 'login' || Date.parse(ch.expires_at) < Date.now()) return json(request, env, { error: 'challenge expired' }, 400);
@@ -626,6 +661,7 @@ export default {
       }
 
       if (request.method === 'POST' && path === '/api/swap/auth/admin-bootstrap') {
+        if (!(await rateLimit(env, request, 'bootstrap', authBurst(request, env, 5), 60_000))) return json(request, env, { error: 'rate limited' }, 429);
         const body = await readJson(request);
         const secret = String(env.ADMIN_BOOTSTRAP_SECRET || '');
         const adminEmail = String(env.ADMIN_EMAIL || '').trim().toLowerCase();
@@ -653,12 +689,15 @@ export default {
         const code = clip(body.code, 64);
         const member = await env.DB.prepare('SELECT * FROM members WHERE handle = ?').bind(handle).first();
         if (!member || !code) return json(request, env, { error: 'recovery rejected' }, 403);
-        const hash = await sha256Hex(code + (env.SESSION_SECRET || 'dev'));
+        const pepper = sessionPepper(env, request);
+        if (!pepper) return json(request, env, { error: 'server misconfigured' }, 503);
+        const hash = await sha256Hex(code + pepper);
         const row = await env.DB.prepare('SELECT * FROM recovery_codes WHERE code_hash = ?').bind(hash).first();
         if (!row || row.used || row.member_id !== member.id || Date.parse(row.expires_at) < Date.now()) {
           return json(request, env, { error: 'recovery rejected' }, 403);
         }
-        await env.DB.prepare('UPDATE recovery_codes SET used = 1 WHERE code_hash = ?').bind(hash).run();
+        const used = await env.DB.prepare('UPDATE recovery_codes SET used = 1 WHERE code_hash = ? AND used = 0').bind(hash).run();
+        if (!(used && used.meta && used.meta.changes)) return json(request, env, { error: 'recovery rejected' }, 403);
         const challenge = randomToken(32);
         const id = crypto.randomUUID();
         await env.DB.prepare(
@@ -671,7 +710,7 @@ export default {
             rp: { name: 'Rubber Duck Swap Shop', id: rpId(env, request) },
             user: { id: b64url(new TextEncoder().encode(member.id)), name: member.handle, displayName: member.handle },
             pubKeyCredParams: [{ type: 'public-key', alg: -7 }],
-            authenticatorSelection: { residentKey: 'preferred', userVerification: 'preferred' },
+            authenticatorSelection: { residentKey: 'required', requireResidentKey: true, userVerification: 'preferred' },
             timeout: 60000
           }
         });
@@ -756,7 +795,10 @@ export default {
           : [];
         return json(request, env, {
           listing,
-          matches: matches.map((m) => ({ id: m.listing.id, title: m.listing.title, handle: m.listing.handle, kind: m.listing.kind, score: m.score })),
+          matches: await Promise.all(matches.map(async (m) => listingFromRow(
+            await env.DB.prepare('SELECT * FROM listings WHERE id = ?').bind(m.listing.id).first(),
+            await photosFor(env, m.listing.id)
+          ))),
           offers,
           linkedWant: linked && linked.id ? { id: linked.id, title: linked.title, handle: linked.handle } : null,
           supplyForWant: supply.map((s) => listingFromRow(s, []))
@@ -1183,7 +1225,9 @@ export default {
           const member = await env.DB.prepare('SELECT * FROM members WHERE handle = ?').bind(handle).first();
           if (!member) return json(request, env, { error: 'member not found' }, 404);
           const code = randomToken(9);
-          const hash = await sha256Hex(code + (env.SESSION_SECRET || 'dev'));
+          const pepper = sessionPepper(env, request);
+          if (!pepper) return json(request, env, { error: 'server misconfigured' }, 503);
+          const hash = await sha256Hex(code + pepper);
           await env.DB.prepare(
             'INSERT INTO recovery_codes (code_hash, member_id, expires_at, used, created_at) VALUES (?, ?, ?, 0, ?)'
           ).bind(hash, member.id, new Date(Date.now() + 24 * 3600 * 1000).toISOString(), new Date().toISOString()).run();
