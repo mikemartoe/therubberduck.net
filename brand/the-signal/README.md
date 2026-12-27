@@ -5,7 +5,7 @@ Two publications share the name **THE SIGNAL**. They are separate.
 | Publication | What it is | Look |
 |---|---|---|
 | **THE SIGNAL** newsroom | the daily morning narrative tracker. Field Dispatches follow how a story's headlines formed and changed. | navy field, cream ink, gold waveform |
-| **THE SIGNAL Sunday Edition** | the weekly letter to subscribers on Substack: a roundup of the week, what's new on the site, merch, the broadcast schedule, and the week's scripture. | cream letter paper, navy type, gold wax seal |
+| **THE SIGNAL newsletter** | the weekly letter to subscribers on Substack: a roundup of the week, what's new on the site, merch, the broadcast schedule, and the week's scripture. | cream letter paper, navy type, gold wax seal |
 
 The waveform belongs to the newsroom only. Newsletter art uses a sealed envelope and a gold wax seal. No brown or warm-dark styling.
 
@@ -17,7 +17,7 @@ Mission, credited to TRD, kept verbatim:
 
 > "I track the stories that form the 4 AM MSM talking points so that when you wake up to start your day - you can bypass all the noise barking out of your TV and phone - and plug right into the signal."
 
-The live newsroom URLs stay `/newsroom.html` and `/newsroom/<slug>/`. The Sunday Edition goes out on Substack.
+The live newsroom URLs stay `/newsroom.html` and `/newsroom/<slug>/`. The newsletter goes out on Substack.
 
 ## Palette
 
@@ -52,7 +52,7 @@ The newsroom landing page carries a short “how to read this room” key. Artic
 | `sample-card.png` | sample side-by-side consistency card |
 | `waveform.svg` | the noise-to-signal line used on the newsroom |
 
-## Sunday Edition files
+## Newsletter files
 
 | File | Use |
 |---|---|
@@ -77,7 +77,7 @@ python3 brand/the-signal/make_graphics.py --newsletter
 python3 brand/the-signal/make_graphics.py --brand --newsletter --site
 ```
 
-`--brand` writes the newsroom kit. `--newsletter` writes THE SIGNAL Sunday Edition art. `--site` writes the app cards, phone icons, and cassette faces. Running the script with no flags writes both brand kits.
+`--brand` writes the newsroom kit. `--newsletter` writes THE SIGNAL newsletter art. `--site` writes the app cards, phone icons, and cassette faces. Running the script with no flags writes both brand kits.
 
 ## Make tomorrow’s graphics
 

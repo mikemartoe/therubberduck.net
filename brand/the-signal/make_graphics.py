@@ -639,7 +639,7 @@ def render_newsletter_cover() -> Image.Image:
     draw_sealed_letter(im, 92, 168, 520, 400)
     d = ImageDraw.Draw(im)
     d.text((700, 188), "THE SIGNAL", font=cinzel(72, 700), fill=INK)
-    d.text((700, 286), "Sunday Edition", font=cinzel(52, 700), fill=INK)
+    d.text((700, 286), "Newsletter", font=cinzel(52, 700), fill=INK)
     d.line([(700, 368), (1280, 368)], fill=GOLD, width=2)
     d.text((700, 400), "a weekly letter from The Rubber Duck™", font=garamond(32, 500), fill=NAVY2)
     d.text((700, 468), "the week in review, the site, merch,", font=garamond(28, 500, italic=True), fill=NAVY3)
@@ -655,8 +655,10 @@ def render_newsletter_banner() -> Image.Image:
     d.rectangle([26, 26, w - 27, h - 27], outline=GOLD, width=2)
     draw_sealed_letter(im, 64, 78, 340, 250)
     d = ImageDraw.Draw(im)
-    d.text((460, 108), "THE SIGNAL Sunday Edition", font=cinzel(48, 700), fill=INK)
-    d.line([(460, 186), (1280, 186)], fill=GOLD, width=2)
+    title = "THE SIGNAL Newsletter"
+    title_font = cinzel(48, 700)
+    d.text((460, 108), title, font=title_font, fill=INK)
+    d.line([(460, 186), (460 + d.textlength(title, font=title_font), 186)], fill=GOLD, width=2)
     d.text((460, 214), "a weekly letter from The Rubber Duck™", font=garamond(30, 500), fill=NAVY2)
     d.text((460, 268), "on Substack", font=courier(22, True), fill=NAVY3)
     return im
@@ -697,7 +699,7 @@ def render_newsroom_brand(out_dir: Path):
 
 
 def render_newsletter_brand(out_dir: Path):
-    """THE SIGNAL Sunday Edition: cream letter paper, sealed envelope, no waveform."""
+    """THE SIGNAL newsletter: cream letter paper, sealed envelope, no waveform."""
     out_dir.mkdir(parents=True, exist_ok=True)
     render_newsletter_logo(1024).save(out_dir / "newsletter-logo-square.png", optimize=True)
     render_newsletter_divider().save(out_dir / "newsletter-divider.png")
@@ -737,8 +739,12 @@ def render_site_art(root: Path):
     d.rectangle([32, 32, 1367, 667], outline=GOLD, width=2)
     draw_sealed_letter(news, 90, 150, 520, 400)
     d = ImageDraw.Draw(news)
-    d.text((660, 250), "Sunday Edition", font=cinzel(72, 700), fill=INK)
-    d.line([(660, 360), (1240, 360)], fill=GOLD, width=3)
+    label = "Newsletter"
+    label_font = cinzel(72, 700)
+    label_w = d.textlength(label, font=label_font)
+    label_x = 640 + (700 - label_w) / 2
+    d.text((label_x, 250), label, font=label_font, fill=INK)
+    d.line([(label_x, 360), (label_x + label_w, 360)], fill=GOLD, width=3)
     news.save(root / "assets/trd/img/app-grid/tile-newsletter.webp", "WEBP", quality=90)
 
     news_icon = render_newsletter_logo(512)
@@ -783,7 +789,7 @@ def main():
     ap.add_argument("--out", default=str(HERE), help="output directory")
     ap.add_argument("--input", help="JSON file with hero/card fields")
     ap.add_argument("--brand", action="store_true", help="write the newsroom brand kit")
-    ap.add_argument("--newsletter", action="store_true", help="write THE SIGNAL Sunday Edition art")
+    ap.add_argument("--newsletter", action="store_true", help="write THE SIGNAL newsletter art")
     ap.add_argument("--site", action="store_true", help="also write app/cassette/icon art into the site")
     ap.add_argument("--dispatch", help="directory to write hero.png and consistency card")
     args = ap.parse_args()
