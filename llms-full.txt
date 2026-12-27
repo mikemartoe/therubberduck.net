@@ -9,6 +9,7 @@ The site presents source material and leaves interpretation to the reader. Q dro
 This file is a plain-text map of the main rooms, with each room's own URL and the short description published on that page.
 
 ## Q drops
+- [Start here: the Q Drop Ledger for beginners](https://therubberduck.net/start-here/): what the Q Drop Ledger is, how drops are numbered, how to look one up, and where to go next
 
 - https://therubberduck.net/ledger.html — The Q-drop Ledger: every numbered Q drop, #1 to #4,966, in order as originally posted. Search by number, date or phrase, with a way back to each original source.
 - https://therubberduck.net/drops/ — All 4,966 numbered Q drops, October 2017 to November 2022, by month and by number, with full text and dates. Individual drops live at /drops/1/ through /drops/4966/.
