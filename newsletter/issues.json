@@ -1,0 +1,55 @@
+{
+  "_comment": "THE SIGNAL newsletter: the weekly Sunday recap from The Rubber Duck on Substack (https://therubberduck78.substack.com). Weekly recap issues only, not the daily Substack posts. Add a new issue as one object in 'issues' (any order; the build sorts newest first), then run: python3 tools/newsletter-archive-build.py. See tools/newsletter-archive-build.py --help.",
+  "issues": [
+    {
+      "week": "Dec 14 – 20, 2026",
+      "week_start": "2026-12-14",
+      "week_end": "2026-12-20",
+      "published": "2026-12-20",
+      "url": "https://therubberduck78.substack.com/p/the-sauce-week-of-dec-14-20",
+      "original_title": "‼️THE SAUCE‼️ week of Dec 14 – 20",
+      "published_as": "THE SAUCE",
+      "summary": "President Trump vetoed H.R. 185, the second Epstein files bill, and named the Clintons, Reid Hoffman and Larry Summers for “special attention” in the veto message. On Sunday at 7:14 AM ET he posted that a report on election fraud and foreign election interference had been submitted and was “temporarily classified.” The issue also covers reported tanker strikes in the Strait of Hormuz, Israel’s West Bank operation, the G20 at Doral and the Christmas ceasefire, six new newsroom dispatches, and the opening of the Swap Shop."
+    },
+    {
+      "week": "Dec 7 – 13, 2026",
+      "week_start": "2026-12-07",
+      "week_end": "2026-12-13",
+      "published": "2026-12-13",
+      "url": "https://therubberduck78.substack.com/p/the-sauce-week-of-dec-7-13",
+      "original_title": "‼️THE SAUCE‼️ week of Dec 7 – 13",
+      "published_as": "THE SAUCE",
+      "summary": "President Trump wrote directly to the members of the Federal Reserve Board the night before its rate decision, and the White House posted a file named Obama-Crossfire-Hurricane on its own website. The issue also covers the FBI director’s trip to Moscow, more reported mines in the Strait of Hormuz, reports that Cuba’s leaders were told to step down or face an invasion, the change in Israel’s government, the Supreme Court taking up the acting U.S. attorney fight, and the launch of the free Rubber Duck web app."
+    },
+    {
+      "week": "Nov 30 – Dec 6, 2026",
+      "week_start": "2026-11-30",
+      "week_end": "2026-12-06",
+      "published": "2026-12-06",
+      "url": "https://therubberduck78.substack.com/p/the-sauce-week-of-nov-30-dec-6",
+      "original_title": "‼️THE SAUCE‼️ week of Nov 30 – Dec 6",
+      "published_as": "THE SAUCE",
+      "summary": "Tankers were reported hitting mines in the Strait of Hormuz and an F-16 went down near the coast of Oman, while most front pages led with Chuck Schumer’s 2028 retirement. The House passed Massie’s Epstein Files Transparency Act II, and a declassified memo posted by the president placed Obama inside the Crossfire Hurricane probe. The issue also follows how the Jensen Huang story changed on the front pages, and new site additions including the Q phrases pages, a new Listening Room shelf and the X Archive."
+    },
+    {
+      "week": "Nov 23 – 29, 2026",
+      "week_start": "2026-11-23",
+      "week_end": "2026-11-29",
+      "published": "2026-11-29",
+      "url": "https://therubberduck78.substack.com/p/the-sauce-week-of-nov-23-29",
+      "original_title": "‼️THE SAUCE‼️ week of nov 23 – 29",
+      "published_as": "THE SAUCE",
+      "summary": "Thanksgiving week: a fireball meteor that broke up near a planned detonation site, and a Just the News report that a paralegal’s government iPhone in Jack Smith’s office was factory reset weeks after senators asked that records be preserved. CENTCOM disabled a ship trying to slip through the Iran blockade. New on the site: the first MemeShirt, the Project Blue Beam article, the SCIF library of 239 PDFs, and the What is QAnon page."
+    },
+    {
+      "week": "Nov 16 – 22, 2026",
+      "week_start": "2026-11-16",
+      "week_end": "2026-11-22",
+      "published": "2026-11-25",
+      "url": "https://therubberduck78.substack.com/p/the-sauce-week-of-nov-16-22",
+      "original_title": "‼️THE SAUCE‼️ week of nov 16 – 22",
+      "published_as": "THE SAUCE",
+      "summary": "The week President Trump, Xi Jinping and Vladimir Putin sat down together, with two live broadcasts on X on Tuesday, Nov 17. New on the site: the executive order library with 512 orders, a commander in chief challenge coin on the homepage, the Q Drop Ledger answering typed questions, and seven more language versions. The Christmas bundles went up in the store."
+    }
+  ]
+}
