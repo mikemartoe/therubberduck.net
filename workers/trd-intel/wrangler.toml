@@ -14,3 +14,8 @@ database_id = "048cd27e-dab2-4116-982d-ccf5de578c9c"
 
 [vars]
 CF_ZONE_ID = "d0b522cc48a1425088c5c8760f92b72d"
+
+# Read-only access to site form submissions (trd-exit KV) for Search Intent exit feedback.
+[[kv_namespaces]]
+binding = "EXIT"
+id = "be4b5bcf290c43c5873eea9400ca0931"
