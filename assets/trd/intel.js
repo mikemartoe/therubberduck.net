@@ -217,6 +217,20 @@
 
     function parseCountEl(countId, emptyId) {
       try {
+        var photos = document.documentElement.classList.contains('lx-photos') ||
+          (document.getElementById('main') && document.getElementById('main').classList.contains('lx-photos'));
+        if (photos) {
+          var title = document.getElementById('arcEmptyTitle');
+          var photoEmpty = document.getElementById('arcEmpty');
+          if (photoEmpty && !photoEmpty.hidden && title && /no photos match/i.test(String(title.textContent || ''))) return 0;
+          var info = document.getElementById('arcInfo');
+          if (info) {
+            var pt = String(info.textContent || '').replace(/,/g, '');
+            var pm = pt.match(/(\d+)\s+matching\s+photos?/i) || pt.match(/(\d+)\s+photos?/i);
+            if (pm) return Number(pm[1]);
+          }
+          return null;
+        }
         if (emptyId) {
           var emp = document.getElementById(emptyId);
           if (emp && !emp.hidden && emp.style.display !== 'none' && emp.offsetParent !== null) {
@@ -226,7 +240,15 @@
         if (countId) {
           var el = document.getElementById(countId);
           if (el) {
-            var m = String(el.textContent || '').replace(/,/g, '').match(/\d+/);
+            var text = String(el.textContent || '').replace(/,/g, '');
+            if (/^\s*no\b/i.test(text) && !/\d/.test(text)) return 0;
+            if (/searching|checking phrase|loading/i.test(text)) return null;
+            // "Showing 1-20 of 300 matching records": the total follows "of".
+            var of = text.match(/\bof\s+(\d+)/i);
+            if (of && /showing/i.test(text)) return Number(of[1]);
+            // "Executive Order 13848" is one order, not 13848 results.
+            if (/^\s*Executive Order\s+\d+/i.test(text) && !/\borders?\b/i.test(text.replace(/Executive Order/i, ''))) return 1;
+            var m = text.match(/\d+/);
             if (m) return Number(m[0]);
           }
         }
@@ -247,7 +269,7 @@
             if (!q || q.length < 2 || q === lastQ) return;
             lastQ = q;
             var rc = parseCountEl(countId, emptyId);
-            push('search', { r: roomName, q: q.slice(0, 180), rc: rc });
+            push('search', { r: roomName, q: q.slice(0, 180), rc: rc, m: { rcv: 2 } });
           }, 800);
         }, { passive: true });
       } catch (_) {}
@@ -268,7 +290,7 @@
             if (!q) return;
             var out = document.getElementById('ft-out');
             var hits = out ? out.querySelectorAll('.ft-hit').length : null;
-            push('search', { r: 'search', q: q.slice(0, 180), rc: hits });
+            push('search', { r: 'search', q: q.slice(0, 180), rc: hits, m: { rcv: 2 } });
           }, 300);
         });
       }
