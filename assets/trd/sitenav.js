@@ -13,7 +13,7 @@
   if (W.trdNav) return;
   var on = function (t, ty, fn, o) { EventTarget.prototype.addEventListener.call(t, ty, fn, o); };
   var IDX = '/assets/search/site-index.json?v=20261129q', data = null, loading = null, hay = null, sel = -1, last = '';
-  var RANK = [0, 6, 2, 3, 4, 1, 1, 7, 2, 1, 3];   /* Room, Q drop, PDF, Video, Recording, Collectible, Book, Meme, Duck Sauce, Q proof, Song */
+  var RANK = [0, 6, 2, 3, 4, 1, 1, 7, 2, 1, 3];   /* Room, Q drop, PDF, Video, Recording, Collectible, Book, Meme, THE SIGNAL, Q proof, Song */
   function $(id) { return D.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fold(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'"); }

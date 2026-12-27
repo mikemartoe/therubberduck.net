@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DUCK SAUCE per-story OG cards (1200x630 JPG) for The Rubber Duck Newsroom.
+"""THE SIGNAL per-story OG cards (1200x630 JPG) for The Rubber Duck Newsroom.
 
 Uses the six battlefield theme photos + Steelfish/Courier plate.
 Writes images/newsroom/og/<slug>.jpg. Does not touch newsroom.jpg or HTML.
@@ -189,7 +189,7 @@ def make_card(job, seed):
     courier = ImageFont.truetype(courier_path, 16)
     courier_sm = ImageFont.truetype(courier_path, 15)
 
-    header = 'DUCK SAUCE · THE RUBBER DUCK NEWSROOM'
+    header = 'THE SIGNAL · THE RUBBER DUCK NEWSROOM'
     hb = pd.textbbox((0, 0), header, font=courier)
     pd.text(((pw - (hb[2] - hb[0])) / 2, 22), header, font=courier, fill=olive)
     pd.line((60, 48, pw - 60, 48), fill=(46, 42, 31), width=1)
@@ -278,7 +278,7 @@ def load_jobs(path=None):
 
 def main(argv=None):
     import argparse
-    ap = argparse.ArgumentParser(description='Build DUCK SAUCE newsroom OG cards')
+    ap = argparse.ArgumentParser(description='Build THE SIGNAL newsroom OG cards')
     ap.add_argument('slug', nargs='*', help='Limit to these slug(s); default: all in jobs file')
     ap.add_argument('--jobs', default=None, help='Jobs JSON path (default: tools/ds-og-jobs.json)')
     args = ap.parse_args(argv)

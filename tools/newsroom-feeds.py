@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DUCK SAUCE feeds: RSS 2.0 + Google News sitemap (PREVIEW, not wired into main yet).
+"""THE SIGNAL feeds: RSS 2.0 + Google News sitemap (PREVIEW, not wired into main yet).
 
   python3 tools/newsroom-feeds.py            # writes newsroom/feed.xml and sitemaps/news.xml
   python3 tools/newsroom-feeds.py --now 2026-11-24T12:00:00-05:00   # test the 48h window
@@ -73,13 +73,13 @@ def rss(items):
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>DUCK SAUCE | The Rubber Duck</title>
+    <title>THE SIGNAL | The Rubber Duck</title>
     <link>{SITE}/newsroom.html</link>
     <atom:link href="{SITE}/newsroom/feed.xml" rel="self" type="application/rss+xml"/>
     <description>original news, commentary and dispatches by the rubber duck.</description>
     <language>en-us</language>
     <lastBuildDate>{format_datetime(now)}</lastBuildDate>
-    <image><url>{SITE}/favicon-192.png</url><title>DUCK SAUCE | The Rubber Duck</title><link>{SITE}/newsroom.html</link></image>
+    <image><url>{SITE}/favicon-192.png</url><title>THE SIGNAL | The Rubber Duck</title><link>{SITE}/newsroom.html</link></image>
 {chr(10).join(rows)}
   </channel>
 </rss>
