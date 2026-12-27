@@ -39,7 +39,7 @@ a{color:inherit}
 
 /* masthead */
 .sig-mast{
-  max-width:860px;margin:0 auto 16px;text-align:center;
+  max-width:none;width:100%;margin:0 auto 16px;text-align:center;
   background:linear-gradient(180deg,#151B33 0%,#0C1020 100%);
   border:1px solid var(--line);
   padding:16px 22px 16px;
@@ -227,6 +227,7 @@ a{color:inherit}
   letter-spacing:.06em;text-transform:uppercase;color:var(--gold2);
 }
 .sig-read-cues span{display:block;font-size:13px;line-height:1.3;color:var(--soft)}
+.sheet-compact{display:none}
 .story{font-size:21px;line-height:1.65;overflow-wrap:break-word;max-width:68ch;margin:0 auto}
 .story p{margin:0 0 1em}
 .story h2,.story h3{
@@ -365,8 +366,15 @@ a{color:inherit}
   .sig-cues{grid-template-columns:1fr 1fr}
   .crumbs{margin:0 auto 6px}
   .sheet{padding:12px 12px 18px}
-  .sheet .mast{font-size:24px;margin:4px 0 4px}
-  .sheet .strip{padding:6px 0;font-size:11px}
+  .sheet .ear,.sheet .mast,.sheet .strip{display:none}
+  .sheet-compact{
+    display:block;margin:0 0 8px;padding:0 0 8px;
+    border-bottom:1px solid var(--line);
+    font:700 11px/1.35 'Courier Prime',monospace;
+    letter-spacing:.01em;text-transform:uppercase;color:var(--soft);
+    text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .sheet-compact a{color:var(--gold2);text-decoration:none}
   .sheet h1{font-size:28px;margin:8px 0 6px}
   .byline{padding-bottom:8px;margin:0 0 8px;font-size:12px}
   .sig-read{margin:0 0 10px;padding:7px 8px}

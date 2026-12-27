@@ -130,21 +130,40 @@ def _smoothstep(t):
     return t * t * (3 - 2 * t)
 
 
-def waveform_points(x0, x1, y, amp, samples=240):
-    """Soft fading noise on the left resolving into one clean line on the right."""
+def _noise_envelope(t):
+    """Left third stays busy, middle damps, right third is silent."""
+    if t <= 0.33:
+        return 1.0
+    if t >= 0.66:
+        return 0.0
+    return 1.0 - _smoothstep((t - 0.33) / 0.33)
+
+
+def waveform_points(x0, x1, y, amp, samples=360):
+    """Busy uneven static on the left, damping through the middle, flat signal on the right."""
     pts = []
     span = max(1.0, float(x1 - x0))
     for i in range(samples + 1):
         t = i / samples
-        settle = _smoothstep((t - 0.16) / 0.58)
-        noise_amp = amp * (1.0 - settle)
+        env = _noise_envelope(t)
+        # Several quick, uneven oscillations. Deterministic, not a single swoosh.
         noise = (
-            math.sin(t * math.pi * 4.4) * 0.70
-            + math.sin(t * math.pi * 7.6 + 0.85) * 0.22
-            + math.sin(t * math.pi * 2.0 + 1.15) * 0.16
-        ) * noise_amp
-        clean = math.sin(t * math.pi * 1.05) * amp * 0.028 * settle
-        pts.append((x0 + t * span, y + noise + clean))
+            math.sin(t * math.pi * 28.0) * 0.46
+            + math.sin(t * math.pi * 47.0 + 0.85) * 0.27
+            + math.sin(t * math.pi * 19.0 + 1.70) * 0.18
+            + math.sin(t * math.pi * 63.0 + 0.35) * 0.11
+            + math.sin(t * math.pi * 9.5 + 2.40) * 0.08
+        )
+        pts.append((x0 + t * span, y + noise * amp * env))
+    # Force the right third onto one perfectly flat line.
+    flat_y = y
+    for i, (x, yy) in enumerate(pts):
+        t = i / samples
+        if t >= 0.66:
+            pts[i] = (x, flat_y)
+        elif t > 0.58:
+            blend = _smoothstep((t - 0.58) / 0.08)
+            pts[i] = (x, yy * (1.0 - blend) + flat_y * blend)
     return pts
 
 
@@ -189,60 +208,78 @@ def _fade_mask(size, x0, x1, fade_start=0.18, fade_end=0.62):
     return mask
 
 
+def _stroke_alpha(t):
+    """Left static is dimmer and foggier; the flat right line is bright gold."""
+    return int(150 + 105 * _smoothstep((t - 0.18) / 0.48))
+
+
 def draw_waveform(im, x0, x1, y, amp=18, width=3, color=GOLD2, ghosts=True):
-    """Anti-aliased waveform: 8x stroke polygons, then Lanczos downsample."""
+    """Anti-aliased noise-to-signal stroke: foggy static, then one bright flat line."""
     scale = 8
     overlay = Image.new("RGBA", (im.width * scale, im.height * scale), (0, 0, 0, 0))
-    d = ImageDraw.Draw(overlay)
-    pts = waveform_points(x0 * scale, x1 * scale, y * scale, amp * scale, samples=280)
+    pts = waveform_points(x0 * scale, x1 * scale, y * scale, amp * scale, samples=420)
 
     if ghosts:
         ghost_layer = Image.new("RGBA", overlay.size, (0, 0, 0, 0))
         gd = ImageDraw.Draw(ghost_layer)
-        for ghost, alpha, wmul in ((0.62, 78, 0.55), (0.32, 48, 0.42)):
+        for ghost, alpha, wmul in ((0.70, 70, 0.62), (0.38, 42, 0.46)):
             gpts = []
             for i, (x, yy) in enumerate(pts):
                 t = i / (len(pts) - 1)
-                fade = 1.0 - _smoothstep((t - 0.10) / 0.52)
+                fade = 1.0 - _smoothstep((t - 0.08) / 0.50)
                 gpts.append((
                     x,
                     y * scale + (yy - y * scale) * (1.0 + ghost * fade),
                 ))
             draw_brush(gd, gpts, max(2, width * scale * wmul), color + (alpha,))
-        fade = _fade_mask(overlay.size, x0 * scale, x1 * scale)
+        fade = _fade_mask(overlay.size, x0 * scale, x1 * scale, fade_start=0.12, fade_end=0.58)
         ghost_layer.putalpha(ImageChops.multiply(ghost_layer.getchannel("A"), fade))
         overlay.alpha_composite(ghost_layer)
 
-    draw_brush(d, pts, max(3, width * scale), color + (255,))
+    # Draw the main stroke in short runs so the left can stay dimmer than the right.
+    d = ImageDraw.Draw(overlay)
+    run = 10
+    for i in range(0, len(pts) - 1, run):
+        chunk = pts[i:i + run + 1]
+        t = (i + len(chunk) / 2) / (len(pts) - 1)
+        draw_brush(d, chunk, max(3, width * scale), color + (_stroke_alpha(t),))
     _composite_overlay(im, overlay)
 
 
 def waveform_svg(width=520, height=64):
-    pts = waveform_points(0, width, height / 2, height * 0.30, samples=160)
+    pts = waveform_points(0, width, height / 2, height * 0.34, samples=280)
 
     def path_d(points):
         return "M " + " L ".join(f"{x:.2f} {y:.2f}" for x, y in points)
 
     ghosts = []
-    for ghost, op in ((0.62, 0.30), (0.32, 0.16)):
+    for ghost, op in ((0.70, 0.34), (0.38, 0.18)):
         gpts = []
         for i, (x, yy) in enumerate(pts):
             t = i / (len(pts) - 1)
-            fade = 1.0 - _smoothstep((t - 0.10) / 0.52)
+            fade = 1.0 - _smoothstep((t - 0.08) / 0.50)
             gpts.append((x, height / 2 + (yy - height / 2) * (1.0 + ghost * fade)))
         ghosts.append(
             f'<path d="{path_d(gpts)}" fill="none" stroke="url(#sigFade)" '
-            f'stroke-width="1.5" opacity="{op}" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'stroke-width="1.4" opacity="{op}" stroke-linecap="round" stroke-linejoin="round"/>'
         )
     return (
-        f'<svg class="sig-wave" viewBox="0 0 {width} {height}" role="img" '
-        f'aria-label="soft noise on the left resolving into one clean gold signal line">'
-        f'<defs><linearGradient id="sigFade" x1="0" y1="0" x2="1" y2="0">'
+        f'<svg class="sig-wave" viewBox="0 -8 {width} {height + 16}" role="img" '
+        f'aria-label="busy static on the left resolving into one flat gold signal line">'
+        f'<defs>'
+        f'<linearGradient id="sigFade" x1="0" y1="0" x2="1" y2="0">'
         f'<stop offset="0" stop-color="#E4C98A" stop-opacity="1"/>'
         f'<stop offset="0.55" stop-color="#E4C98A" stop-opacity="0"/>'
-        f"</linearGradient></defs>"
+        f"</linearGradient>"
+        f'<linearGradient id="sigStroke" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0" stop-color="#C4A46A" stop-opacity="0.72"/>'
+        f'<stop offset="0.42" stop-color="#D0AF6C" stop-opacity="0.92"/>'
+        f'<stop offset="0.66" stop-color="#E4C98A" stop-opacity="1"/>'
+        f'<stop offset="1" stop-color="#F0D9A0" stop-opacity="1"/>'
+        f"</linearGradient>"
+        f"</defs>"
         + "".join(ghosts)
-        + f'<path d="{path_d(pts)}" fill="none" stroke="#E4C98A" stroke-width="2.4" '
+        + f'<path d="{path_d(pts)}" fill="none" stroke="url(#sigStroke)" stroke-width="2.5" '
         f'stroke-linecap="round" stroke-linejoin="round"/>'
         + "</svg>"
     )
@@ -257,6 +294,12 @@ def load_spec(path=None):
     return spec
 
 
+def _line_box(font, text="Agjpqy"):
+    ascent, descent = font.getmetrics()
+    bbox = font.getbbox(text)
+    return max(ascent + descent, bbox[3] - bbox[1] + 4)
+
+
 def render_hero(spec=None, size=(1600, 900)):
     spec = spec or SAMPLE
     W, H = size
@@ -265,58 +308,74 @@ def render_hero(spec=None, size=(1600, 900)):
     frame(d, W, H)
     d.text((80, 46), spec["kicker"], font=courier(22, True), fill=GOLD2)
     d.line([80, 84, W - 80, 84], fill=GOLD, width=2)
-    draw_waveform(im, 80, W - 80, 112, amp=22, width=3.4)
+    draw_waveform(im, 80, W - 80, 112, amp=24, width=3.2)
     d = ImageDraw.Draw(im)
 
-    h_font = garamond(72, 700)
-    y = 142
+    h_font = garamond(68, 700)
+    sub = garamond(32, 500)
+    date_font = garamond(24, 500)
+    note_font = garamond(24, 500, italic=True)
+    h_step = _line_box(h_font) + 8
+    sub_step = _line_box(sub) + 8
+    date_h = _line_box(date_font)
+    note_h = _line_box(note_font)
+
+    y = 160
     for ln in wrap(d, spec["headline"], h_font, W - 140):
         center(d, ln, h_font, y, CREAM, W)
-        y += 80
+        y += h_step
 
-    sub = garamond(34, 500)
-    y += 4
+    y += 8
     for ln in wrap(d, spec["dek"], sub, W - 180):
         center(d, ln, sub, y, GOLD2, W)
-        y += 42
+        y += sub_step
 
-    d.line([560, y + 6, W - 560, y + 6], fill=GOLD, width=2)
-    center(d, spec["dateline"], garamond(26, 500), y + 14, SOFT, W)
-    center(d, spec["note"], garamond(26, 500, italic=True), y + 44, SOFT, W)
+    y += 16
+    d.line([560, y, W - 560, y], fill=GOLD, width=2)
+    y += 14
+    center(d, spec["dateline"], date_font, y, SOFT, W)
+    y += date_h + 8
+    center(d, spec["note"], note_font, y, SOFT, W)
+    y += note_h + 14
 
     cards = spec["cards"]
     x0, gap = 80, 24
     cw = (W - 160 - gap * (len(cards) - 1)) // len(cards)
-    top = y + 96
-    title_font = garamond(34, 700)
-    body_font = garamond(27, 500)
+    top = y
+    title_font = garamond(30, 700)
+    body_font = garamond(23, 500)
+    title_step = _line_box(title_font) + 4
+    body_step = _line_box(body_font) + 4
+    label_h = _line_box(courier(18, True))
     wrapped = []
     max_h = 0
     for label, title, body in cards:
         tlines = wrap(d, title, title_font, cw - 48)
         blines = wrap(d, body, body_font, cw - 48)
-        h = 28 + 36 + len(tlines) * 40 + 12 + len(blines) * 36 + 28
+        h = 18 + label_h + 10 + len(tlines) * title_step + 8 + len(blines) * body_step + 16
         wrapped.append((label, tlines, blines, h))
         max_h = max(max_h, h)
-    bot = min(818, top + max_h)
+    bot = top + max_h
+    if bot > 824:
+        bot = 824
     for i, (label, tlines, blines, _h) in enumerate(wrapped):
         x = x0 + i * (cw + gap)
         d.rectangle([x, top, x + cw, bot], fill=NAVY2, outline=NAVY3, width=2)
         d.rectangle([x, top, x + cw, top + 6], fill=GOLD)
-        d.text((x + 24, top + 22), label.upper(), font=courier(18, True), fill=GOLD)
-        ty = top + 56
+        d.text((x + 24, top + 16), label.upper(), font=courier(18, True), fill=GOLD)
+        ty = top + 16 + label_h + 10
         for ln in tlines:
             d.text((x + 24, ty), ln, font=title_font, fill=CREAM)
-            ty += 40
-        yy = ty + 12
+            ty += title_step
+        yy = ty + 8
         for ln in blines:
             d.text((x + 24, yy), ln, font=body_font, fill=SOFT)
-            yy += 36
+            yy += body_step
 
     foot = courier(18)
-    d.text((80, 836), "therubberduck.net/newsroom/", font=foot, fill=MUTED)
+    d.text((80, 842), "therubberduck.net/newsroom/", font=foot, fill=MUTED)
     fr = "graphic: The Rubber Duck newsroom"
-    d.text((W - 80 - d.textlength(fr, font=foot), 836), fr, font=foot, fill=MUTED)
+    d.text((W - 80 - d.textlength(fr, font=foot), 842), fr, font=foot, fill=MUTED)
     return im
 
 
@@ -363,6 +422,29 @@ def render_card(spec=None, size=(1600, 900)):
     return im
 
 
+def logo_points(x0, x1, y, amp, samples=220):
+    """Simplified noise-to-signal mark: a few even oscillations, then a flat line."""
+    pts = []
+    span = max(1.0, float(x1 - x0))
+    for i in range(samples + 1):
+        t = i / samples
+        if t <= 0.38:
+            env = 1.0
+        elif t >= 0.68:
+            env = 0.0
+        else:
+            env = 1.0 - _smoothstep((t - 0.38) / 0.30)
+        noise = (
+            math.sin(t * math.pi * 9.2) * 0.72
+            + math.sin(t * math.pi * 15.4 + 0.9) * 0.28
+        )
+        pts.append((x0 + t * span, y + noise * amp * env))
+    for i, (x, yy) in enumerate(pts):
+        if i / samples >= 0.68:
+            pts[i] = (x, y)
+    return pts
+
+
 def render_logo(size=1024, ghosts=False):
     im = Image.new("RGB", (size, size), NAVY)
     d = ImageDraw.Draw(im)
@@ -373,15 +455,25 @@ def render_logo(size=1024, ghosts=False):
         outline=GOLD,
         width=max(6, size // 28),
     )
-    draw_waveform(
-        im,
-        int(size * 0.18),
-        int(size * 0.82),
-        int(size * 0.50),
-        amp=int(size * 0.18),
-        width=max(10, size // 18),
-        ghosts=ghosts,
+    scale = 8
+    overlay = Image.new("RGBA", (size * scale, size * scale), (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
+    pts = logo_points(
+        size * 0.18 * scale,
+        size * 0.82 * scale,
+        size * 0.52 * scale,
+        size * 0.15 * scale,
+        samples=240,
     )
+    if ghosts:
+        gpts = []
+        for i, (x, yy) in enumerate(pts):
+            t = i / (len(pts) - 1)
+            fade = 1.0 - _smoothstep((t - 0.10) / 0.48)
+            gpts.append((x, size * 0.52 * scale + (yy - size * 0.52 * scale) * (1.0 + 0.35 * fade)))
+        draw_brush(od, gpts, max(3, size * scale // 42), GOLD2 + (70,))
+    draw_brush(od, pts, max(4, size * scale // 28), GOLD2 + (255,))
+    _composite_overlay(im, overlay)
     return im
 
 
@@ -401,7 +493,7 @@ def render_brand_assets(out_dir: Path):
     ban = Image.new("RGB", (1456, 400), NAVY)
     d = ImageDraw.Draw(ban)
     d.rectangle([18, 18, 1437, 381], outline=GOLD, width=2)
-    draw_waveform(ban, 80, 1376, 88, amp=18, width=3.2)
+    draw_waveform(ban, 80, 1376, 88, amp=26, width=3.2)
     d = ImageDraw.Draw(ban)
     center(d, "THE SIGNAL", cinzel(78, 700), 128, CREAM, 1456)
     center(d, "a narrative tracker by The Rubber Duck™", garamond(30, 500), 228, GOLD2, 1456)
@@ -411,18 +503,16 @@ def render_brand_assets(out_dir: Path):
     cov = Image.new("RGB", (1456, 816), NAVY)
     d = ImageDraw.Draw(cov)
     d.rectangle([24, 24, 1431, 791], outline=GOLD, width=2)
-    draw_waveform(cov, 90, 1366, 128, amp=26, width=4)
+    draw_waveform(cov, 90, 1366, 128, amp=34, width=4)
     d = ImageDraw.Draw(cov)
     center(d, "THE SIGNAL", cinzel(96, 700), 188, CREAM, 1456)
     center(d, "a narrative tracker by The Rubber Duck™", garamond(34, 500), 308, GOLD2, 1456)
     d.line([528, 372, 928, 372], fill=GOLD, width=2)
     center(d, '"in an information war - noise is fog, truth is signal."', garamond(30, 500, italic=True), 400, CREAM, 1456)
-    d.rectangle([110, 490, 1346, 742], fill=NAVY2, outline=NAVY3, width=2)
-    d.rectangle([110, 490, 1346, 498], fill=GOLD)
-    center(d, "Sunday newsletter", cinzel(48, 700), 530, CREAM, 1456)
-    center(d, "THE SIGNAL", cinzel(28, 700), 600, GOLD2, 1456)
-    center(d, "morning dispatches, side by side, for everyday readers", garamond(28, 500), 652, GOLD2, 1456)
-    center(d, "therubberduck.net/newsroom/", courier(22, True), 700, MUTED, 1456)
+    d.rectangle([110, 500, 1346, 742], fill=NAVY2, outline=NAVY3, width=2)
+    d.rectangle([110, 500, 1346, 508], fill=GOLD)
+    center(d, "Sunday newsletter", cinzel(52, 700), 548, CREAM, 1456)
+    center(d, "the Sunday newsletter  ·  therubberduck.net/newsroom", garamond(28, 500), 640, GOLD2, 1456)
     cov.save(out_dir / "newsletter-cover.png", optimize=True)
 
     div = Image.new("RGBA", (1200, 48), (0, 0, 0, 0))
@@ -432,7 +522,7 @@ def render_brand_assets(out_dir: Path):
     og = Image.new("RGB", (1200, 630), NAVY)
     d = ImageDraw.Draw(og)
     d.rectangle([22, 22, 1177, 607], outline=GOLD, width=2)
-    draw_waveform(og, 80, 1120, 118, amp=22, width=3.2)
+    draw_waveform(og, 80, 1120, 118, amp=30, width=3.2)
     d = ImageDraw.Draw(og)
     center(d, "THE SIGNAL", cinzel(84, 700), 188, CREAM, 1200)
     center(d, "a narrative tracker by The Rubber Duck™", garamond(30, 500), 298, GOLD2, 1200)
@@ -459,7 +549,7 @@ def render_site_art(root: Path):
     d = ImageDraw.Draw(tile)
     d.rectangle([18, 18, 1381, 681], outline=GOLD, width=3)
     d.rectangle([48, 48, 1352, 652], outline=NAVY3, width=2)
-    draw_waveform(tile, 90, 1310, 230, amp=78, width=10)
+    draw_waveform(tile, 90, 1310, 230, amp=86, width=9)
     d = ImageDraw.Draw(tile)
     center(d, "THE SIGNAL", cinzel(108, 700), 360, CREAM, 1400)
     d.line([430, 500, 970, 500], fill=GOLD, width=3)
@@ -473,7 +563,7 @@ def render_site_art(root: Path):
     d.rectangle([0, 0, 1400, 108], fill=NAVY3)
     d.rectangle([0, 108, 1400, 116], fill=GOLD)
     center(d, "SUNDAY EDITION", courier(36, True), 34, GOLD2, 1400)
-    draw_waveform(news, 110, 1290, 230, amp=52, width=8)
+    draw_waveform(news, 110, 1290, 230, amp=64, width=7)
     d = ImageDraw.Draw(news)
     center(d, "SUNDAY", cinzel(92, 700), 300, CREAM, 1400)
     center(d, "NEWSLETTER", cinzel(92, 700), 410, CREAM, 1400)
@@ -495,7 +585,7 @@ def render_site_art(root: Path):
     d.rectangle([28, 28, 531, 843], outline=NAVY3, width=2)
     d.text((40, 42), "TRD-007", font=courier(20, True), fill=GOLD)
     center(d, "THE RUBBER DUCK", courier(18, True), 42, GOLD2, 560)
-    draw_waveform(face, 56, 504, 250, amp=78, width=12, ghosts=True)
+    draw_waveform(face, 56, 504, 250, amp=72, width=10, ghosts=True)
     d = ImageDraw.Draw(face)
     center(d, "THE SIGNAL", cinzel(52, 700), 390, CREAM, 560)
     d.line([140, 468, 420, 468], fill=GOLD, width=3)
