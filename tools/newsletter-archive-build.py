@@ -68,15 +68,18 @@ def nice_date(iso):
 
 
 def rootify(fragment):
-    """Turn newsroom.html's root-relative-to-root links into site-root links for /newsletter/."""
+    """Turn newsroom.html's links into ../ links, which resolve to the site root from /newsletter/
+    and also work when the branch is viewed through a path-prefixed preview host."""
     def fix(m):
         attr, q, url = m.group(1), m.group(2), m.group(3)
         if url.startswith(("./")):
-            url = "/" + url[2:]
+            url = "../" + url[2:]
         elif url.startswith("#"):
-            url = "/" + url
-        elif not re.match(r"^(?:[a-z]+:|//|/)", url, re.I):
-            url = "/" + url
+            url = "../" + url
+        elif url.startswith("/") and not url.startswith("//"):
+            url = ".." + url
+        elif not re.match(r"^(?:[a-z]+:|//)", url, re.I):
+            url = "../" + url
         return f"{attr}={q}{url}{q}"
     return re.sub(r"\b(href|src|action)=(['\"])([^'\"]*)\2", fix, fragment)
 
@@ -206,7 +209,7 @@ def render(issues):
             meta += f" · published as {esc(it['published_as'])}"
         rows.append(
             f'<li class="nl-issue">\n'
-            f'<img src="/brand/the-signal/newsletter-logo-square.png" width="1024" height="1024" alt="" loading="lazy" decoding="async">\n'
+            f'<img src="../brand/the-signal/newsletter-logo-square.png" width="1024" height="1024" alt="" loading="lazy" decoding="async">\n'
             f'<div>\n'
             f'<p class="nl-week">week of {esc(it["week"])}{latest}</p>\n'
             f'<h3><a href="{esc(it["url"])}" target="_blank" rel="noopener">{esc(label)}</a></h3>\n'
@@ -241,27 +244,27 @@ def render(issues):
 <meta name="twitter:image" content="{COVER}">
 <meta name="twitter:image:alt" content="{esc(COVER_ALT)}">
 <meta name="theme-color" content="#0C1020">
-<link rel="icon" href="/favicon-duck-white.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-duck-white-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/trd/suggest.css" data-trd-keep>
-<script src="/assets/trd/suggest.js?v=ctxfix1" data-trd-keep></script>
-<link rel="stylesheet" href="/assets/trd/bookbanner.css?v=20261226ng" data-trd-keep>
-<script src="/assets/trd/bookbanner.js?v=20261226d" data-trd-keep></script>
-<link rel="stylesheet" href="/assets/trd/duckpod.css?v=20261123p" data-trd-keep>
-<script src="/assets/trd/duckpod.js?v=20261123p" data-trd-keep></script>
-<script src="/assets/trd/track.js" data-trd-keep></script>
-<script src="/assets/trd/visit.js?v=20261025s1" data-trd-keep></script>
+<link rel="icon" href="../favicon-duck-white.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-duck-white-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/trd/suggest.css" data-trd-keep>
+<script src="../assets/trd/suggest.js?v=ctxfix1" data-trd-keep></script>
+<link rel="stylesheet" href="../assets/trd/bookbanner.css?v=20261226ng" data-trd-keep>
+<script src="../assets/trd/bookbanner.js?v=20261226d" data-trd-keep></script>
+<link rel="stylesheet" href="../assets/trd/duckpod.css?v=20261123p" data-trd-keep>
+<script src="../assets/trd/duckpod.js?v=20261123p" data-trd-keep></script>
+<script src="../assets/trd/track.js" data-trd-keep></script>
+<script src="../assets/trd/visit.js?v=20261025s1" data-trd-keep></script>
 <script data-goatcounter="https://therubberduck.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="/assets/trd/appbar.js?v=20261219qdl"></script>
-<link rel="stylesheet" href="/assets/trd/sitenav.css?v=20261226ng">
-<link rel="stylesheet" href="/newsletter/newsletter.css?v=20261227nl1">
+<script src="../assets/trd/appbar.js?v=20261219qdl"></script>
+<link rel="stylesheet" href="../assets/trd/sitenav.css?v=20261226ng">
+<link rel="stylesheet" href="newsletter.css?v=20261227nl1">
 <script type="application/ld+json">{jsonld(issues)}</script>
-<script src="/assets/trd/analytics.js?v=20261221sb" data-trd-keep></script>
+<script src="../assets/trd/analytics.js?v=20261221sb" data-trd-keep></script>
 </head>
 {header}<main class="nl-room" id="main">
 <div class="nl-wrap">
-<nav class="nl-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">&rsaquo;</span> <a href="/newsroom.html">THE SIGNAL</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">THE SIGNAL newsletter</span></nav>
+<nav class="nl-crumbs" aria-label="Breadcrumb"><a href="../">Home</a> <span aria-hidden="true">&rsaquo;</span> <a href="../newsroom.html">THE SIGNAL</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">THE SIGNAL newsletter</span></nav>
 <article class="nl-paper">
-<img class="nl-cover" src="/brand/the-signal/newsletter-cover.png" width="1456" height="816" alt="{esc(COVER_ALT)}" decoding="async">
+<img class="nl-cover" src="../brand/the-signal/newsletter-cover.png" width="1456" height="816" alt="{esc(COVER_ALT)}" decoding="async">
 <p class="nl-kicker">the weekly letter · every Sunday</p>
 <h1>THE SIGNAL newsletter<small>the weekly Sunday recap</small></h1>
 <span class="nl-rule" aria-hidden="true"></span>
@@ -271,7 +274,7 @@ def render(issues):
 <a class="nl-btn" href="{SUBSCRIBE}" target="_blank" rel="noopener">subscribe on Substack</a>
 <a class="nl-btn alt" href="{esc(latest_url)}" target="_blank" rel="noopener">read the latest issue</a>
 </div>
-<img class="nl-divider" src="/brand/the-signal/newsletter-divider.png" width="1200" height="48" alt="" aria-hidden="true" loading="lazy" decoding="async">
+<img class="nl-divider" src="../brand/the-signal/newsletter-divider.png" width="1200" height="48" alt="" aria-hidden="true" loading="lazy" decoding="async">
 <section aria-labelledby="nl-issues-h">
 <h2 id="nl-issues-h">every weekly issue</h2>
 <p class="nl-count">{count_txt} Earlier issues were published as THE SAUCE.</p>
@@ -279,8 +282,8 @@ def render(issues):
 {chr(10).join(rows)}
 </ol>
 </section>
-<img class="nl-divider" src="/brand/the-signal/newsletter-divider.png" width="1200" height="48" alt="" aria-hidden="true" loading="lazy" decoding="async">
-<p class="nl-about">Looking for the daily reporting? Visit <a href="/newsroom.html">THE SIGNAL newsroom</a>, a narrative tracker by The Rubber Duck. To get the weekly recap by email, <a href="{SUBSCRIBE}" target="_blank" rel="noopener">subscribe to THE SIGNAL newsletter on Substack</a>.</p>
+<img class="nl-divider" src="../brand/the-signal/newsletter-divider.png" width="1200" height="48" alt="" aria-hidden="true" loading="lazy" decoding="async">
+<p class="nl-about">Looking for the daily reporting? Visit <a href="../newsroom.html">THE SIGNAL newsroom</a>, a narrative tracker by The Rubber Duck. To get the weekly recap by email, <a href="{SUBSCRIBE}" target="_blank" rel="noopener">subscribe to THE SIGNAL newsletter on Substack</a>.</p>
 </article>
 </div>
 </main>
