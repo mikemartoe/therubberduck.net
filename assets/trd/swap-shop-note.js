@@ -27,7 +27,7 @@
   try { forced = new URLSearchParams(location.search).get('swapnote') === '1'; } catch (e) {}
 
   var p = location.pathname;
-  if (/^\/(swap-shop|store|gear|christmas|offline|404)/.test(p) || /preview/.test(p) || /^\/(workers|tools)\//.test(p)) return;
+  if (/^\/(swap-shop|store|gear|christmas|bundles|offline|404)/.test(p) || /preview/.test(p) || /^\/(workers|tools)\//.test(p)) return;
   if (W.top !== W.self) return;
 
   function remembered() {

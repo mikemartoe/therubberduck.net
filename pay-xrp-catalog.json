@@ -100,33 +100,33 @@
    }
   },
   "christmas-bundle": {
-   "name": "The Rubber Duck Christmas Bundle",
+   "name": "Mission Bundle",
    "type": "bundle",
    "price": 7900,
    "ship": 0
   },
   "christmas-bundle-beanie": {
-   "name": "The Rubber Duck Christmas Bundle - Beanie",
+   "name": "Mission Bundle - Beanie",
    "type": "bundle",
    "price": 7900,
    "ship": 0,
    "manual": true
   },
   "christmas-bundle-big-duck": {
-   "name": "The Rubber Duck Christmas Bundle: Big Duck",
+   "name": "Full Mission Bundle",
    "type": "bundle",
    "price": 12900,
    "ship": 0
   },
   "christmas-bundle-big-duck-beanie": {
-   "name": "The Rubber Duck Christmas Bundle: Big Duck - Beanie",
+   "name": "Full Mission Bundle - Beanie",
    "type": "bundle",
    "price": 12900,
    "ship": 0,
    "manual": true
   },
   "christmas-bundle-trd-mvp": {
-   "name": "The Rubber Duck Christmas Bundle: TRD-MVP",
+   "name": "TRD-MVP",
    "type": "bundle",
    "price": 17900,
    "ship": 0
