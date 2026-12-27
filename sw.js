@@ -4,7 +4,7 @@
      offline page is shown instead. Drop pages are never cached here.
    - Everything else goes straight to the network (normal HTTP caching).
    - Handles push alerts (new drops, daily Deltas digest). */
-var VERSION = 'trd-shell-20261227r';
+var VERSION = 'trd-shell-20261227s';
 var SHELL = [
   '/offline.html',
   '/assets/trd/pwa.css?v=20261030a',
@@ -20,9 +20,14 @@ function fetchRetry(req, n) {
   });
 }
 
-var LAUNCH_TAG = '<script src="/assets/trd/app-launch.js?v=20261227a" defer data-trd-keep></script>';
+var LAUNCH_TAG = '<script src="/assets/trd/app-launch.js?v=20261227b" defer data-trd-keep></script>';
 var CHROME_TAG = '<script src="/assets/trd/site-chrome.js?v=20261226n" defer data-trd-keep></script>';
-function injectChrome(res) {
+/* separate installed apps and private areas that must not count main-app launches:
+   the closed-beta Swap Shop & Exchange (/swap-shop/barter/, its own manifest) and /intel/ */
+function noLaunch(u) {
+  try { var p = new URL(u).pathname; return /^\/swap-shop\/barter(\/|$)/.test(p) || /^\/intel(\/|$)/.test(p); } catch (e) { return false; }
+}
+function injectChrome(res, pageUrl) {
   try {
     var ct = (res.headers.get('content-type') || '');
     if (!res.ok || ct.indexOf('text/html') === -1) return res;
@@ -32,7 +37,7 @@ function injectChrome(res) {
       if (i === -1) return new Response(html, { status: res.status, statusText: res.statusText, headers: res.headers });
       var add = html.indexOf('site-chrome.js') !== -1 ? '' : CHROME_TAG + '\n';
       /* installed-app launch counts (Dec 27, 2026): every page gets the small launch script */
-      if (lower.indexOf('app-launch.js') === -1) add += LAUNCH_TAG + '\n';
+      if (lower.indexOf('app-launch.js') === -1 && !noLaunch(pageUrl || res.url)) add += LAUNCH_TAG + '\n';
       if (!add) return new Response(html, { status: res.status, statusText: res.statusText, headers: res.headers });
       var out = html.slice(0, i) + add + html.slice(i);
       var headers = new Headers(res.headers);
@@ -61,11 +66,11 @@ self.addEventListener('fetch', function (e) {
        fall back to offline.html when the device itself reports no connection.
        HTML pages also get the sitewide Share + web app Back/Home script if the
        page itself does not already load it (Dec 26, 2026). */
-    e.respondWith(fetchRetry(req, 2).then(injectChrome).catch(function (err) {
+    e.respondWith(fetchRetry(req, 2).then(function (res) { return injectChrome(res, req.url); }).catch(function (err) {
       if (self.navigator && self.navigator.onLine === false) {
         return caches.match('/offline.html').then(function (r) { return r || Response.error(); });
       }
-      return fetch(req, { cache: 'reload' }).then(injectChrome);
+      return fetch(req, { cache: 'reload' }).then(function (res) { return injectChrome(res, req.url); });
     }));
     return;
   }

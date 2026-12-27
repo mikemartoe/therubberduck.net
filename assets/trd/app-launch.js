@@ -16,6 +16,8 @@
   if (W.__trdAppLaunch) return;
   W.__trdAppLaunch = true;
   try { if (W.top !== W.self) return; } catch (e) { return; }
+  /* never count launches of the separate closed-beta Swap Shop & Exchange app or the private /intel/ area */
+  if (/^\/swap-shop\/barter(\/|$)/.test(location.pathname) || /^\/intel(\/|$)/.test(location.pathname)) return;
 
   /* /app/ listens for appinstalled twice (its own script and pwa.js), and both pass gap 0 to
      trdTrack, so one install would count event/pwa/installed twice. Count it once per 2 s here. */
@@ -61,9 +63,10 @@
       var gc = W.goatcounter;
       if (gc && typeof gc.count === 'function') { gc.count({ path: path, title: title, event: true }); return; }
       if (blocked()) return;
-      var url = ENDPOINT + '?p=' + encodeURIComponent(path) + '&r=' + encodeURIComponent(D.referrer || '') +
+      /* event path and title only: no query string and no referrer */
+      var url = ENDPOINT + '?p=' + encodeURIComponent(path) +
         '&t=' + encodeURIComponent(title) + '&e=true&s=' + (W.screen ? W.screen.width : '') +
-        '&b=0&q=' + encodeURIComponent(location.search) + '&rnd=' + Math.random().toString(36).substr(2, 5);
+        '&b=0&rnd=' + Math.random().toString(36).substr(2, 5);
       if (!navigator.sendBeacon || !navigator.sendBeacon(url)) { var img = new Image(); img.src = url; }
     } catch (e) {}
   }

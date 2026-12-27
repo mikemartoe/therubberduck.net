@@ -3,6 +3,7 @@
 // and Cloudflare Zone GraphQL traffic forensics. Salted IP hashes only; zero visitor cookies.
 
 import { renderLoginHtml, renderDashboardHtml } from './dashboard.js';
+import { buildSearchIntent, parseFeed } from './search-intent.js';
 
 const ALLOWED_ORIGINS = new Set([
   'https://therubberduck.net',
@@ -456,6 +457,90 @@ function handleLogoutPost() {
 }
 
 // --- Dashboard API handlers ---
+
+// --- Search Intent (computed server-side from stored events) ---
+const SI_MAX_SEARCH_ROWS = 5000;
+const SI_MAX_SESSIONS = 300;
+const SI_MAX_EVENT_ROWS = 20000;
+let siFeedCache = { at: 0, items: [] };
+
+async function loadSignalFeed() {
+  const now = Date.now();
+  if (siFeedCache.items.length && now - siFeedCache.at < 10 * 60 * 1000) return siFeedCache.items;
+  try {
+    const res = await fetch('https://therubberduck.net/newsroom/feed.xml', {
+      headers: { 'User-Agent': 'trd-intel-search-intent' },
+      cf: { cacheTtl: 600, cacheEverything: true },
+    });
+    if (!res.ok) return siFeedCache.items;
+    const items = parseFeed(await res.text());
+    if (items.length) siFeedCache = { at: now, items };
+    return siFeedCache.items;
+  } catch {
+    return siFeedCache.items;
+  }
+}
+
+async function loadExitSubmissions(env) {
+  if (!env.EXIT || typeof env.EXIT.list !== 'function') return { rows: [], available: false };
+  const rows = [];
+  try {
+    const listed = await env.EXIT.list({ prefix: 'sub:', limit: 200 });
+    const names = (listed.keys || []).map((k) => k.name).slice(0, 200);
+    for (let i = 0; i < names.length; i += 20) {
+      const chunk = names.slice(i, i + 20);
+      const vals = await Promise.all(chunk.map((n) => env.EXIT.get(n)));
+      for (const v of vals) {
+        if (!v) continue;
+        try { rows.push(JSON.parse(v)); } catch {}
+      }
+    }
+    return { rows, available: true };
+  } catch {
+    return { rows: [], available: false };
+  }
+}
+
+async function handleApiSearchIntent(env, sinceMs, range) {
+  // Sessions that searched inside the window (bounded).
+  const sidRows = await env.DB.prepare(
+    "SELECT session_id, MAX(ts) AS last_ts FROM events WHERE event_type = 'search' AND query != '' AND ts >= ? GROUP BY session_id ORDER BY last_ts DESC LIMIT ?"
+  ).bind(sinceMs, SI_MAX_SESSIONS).all();
+  const sids = (sidRows.results || []).map((r) => r.session_id);
+
+  const searches = [];
+  const sessionEvents = [];
+  const sessions = [];
+  for (let i = 0; i < sids.length; i += 50) {
+    const chunk = sids.slice(i, i + 50);
+    const ph = chunk.map(() => '?').join(',');
+    const [sr, ev, se] = await Promise.all([
+      env.DB.prepare(
+        `SELECT id, ts, session_id, event_type, path, room, query, result_count, meta_json FROM events WHERE session_id IN (${ph}) AND event_type = 'search' ORDER BY ts ASC LIMIT ${SI_MAX_SEARCH_ROWS}`
+      ).bind(...chunk).all(),
+      env.DB.prepare(
+        `SELECT id, ts, session_id, event_type, path, room, target, meta_json FROM events WHERE session_id IN (${ph}) AND event_type != 'video_heartbeat' AND event_type != 'listen_heartbeat' ORDER BY ts ASC LIMIT ${SI_MAX_EVENT_ROWS}`
+      ).bind(...chunk).all(),
+      env.DB.prepare(
+        `SELECT session_id, visitor_id, started_at, last_seen_at, landing_path, referrer, referrer_host, utm_source, utm_medium, utm_campaign, country, device_type, is_returning FROM sessions WHERE session_id IN (${ph})`
+      ).bind(...chunk).all(),
+    ]);
+    searches.push(...(sr.results || []));
+    sessionEvents.push(...(ev.results || []));
+    sessions.push(...(se.results || []));
+  }
+
+  const [feedItems, exit] = await Promise.all([loadSignalFeed(), loadExitSubmissions(env)]);
+
+  // Exit submissions may belong to visits without a search in range; include their sessions for matching.
+  const out = buildSearchIntent({
+    searches, sessionEvents, sessions, submissions: exit.rows, feedItems, sinceMs, range,
+  });
+  out.exit_store_available = exit.available;
+  out.sessions_truncated = sids.length >= SI_MAX_SESSIONS;
+  return out;
+}
+
 async function handleApiOverview(env, sinceMs) {
   const [kpis, geo, referrers, devices, topPages, recent] = await Promise.all([
     env.DB.prepare(`
@@ -952,6 +1037,7 @@ export default {
         return jsonResp(await handleApiSession(env, sid));
       }
       if (p === '/intel/api/research') return jsonResp(await handleApiResearch(env, sinceMs));
+      if (p === '/intel/api/search-intent') return jsonResp(await handleApiSearchIntent(env, sinceMs, range));
       if (p === '/intel/api/media') return jsonResp(await handleApiMedia(env, sinceMs));
       if (p === '/intel/api/forensics') return jsonResp(await handleApiForensics(env, rangeToSinceHourIso(range)));
       if (p === '/intel/api/network') {

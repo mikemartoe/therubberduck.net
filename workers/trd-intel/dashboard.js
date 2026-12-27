@@ -158,6 +158,7 @@ tr.clickable:hover td{background:rgba(227,168,43,.07)}
 <nav class="tabs" id="tabs">
   <button class="tab active" data-t="overview">Overview &amp; Visitors</button>
   <button class="tab" data-t="research">Research Intelligence</button>
+  <button class="tab" data-t="search-intent">Search Intent</button>
   <button class="tab" data-t="media">Media Intelligence</button>
   <button class="tab" data-t="forensics">Traffic Forensics</button>
   <button class="tab" data-t="network">Network Intelligence</button>
@@ -520,6 +521,138 @@ tr.clickable:hover td{background:rgba(227,168,43,.07)}
     });
   }
 
+  function relTag(rel){
+    var labels = { first:'First search', repeat:'Repeated', rewording:'Rewording', new_search:'New search' };
+    var cls = rel === 'rewording' ? 't-warn' : rel === 'repeat' ? 't-edu' : 't-unknown';
+    return '<span class="tag '+cls+'">'+esc(labels[rel]||rel)+'</span>';
+  }
+  function rcCell(r){
+    if(r.result_count == null) return '<span style="color:var(--muted)">unknown</span>';
+    return r.result_count === 0 ? '<span class="tag t-gov">0</span>' : esc(r.result_count);
+  }
+  function renderSearchIntent(d){
+    var k = d.summary || {};
+    var html = '<div class="kpis">' +
+      '<div class="kpi"><div class="lbl">Typed Searches</div><div class="val">'+num(k.searches)+'</div><div class="sub">'+num(k.logged_search_events)+' logged steps in '+num(k.visits)+' visits</div></div>' +
+      '<div class="kpi"><div class="lbl">Found Results</div><div class="val">'+num(k.found_results)+'</div><div class="sub">Known result count above 0</div></div>' +
+      '<div class="kpi"><div class="lbl">Found Nothing</div><div class="val">'+num(k.zero_results)+'</div><div class="sub">'+num(k.zero_results_year_read)+' were bare years on the Q Drop Ledger</div></div>' +
+      '<div class="kpi"><div class="lbl">Results Unknown</div><div class="val">'+num(k.results_unknown)+'</div><div class="sub">Older counts other than 0 are not reliable</div></div>' +
+      '<div class="kpi"><div class="lbl">Opened an Item</div><div class="val">'+num(k.opened_result)+'</div><div class="sub">Item opened before the next search</div></div>' +
+      '<div class="kpi"><div class="lbl">Reworded</div><div class="val">'+num(k.reworded)+'</div><div class="sub">Similar wording, not a different drop number</div></div>' +
+      '<div class="kpi"><div class="lbl">Exit Feedback</div><div class="val">'+num((d.exit_feedback||[]).length)+'</div><div class="sub">'+num(k.with_exit_feedback)+' searches in visits with feedback</div></div>' +
+      '</div>';
+
+    html += '<div class="grid2">';
+    html += tableCard('Searches That Found Nothing', 'Ranked by how often, result count 0', [
+      { label:'Query', render:function(r){ return '<strong>"'+esc(r.query)+'"</strong>'+(r.year_read ? '<br><span style="color:var(--muted);font-size:11px">Read as a year, not drop #'+esc(r.query)+'</span>' : ''); } },
+      { label:'Room', render:function(r){ return esc(r.room_label); } },
+      { label:'Times', key:'count', num:true },
+      { label:'Visits', key:'visits', num:true },
+      { label:'Searched Next', render:function(r){ return esc((r.followed_by||[]).join(', ')); } }
+    ], d.zero_results, 'No zero-result searches in this window.');
+    html += tableCard('Top Searches', 'Typed searches after merging partial typing', [
+      { label:'Query', render:function(r){ return '<strong>"'+esc(r.query)+'"</strong>'; } },
+      { label:'Room', render:function(r){ return esc(r.room_label); } },
+      { label:'Times', key:'count', num:true },
+      { label:'Nothing', key:'zero', num:true },
+      { label:'Found', key:'found', num:true },
+      { label:'Unknown', key:'unknown', num:true },
+      { label:'Opened', key:'opened', num:true }
+    ], d.top_queries, 'No searches in this window.');
+    html += '</div>';
+
+    var hours = d.hours_et || [];
+    var maxH = 1; hours.forEach(function(h){ if(h.count > maxH) maxH = h.count; });
+    html += '<div class="card" style="margin-bottom:16px"><h2>Searches by Hour of Day <small>Eastern Time</small></h2>';
+    if(!hours.length || !k.searches){ html += '<div class="empty">No searches in this window.</div>'; }
+    else {
+      html += '<div class="chart-bars">';
+      hours.forEach(function(h){
+        var pct = Math.round((h.count / maxH) * 100);
+        var lab = (h.hour % 12 === 0 ? 12 : h.hour % 12) + (h.hour < 12 ? 'a' : 'p');
+        html += '<div class="chart-col" title="'+esc(h.count)+'"><div class="chart-fill" style="height:'+pct+'%;opacity:'+(h.count?1:.25)+'"></div><div class="chart-lbl">'+esc(lab)+'</div></div>';
+      });
+      html += '</div>';
+    }
+    html += '</div>';
+
+    html += '<div class="grid2">';
+    html += tableCard('Reworded Searches', 'A new wording of the previous search in the same visit', [
+      { label:'When (ET)', render:function(r){ return esc(r.time_et); } },
+      { label:'Previous', render:function(r){ return '"'+esc(r.previous_query)+'"'; } },
+      { label:'Reworded To', render:function(r){ return '<strong>"'+esc(r.query)+'"</strong>'; } },
+      { label:'Results', render:rcCell, num:true }
+    ], d.reworded, 'No reworded searches in this window.', function(r){ return ' class="clickable" data-sid="'+esc(r.session_id)+'"'; });
+    html += tableCard('Opened an Item', 'An item was opened before the next search. Reading drop text inline is not tracked.', [
+      { label:'When (ET)', render:function(r){ return esc(r.time_et); } },
+      { label:'Query', render:function(r){ return '<strong>"'+esc(r.query)+'"</strong>'; } },
+      { label:'Room', render:function(r){ return esc(r.room_label); } },
+      { label:'Results', render:rcCell, num:true }
+    ], d.opened, 'No opened items after a search in this window.', function(r){ return ' class="clickable" data-sid="'+esc(r.session_id)+'"'; });
+    html += '</div>';
+
+    html += tableCard('Exit Feedback Joined to the Visit', 'Brought, found, rating and review. Names are never shown.', [
+      { label:'Submitted (ET)', render:function(r){ return esc(r.submitted_et); } },
+      { label:'What brought them', render:function(r){ return esc(r.brought); } },
+      { label:'Did they find it', render:function(r){ return esc(r.found); } },
+      { label:'Rating', render:function(r){ return esc(r.rating); } },
+      { label:'Review', render:function(r){ return esc(r.review); } },
+      { label:'Searches in visit', render:function(r){ return r.matched_visit ? esc((r.visit_searches||[]).map(function(q){ return '"'+q+'"'; }).join(', ') || 'None') : '<span style="color:var(--muted)">Visit not matched</span>'; } }
+    ], d.exit_feedback, d.exit_store_available === false ? 'Form submissions could not be read.' : 'No exit feedback submitted in this window yet.');
+
+    var eps = d.episodes || [];
+    html += '<div class="card"><h2>Each Search: Before, After and Context <small>'+(d.episodes_truncated ? 'Newest '+eps.length+' shown. ' : '')+'Click a row for the full visit timeline</small></h2>';
+    if(!eps.length){ html += '<div class="empty">No searches in this window.</div>'; }
+    else {
+      html += '<table><thead><tr><th>When (ET)</th><th>Search</th><th>Before</th><th>After</th><th>Context</th></tr></thead><tbody>';
+      eps.forEach(function(r){
+        var b = r.before || {}, a = r.after || {}, c = r.context || {};
+        var search = '<strong>"'+esc(r.query)+'"</strong><br><span style="color:var(--muted)">'+esc(r.room_label)+' &middot; results: </span>'+rcCell(r)+'<br>'+relTag(r.relation);
+        if(r.previous_query && r.relation !== 'first') search += ' <span style="color:var(--muted);font-size:12px">after "'+esc(r.previous_query)+'"</span>';
+        if(r.typing_steps > 1) search += '<div style="color:var(--muted);font-size:11px">'+esc(r.typing_steps)+' typing steps: '+esc((r.typed_variants||[]).join(' > '))+'</div>';
+        if(r.opened_item) search += ' <span class="tag t-edu">Opened an item</span>';
+        if(r.year_read) search += ' <span class="tag t-warn">Read as a year</span>';
+
+        var utm = [b.utm_source, b.utm_medium, b.utm_campaign].filter(Boolean).join(' / ');
+        var before = '<div><strong>Landed:</strong> <span class="mono">'+esc(b.landing_path || 'Unknown')+'</span></div>' +
+          '<div><strong>Referrer:</strong> '+esc(b.referrer || 'Direct')+'</div>' +
+          (utm ? '<div><strong>UTM:</strong> '+esc(utm)+'</div>' : '') +
+          '<div><strong>Earlier searches:</strong> '+((b.earlier_searches||[]).length ? esc(b.earlier_searches.map(function(q){ return '"'+q+'"'; }).join(', ')) + (b.earlier_search_count > b.earlier_searches.length ? ' (+'+(b.earlier_search_count - b.earlier_searches.length)+' more)' : '') : 'None')+'</div>';
+
+        var opened = a.next_opened ? esc(a.next_opened.label) + ' <span style="color:var(--muted)">('+fmtDur(a.next_opened.seconds_after)+' later'+(a.opened_before_next_search ? '' : ', after searching again')+')</span>' : 'Nothing opened';
+        var spent = fmtDur(a.elapsed_seconds_after);
+        var after = '<div><strong>Next opened:</strong> '+opened+'</div>' +
+          '<div><strong>Time afterward:</strong> '+esc(spent)+'</div>' +
+          '<div><strong>Searched again:</strong> '+(a.searched_again ? 'Yes, "'+esc(a.next_query)+'"' : 'No')+'</div>' +
+          '<div><strong>Forms, saves, shares:</strong> '+((a.forms||[]).length ? esc(a.forms.join(', ')) : 'None recorded')+'</div>';
+        if((r.exit_feedback||[]).length){
+          r.exit_feedback.forEach(function(f){
+            after += '<div><strong>Exit:</strong> brought: '+esc(f.brought)+'; found: '+esc(f.found)+'; rating: '+esc(f.rating)+(f.review ? '; review: '+esc(f.review) : '')+'</div>';
+          });
+        }
+
+        var h = r.signal_headline;
+        var ctx = '<div><strong>Language:</strong> '+esc(c.language)+'</div>' +
+          '<div><strong>Country:</strong> '+esc(c.country || 'Unknown')+' &middot; <strong>Device:</strong> '+esc(c.device || 'Unknown')+'</div>' +
+          '<div><strong>THE SIGNAL:</strong> '+(h ? esc(h.title) + (h.same_day ? '' : ' <span style="color:var(--muted)">(from '+esc(h.published)+')</span>') : '<span style="color:var(--muted)">No headline</span>')+'</div>';
+
+        html += '<tr class="clickable" data-sid="'+esc(r.session_id)+'"><td style="white-space:nowrap">'+esc(r.date_et)+'<br>'+esc(r.time_et)+'</td><td>'+search+'</td><td>'+before+'</td><td>'+after+'</td><td>'+ctx+'</td></tr>';
+      });
+      html += '</tbody></table>';
+    }
+    html += '</div>';
+
+    var notes = (d.tracking_notes || []).slice();
+    if(d.voice_search && d.voice_search.note) notes.unshift(d.voice_search.note);
+    if(k.visitors) notes.unshift('One visitor accounts for '+num(k.top_visitor_searches)+' of '+num(k.searches)+' typed searches ('+esc(k.top_visitor_share)+'%) across '+num(k.visitors)+' visitors.');
+    if(notes.length){
+      html += '<div class="card" style="margin-top:16px"><h2>How this is measured</h2><ul style="margin:0;padding-left:18px;color:var(--muted);font-size:12px">';
+      notes.forEach(function(n){ html += '<li>'+esc(n)+'</li>'; });
+      html += '</ul></div>';
+    }
+    app.innerHTML = html;
+  }
+
   function load(){
     app.innerHTML = '<div class="empty">Loading&hellip;</div>';
     var q = '?range=' + encodeURIComponent(state.range);
@@ -532,6 +665,7 @@ tr.clickable:hover td{background:rgba(227,168,43,.07)}
       else if(state.tab === 'media') renderMedia(d);
       else if(state.tab === 'forensics') renderForensics(d);
       else if(state.tab === 'network') renderNetwork(d);
+      else if(state.tab === 'search-intent') renderSearchIntent(d);
     }).catch(function(err){
       app.innerHTML = '<div class="empty">Failed to load: '+esc(err.message)+'</div>';
     });
