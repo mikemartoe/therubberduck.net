@@ -194,9 +194,12 @@ body.eol footer.site-foot{padding-bottom:92px}
 .doc-moments-list time{color:var(--af1-gold-bright);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:560px){
   .doc-cue{padding:12px 46px 14px 14px}
+  .doc-cue-doc,.doc-cue-links{min-width:0;max-width:100%}
   .doc-cue-links{width:100%}
-  .doc-cue a.doc-cue-link{width:100%;justify-content:center;text-align:center;white-space:nowrap}
-  .doc-cue-link small{white-space:nowrap}
+  .doc-cue a.doc-cue-link{box-sizing:border-box;width:100%;max-width:100%;min-width:0;justify-content:center;text-align:center;white-space:normal;flex-wrap:wrap;padding:9px 14px}
+  .doc-cue a.doc-cue-link small{white-space:normal}
+  .doc-cue{padding-right:14px}
+  .doc-cue-kicker{padding-right:40px}
 }
 </style>
 </head>
