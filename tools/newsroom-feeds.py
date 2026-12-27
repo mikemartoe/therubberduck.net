@@ -48,7 +48,7 @@ def stories():
             url=f'{SITE}/newsroom/{slug}/', desc=html.unescape(desc.group(1)) if desc else '',
             pub=parse_date(art['datePublished']), mod=parse_date(art.get('dateModified') or art['datePublished']),
             img=img, lang=art.get('inLanguage', 'en')))
-    out.sort(key=lambda x: x['pub'], reverse=True)
+    out.sort(key=lambda x: x['mod'] or x['pub'], reverse=True)
     return out
 
 def rss(items):
@@ -66,6 +66,8 @@ def rss(items):
       <link>{it["url"]}</link>
       <guid isPermaLink="true">{it["url"]}</guid>
       <pubDate>{format_datetime(it["pub"])}</pubDate>
+      <dc:date>{it["pub"].isoformat()}</dc:date>
+      <atom:updated>{it["mod"].isoformat()}</atom:updated>
       <dc:creator>{PUB}</dc:creator>
       <category>{"commentary" if it["type"] == "SocialMediaPosting" or it["type"] == "OpinionNewsArticle" else "news"}</category>
       <description>{escape(it["desc"])}</description>{enc}

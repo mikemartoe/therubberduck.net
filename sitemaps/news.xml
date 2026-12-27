@@ -2,67 +2,35 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://therubberduck.net/newsroom/faa-south-florida-reroutes-special-operations/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-27T18:00:00-05:00</news:publication_date>
+      <news:title>FAA reroutes flights into South Florida airports through 9 PM ET and cites only "special operations"</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/newsroom/trump-somalia-remittances-ban-upcoming-executive-order/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-27T18:00:00-05:00</news:publication_date>
+      <news:title>Trump says he will ban money transfers to Somalia through an upcoming executive order</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/newsroom/trump-will-not-sign-chip-export-bill-allows-it-to-become-law/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-27T18:00:00-05:00</news:publication_date>
+      <news:title>Trump says he won't sign the chip export bill but will let it become law</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://therubberduck.net/newsroom/cuba-warship-florida-tankers-and-a-decision-weeks-away/</loc>
     <news:news>
       <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
       <news:publication_date>2026-12-27T08:20:00-05:00</news:publication_date>
       <news:title>a U.S. warship off Cuba led one front page all morning. most others did not lead with it</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://therubberduck.net/newsroom/developing-congress-said-permanent-red-cross-headquarters-q-then-trump-now/</loc>
-    <news:news>
-      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
-      <news:publication_date>2026-12-21T18:50:00-05:00</news:publication_date>
-      <news:title>DEVELOPING: Congress said "permanent" — the Red Cross headquarters, what Q asked then, and the $25 million deal reported now</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://therubberduck.net/newsroom/temporarily-classified-peace-gambit-and-the-epstein-slide/</loc>
-    <news:news>
-      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
-      <news:publication_date>2026-12-20T09:48:00-05:00</news:publication_date>
-      <news:title>"temporarily classified" at 7:14 AM, WSJ's peace-gambit warning, and the Epstein slide: what shifted between 4:15 and 7:15 AM</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://therubberduck.net/newsroom/bypasses-or-notifies-two-verbs-one-morning/</loc>
-    <news:news>
-      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
-      <news:publication_date>2026-12-19T12:48:00-05:00</news:publication_date>
-      <news:title>"bypasses Congress" or "notifies Congress"? two verbs for one arms sale, the West Bank operation front pages skipped, and what changed between 4:15 and 7:15 AM</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://therubberduck.net/newsroom/epstein-veto-blocked-or-already-released/</loc>
-    <news:news>
-      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
-      <news:publication_date>2026-12-17T22:08:00-05:00</news:publication_date>
-      <news:title>"blocks release" or "already released"? the Epstein veto, the line most front pages left out, and this morning's override vote</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://therubberduck.net/newsroom/angry-bird-memo-vs-the-doral-record/</loc>
-    <news:news>
-      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
-      <news:publication_date>2026-12-17T22:08:00-05:00</news:publication_date>
-      <news:title>"angry bird" or deal-maker? a leaked UK memo, Trump's words at Doral, and two scoreboards for one G20</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://therubberduck.net/newsroom/complete-or-conditional-christmas-ceasefire/</loc>
-    <news:news>
-      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
-      <news:publication_date>2026-12-17T22:08:00-05:00</news:publication_date>
-      <news:title>"complete" or conditional? trump's christmas ceasefire, putin's legitimacy line, and the moscow headline that says dec 24-25</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://therubberduck.net/newsroom/two-morning-headlines-two-on-record-answers/</loc>
-    <news:news>
-      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
-      <news:publication_date>2026-12-14T17:52:00-05:00</news:publication_date>
-      <news:title>two morning headlines, two on-record answers: the Hormuz mines claim and the G20 "windfall"</news:title>
     </news:news>
   </url>
 </urlset>
