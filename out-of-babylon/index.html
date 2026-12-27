@@ -159,7 +159,7 @@ body.eol footer.site-foot{padding-bottom:92px}
   .sf-in-3{grid-template-columns:1fr}
 }
 
-/* Synced seminar documents (preview): a card under the player while Part N mentions a document. */
+/* Synced seminar documents: a card under the player while Part N mentions a document. */
 .doc-cues{margin-top:16px}
 .doc-cues:not(:has(.doc-moments:not([hidden]))){display:none}
 /* Card sits in the player grid: under the whole player on desktop, directly under the video when stacked. */
@@ -519,7 +519,7 @@ body.eol footer.site-foot{padding-bottom:92px}
 
   /* Deep links from the Video Room (Duck, Dec 26, 2026): /out-of-babylon/?v=<video id>&from=videos#seminar
      (also accepts ?part=1..8, or #v=<id> / #part=N). Selects that exact David Straight video on load and
-     scrolls to the seminar player, with the 94 documents right below. from=videos makes the
+     scrolls to the seminar player, with the 95 documents right below. from=videos makes the
      Back to Video Room button prominent. */
   (function(){
     var navEl=document.getElementById('trd-nav'), barEl=document.getElementById('ds-back');
@@ -590,7 +590,7 @@ body.eol footer.site-foot{padding-bottom:92px}
 })();
 </script>
 <script>
-/* Synced seminar documents (preview). Reads /out-of-babylon/doc-cues.json and shows the matching
+/* Synced seminar documents. Reads /out-of-babylon/doc-cues.json and shows the matching
    document under the player while an Out of Babylon part (1-8) is inside one of its cues. */
 (function(){
   var wrap=document.getElementById('ds-doc-cues');
