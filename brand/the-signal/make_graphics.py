@@ -477,7 +477,130 @@ def render_logo(size=1024, ghosts=False):
     return im
 
 
-def render_brand_assets(out_dir: Path):
+PAPER = (246, 241, 228)
+PAPER2 = (252, 249, 242)
+INK = (12, 16, 32)
+GOLD_DEEP = (168, 132, 64)
+
+
+def _paper_field(w: int, h: int) -> Image.Image:
+    """Cream letter paper with a quiet navy edge. No waveform."""
+    im = Image.new("RGB", (w, h), PAPER)
+    px = im.load()
+    cx, cy = w / 2, h / 2
+    for y in range(h):
+        for x in range(0, w, 2):
+            dx = (x - cx) / cx
+            dy = (y - cy) / cy
+            v = 1.0 - 0.045 * (dx * dx + dy * dy)
+            grain = ((x * 13 + y * 7) % 11) - 5
+            r = max(0, min(255, int(PAPER[0] * v + grain * 0.35)))
+            g = max(0, min(255, int(PAPER[1] * v + grain * 0.28)))
+            b = max(0, min(255, int(PAPER[2] * v + grain * 0.18)))
+            px[x, y] = (r, g, b)
+            if x + 1 < w:
+                px[x + 1, y] = (r, g, b)
+    return im
+
+
+def _wax_seal(draw: ImageDraw.ImageDraw, cx: float, cy: float, r: float):
+    """Gold wax seal. Reads as a closed letter, not a signal mark."""
+    lobes = 18
+    pts = []
+    for i in range(lobes * 2):
+        ang = (i / (lobes * 2)) * math.tau - math.pi / 2
+        rr = r * (1.0 if i % 2 == 0 else 0.90)
+        pts.append((cx + rr * math.cos(ang), cy + rr * math.sin(ang)))
+    draw.polygon(pts, fill=GOLD_DEEP)
+    draw.ellipse([cx - r * 0.78, cy - r * 0.78, cx + r * 0.78, cy + r * 0.78], fill=GOLD)
+    draw.ellipse(
+        [cx - r * 0.62, cy - r * 0.62, cx + r * 0.62, cy + r * 0.62],
+        outline=NAVY,
+        width=max(2, int(r * 0.06)),
+    )
+    # small impressed diamond, the letter's only mark
+    s = r * 0.22
+    draw.polygon([(cx, cy - s), (cx + s * 0.72, cy), (cx, cy + s), (cx - s * 0.72, cy)], fill=NAVY)
+
+
+def draw_sealed_letter(im: Image.Image, x: float, y: float, w: float, h: float):
+    """Closed envelope with a gold wax seal. Drawn onto an RGB image."""
+    d = ImageDraw.Draw(im)
+    # soft navy shadow so the letter lifts off the paper
+    d.rounded_rectangle([x + 8, y + 10, x + w + 8, y + h + 10], radius=10, fill=(210, 204, 190))
+    d.rounded_rectangle([x, y, x + w, y + h], radius=8, fill=PAPER2, outline=NAVY, width=max(3, int(w * 0.012)))
+    # flap
+    flap_y = y + h * 0.46
+    d.polygon([(x + 6, y + 6), (x + w / 2, flap_y), (x + w - 6, y + 6)], fill=(236, 230, 214))
+    d.line([(x + 6, y + 6), (x + w / 2, flap_y), (x + w - 6, y + 6)], fill=NAVY, width=max(2, int(w * 0.008)))
+    # gold rules suggesting a folded letter inside
+    rule_l = x + w * 0.18
+    rule_r = x + w * 0.82
+    for i, yy in enumerate((y + h * 0.62, y + h * 0.72, y + h * 0.82)):
+        inset = i * w * 0.04
+        d.line([(rule_l + inset, yy), (rule_r - inset, yy)], fill=GOLD, width=max(2, int(h * 0.012)))
+    _wax_seal(d, x + w / 2, flap_y, min(w, h) * 0.16)
+
+
+def render_newsletter_logo(size: int = 1024) -> Image.Image:
+    im = _paper_field(size, size)
+    d = ImageDraw.Draw(im)
+    m = int(size * 0.045)
+    d.rounded_rectangle([m, m, size - m - 1, size - m - 1], radius=int(size * 0.08), outline=NAVY, width=max(4, size // 90))
+    d.rounded_rectangle(
+        [m + size * 0.025, m + size * 0.025, size - m - size * 0.025, size - m - size * 0.025],
+        radius=int(size * 0.06),
+        outline=GOLD,
+        width=max(3, size // 140),
+    )
+    lw, lh = size * 0.74, size * 0.54
+    draw_sealed_letter(im, (size - lw) / 2, size * 0.23, lw, lh)
+    return im
+
+
+def render_newsletter_divider(w: int = 1200, h: int = 48) -> Image.Image:
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    mid = h // 2
+    d.line([(36, mid), (w // 2 - 28, mid)], fill=GOLD + (255,), width=2)
+    d.line([(w // 2 + 28, mid), (w - 36, mid)], fill=GOLD + (255,), width=2)
+    _wax_seal(d, w / 2, mid, 14)
+    return im
+
+
+def render_newsletter_cover() -> Image.Image:
+    w, h = 1456, 816
+    im = _paper_field(w, h)
+    d = ImageDraw.Draw(im)
+    d.rectangle([22, 22, w - 23, h - 23], outline=NAVY, width=3)
+    d.rectangle([34, 34, w - 35, h - 35], outline=GOLD, width=2)
+    draw_sealed_letter(im, 92, 168, 520, 400)
+    d = ImageDraw.Draw(im)
+    d.text((700, 188), "THE SIGNAL", font=cinzel(72, 700), fill=INK)
+    d.text((700, 286), "Sunday Edition", font=cinzel(52, 700), fill=INK)
+    d.line([(700, 368), (1280, 368)], fill=GOLD, width=2)
+    d.text((700, 400), "a weekly letter from The Rubber Duck™", font=garamond(32, 500), fill=NAVY2)
+    d.text((700, 468), "the week in review, the site, merch,", font=garamond(28, 500, italic=True), fill=NAVY3)
+    d.text((700, 508), "the broadcast schedule, and scripture", font=garamond(28, 500, italic=True), fill=NAVY3)
+    return im
+
+
+def render_newsletter_banner() -> Image.Image:
+    w, h = 1456, 400
+    im = _paper_field(w, h)
+    d = ImageDraw.Draw(im)
+    d.rectangle([16, 16, w - 17, h - 17], outline=NAVY, width=3)
+    d.rectangle([26, 26, w - 27, h - 27], outline=GOLD, width=2)
+    draw_sealed_letter(im, 64, 78, 340, 250)
+    d = ImageDraw.Draw(im)
+    d.text((460, 108), "THE SIGNAL Sunday Edition", font=cinzel(48, 700), fill=INK)
+    d.line([(460, 186), (1280, 186)], fill=GOLD, width=2)
+    d.text((460, 214), "a weekly letter from The Rubber Duck™", font=garamond(30, 500), fill=NAVY2)
+    d.text((460, 268), "on Substack", font=courier(22, True), fill=NAVY3)
+    return im
+
+
+def render_newsroom_brand(out_dir: Path):
     out_dir.mkdir(parents=True, exist_ok=True)
 
     logo = render_logo(1024, ghosts=False)
@@ -489,31 +612,6 @@ def render_brand_assets(out_dir: Path):
     d.line([430, 230, 1170, 230], fill=GOLD + (255,), width=3)
     center(d, "a narrative tracker by The Rubber Duck™", garamond(36, 500), 250, GOLD2 + (255,), 1600)
     wm.save(out_dir / "wordmark.png")
-
-    ban = Image.new("RGB", (1456, 400), NAVY)
-    d = ImageDraw.Draw(ban)
-    d.rectangle([18, 18, 1437, 381], outline=GOLD, width=2)
-    draw_waveform(ban, 80, 1376, 88, amp=26, width=3.2)
-    d = ImageDraw.Draw(ban)
-    center(d, "THE SIGNAL", cinzel(78, 700), 128, CREAM, 1456)
-    center(d, "a narrative tracker by The Rubber Duck™", garamond(30, 500), 228, GOLD2, 1456)
-    center(d, '"in an information war - noise is fog, truth is signal."', garamond(26, 500, italic=True), 286, SOFT, 1456)
-    ban.save(out_dir / "newsletter-banner.png", optimize=True)
-
-    cov = Image.new("RGB", (1456, 816), NAVY)
-    d = ImageDraw.Draw(cov)
-    d.rectangle([24, 24, 1431, 791], outline=GOLD, width=2)
-    draw_waveform(cov, 90, 1366, 128, amp=34, width=4)
-    d = ImageDraw.Draw(cov)
-    center(d, "THE SIGNAL", cinzel(96, 700), 188, CREAM, 1456)
-    center(d, "a narrative tracker by The Rubber Duck™", garamond(34, 500), 308, GOLD2, 1456)
-    d.line([528, 372, 928, 372], fill=GOLD, width=2)
-    center(d, '"in an information war - noise is fog, truth is signal."', garamond(30, 500, italic=True), 400, CREAM, 1456)
-    d.rectangle([110, 500, 1346, 742], fill=NAVY2, outline=NAVY3, width=2)
-    d.rectangle([110, 500, 1346, 508], fill=GOLD)
-    center(d, "Sunday newsletter", cinzel(52, 700), 548, CREAM, 1456)
-    center(d, "the Sunday newsletter  ·  therubberduck.net/newsroom", garamond(28, 500), 640, GOLD2, 1456)
-    cov.save(out_dir / "newsletter-cover.png", optimize=True)
 
     div = Image.new("RGBA", (1200, 48), (0, 0, 0, 0))
     draw_waveform(div, 40, 1160, 24, amp=8, width=2.2, ghosts=True)
@@ -534,6 +632,20 @@ def render_brand_assets(out_dir: Path):
     render_hero().save(out_dir / "sample-hero.png", optimize=True)
     render_card().save(out_dir / "sample-card.png", optimize=True)
     (out_dir / "waveform.svg").write_text(waveform_svg(), encoding="utf-8")
+
+
+def render_newsletter_brand(out_dir: Path):
+    """THE SIGNAL Sunday Edition: cream letter paper, sealed envelope, no waveform."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    render_newsletter_logo(1024).save(out_dir / "newsletter-logo-square.png", optimize=True)
+    render_newsletter_divider().save(out_dir / "newsletter-divider.png")
+    render_newsletter_banner().save(out_dir / "newsletter-banner.png", optimize=True)
+    render_newsletter_cover().save(out_dir / "newsletter-cover.png", optimize=True)
+
+
+def render_brand_assets(out_dir: Path):
+    render_newsroom_brand(out_dir)
+    render_newsletter_brand(out_dir)
 
 
 def render_site_art(root: Path):
@@ -557,25 +669,20 @@ def render_site_art(root: Path):
     tile.save(root / "assets/trd/img/app-grid/tile-the-signal.webp", "WEBP", quality=90)
     tile.save(root / "assets/trd/img/app-grid/tile-duck-sauce.webp", "WEBP", quality=90)
 
-    news = Image.new("RGB", (1400, 700), NAVY)
+    news = _paper_field(1400, 700)
     d = ImageDraw.Draw(news)
-    d.rectangle([18, 18, 1381, 681], outline=GOLD, width=3)
-    d.rectangle([0, 0, 1400, 108], fill=NAVY3)
-    d.rectangle([0, 108, 1400, 116], fill=GOLD)
-    center(d, "SUNDAY EDITION", courier(36, True), 34, GOLD2, 1400)
-    draw_waveform(news, 110, 1290, 230, amp=64, width=7)
+    d.rectangle([18, 18, 1381, 681], outline=NAVY, width=4)
+    d.rectangle([32, 32, 1367, 667], outline=GOLD, width=2)
+    draw_sealed_letter(news, 90, 150, 520, 400)
     d = ImageDraw.Draw(news)
-    center(d, "SUNDAY", cinzel(92, 700), 300, CREAM, 1400)
-    center(d, "NEWSLETTER", cinzel(92, 700), 410, CREAM, 1400)
-    d.line([430, 530, 970, 530], fill=GOLD, width=3)
-    center(d, "THE SIGNAL", cinzel(48, 700), 552, GOLD2, 1400)
+    d.text((680, 196), "THE SIGNAL", font=cinzel(64, 700), fill=INK)
+    d.text((680, 286), "Sunday Edition", font=cinzel(48, 700), fill=INK)
+    d.line([(680, 366), (1240, 366)], fill=GOLD, width=3)
+    d.text((680, 400), "a weekly letter", font=garamond(36, 500), fill=NAVY2)
+    d.text((680, 456), "on Substack", font=courier(24, True), fill=NAVY3)
     news.save(root / "assets/trd/img/app-grid/tile-newsletter.webp", "WEBP", quality=90)
 
-    news_icon = Image.new("RGB", (512, 512), NAVY)
-    d = ImageDraw.Draw(news_icon)
-    d.rounded_rectangle([22, 22, 489, 489], radius=40, outline=GOLD, width=10)
-    center(d, "SUNDAY", courier(32, True), 58, GOLD2, 512)
-    draw_waveform(news_icon, 70, 442, 270, amp=78, width=14, ghosts=False)
+    news_icon = render_newsletter_logo(512)
     news_icon.save(root / "assets/trd/img/app-grid/icon-newsletter.webp", "WEBP", quality=92)
 
     face = Image.new("RGB", (560, 872), NAVY)
@@ -616,7 +723,8 @@ def main():
     ap = argparse.ArgumentParser(description="Render THE SIGNAL brand assets and daily graphics")
     ap.add_argument("--out", default=str(HERE), help="output directory")
     ap.add_argument("--input", help="JSON file with hero/card fields")
-    ap.add_argument("--brand", action="store_true", help="also write the brand kit")
+    ap.add_argument("--brand", action="store_true", help="write the newsroom brand kit")
+    ap.add_argument("--newsletter", action="store_true", help="write THE SIGNAL Sunday Edition art")
     ap.add_argument("--site", action="store_true", help="also write app/cassette/icon art into the site")
     ap.add_argument("--dispatch", help="directory to write hero.png and consistency card")
     args = ap.parse_args()
@@ -624,9 +732,12 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    write_brand = args.brand or (not args.input and not args.dispatch)
-    if write_brand:
-        render_brand_assets(out)
+    write_newsroom = args.brand or (not args.input and not args.dispatch and not args.newsletter)
+    write_letter = args.newsletter or (not args.input and not args.dispatch and not args.brand)
+    if write_newsroom:
+        render_newsroom_brand(out)
+    if write_letter:
+        render_newsletter_brand(out)
     if args.input or args.dispatch:
         hero = render_hero(spec)
         card = render_card(spec)
@@ -643,7 +754,9 @@ def main():
             card.save(out / "sample-card.png", optimize=True)
     if args.site:
         if not (HERE / "og-newsroom.png").exists() and not (out / "og-newsroom.png").exists():
-            render_brand_assets(HERE)
+            render_newsroom_brand(HERE)
+        if not (HERE / "newsletter-cover.png").exists():
+            render_newsletter_brand(HERE)
         render_site_art(HERE.parents[1])
     print("wrote", out)
 

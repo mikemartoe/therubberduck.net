@@ -1,8 +1,15 @@
 # THE SIGNAL
 
-**THE SIGNAL** is a narrative tracker by The Rubber Duck™.
+Two publications share the name **THE SIGNAL**. They are separate.
 
-Tagline, kept verbatim:
+| Publication | What it is | Look |
+|---|---|---|
+| **THE SIGNAL** newsroom | the daily morning narrative tracker. Field Dispatches follow how a story's headlines formed and changed. | navy field, cream ink, gold waveform |
+| **THE SIGNAL Sunday Edition** | the weekly letter to subscribers on Substack: a roundup of the week, what's new on the site, merch, the broadcast schedule, and the week's scripture. | cream letter paper, navy type, gold wax seal |
+
+The waveform belongs to the newsroom only. Newsletter art uses a sealed envelope and a gold wax seal. No brown or warm-dark styling.
+
+Newsroom tagline, kept verbatim:
 
 > "in an information war - noise is fog, truth is signal."
 
@@ -10,17 +17,15 @@ Mission, credited to TRD, kept verbatim:
 
 > "I track the stories that form the 4 AM MSM talking points so that when you wake up to start your day - you can bypass all the noise barking out of your TV and phone - and plug right into the signal."
 
-This folder is the brand kit for the Substack newsletter and future daily article graphics. The live newsroom URLs stay `/newsroom.html` and `/newsroom/<slug>/`.
+The live newsroom URLs stay `/newsroom.html` and `/newsroom/<slug>/`. The Sunday Edition goes out on Substack.
 
-## Look
+## Palette
 
 - Deep navy `#0C1020`, `#151B33`, `#1C2444`
 - Gold `#D0AF6C`, `#E4C98A`
-- Cream ink `#F6F1E4`
-- Wordmark **THE SIGNAL** stays in capitals
-- New prose is lowercase except proper nouns
+- Cream `#F6F1E4`
 
-The visual idea is noise and fog resolving into one clean gold line.
+Wordmark **THE SIGNAL** stays in capitals. New prose is lowercase except proper nouns.
 
 ## How a dispatch is labeled
 
@@ -35,22 +40,44 @@ Readers should be able to tell four things apart at a glance:
 
 The newsroom landing page carries a short “how to read this room” key. Article pages carry the same key in the chrome, above the reporting.
 
-## Files
+## Newsroom files
 
 | File | Use |
 |---|---|
-| `newsletter-banner.png` | wide email header, 1456×400 |
-| `newsletter-cover.png` | post cover, 1456×816 |
-| `logo-square.png` | 1024×1024 mark |
-| `wordmark.png` | transparent wordmark |
-| `divider.png` | thin email divider |
+| `logo-square.png` | 1024×1024 newsroom mark, gold waveform on navy |
+| `wordmark.png` | transparent newsroom wordmark |
+| `divider.png` | thin newsroom divider, the waveform |
 | `og-newsroom.png` | 1200×630 newsroom share image |
 | `sample-hero.png` | sample 1600×900 daily hero |
 | `sample-card.png` | sample side-by-side consistency card |
-| `waveform.svg` | the same noise-to-signal line used on the newsroom |
+| `waveform.svg` | the noise-to-signal line used on the newsroom |
+
+## Sunday Edition files
+
+| File | Use |
+|---|---|
+| `newsletter-cover.png` | post cover, 1456×816, cream letter with a sealed envelope |
+| `newsletter-banner.png` | wide email header, 1456×400 |
+| `newsletter-logo-square.png` | 1024×1024 letter mark |
+| `newsletter-divider.png` | thin letter divider, gold rule and wax seal |
+
+## Shared
+
+| File | Use |
+|---|---|
 | `fonts/` | Cinzel, Oswald, Courier Prime, and EB Garamond, loaded by the generator |
 | `sample-dispatch.json` | sample JSON for `--input` |
 | `make_graphics.py` | reusable generator |
+
+## Generate the two identities
+
+```bash
+python3 brand/the-signal/make_graphics.py --brand
+python3 brand/the-signal/make_graphics.py --newsletter
+python3 brand/the-signal/make_graphics.py --brand --newsletter --site
+```
+
+`--brand` writes the newsroom kit. `--newsletter` writes THE SIGNAL Sunday Edition art. `--site` writes the app cards, phone icons, and cassette faces. Running the script with no flags writes both brand kits.
 
 ## Make tomorrow’s graphics
 
@@ -60,6 +87,6 @@ python3 brand/the-signal/make_graphics.py --input brand/the-signal/sample-dispat
 
 `--input` reads a JSON file with hero and/or card fields. Missing fields fall back to the sample. Fonts load from `brand/the-signal/fonts/` relative to the script, so the generator does not depend on system fonts.
 
-The generator writes a 1600×900 hero and a side-by-side consistency card in the navy-and-gold style. Use `--dispatch newsroom/<slug>` to write `hero.png` and the consistency card into an article folder.
+The generator writes a 1600×900 hero and a side-by-side consistency card in the navy-and-gold newsroom style. Use `--dispatch newsroom/<slug>` to write `hero.png` and the consistency card into an article folder.
 
 Keep Field Dispatch numbering. Byline is The Rubber Duck. Do not put a personal name on the graphics.
