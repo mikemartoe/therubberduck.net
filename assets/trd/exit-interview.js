@@ -210,6 +210,7 @@
     var msg = root.querySelector('.xe-msg');
     if (form.elements._honey && form.elements._honey.value) { root.classList.add('is-done'); mark(); return; }
     var data = {
+      type: 'exit',
       brought: chosen('brought') || '(not given)',
       found: chosen('found') || '(not given)',
       rating: root.getAttribute('data-rating') || '(not given)',

@@ -1,24 +1,30 @@
-# Visitor Debriefing Worker (`trd-exit`)
+# Site forms Worker (`trd-exit`)
 
-Saves Form TRD-EXIT-01 answers at `POST /api/exit` on therubberduck.net.
+Saves Visitor Debriefing, Suggestion Box, sponsor inquiry, and Swap Shop signup posts at `POST /api/exit` on therubberduck.net.
 
-The popup used to post straight to FormSubmit.co. That host now answers the browser CORS preflight with a Cloudflare challenge, so Submit failed and nothing was stored.
+Those forms used to post straight to FormSubmit.co. That host now answers the browser CORS preflight with a Cloudflare challenge, so Submit failed and nothing was stored.
+
+Each saved row is tagged with `type`: `exit`, `suggestion`, `sponsor`, or `signup`. After a successful save, the Worker emails `NOTIFY_EMAIL` in the background from `forms@therubberduck.net`. A missing or failed email never fails the visitor's submission.
 
 ## Deploy order
 
 1. Create the KV namespace:
    `npx wrangler kv namespace create EXIT`
 2. Paste the returned id into `wrangler.jsonc` in place of `REPLACE_AFTER_wrangler_kv_namespace_create`.
-3. Set a read token for the private report:
+3. Set secrets (do not put the destination address in the repo):
    `npx wrangler secret put EXIT_READ_TOKEN`
-4. Deploy this Worker **before** the site starts posting to `/api/exit`:
+   `npx wrangler secret put NOTIFY_EMAIL`
+4. Confirm Email Sending is enabled for `therubberduck.net` and that `forms@therubberduck.net` can send. The domain already uses Cloudflare Email Routing; sending still needs Email Service onboarded for this domain.
+5. Deploy this Worker **before** the site starts posting to `/api/exit`:
    `npx wrangler deploy`
-5. Confirm `GET https://therubberduck.net/api/exit/health` returns `{"ok":true,"service":"trd-exit"}`.
-6. Then publish the site assets (`exit-interview.js`, `suggest.js`, cache-bust query).
+6. Confirm `GET https://therubberduck.net/api/exit/health` returns `{"ok":true,"service":"trd-exit"}`.
+7. Then publish the site assets (`exit-interview.js`, `suggest.js`, sponsor pages, Swap Shop signup, `sw.js`, cache-bust query).
 
 Read saved rows with:
 
 `GET https://therubberduck.net/api/exit/report`
+`GET https://therubberduck.net/api/exit/report?type=sponsor`
+
 Header: `Authorization: Bearer <EXIT_READ_TOKEN>`
 
 This Worker is not deployed by merging the pull request. GitHub Pages only publishes the static site.

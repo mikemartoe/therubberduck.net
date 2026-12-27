@@ -1,5 +1,5 @@
 {
-  // Visitor Debriefing store for therubberduck.net.
+  // Site form store for therubberduck.net.
   // Create the KV namespace first, then paste its id below. Do not deploy from CI without that id.
   "name": "trd-exit",
   "main": "worker.js",
@@ -10,6 +10,12 @@
   ],
   "kv_namespaces": [
     { "binding": "EXIT", "id": "REPLACE_AFTER_wrangler_kv_namespace_create" }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["forms@therubberduck.net"]
+    }
   ],
   "observability": {
     "enabled": true,
