@@ -1,0 +1,35 @@
+{
+  "kicker": "THE SIGNAL  ·  FIELD DISPATCH No. 23  ·  DEC 27, 2026  ·  SUNDAY",
+  "headline": "a U.S. warship off Cuba led one front page all morning. most others did not lead with it",
+  "dek": "Air Force tankers landed in Florida, and the president said a decision on Cuba is weeks away. most front pages did not lead with it.",
+  "dateline": "Sunday, Dec 27, 2026 · 4:15–7:15 AM ET",
+  "note": "a morning heads-up, not a verdict. keep your own eyes open.",
+  "cards": [
+    ["reported claim", "Drudge led all morning", "\"US WARSHIP OFF CUBA\" and \"AIR FORCE TANKERS LAND IN FLORIDA\" led Drudge. AP, CNN and NYT did not lead with Cuba."],
+    ["on the record", "a decision weeks away", "NBC News, Dec 24: Trump said his team would \"figure it out\" over the next couple of weeks."],
+    ["what changed", "wording shifts", "\"firm response\" to \"firm hand\" · \"confirms\" to \"likely\" · two names for one commander"]
+  ],
+  "card_kicker": "THE SIGNAL  ·  CONSISTENCY CHECK  ·  DEC 27, 2026",
+  "card_title": "Cuba: what the record says vs. how the headlines framed it",
+  "card_note": "a consistency check, not a contradiction. no discernment flags were raised this morning.",
+  "left_label": "ON THE RECORD",
+  "right_label": "HEADLINE FRAMING AND PLACEMENT",
+  "left": [
+    ["NBC News, Dec 24", "Trump said his administration would \"figure it out\" over the next couple of weeks whether military action against Cuba is needed."],
+    ["President Trump, Dec 24, quoted by WLRN and AFP", "\"We don't know, but over the next couple of weeks we'll figure it out.\""],
+    ["Breitbart, Dec 26, 8:42 PM ET", "\"Trump Says He Will Decide on Cuba Strike in 'Next Couple of Weeks'\""],
+    ["Pentagon official, quoted by Newsweek", "force movements are \"a routine part of maintaining military readiness.\""]
+  ],
+  "right": [
+    ["Drudge Report, 4:15–7:15 AM ET", "led every snapshot: \"US WARSHIP OFF CUBA\" / \"AIR FORCE TANKERS LAND IN FLORIDA\""],
+    ["CNN, Dec 26, 3:50 PM ET", "\"US flexes military muscle as Trump weighs potential Cuba attack\" · #6 at 4:15, #8 by 5:15 AM ET"],
+    ["AP, 5:15 AM ET", "Dominican diesel seizure #4 · Trinidad and Tobago pulls diplomats #5"],
+    ["AP, 7:15 AM ET", "Cubans' holiday hardships #7 · Trinidad and Tobago #8"],
+    ["New York Times", "no Cuba headline in the captured front-page lists"]
+  ],
+  "verified": [
+    "verified: the Dec 24 NBC remark, quoted by WLRN and AFP. Breitbart's Saturday headline matches it.",
+    "verified from our snapshots: Drudge led with Cuba all morning; AP, CNN and the NYT did not lead with it.",
+    "watch: no on-record statement that a strike has been decided. keep your eyes open for any headline that says so."
+  ]
+}

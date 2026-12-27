@@ -20,7 +20,7 @@ What it does:
   3. Writes /x/feed.xml (Atom of the 50 newest sample/visible posts).
   4. Writes sitemaps/x-status.xml, updates sitemap.xml and sitemaps/x.xml
      lastmods, and appends new URLs to sitemaps/all-urls.txt.
-  5. Adds sharedContent / isBasedOn on DUCK SAUCE stories when the page
+  5. Adds sharedContent / isBasedOn on THE SIGNAL stories when the page
      already contains an @TheRubberDuck79 status URL.
   6. Adds numberOfItems (from memes.json count) and the catalog generated
      date as dateModified on The Meme Dump CollectionPage. Does not invent
@@ -683,10 +683,10 @@ def patch_llms(visible_n, originals_n, archive_n, sample_n):
         count=1,
     )
     if n == 0:
-        # insert before DUCK SAUCE bullet in that section
+        # insert before THE SIGNAL bullet in that section
         text2 = text.replace(
-            '- [DUCK SAUCE](https://therubberduck.net/newsroom.html)',
-            block + '- [DUCK SAUCE](https://therubberduck.net/newsroom.html)',
+            '- [THE SIGNAL](https://therubberduck.net/newsroom.html)',
+            block + '- [THE SIGNAL](https://therubberduck.net/newsroom.html)',
             1,
         )
     if text2 != text:

@@ -1,8 +1,8 @@
-# DUCK SAUCE — credits
+# THE SIGNAL — credits
 
 ## Background photos
 
-The DUCK SAUCE collage (`images/newsroom/collage-desktop.webp`, `collage-mobile.webp`) is made from The Rubber Duck’s six theme photos of soldiers with *Stars and Stripes* / field newspapers (Vietnam through Iraq / Kosovo / desert deployment). Source files live at `images/newsroom/ducksauce-src/`. Cropped and scaled only for the collage; not otherwise altered.
+The THE SIGNAL collage (`images/newsroom/collage-desktop.webp`, `collage-mobile.webp`) is made from The Rubber Duck’s six theme photos of soldiers with *Stars and Stripes* / field newspapers (Vietnam through Iraq / Kosovo / desert deployment). Source files live at `images/newsroom/ducksauce-src/`. Cropped and scaled only for the collage; not otherwise altered.
 
 | File | Subject |
 |---|---|
@@ -13,14 +13,14 @@ The DUCK SAUCE collage (`images/newsroom/collage-desktop.webp`, `collage-mobile.
 | 05-gi-capture-major-base.png | Vietnam — “GI’S CAPTURE ‘MAJOR BASE’” |
 | 06-accuse-portrait.png | Shirtless soldier in sunglasses — “ACCUSE” |
 
-Older public-domain newsroom-desk photos under `images/newsroom/pd/` are leftover from the Nov 1 preview and are **not** used in the DUCK SAUCE collage.
+Older public-domain newsroom-desk photos under `images/newsroom/pd/` are leftover from the Nov 1 preview and are **not** used in the THE SIGNAL collage.
 
 ## Fonts
 
 - Steelfish (main title / stencil wordmark): site banner font.
 - Courier Prime (kickers, datelines, ears, strips, bylines, card meta, teletype labels): SIL Open Font License 1.1.
 - Oswald (headlines), EB Garamond (body): SIL Open Font License 1.1.
-- UnifrakturMaguntia: retained on disk; not used for the DUCK SAUCE masthead.
+- UnifrakturMaguntia: retained on disk; not used for the THE SIGNAL masthead.
 
 ## Text and media
 

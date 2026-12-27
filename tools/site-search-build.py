@@ -2,7 +2,7 @@
 """Build the header search index for therubberduck.net.
 
 Writes /assets/search/site-index.json: one small row per page in the archive
-(rooms, Q drops, PDFs, videos, recordings, store items, the book, every meme and every DUCK SAUCE article).
+(rooms, Q drops, PDFs, videos, recordings, store items, the book, every meme and every THE SIGNAL article).
 X posts are searched by the X Archive's own static index (/x/data/), so the
 header links straight into it with the query filled in.
 
@@ -11,7 +11,7 @@ Run from the repo root after adding pages:  python3 tools/site-search-build.py
 import html, json, os, re, glob, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-TYPES = ['Room', 'Q drop', 'PDF', 'Video', 'Recording', 'Collectible', 'Book', 'Meme', 'Duck Sauce', 'Q proof', 'Song']
+TYPES = ['Room', 'Q drop', 'PDF', 'Video', 'Recording', 'Collectible', 'Book', 'Meme', 'THE SIGNAL', 'Q proof', 'Song']
 rows = []
 def clean(s, n=None):
     s = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s or ''))).strip()
@@ -22,7 +22,7 @@ def page(path):
     t = re.search(r'<title>(.*?)</title>', s, re.S)
     d = re.search(r'<meta name="description" content="(.*?)"', s, re.S)
     t = clean(t.group(1)) if t else ''
-    t = re.sub(r'\s*\|\s*(DUCK SAUCE|The Rubber Duck™|The Rubber Duck&trade;|Rubber Duck Merch & Exchange Mall).*$', '', t)
+    t = re.sub(r'\s*\|\s*(THE SIGNAL|The Rubber Duck™|The Rubber Duck&trade;|Rubber Duck Merch & Exchange Mall).*$', '', t)
     return t, clean(d.group(1), 220) if d else ''
 ROOMS = [('index.html', '/', 'Home'), ('videos.html', '/videos.html', 'Private Theater (videos)'),
          ('listening-room.html', '/listening-room.html', 'The Listening Room (recordings)'),
@@ -30,7 +30,7 @@ ROOMS = [('index.html', '/', 'Home'), ('videos.html', '/videos.html', 'Private T
          ('memes.html', '/memes.html', 'The Meme Dump'), ('x/index.html', '/x/', 'X Archive'),
          ('album.html', '/album.html', 'The Red Pill Album'), ('merch.html', '/merch.html', 'Rubber Duck Merch & Exchange Mall (store)'),
          ('sponsor.html', '/sponsor.html', 'Sponsor the Site'), ('Qdrops/index.html', '/Qdrops/', 'Q Drops Archive: What People Call QAnon — 4,966 Posts'),
-         ('newsroom.html', '/newsroom.html', 'DUCK SAUCE (the Newsroom)'),
+         ('newsroom.html', '/newsroom.html', 'THE SIGNAL (the Newsroom)'),
          ('q-proofs/index.html', '/q-proofs/', 'Q Proofs (drops beside the public record)'),
          ('process.html', '/process.html', 'The Process (how a Q drop was worked)'),
          ('what-is-qanon/index.html', '/what-is-qanon/', 'What Is QAnon? The Original Q Drops, in One Archive'),
@@ -77,7 +77,7 @@ for _d in json.loads(re.search(r'var DOCS = (\[.*?\]);\n', open('pdfs.html', enc
     if _d['id'] in _lib or _d['id'] in NO_TITLE_ROW or _u in _seen:
         continue
     rows.append([2, _d['title'] + ' (PDF)', _u, clean(_d.get('desc'), 220)])
-# DUCK SAUCE: one title row per article folder newsroom/<slug>/index.html (new articles are picked up on the next run).
+# THE SIGNAL: one title row per article folder newsroom/<slug>/index.html (new articles are picked up on the next run).
 section('newsroom', 8)
 # Q PROOFS: one row per proof page q-proofs/<slug>/index.html. SONGS: one row per track album/<slug>/index.html
 # (the song pages are noindex for search engines; they are still part of the site's own search).

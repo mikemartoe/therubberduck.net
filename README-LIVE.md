@@ -6,7 +6,7 @@
 > `python3 tools/update-live-json.py --off`, commit, push and purge Cloudflare.
 
 A vintage light-box sign in the upper-left of every room landing page (homepage, Private Theater,
-Listening Room, SCI[F] + OSS room, Q-drop Ledger, Meme Dump, Twitter/X Archive, DUCK SAUCE, Collectibles
+Listening Room, SCI[F] + OSS room, Q-drop Ledger, Meme Dump, Twitter/X Archive, THE SIGNAL, Collectibles
 (merch.html), Site Sponsors (sponsor.html), Red Pill Album (album.html), Drive-In (/watch/)). PC: just under the
 header bar. Phones: inside the header bar, right of the logo.
 
@@ -61,7 +61,7 @@ python3 tools/update-live-json.py --off
 ```
 Commit + push `live.json`. GitHub Pages usually serves it within ~1–2 minutes; open pages pick it up within 2 more.
 
-## Every DUCK SAUCE publish
+## Every THE SIGNAL publish
 Run `python3 tools/newsroom-feeds.py` (rebuilds `newsroom/feed.xml` and the 48-hour `sitemaps/news.xml`, and applies the reusable "support the mission" block at the end of every `newsroom/<slug>/` article from `tools/templates/article-support.html`; give new stories a full time like `2026-11-24T09:15:00-05:00`), then run `python3 tools/update-live-json.py` as the last step (sets `latestArticle` to the newest
 `newsroom/<slug>/` story by schema `datePublished`). For a story filed today that carries an older
 original X date, pass `--published-at 2026-11-09T18:00:00-05:00`.

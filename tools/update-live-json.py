@@ -7,7 +7,7 @@
   python3 tools/update-live-json.py --off           # end the broadcast (keeps latestArticle)
 
 Newest story = the highest schema.org datePublished among newsroom/*/index.html
-(ties broken by file mtime). Run it as the last step of every DUCK SAUCE publish.
+(ties broken by file mtime). Run it as the last step of every THE SIGNAL publish.
 """
 import argparse, glob, html, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
