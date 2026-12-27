@@ -503,43 +503,105 @@ def _paper_field(w: int, h: int) -> Image.Image:
     return im
 
 
-def _wax_seal(draw: ImageDraw.ImageDraw, cx: float, cy: float, r: float):
-    """Gold wax seal. Reads as a closed letter, not a signal mark."""
-    lobes = 18
+def _duck_mark(size: int) -> Image.Image:
+    """Small navy duck for the wax seal, drawn from the site duck silhouette."""
+    # A compact side-view duck: body, head, beak. Reads at seal size.
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    s = size
+    navy = NAVY + (235,)
+    d.ellipse([s * 0.16, s * 0.40, s * 0.78, s * 0.82], fill=navy)
+    d.ellipse([s * 0.52, s * 0.16, s * 0.84, s * 0.50], fill=navy)
+    d.polygon([(s * 0.78, s * 0.30), (s * 0.98, s * 0.36), (s * 0.78, s * 0.42)], fill=navy)
+    d.ellipse([s * 0.66, s * 0.26, s * 0.72, s * 0.32], fill=GOLD + (255,))
+    return im
+
+
+def _wax_seal_image(radius: float) -> Image.Image:
+    """Round gold wax seal with a soft irregular edge and an embossed duck."""
+    scale = 4
+    r = max(8, int(radius * scale))
+    pad = int(r * 0.28)
+    side = r * 2 + pad * 2
+    im = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    cx = cy = side / 2
+    mask = Image.new("L", (side, side), 0)
+    md = ImageDraw.Draw(mask)
     pts = []
-    for i in range(lobes * 2):
-        ang = (i / (lobes * 2)) * math.tau - math.pi / 2
-        rr = r * (1.0 if i % 2 == 0 else 0.90)
-        pts.append((cx + rr * math.cos(ang), cy + rr * math.sin(ang)))
-    draw.polygon(pts, fill=GOLD_DEEP)
-    draw.ellipse([cx - r * 0.78, cy - r * 0.78, cx + r * 0.78, cy + r * 0.78], fill=GOLD)
-    draw.ellipse(
+    steps = 96
+    for i in range(steps):
+        ang = (i / steps) * math.tau
+        wobble = 1.0 + 0.035 * math.sin(ang * 5.0) + 0.018 * math.sin(ang * 9.0 + 0.7)
+        pts.append((cx + r * wobble * math.cos(ang), cy + r * wobble * math.sin(ang)))
+    md.polygon(pts, fill=255)
+    seal = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(seal)
+    # soft shadow under the wax
+    shadow = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).ellipse([cx - r, cy - r + scale, cx + r, cy + r + scale * 1.4], fill=(12, 16, 32, 50))
+    seal = Image.alpha_composite(seal, shadow)
+    body = Image.new("RGBA", (side, side), GOLD_DEEP + (255,))
+    seal.paste(body, mask=mask)
+    sd = ImageDraw.Draw(seal)
+    sd.ellipse([cx - r * 0.78, cy - r * 0.78, cx + r * 0.78, cy + r * 0.78], fill=GOLD + (255,))
+    # highlight
+    sd.ellipse([cx - r * 0.55, cy - r * 0.62, cx - r * 0.05, cy - r * 0.18], fill=(228, 201, 138, 90))
+    sd.ellipse(
         [cx - r * 0.62, cy - r * 0.62, cx + r * 0.62, cy + r * 0.62],
-        outline=NAVY,
-        width=max(2, int(r * 0.06)),
+        outline=NAVY + (180,),
+        width=max(2, int(r * 0.045)),
     )
-    # small impressed diamond, the letter's only mark
-    s = r * 0.22
-    draw.polygon([(cx, cy - s), (cx + s * 0.72, cy), (cx, cy + s), (cx - s * 0.72, cy)], fill=NAVY)
+    duck = _duck_mark(int(r * 0.92))
+    seal.alpha_composite(duck, (int(cx - duck.size[0] / 2), int(cy - duck.size[1] / 2 + r * 0.02)))
+    return seal.resize((side // scale, side // scale), Image.Resampling.LANCZOS)
+
+
+def _paste_seal(im: Image.Image, cx: float, cy: float, radius: float):
+    seal = _wax_seal_image(radius)
+    x = int(round(cx - seal.size[0] / 2))
+    y = int(round(cy - seal.size[1] / 2))
+    if im.mode != "RGBA":
+        base = im.convert("RGBA")
+        base.alpha_composite(seal, (x, y))
+        im.paste(base.convert(im.mode))
+    else:
+        im.alpha_composite(seal, (x, y))
 
 
 def draw_sealed_letter(im: Image.Image, x: float, y: float, w: float, h: float):
     """Closed envelope with a gold wax seal. Drawn onto an RGB image."""
-    d = ImageDraw.Draw(im)
-    # soft navy shadow so the letter lifts off the paper
-    d.rounded_rectangle([x + 8, y + 10, x + w + 8, y + h + 10], radius=10, fill=(210, 204, 190))
-    d.rounded_rectangle([x, y, x + w, y + h], radius=8, fill=PAPER2, outline=NAVY, width=max(3, int(w * 0.012)))
+    scale = 3
+    layer = Image.new("RGBA", (im.size[0] * scale, im.size[1] * scale), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    X, Y, W, H = x * scale, y * scale, w * scale, h * scale
+    # soft shadow
+    d.rounded_rectangle([X + 5 * scale, Y + 7 * scale, X + W + 5 * scale, Y + H + 7 * scale], radius=6 * scale, fill=(12, 16, 32, 28))
+    d.rounded_rectangle([X + 2 * scale, Y + 3 * scale, X + W + 2 * scale, Y + H + 3 * scale], radius=5 * scale, fill=(12, 16, 32, 22))
+    # paper body with a slightly cooler lower edge
+    d.rounded_rectangle([X, Y, X + W, Y + H], radius=4 * scale, fill=(252, 249, 242, 255))
+    # quiet lower shading, kept inside the outline
+    shade = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shade)
+    sd.rectangle([X + 2 * scale, Y + H * 0.62, X + W - 2 * scale, Y + H - 2 * scale], fill=(236, 230, 216, 70))
+    layer.alpha_composite(shade)
+    d = ImageDraw.Draw(layer)
+    # fine navy outline
+    d.rounded_rectangle([X, Y, X + W, Y + H], radius=4 * scale, outline=NAVY + (255,), width=max(2, int(1.4 * scale)))
     # flap
-    flap_y = y + h * 0.46
-    d.polygon([(x + 6, y + 6), (x + w / 2, flap_y), (x + w - 6, y + 6)], fill=(236, 230, 214))
-    d.line([(x + 6, y + 6), (x + w / 2, flap_y), (x + w - 6, y + 6)], fill=NAVY, width=max(2, int(w * 0.008)))
-    # gold rules suggesting a folded letter inside
-    rule_l = x + w * 0.18
-    rule_r = x + w * 0.82
-    for i, yy in enumerate((y + h * 0.62, y + h * 0.72, y + h * 0.82)):
-        inset = i * w * 0.04
-        d.line([(rule_l + inset, yy), (rule_r - inset, yy)], fill=GOLD, width=max(2, int(h * 0.012)))
-    _wax_seal(d, x + w / 2, flap_y, min(w, h) * 0.16)
+    flap_y = Y + H * 0.48
+    d.polygon([(X + 3 * scale, Y + 3 * scale), (X + W / 2, flap_y), (X + W - 3 * scale, Y + 3 * scale)], fill=(236, 230, 216, 255))
+    d.line([(X + 3 * scale, Y + 3 * scale), (X + W / 2, flap_y)], fill=NAVY + (255,), width=max(2, scale))
+    d.line([(X + W / 2, flap_y), (X + W - 3 * scale, Y + 3 * scale)], fill=NAVY + (255,), width=max(2, scale))
+    # tasteful address block, lower right
+    ax = X + W * 0.58
+    for i, length in enumerate((0.28, 0.22, 0.16)):
+        yy = Y + H * (0.68 + i * 0.08)
+        d.line([(ax, yy), (ax + W * length, yy)], fill=(28, 36, 68, 150), width=max(2, scale))
+    small = layer.resize(im.size, Image.Resampling.LANCZOS)
+    base = im.convert("RGBA")
+    base.alpha_composite(small)
+    im.paste(base.convert("RGB") if im.mode == "RGB" else base)
+    _paste_seal(im, x + w / 2, y + h * 0.48, min(w, h) * 0.15)
 
 
 def render_newsletter_logo(size: int = 1024) -> Image.Image:
@@ -564,7 +626,7 @@ def render_newsletter_divider(w: int = 1200, h: int = 48) -> Image.Image:
     mid = h // 2
     d.line([(36, mid), (w // 2 - 28, mid)], fill=GOLD + (255,), width=2)
     d.line([(w // 2 + 28, mid), (w - 36, mid)], fill=GOLD + (255,), width=2)
-    _wax_seal(d, w / 2, mid, 14)
+    _paste_seal(im, w / 2, mid, 15)
     return im
 
 
@@ -675,11 +737,8 @@ def render_site_art(root: Path):
     d.rectangle([32, 32, 1367, 667], outline=GOLD, width=2)
     draw_sealed_letter(news, 90, 150, 520, 400)
     d = ImageDraw.Draw(news)
-    d.text((680, 196), "THE SIGNAL", font=cinzel(64, 700), fill=INK)
-    d.text((680, 286), "Sunday Edition", font=cinzel(48, 700), fill=INK)
-    d.line([(680, 366), (1240, 366)], fill=GOLD, width=3)
-    d.text((680, 400), "a weekly letter", font=garamond(36, 500), fill=NAVY2)
-    d.text((680, 456), "on Substack", font=courier(24, True), fill=NAVY3)
+    d.text((660, 250), "Sunday Edition", font=cinzel(72, 700), fill=INK)
+    d.line([(660, 360), (1240, 360)], fill=GOLD, width=3)
     news.save(root / "assets/trd/img/app-grid/tile-newsletter.webp", "WEBP", quality=90)
 
     news_icon = render_newsletter_logo(512)
