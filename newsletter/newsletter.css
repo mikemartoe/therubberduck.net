@@ -1,0 +1,72 @@
+/* Duck Sauce archive (/newsletter/). Cream letter paper, navy type, gold rule and wax seal.
+   Uses the newsletter art in /brand/the-signal/ only. The waveform belongs to the newsroom and is not used here. */
+@font-face{font-family:'Cinzel';src:url('../assets/trd/fonts/Cinzel-var.woff2') format('woff2'),url('../assets/trd/fonts/Cinzel-var.ttf') format('truetype');font-weight:400 900;font-display:swap}
+@font-face{font-family:'Courier Prime';src:url('../assets/trd/fonts/CourierPrime-Regular.woff2') format('woff2'),url('../assets/trd/fonts/CourierPrime-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Courier Prime';src:url('../assets/trd/fonts/CourierPrime-Bold.woff2') format('woff2'),url('../assets/trd/fonts/CourierPrime-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'EB Garamond';src:url('../assets/trd/fonts/EBGaramond-var.woff2') format('woff2'),url('../assets/trd/fonts/EBGaramond-var.ttf') format('truetype');font-weight:400 800;font-display:swap}
+@font-face{font-family:'EB Garamond';src:url('../assets/trd/fonts/EBGaramond-Italic-var.woff2') format('woff2'),url('../assets/trd/fonts/EBGaramond-Italic-var.ttf') format('truetype');font-weight:400 800;font-style:italic;font-display:swap}
+
+:root{--nl-navy:#0C1020;--nl-navy2:#151B33;--nl-navy3:#1C2444;--nl-gold:#D0AF6C;--nl-gold2:#E4C98A;--nl-cream:#F6F1E4;--nl-paper:#FBF8F0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--nl-navy);color:var(--nl-cream)}
+body{font-family:'EB Garamond',Georgia,serif;font-size:20px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+
+.nl-room{padding:22px 0 52px;background:#0C1020 radial-gradient(120% 80% at 50% 0%,#151B33 0%,#0C1020 62%,#0A0D1A 100%)}
+.nl-wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.nl-crumbs{margin:0 0 14px;font:400 14px/1.4 'Courier Prime',monospace;letter-spacing:.06em;color:#C4C8D6}
+.nl-crumbs a{color:var(--nl-gold2);text-underline-offset:3px}
+
+.nl-paper{
+  position:relative;background:var(--nl-cream);color:var(--nl-navy);
+  border:2px solid var(--nl-navy3);outline:1px solid var(--nl-gold);outline-offset:-9px;
+  box-shadow:0 18px 40px rgba(0,0,0,.38);
+  padding:34px 38px 40px;
+}
+.nl-cover{display:block;width:100%;height:auto;margin:0 0 22px;border:1px solid rgba(28,36,68,.25)}
+.nl-kicker{margin:0 0 4px;font:700 13px/1.3 'Courier Prime',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--nl-navy3)}
+.nl-paper h1{margin:0 0 6px;font:700 clamp(34px,6vw,58px)/1.05 'Cinzel',Georgia,serif;letter-spacing:.04em;color:var(--nl-navy)}
+.nl-paper h1 small{display:block;margin-top:4px;font:700 clamp(18px,3vw,26px)/1.2 'Cinzel',Georgia,serif;letter-spacing:.14em}
+.nl-rule{display:block;width:min(420px,100%);height:2px;margin:12px 0 14px;background:linear-gradient(90deg,var(--nl-gold),rgba(208,175,108,.15))}
+.nl-lede{margin:0 0 10px;font-size:23px;line-height:1.4;color:var(--nl-navy2)}
+.nl-sub{margin:0 0 18px;font-style:italic;font-size:20px;line-height:1.45;color:var(--nl-navy3)}
+.nl-actions{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;margin:0 0 6px}
+.nl-btn{
+  display:inline-block;padding:11px 18px;border:1px solid var(--nl-navy);background:var(--nl-navy);color:var(--nl-cream);
+  font:700 14px/1.2 'Courier Prime',monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+}
+.nl-btn:hover,.nl-btn:focus-visible{background:var(--nl-navy3)}
+.nl-btn.alt{background:transparent;color:var(--nl-navy);border-color:var(--nl-gold)}
+.nl-btn.alt:hover,.nl-btn.alt:focus-visible{background:rgba(208,175,108,.18)}
+.nl-divider{display:block;width:100%;height:auto;margin:26px 0 18px}
+
+.nl-paper h2{margin:0 0 4px;font:700 clamp(24px,3.4vw,32px)/1.15 'Cinzel',Georgia,serif;letter-spacing:.04em;color:var(--nl-navy)}
+.nl-count{margin:0 0 18px;font:400 15px/1.4 'Courier Prime',monospace;color:var(--nl-navy3)}
+.nl-list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.nl-issue{display:grid;grid-template-columns:84px 1fr;gap:16px 20px;padding:18px 20px;background:var(--nl-paper);border:1px solid rgba(208,175,108,.75);border-left:4px solid var(--nl-gold)}
+.nl-issue img{width:84px;height:84px;display:block;border-radius:6px}
+.nl-week{margin:0;font:700 13px/1.3 'Courier Prime',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--nl-navy3)}
+.nl-issue h3{margin:3px 0 6px;font:700 24px/1.2 'Cinzel',Georgia,serif;letter-spacing:.02em;color:var(--nl-navy)}
+.nl-issue h3 a{text-decoration:none;border-bottom:1px solid transparent}
+.nl-issue h3 a:hover,.nl-issue h3 a:focus-visible{border-bottom-color:var(--nl-gold)}
+.nl-meta{margin:0 0 8px;font-size:16px;line-height:1.4;color:var(--nl-navy3)}
+.nl-sum{margin:0 0 10px;font-size:19px;line-height:1.5;color:var(--nl-navy2)}
+.nl-read{font:700 14px/1.3 'Courier Prime',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--nl-navy);text-underline-offset:3px}
+.nl-latest{display:inline-block;margin-left:8px;padding:1px 7px;border:1px solid var(--nl-gold);font:700 11px/1.5 'Courier Prime',monospace;letter-spacing:.12em;text-transform:uppercase;vertical-align:middle}
+
+.nl-about{margin:0;font-size:19px;line-height:1.55;color:var(--nl-navy2)}
+.nl-about a{color:var(--nl-navy3);text-decoration:underline;text-decoration-color:var(--nl-gold);text-underline-offset:3px}
+.nl-foot-links{margin:18px 0 0;font-size:18px}
+.nl-foot-links a{color:var(--nl-navy3);text-decoration:underline;text-decoration-color:var(--nl-gold);text-underline-offset:3px}
+
+@media (max-width:640px){
+  .nl-wrap{padding:0 12px}
+  .nl-paper{padding:24px 16px 28px;outline-offset:-6px}
+  .nl-lede{font-size:21px}
+  .nl-issue{grid-template-columns:1fr;gap:0;padding:14px 14px}
+  .nl-issue img{display:none}
+  .nl-latest{margin-left:6px}
+  .nl-issue h3{font-size:21px}
+  .nl-sum{font-size:18px}
+  .nl-btn{width:100%;text-align:center}
+}
