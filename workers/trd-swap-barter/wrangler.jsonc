@@ -22,7 +22,14 @@
     }
   ],
   "durable_objects": {
-    "bindings": [{ "name": "CHAT", "class_name": "CommunityRoom" }]
+    "bindings": [
+      { "name": "CHAT", "class_name": "CommunityRoom" },
+      { "name": "NEGOTIATE", "class_name": "NegotiateRoom" },
+      { "name": "INBOX", "class_name": "MemberInbox" }
+    ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CommunityRoom"] }]
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["CommunityRoom"] },
+    { "tag": "v2", "new_sqlite_classes": ["NegotiateRoom", "MemberInbox"] }
+  ]
 }
