@@ -14,20 +14,13 @@
     data: null
   };
 
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
-    });
-  }
-  function kindLabel(k) {
-    return k === 'want' ? 'WANTED' : k === 'sale' ? 'For Sale' : 'For Barter';
-  }
+  function esc(s) { return TrdSwapCards.esc(s); }
   function filtered() {
     var rows = ((state.data && state.data.listings) || []).filter(function (l) {
       if (state.tab !== 'all' && l.kind !== state.tab) return false;
       if (state.category !== 'all' && l.category !== state.category) return false;
       if (state.q) {
-        var hay = (l.title + ' ' + (l.summary || '') + ' ' + l.category + ' ' + l.handle + ' ' + (l.location || '')).toLowerCase();
+        var hay = (l.title + ' ' + (l.summary || '') + ' ' + l.category + ' ' + l.handle + ' ' + (l.location || '') + ' ' + (l.acceptsInTrade || '')).toLowerCase();
         if (hay.indexOf(state.q) < 0) return false;
       }
       return true;
@@ -42,38 +35,18 @@
     });
     return rows;
   }
-  function thumb(l) {
-    return (l.photos && l.photos[0])
-      ? '<img src="' + esc(l.photos[0]) + '" alt="">'
-      : '<span class="rx-ph">' + esc(l.itemOrService === 'service' ? 'Skill' : 'Item') + '</span>';
-  }
-  function rating(l) {
-    return TrdSwapTrust.ratingHtml(TrdSwapTrust.aggFor(state.data, l.handle));
-  }
-  function badge(l) {
-    return '<span class="rx-badge' + (l.kind === 'want' ? ' rx-wanted' : '') + '">' + esc(kindLabel(l.kind)) + '</span>';
-  }
-  function card(l) {
-    return '<article class="rx-card' + (l.kind === 'want' ? ' rx-card-want' : '') + '"><div class="rx-thumb">' + thumb(l) + '</div>' +
-      badge(l) +
-      (l.linkedWantId ? '<span class="rx-badge rx-supply">Supply for a want</span>' : '') +
-      '<h3>' + esc(l.title) + '</h3>' +
-      '<p class="rx-meta"><a href="/swap-shop/barter/member/?handle=' + encodeURIComponent(l.handle) + '">@' + esc(l.handle) + '</a> · ' + esc(l.category) + ' · ' + esc(l.location || 'Location on request') + '</p>' +
-      rating(l) +
-      '<p class="rx-muted">' + esc(l.summary || '') + '</p>' +
-      '<p><b>$' + esc(l.estimatedValue) + '</b> · ' + esc(l.fulfillment) + '</p>' +
-      '<a class="rx-btn primary block" href="/swap-shop/barter/listing/?id=' + encodeURIComponent(l.id) + '">' +
-      (l.kind === 'want' ? 'I Have This / Offer supply' : 'View listing') + '</a></article>';
-  }
   function row(l) {
-    return '<tr><td>' + thumb(l) + '</td><td><a href="/swap-shop/barter/listing/?id=' + encodeURIComponent(l.id) + '">' + esc(l.title) + '</a></td>' +
-      '<td>' + badge(l) + '</td><td>' + esc(l.category) + '</td><td>$' + esc(l.estimatedValue) + '</td>' +
-      '<td>' + esc(l.location || '—') + '</td><td><a href="/swap-shop/barter/member/?handle=' + encodeURIComponent(l.handle) + '">@' + esc(l.handle) + '</a>' + rating(l) + '</td></tr>';
+    return '<tr><td>' + TrdSwapCards.thumb(l) + '</td><td><a href="/swap-shop/barter/listing/?id=' + encodeURIComponent(l.id) + '">' + esc(l.title) + '</a></td>' +
+      '<td><span class="rx-badge' + (l.kind === 'want' ? ' rx-wanted' : '') + '">' + esc(TrdSwapCards.kindLabel(l.kind)) + '</span></td><td>' + esc(l.category) + '</td><td>' +
+      (l.kind === 'sale' && Number(l.estimatedValue) > 0 ? '$' + esc(l.estimatedValue) : esc(l.acceptsInTrade || 'Trade')) + '</td>' +
+      '<td>' + esc(l.location || '—') + '</td><td><a href="/swap-shop/barter/member/?handle=' + encodeURIComponent(l.handle) + '">@' + esc(l.handle) + '</a>' +
+      TrdSwapTrust.ratingHtml(TrdSwapTrust.aggFor(state.data, l.handle)) + '</td></tr>';
   }
   function render() {
     document.body.classList.toggle('rx-rows-on', state.view === 'rows');
     var items = filtered();
     var cats = ['all'].concat(TrdSwapListings.CATEGORIES);
+    var demand = state.demand || {};
     root.innerHTML =
       '<div class="rx-toolbar">' +
       '<div class="rx-seg" role="tablist" aria-label="Listing mode">' +
@@ -90,17 +63,17 @@
       '<div class="rx-pills">' + cats.map(function (c) {
         return '<button type="button" class="rx-pill" data-cat="' + esc(c) + '" aria-pressed="' + (state.category === c) + '">' + (c === 'all' ? 'All' : esc(c)) + '</button>';
       }).join('') + '</div>' +
-      '<section class="rx-card rx-demand"><p class="rx-kicker">Live demand</p>' +
-      '<p><b>' + esc((state.demand && state.demand.liveWants) || 0) + '</b> live Wanted posts · <b>' +
-      esc((state.demand && state.demand.needsFulfilled) || 0) + '</b> needs fulfilled from completed trades</p>' +
-      '<p class="rx-muted">Counts come only from live Wanted posts and completed deals. Nothing here is estimated or seeded.</p>' +
-      '<p><a class="rx-btn" href="/swap-shop/barter/have/">What do I have?</a></p></section>' +
-      '<p class="rx-muted">Wanted posts share this feed with For Barter and For Sale, so visible demand can shape supply. A WANTED badge marks a request. Buying and selling remain welcome.</p>' +
-      (state.tab === 'want' ? '<p class="rx-note">Wanted posts work best with a photo of the item as it appears or appeared new. Someone nearby may have an open-box or extra unopened version to offer.</p>' : '') +
-      '<p class="rx-muted">' + items.length + ' listings · peer-to-peer · no escrow on this site</p>' +
-      (items.length ? '' : '<p class="rx-note">No live member listings yet. Example seed cards stay out of this closed beta feed.</p>') +
-      '<div class="rx-grid">' + items.map(card).join('') + '</div>' +
-      '<div class="rx-rows-wrap"><table class="rx-rows"><thead><tr><th></th><th data-sort="title">Title</th><th data-sort="type">Type</th><th data-sort="category">Category</th><th data-sort="value">Value</th><th data-sort="location">Location</th><th>Member</th></tr></thead><tbody>' +
+      '<section class="rx-statstrip">' +
+      '<article><b>' + esc(demand.liveWants || 0) + '</b><span>Looking now</span></article>' +
+      '<article><b>' + esc(demand.liveSupply || 0) + '</b><span>Offered now</span></article>' +
+      '<article><b>' + esc(demand.needsFulfilled || 0) + '</b><span>Needs met</span></article>' +
+      '</section>' +
+      '<a class="rx-have-cta" href="/swap-shop/barter/have/"><b>What do I have?</b><span>See who wants what you already own.</span></a>' +
+      (state.tab === 'want' ? '<p class="rx-note">A reference photo helps someone recognize the item, even an older picture of it new.</p>' : '') +
+      '<p class="rx-muted">' + items.length + ' listings</p>' +
+      (items.length ? '' : '<p class="rx-note">The Exchange is ready for the first member listings.</p>') +
+      '<div class="rx-grid">' + items.map(function (l) { return TrdSwapCards.card(l, state.data); }).join('') + '</div>' +
+      '<div class="rx-rows-wrap"><table class="rx-rows"><thead><tr><th></th><th data-sort="title">Title</th><th data-sort="type">Type</th><th data-sort="category">Category</th><th data-sort="value">Trade</th><th data-sort="location">Location</th><th>Member</th></tr></thead><tbody>' +
       items.map(row).join('') + '</tbody></table></div>';
     bind();
   }
@@ -131,6 +104,6 @@
     state.demand = rows[1] || {};
     render();
   }).catch(function () {
-    root.innerHTML = '<p class="rx-note">Sign in to browse the closed-beta feed. <a href="/swap-shop/barter/signin/">Member sign-in</a></p>';
+    root.innerHTML = '<p class="rx-note">Sign in to browse. <a href="/swap-shop/barter/signin/">Member sign-in</a></p>';
   });
 })();

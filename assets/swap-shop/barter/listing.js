@@ -46,9 +46,9 @@
       };
       var pending = TrdSwapRatings.pendingFor(member.handle, deals, TrdSwapStore.loadReviews());
       var owes = pending.filter(function (d) { return d.listingId === listing.id; })[0];
-      var photo = (listing.photos && listing.photos[0]) ? '<div class="rx-thumb"><img src="' + esc(listing.photos[0]) + '" alt=""></div>' : '';
+      var photo = '<div class="rx-thumb">' + TrdSwapCards.thumb(listing) + '</div>';
       var matches = detail.matches || [];
-      var matchTitle = listing.kind === 'want' ? 'Supply that may fill this want' : 'Wanted posts this listing may fill';
+      var matchTitle = listing.kind === 'want' ? 'Members who may have this' : 'Members looking for something like this';
       root.innerHTML = (owes || params.get('review') === '1' ? reviewForm(owes || deal || { mode: listing.kind === 'sale' ? 'sale' : 'barter', participants: [listing.handle, member.handle], roles: {} }, member.handle) : '') +
         '<article class="rx-card' + (listing.kind === 'want' ? ' rx-card-want' : '') + '">' + photo +
         '<span class="rx-badge' + (listing.kind === 'want' ? ' rx-wanted' : '') + '">' + esc(kindLabel(listing.kind)) + '</span>' +
@@ -56,23 +56,23 @@
         '<p class="rx-meta"><a href="/swap-shop/barter/member/?handle=' + encodeURIComponent(listing.handle) + '">@' + esc(listing.handle) + '</a></p>' +
         TrdSwapTrust.ratingHtml(TrdSwapTrust.aggFor(data, listing.handle)) +
         '<p>' + esc(listing.summary) + '</p>' +
-        (listing.kind === 'want' ? '<p class="rx-note">This is a WANTED post. If you have this item or skill, offer it here or publish a supply listing linked to this want.</p>' : '') +
-        (detail.linkedWant ? '<p class="rx-muted">Linked to WANTED: <a href="/swap-shop/barter/listing/?id=' + encodeURIComponent(detail.linkedWant.id) + '">' + esc(detail.linkedWant.title) + '</a></p>' : '') +
+        (listing.kind === 'want' ? '<p class="rx-note">If you have this, say so. You and this member can agree on the trade yourselves.</p>' : '') +
+        (detail.linkedWant ? '<p class="rx-muted">Offered for <a href="/swap-shop/barter/listing/?id=' + encodeURIComponent(detail.linkedWant.id) + '">' + esc(detail.linkedWant.title) + '</a></p>' : '') +
         '<table class="rx-table"><tbody>' +
         '<tr><th>Condition or scope</th><td>' + esc(listing.conditionOrScope) + '</td></tr>' +
-        '<tr><th>Estimated value</th><td>$' + esc(listing.estimatedValue) + '</td></tr>' +
-        '<tr><th>Accepts in trade</th><td>' + esc(listing.acceptsInTrade) + '</td></tr>' +
+        (listing.kind === 'sale' && Number(listing.estimatedValue) > 0 ? '<tr><th>Asking price</th><td>$' + esc(listing.estimatedValue) + '</td></tr>' : '') +
+        '<tr><th>Would trade for</th><td>' + esc(listing.acceptsInTrade || 'Open to a fair trade') + '</td></tr>' +
         '<tr><th>Ship or pickup</th><td>' + esc(listing.fulfillment) + '</td></tr>' +
         '</tbody></table>' +
         (listing.handle === member.handle ? '' : '<a class="rx-btn primary block" id="rx-offer" href="/swap-shop/barter/messages/?with=' + encodeURIComponent(listing.handle) + '&listing=' + encodeURIComponent(listing.id) + '">' +
         (listing.kind === 'want' ? 'Message the member who posted this want' : 'Propose a peer-to-peer trade') + '</a>') +
         '</article>' +
         (listing.kind === 'want' && listing.handle !== member.handle ?
-          '<section class="rx-card"><h2>Respond to this want</h2>' +
-          '<p>Offer an item you already listed, or create a For Barter / For Sale listing linked to this demand.</p>' +
-          '<form class="rx-form" id="rx-want-offer"><label>Note<textarea class="rx-field" name="note" maxlength="280" placeholder="I have this and can trade or sell it."></textarea></label>' +
-          '<button class="rx-btn primary" type="submit">Offer to fill this want</button></form>' +
-          '<p><a class="rx-btn" href="/swap-shop/barter/post/?kind=have&want=' + encodeURIComponent(listing.id) + '">Create a linked supply listing</a></p>' +
+          '<section class="rx-card"><h2>I have this</h2>' +
+          '<p>Tell this member what you can offer. You two set the trade.</p>' +
+          '<form class="rx-form" id="rx-want-offer"><label>What you can offer<textarea class="rx-field" name="note" maxlength="280" placeholder="I have this and can trade a drill or garden help."></textarea></label>' +
+          '<button class="rx-btn primary" type="submit">I have this</button></form>' +
+          '<p><a class="rx-btn" href="/swap-shop/barter/post/?kind=have&want=' + encodeURIComponent(listing.id) + '">List it for this request</a></p>' +
           '<p class="rx-note" id="rx-offer-status" hidden></p></section>' : '') +
         (matches.length ? '<section class="rx-card"><h2>' + esc(matchTitle) + '</h2><ul>' + matches.slice(0, 5).map(function (m) {
           return '<li><a href="/swap-shop/barter/listing/?id=' + encodeURIComponent(m.id) + '">' + esc(m.title) + '</a> · @' + esc(m.handle) + ' · ' + esc(m.kind === 'want' ? 'WANTED' : m.kind) + '</li>';

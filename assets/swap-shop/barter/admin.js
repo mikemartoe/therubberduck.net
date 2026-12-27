@@ -38,7 +38,7 @@
       '<form class="rx-form" id="rx-invite-form"><label>Max uses<input class="rx-field" name="maxUses" type="number" min="1" value="1"></label>' +
       '<label>Note<input class="rx-field" name="note" maxlength="120"></label>' +
       '<button class="rx-btn primary" type="submit">Create invite code</button></form>' +
-      '<ul>' + (invites || []).map(function (i) {
+      '<ul class="rx-admin-list">' + (invites || []).map(function (i) {
         return '<li><code>' + esc(i.code) + '</code> · ' + esc(i.uses) + '/' + esc(i.max_uses) + (i.note ? ' · ' + esc(i.note) : '') + '</li>';
       }).join('') + '</ul>' +
       '<form class="rx-form" id="rx-allow-form"><label>Allowlist email<input class="rx-field" name="email" type="email" required></label>' +
@@ -48,9 +48,14 @@
       '<form class="rx-form" id="rx-plan-form"><label>Member handle<input class="rx-field" name="handle" required></label>' +
       '<label>Plan<select class="rx-select" name="plan"><option value="monthly">Monthly $5</option><option value="annual">Annual $49</option><option value="founding">Founding Contributor $100+</option><option value="complimentary">Complimentary closed-beta access</option></select></label>' +
       '<button class="rx-btn primary" type="submit">Record membership</button></form>' +
-      '<ul>' + (members || []).map(function (m) {
+      '<ul class="rx-admin-list">' + (members || []).map(function (m) {
         return '<li>@' + esc(m.handle) + ' · ' + esc(m.paid_plan || 'unpaid') + (m.founding ? ' · founding' : '') + '</li>';
-      }).join('') + '</ul><p class="rx-note" id="rx-admin-status" hidden></p></section>';
+      }).join('') + '</ul><p class="rx-note" id="rx-admin-status" hidden></p></section>' +
+      '<section class="rx-card"><h2>Passkey recovery</h2>' +
+      '<p class="rx-muted">Issue a one-time recovery code if a member loses a passkey. The code lasts 24 hours.</p>' +
+      '<form class="rx-form" id="rx-recover-admin"><label>Member handle<input class="rx-field" name="handle" required></label>' +
+      '<button class="rx-btn" type="submit">Issue recovery code</button></form>' +
+      '<p class="rx-note" id="rx-recover-code" hidden></p></section>';
 
     root.querySelectorAll('[data-act]').forEach(function (btn) {
       btn.onclick = function () {
@@ -73,6 +78,14 @@
     document.getElementById('rx-allow-form').onsubmit = function (ev) {
       ev.preventDefault();
       TrdSwapApi.post('/api/swap/admin/allowlist', { email: ev.target.email.value }).then(load);
+    };
+    document.getElementById('rx-recover-admin').onsubmit = function (ev) {
+      ev.preventDefault();
+      TrdSwapApi.post('/api/swap/admin/recovery', { handle: ev.target.handle.value }).then(function (res) {
+        var st = document.getElementById('rx-recover-code');
+        st.hidden = false;
+        st.textContent = res._ok ? ('Recovery code for @' + res.handle + ': ' + res.code) : (res.error || 'Could not issue a recovery code');
+      });
     };
     document.getElementById('rx-plan-form').onsubmit = function (ev) {
       ev.preventDefault();

@@ -57,6 +57,15 @@ async function join(email, handle, invite) {
 const health = await api(null, '/api/swap/health');
 assert(health.ok && health.escrow === false, 'health reports no escrow');
 
+const config = await api(null, '/api/swap/auth/config');
+assert(config.passkey === true, 'passkey sign-in is available');
+
+const stolen = await api(null, '/api/swap/auth/passkey/register/options', {
+  method: 'POST',
+  body: { email: 'therubberduk@gmail.com', handle: 'notowner', invite: 'nope' }
+});
+assert(stolen._status === 403, 'invited user cannot claim the owner email via passkey signup');
+
 const admin = jar();
 const boot = await api(admin, '/api/swap/auth/admin-bootstrap', {
   method: 'POST',
@@ -75,7 +84,7 @@ const bob = await join(`bob-${stamp}@example.com`, bobHandle, invite.code);
 
 const unpaid = await api(alice, '/api/swap/listings', {
   method: 'POST',
-  body: { kind: 'want', category: 'Home & Garden', title: 'Wanted: push mower', summary: 'Need a working push mower', conditionOrScope: 'Must start', estimatedValue: 80, ownershipPhoto: false }
+  body: { kind: 'want', category: 'Home & Garden', title: 'Wanted: push mower', summary: 'Need a working push mower', conditionOrScope: 'Must start', acceptsInTrade: 'Garden tools', ownershipPhoto: false }
 });
 assert(unpaid._status === 402, 'unpaid member cannot grant themselves listing rights');
 

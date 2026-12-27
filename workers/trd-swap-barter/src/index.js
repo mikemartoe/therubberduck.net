@@ -7,7 +7,7 @@
 import { previewRates } from './preview-rates.js';
 import { CommunityRoom } from './chat-room.js';
 import {
-  b64url, b64urlToBytes, parseAttestation, verifyAssertion, verifyClientData
+  b64url, b64urlToBytes, parseAttestation, verifyAssertion, verifyClientData, verifyRpId
 } from './webauthn.js';
 
 export { CommunityRoom };
@@ -23,6 +23,34 @@ const HANDLE_RE = /^[a-z0-9_]{3,24}$/;
 const EMAIL_RE = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
 
 let schemaReady = false;
+
+function isLocalRequest(request) {
+  const ip = request.headers.get('CF-Connecting-IP') || '';
+  if (ip && ip !== '127.0.0.1' && ip !== '::1') return false;
+  const headerHost = String(request.headers.get('Host') || '').split(':')[0];
+  let urlHost = '';
+  try { urlHost = new URL(request.url).hostname; } catch (err) { urlHost = ''; }
+  const localHost = [headerHost, urlHost].some((host) => host === 'localhost' || host === '127.0.0.1');
+  // wrangler dev rewrites Host to the production route; loopback or missing CF IP still means local.
+  return localHost || !ip || ip === '127.0.0.1' || ip === '::1';
+}
+
+function devEchoEnabled(request, env) {
+  return env.AUTH_DEV_ECHO === '1' && isLocalRequest(request);
+}
+
+function emailAuthEnabled(request, env) {
+  return !!(env.EMAIL && typeof env.EMAIL.send === 'function') || devEchoEnabled(request, env);
+}
+
+function originAllowed(request, env) {
+  const origin = request.headers.get('Origin');
+  if (!origin) return true;
+  const pub = env.PUBLIC_ORIGIN || 'https://therubberduck.net';
+  if (origin === pub) return true;
+  if (origin.startsWith('http://127.0.0.1') || origin.startsWith('http://localhost')) return true;
+  return false;
+}
 
 function allowedOrigin(request, env) {
   const origin = request.headers.get('Origin') || '';
@@ -121,6 +149,7 @@ async function ensureSchema(env) {
   if (schemaReady) return;
   const sql = await SCHEMA_SQL;
   await env.DB.exec(sql);
+  try { await env.DB.exec('ALTER TABLE listing_photos ADD COLUMN photo_b64 TEXT'); } catch (err) { /* already present */ }
   schemaReady = true;
 }
 
@@ -133,7 +162,7 @@ CREATE TABLE IF NOT EXISTS otp_codes (email TEXT PRIMARY KEY, code_hash TEXT NOT
 CREATE TABLE IF NOT EXISTS passkeys (cred_id TEXT PRIMARY KEY, member_id TEXT NOT NULL, public_jwk TEXT NOT NULL, sign_count INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS webauthn_challenges (id TEXT PRIMARY KEY, member_id TEXT, email TEXT, handle TEXT, invite TEXT, challenge TEXT NOT NULL, purpose TEXT NOT NULL, expires_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS listings (id TEXT PRIMARY KEY, kind TEXT NOT NULL, category TEXT NOT NULL, title TEXT NOT NULL, summary TEXT NOT NULL, condition_or_scope TEXT NOT NULL, estimated_value REAL NOT NULL DEFAULT 0, accepts_in_trade TEXT, open_to_offers INTEGER NOT NULL DEFAULT 0, bulky INTEGER NOT NULL DEFAULT 0, fulfillment TEXT NOT NULL, trade_modes TEXT NOT NULL, item_or_service TEXT NOT NULL, location TEXT, handle TEXT NOT NULL, ownership_photo INTEGER NOT NULL DEFAULT 0, example INTEGER NOT NULL DEFAULT 0, linked_want_id TEXT, created_at TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS listing_photos (id TEXT PRIMARY KEY, listing_id TEXT NOT NULL, content_type TEXT NOT NULL, bytes BLOB NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS listing_photos (id TEXT PRIMARY KEY, listing_id TEXT NOT NULL, content_type TEXT NOT NULL, bytes BLOB NOT NULL, photo_b64 TEXT, created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS want_offers (id TEXT PRIMARY KEY, want_id TEXT NOT NULL, from_handle TEXT NOT NULL, listing_id TEXT, note TEXT, created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS trades (id TEXT PRIMARY KEY, listing_id TEXT NOT NULL, actor_handle TEXT NOT NULL, owner_handle TEXT NOT NULL, state TEXT NOT NULL, updated_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS deals (id TEXT PRIMARY KEY, listing_id TEXT NOT NULL, title TEXT NOT NULL, mode TEXT NOT NULL, state TEXT NOT NULL, participants TEXT NOT NULL, roles TEXT NOT NULL, created_at TEXT NOT NULL);
@@ -142,6 +171,7 @@ CREATE TABLE IF NOT EXISTS blog_posts (id TEXT PRIMARY KEY, handle TEXT NOT NULL
 CREATE TABLE IF NOT EXISTS chat_messages (id TEXT PRIMARY KEY, handle TEXT NOT NULL, text TEXT NOT NULL, created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS messages (id TEXT PRIMARY KEY, from_handle TEXT NOT NULL, to_handle TEXT NOT NULL, listing_id TEXT, alg TEXT, iv TEXT NOT NULL, ciphertext TEXT NOT NULL, sender_pub TEXT, created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS public_keys (handle TEXT PRIMARY KEY, public_jwk TEXT NOT NULL, updated_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS recovery_codes (code_hash TEXT PRIMARY KEY, member_id TEXT NOT NULL, expires_at TEXT NOT NULL, used INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS rate_limits (bucket TEXT PRIMARY KEY, n INTEGER NOT NULL, reset_at INTEGER NOT NULL);
 `);
 
@@ -325,7 +355,7 @@ async function issueOtp(env, email, extra = {}) {
     'INSERT OR REPLACE INTO otp_codes (email, code_hash, expires_at, attempts, pending_handle, pending_invite) VALUES (?, ?, ?, 0, ?, ?)'
   ).bind(email, hash, expires, extra.handle || null, extra.invite || null).run();
   const sent = await sendOtpEmail(env, email, code);
-  const echo = env.AUTH_DEV_ECHO === '1' ? code : undefined;
+  const echo = extra.devEcho ? code : undefined;
   return { sent, echo };
 }
 
@@ -372,7 +402,10 @@ export default {
       return new Response(null, { status: 204, headers: corsHeaders(request, env) });
     }
     await ensureSchema(env);
-    const allLimit = env.AUTH_DEV_ECHO === '1' ? 2000 : 120;
+    if (request.method !== 'GET' && request.method !== 'HEAD' && request.method !== 'OPTIONS' && !originAllowed(request, env)) {
+      return json(request, env, { error: 'origin rejected' }, 403);
+    }
+    const allLimit = devEchoEnabled(request, env) ? 2000 : 120;
     if (!(await rateLimit(env, request, 'all', allLimit, 60_000))) {
       return json(request, env, { error: 'rate limited' }, 429);
     }
@@ -386,7 +419,9 @@ export default {
           ok: true,
           mode: env.SWAP_BARTER_MODE || 'preview',
           escrow: false,
-          email: !!env.EMAIL,
+          email: emailAuthEnabled(request, env),
+          emailBound: !!(env.EMAIL && typeof env.EMAIL.send === 'function'),
+          passkey: true,
           photos: 'd1',
           chat: 'durable-object'
         });
@@ -408,7 +443,16 @@ export default {
         return json(request, env, { ok: true }, 200, { 'set-cookie': clearCookie(request) });
       }
 
+      if (request.method === 'GET' && path === '/api/swap/auth/config') {
+        return json(request, env, {
+          passkey: true,
+          email: emailAuthEnabled(request, env),
+          emailBound: !!(env.EMAIL && typeof env.EMAIL.send === 'function')
+        });
+      }
+
       if (request.method === 'POST' && path === '/api/swap/auth/start') {
+        if (!emailAuthEnabled(request, env)) return json(request, env, { error: 'email codes are not enabled' }, 404);
         if (!(await rateLimit(env, request, 'auth', 8, 60_000))) return json(request, env, { error: 'rate limited' }, 429);
         const body = await readJson(request);
         const email = clip(body.email, 120).toLowerCase();
@@ -426,7 +470,7 @@ export default {
             if (!invited) return json(request, env, { error: 'invite code or allowlist required' }, 403);
           }
         }
-        const otp = await issueOtp(env, email, { handle: existing ? existing.handle : (email === adminEmail ? (handle || 'owner') : handle), invite });
+        const otp = await issueOtp(env, email, { handle: existing ? existing.handle : (email === adminEmail ? (handle || 'owner') : handle), invite, devEcho: devEchoEnabled(request, env) });
         return json(request, env, {
           ok: true,
           delivery: otp.sent ? 'email' : (otp.echo ? 'dev' : 'pending'),
@@ -435,6 +479,7 @@ export default {
       }
 
       if (request.method === 'POST' && path === '/api/swap/auth/verify') {
+        if (!emailAuthEnabled(request, env)) return json(request, env, { error: 'email codes are not enabled' }, 404);
         if (!(await rateLimit(env, request, 'authv', 12, 60_000))) return json(request, env, { error: 'rate limited' }, 429);
         const body = await readJson(request);
         const email = clip(body.email, 120).toLowerCase();
@@ -473,11 +518,23 @@ export default {
       if (request.method === 'POST' && path === '/api/swap/auth/passkey/register/options') {
         const body = await readJson(request);
         const member = await memberFromRequest(env, request);
+        const email = clip(body.email, 120).toLowerCase();
+        const adminEmail = String(env.ADMIN_EMAIL || '').trim().toLowerCase();
+        if (email && adminEmail && email === adminEmail && !member) {
+          return json(request, env, { error: 'owner setup required' }, 403);
+        }
+        if (!member) {
+          const handle = handleOf(body.handle);
+          if (!HANDLE_RE.test(handle)) return json(request, env, { error: 'handle must be 3-24 letters, numbers, or underscore' }, 400);
+          const taken = await env.DB.prepare('SELECT id FROM members WHERE handle = ?').bind(handle).first();
+          if (taken) return json(request, env, { error: 'handle taken' }, 409);
+          if (!(await inviteOk(env, clip(body.invite, 64), email))) return json(request, env, { error: 'invite code required' }, 403);
+        }
         const challenge = randomToken(32);
         const id = crypto.randomUUID();
         await env.DB.prepare(
           'INSERT INTO webauthn_challenges (id, member_id, email, handle, invite, challenge, purpose, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-        ).bind(id, member ? member.id : null, clip(body.email, 120).toLowerCase() || null, handleOf(body.handle) || null, clip(body.invite, 64) || null, challenge, 'register', new Date(Date.now() + 5 * 60 * 1000).toISOString()).run();
+        ).bind(id, member ? member.id : null, email || null, handleOf(body.handle) || null, clip(body.invite, 64) || null, challenge, body.recovery ? 'recover' : 'register', new Date(Date.now() + 5 * 60 * 1000).toISOString()).run();
         const userHandle = member ? member.handle : handleOf(body.handle);
         return json(request, env, {
           challengeId: id,
@@ -495,22 +552,30 @@ export default {
       if (request.method === 'POST' && path === '/api/swap/auth/passkey/register') {
         const body = await readJson(request);
         const ch = await env.DB.prepare('SELECT * FROM webauthn_challenges WHERE id = ?').bind(body.challengeId).first();
-        if (!ch || ch.purpose !== 'register' || Date.parse(ch.expires_at) < Date.now()) return json(request, env, { error: 'challenge expired' }, 400);
+        if (!ch || (ch.purpose !== 'register' && ch.purpose !== 'recover' && ch.purpose !== 'admin') || Date.parse(ch.expires_at) < Date.now()) return json(request, env, { error: 'challenge expired' }, 400);
         const clientDataJSON = b64urlToBytes(body.response.clientDataJSON);
         await verifyClientData(clientDataJSON, 'webauthn.create', ch.challenge, originOf(request));
         const parsed = parseAttestation(b64urlToBytes(body.response.attestationObject));
+        await verifyRpId(parsed.authData, rpId(env, request));
         let member = await memberFromRequest(env, request);
-        if (!member) {
+        if (ch.purpose === 'recover') {
+          member = await env.DB.prepare('SELECT * FROM members WHERE id = ?').bind(ch.member_id).first();
+          if (!member) return json(request, env, { error: 'recovery expired' }, 400);
+        } else if (ch.purpose === 'admin') {
+          member = await env.DB.prepare('SELECT * FROM members WHERE id = ?').bind(ch.member_id).first();
+          if (!member || !member.is_admin) return json(request, env, { error: 'owner setup required' }, 403);
+        } else if (!member) {
           const email = (ch.email || '').toLowerCase();
           const handle = handleOf(ch.handle);
+          const adminEmail = String(env.ADMIN_EMAIL || '').trim().toLowerCase();
+          if (email && adminEmail && email === adminEmail) return json(request, env, { error: 'owner setup required' }, 403);
           if (!HANDLE_RE.test(handle)) return json(request, env, { error: 'handle required' }, 400);
           const invited = await consumeInvite(env, ch.invite, email);
-          const adminEmail = String(env.ADMIN_EMAIL || '').trim().toLowerCase();
-          if (!invited && email !== adminEmail) return json(request, env, { error: 'invite code or allowlist required' }, 403);
+          if (!invited) return json(request, env, { error: 'invite code required' }, 403);
           const id = crypto.randomUUID();
           await env.DB.prepare(
-            'INSERT INTO members (id, email, handle, is_admin, created_at) VALUES (?, ?, ?, ?, ?)'
-          ).bind(id, email || null, handle, email && email === adminEmail ? 1 : 0, new Date().toISOString()).run();
+            'INSERT INTO members (id, email, handle, is_admin, created_at) VALUES (?, ?, ?, 0, ?)'
+          ).bind(id, email || null, handle, new Date().toISOString()).run();
           member = await env.DB.prepare('SELECT * FROM members WHERE id = ?').bind(id).first();
         }
         await env.DB.prepare(
@@ -547,6 +612,7 @@ export default {
         if (!passkey) return json(request, env, { error: 'unknown passkey' }, 401);
         const clientDataJSON = b64urlToBytes(body.response.clientDataJSON);
         await verifyClientData(clientDataJSON, 'webauthn.get', ch.challenge, originOf(request));
+        await verifyRpId(b64urlToBytes(body.response.authenticatorData), rpId(env, request));
         await verifyAssertion({
           publicJwk: JSON.parse(passkey.public_jwk),
           authenticatorData: b64urlToBytes(body.response.authenticatorData),
@@ -572,9 +638,43 @@ export default {
             'INSERT INTO members (id, email, handle, is_admin, complimentary, created_at) VALUES (?, ?, ?, 1, 1, ?)'
           ).bind(id, adminEmail, handleOf(body.handle || 'owner'), new Date().toISOString()).run();
           member = await env.DB.prepare('SELECT * FROM members WHERE id = ?').bind(id).first();
+        } else if (!member.is_admin) {
+          await env.DB.prepare('UPDATE members SET is_admin = 1, complimentary = 1 WHERE id = ?').bind(member.id).run();
+          member.is_admin = 1;
         }
         const cookie = await createSession(env, request, member.id);
         return json(request, env, { ok: true, member: publicMember(member) }, 200, { 'set-cookie': cookie });
+      }
+
+      if (request.method === 'POST' && path === '/api/swap/auth/recover') {
+        if (!(await rateLimit(env, request, 'recover', 8, 60_000))) return json(request, env, { error: 'rate limited' }, 429);
+        const body = await readJson(request);
+        const handle = handleOf(body.handle);
+        const code = clip(body.code, 64);
+        const member = await env.DB.prepare('SELECT * FROM members WHERE handle = ?').bind(handle).first();
+        if (!member || !code) return json(request, env, { error: 'recovery rejected' }, 403);
+        const hash = await sha256Hex(code + (env.SESSION_SECRET || 'dev'));
+        const row = await env.DB.prepare('SELECT * FROM recovery_codes WHERE code_hash = ?').bind(hash).first();
+        if (!row || row.used || row.member_id !== member.id || Date.parse(row.expires_at) < Date.now()) {
+          return json(request, env, { error: 'recovery rejected' }, 403);
+        }
+        await env.DB.prepare('UPDATE recovery_codes SET used = 1 WHERE code_hash = ?').bind(hash).run();
+        const challenge = randomToken(32);
+        const id = crypto.randomUUID();
+        await env.DB.prepare(
+          'INSERT INTO webauthn_challenges (id, member_id, handle, challenge, purpose, expires_at) VALUES (?, ?, ?, ?, ?, ?)'
+        ).bind(id, member.id, member.handle, challenge, 'recover', new Date(Date.now() + 5 * 60 * 1000).toISOString()).run();
+        return json(request, env, {
+          challengeId: id,
+          publicKey: {
+            challenge,
+            rp: { name: 'Rubber Duck Swap Shop', id: rpId(env, request) },
+            user: { id: b64url(new TextEncoder().encode(member.id)), name: member.handle, displayName: member.handle },
+            pubKeyCredParams: [{ type: 'public-key', alg: -7 }],
+            authenticatorSelection: { residentKey: 'preferred', userVerification: 'preferred' },
+            timeout: 60000
+          }
+        });
       }
 
       if (request.method === 'GET' && path === '/api/swap/demand') {
@@ -612,19 +712,10 @@ export default {
             listing: want,
             score: scoreMatch(probe, want)
           })).filter((m) => m.score > 0).sort((a, b) => b.score - a.score).slice(0, 8);
-          const potentialValue = matches.reduce((sum, m) => sum + (Number(m.listing.estimatedValue) || 0), 0);
           return {
             query,
-            matches: matches.map((m) => ({
-              id: m.listing.id,
-              title: m.listing.title,
-              handle: m.listing.handle,
-              estimatedValue: m.listing.estimatedValue,
-              category: m.listing.category,
-              score: m.score
-            })),
-            peopleWanting: matches.length,
-            potentialValue
+            matches: matches.map((m) => m.listing),
+            peopleWanting: matches.length
           };
         });
         return json(request, env, { results, honest: true });
@@ -684,7 +775,7 @@ export default {
           title: clip(body.title, 120),
           summary: clip(body.summary, 800),
           conditionOrScope: clip(body.conditionOrScope, 400),
-          estimatedValue: Number(body.estimatedValue) || 0,
+          estimatedValue: body.estimatedValue === '' || body.estimatedValue == null ? 0 : (Number(body.estimatedValue) || 0),
           acceptsInTrade: clip(body.acceptsInTrade, 240),
           openToOffers: !!body.openToOffers,
           bulky: !!body.bulky,
@@ -701,6 +792,9 @@ export default {
           return json(request, env, { error: 'listings cannot include email, phone, or street address' }, 400);
         }
         if (listing.kind === 'have' && !listing.ownershipPhoto) return json(request, env, { error: 'HAVE listings need a timestamped ownership photo' }, 400);
+        if (listing.kind !== 'sale') listing.estimatedValue = Number(listing.estimatedValue) || 0;
+        if (listing.kind === 'sale' && !(listing.estimatedValue > 0)) return json(request, env, { error: 'For Sale listings need a price the member sets' }, 400);
+        if (listing.kind !== 'sale' && !listing.acceptsInTrade) return json(request, env, { error: 'Say what you would trade in return' }, 400);
         if (listing.linkedWantId) {
           const want = await env.DB.prepare("SELECT id, kind FROM listings WHERE id = ?").bind(listing.linkedWantId).first();
           if (!want || want.kind !== 'want') return json(request, env, { error: 'linked want not found' }, 400);
@@ -720,8 +814,8 @@ export default {
           if (!/^image\/(jpeg|png|webp)$/.test(body.photo.type)) return json(request, env, { error: 'photo must be jpeg, png, or webp' }, 400);
           const pid = crypto.randomUUID();
           await env.DB.prepare(
-            'INSERT INTO listing_photos (id, listing_id, content_type, bytes, created_at) VALUES (?, ?, ?, ?, ?)'
-          ).bind(pid, listing.id, body.photo.type, raw.buffer, new Date().toISOString()).run();
+            'INSERT INTO listing_photos (id, listing_id, content_type, bytes, photo_b64, created_at) VALUES (?, ?, ?, ?, ?, ?)'
+          ).bind(pid, listing.id, body.photo.type, raw, body.photo.data, new Date().toISOString()).run();
         }
         const listings = await allListings(env);
         const created = listings.find((l) => l.id === listing.id);
@@ -731,9 +825,14 @@ export default {
 
       const photoMatch = path.match(/^\/api\/swap\/photos\/([^/]+)$/);
       if (request.method === 'GET' && photoMatch) {
-        const row = await env.DB.prepare('SELECT content_type, bytes FROM listing_photos WHERE id = ?').bind(photoMatch[1]).first();
+        const member = await memberFromRequest(env, request);
+        if (!member) return json(request, env, { error: 'sign in required' }, 401);
+        const row = await env.DB.prepare('SELECT content_type, bytes, photo_b64 FROM listing_photos WHERE id = ?').bind(photoMatch[1]).first();
         if (!row) return json(request, env, { error: 'not found' }, 404);
-        return new Response(row.bytes, {
+        const payload = row.photo_b64
+          ? Uint8Array.from(atob(row.photo_b64), (c) => c.charCodeAt(0))
+          : row.bytes;
+        return new Response(payload, {
           headers: { 'content-type': row.content_type, 'cache-control': 'private, max-age=300', ...corsHeaders(request, env) }
         });
       }
@@ -1076,6 +1175,19 @@ export default {
         if (request.method === 'GET' && path === '/api/swap/admin/invites') {
           const rows = await env.DB.prepare('SELECT code, max_uses, uses, expires_at, note, created_at FROM invites ORDER BY created_at DESC').all();
           return json(request, env, { invites: rows.results || [] });
+        }
+
+        if (request.method === 'POST' && path === '/api/swap/admin/recovery') {
+          const body = await readJson(request);
+          const handle = handleOf(body.handle);
+          const member = await env.DB.prepare('SELECT * FROM members WHERE handle = ?').bind(handle).first();
+          if (!member) return json(request, env, { error: 'member not found' }, 404);
+          const code = randomToken(9);
+          const hash = await sha256Hex(code + (env.SESSION_SECRET || 'dev'));
+          await env.DB.prepare(
+            'INSERT INTO recovery_codes (code_hash, member_id, expires_at, used, created_at) VALUES (?, ?, ?, 0, ?)'
+          ).bind(hash, member.id, new Date(Date.now() + 24 * 3600 * 1000).toISOString(), new Date().toISOString()).run();
+          return json(request, env, { handle, code, expiresInHours: 24 });
         }
 
         if (request.method === 'POST' && path === '/api/swap/admin/allowlist') {

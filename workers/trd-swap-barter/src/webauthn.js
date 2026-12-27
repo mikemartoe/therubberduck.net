@@ -79,8 +79,18 @@ export function parseAttestation(attestationObject) {
   return {
     credId: b64url(credId),
     publicJwk: coseToJwk(cose),
-    signCount: (authData[33] << 24) | (authData[34] << 16) | (authData[35] << 8) | authData[36]
+    signCount: (authData[33] << 24) | (authData[34] << 16) | (authData[35] << 8) | authData[36],
+    authData
   };
+}
+
+export async function verifyRpId(authenticatorData, rpId) {
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(rpId)));
+  if (authenticatorData.length < 37) throw new Error('authenticator data too short');
+  for (let i = 0; i < 32; i++) {
+    if (authenticatorData[i] !== hash[i]) throw new Error('rpId hash mismatch');
+  }
+  if ((authenticatorData[32] & 0x01) === 0) throw new Error('user presence required');
 }
 
 export async function verifyClientData(clientDataJSON, expectedType, expectedChallenge, expectedOrigin) {

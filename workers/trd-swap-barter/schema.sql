@@ -89,6 +89,7 @@ CREATE TABLE IF NOT EXISTS listing_photos (
   listing_id TEXT NOT NULL,
   content_type TEXT NOT NULL,
   bytes BLOB NOT NULL,
+  photo_b64 TEXT,
   created_at TEXT NOT NULL
 );
 
@@ -166,6 +167,14 @@ CREATE TABLE IF NOT EXISTS public_keys (
   handle TEXT PRIMARY KEY,
   public_jwk TEXT NOT NULL,
   updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS recovery_codes (
+  code_hash TEXT PRIMARY KEY,
+  member_id TEXT NOT NULL,
+  expires_at TEXT NOT NULL,
+  used INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS rate_limits (

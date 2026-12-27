@@ -28,6 +28,9 @@ body.rx{
   -webkit-font-smoothing:antialiased;
 }
 body.rx a{color:var(--rx-silver)}
+body.rx .trd-onair{top:150px!important;left:10px!important}
+@media (min-width:900px){body.rx .trd-onair{top:92px!important;left:14px!important}}
+.rx-main{padding-bottom:calc(var(--rx-tab) + 72px)}
 .rx-preview{
   background:var(--rx-ruby-deep);
   color:var(--rx-white);
@@ -90,7 +93,7 @@ body.rx a{color:var(--rx-silver)}
 .rx-seg button{flex:1;background:transparent;color:var(--rx-silver);white-space:nowrap;padding:0 10px}
 .rx-seg button[aria-selected=true],.rx-seg button[aria-pressed=true]{background:var(--rx-ruby);color:#fff}
 .rx-pills{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
-.rx-pill{flex:none;padding:0 14px;background:var(--rx-card);color:var(--rx-white);border:1px solid var(--rx-line)}
+.rx-pill{flex:none;padding:0 14px;background:var(--rx-card);color:var(--rx-white);border:1px solid var(--rx-line);text-decoration:none;display:inline-flex;align-items:center}
 .rx-pill[aria-pressed=true]{background:var(--rx-ruby);border-color:var(--rx-ruby);color:#fff}
 .rx-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px}
 .rx-toolbar .rx-select{width:auto;min-width:140px}
@@ -103,7 +106,28 @@ body.rx a{color:var(--rx-silver)}
 .rx-card h3{margin:6px 0;font-size:17px;letter-spacing:-0.03em;color:var(--rx-white)}
 .rx-thumb{height:148px;border-radius:14px;background:var(--rx-surface);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .rx-thumb img{width:100%;height:100%;object-fit:contain}
-.rx-ph{color:var(--rx-mute);font-weight:700}
+.rx-art{display:block;width:100%;height:100%;background:
+  radial-gradient(circle at 30% 30%,rgba(216,220,227,.28),transparent 42%),
+  linear-gradient(160deg,#1C1D24,#0A0A0D 70%)}
+.rx-art-books{background:radial-gradient(circle at 70% 30%,rgba(229,9,20,.28),transparent 40%),linear-gradient(160deg,#2C2E38,#0A0A0D)}
+.rx-art-tools{background:radial-gradient(circle at 25% 70%,rgba(216,220,227,.32),transparent 38%),linear-gradient(200deg,#1C1D24,#000)}
+.rx-art-tech{background:radial-gradient(circle at 50% 40%,rgba(229,9,20,.22),transparent 46%),linear-gradient(180deg,#121318,#000)}
+.rx-art-garden{background:radial-gradient(circle at 40% 60%,rgba(216,220,227,.22),transparent 44%),linear-gradient(140deg,#1C1D24,#0A0A0D)}
+.rx-art-skills{background:radial-gradient(circle at 60% 35%,rgba(229,9,20,.2),transparent 40%),linear-gradient(180deg,#2C2E38,#121318)}
+.rx-terms{margin:6px 0;color:var(--rx-white);font-weight:650}
+.rx-statstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.rx-statstrip article{background:linear-gradient(180deg,rgba(44,46,56,.7),rgba(18,19,24,.95));border:1px solid var(--rx-line);border-radius:16px;padding:12px;text-align:center}
+.rx-statstrip b{display:block;font-size:28px;letter-spacing:-0.04em;background:linear-gradient(180deg,#fff,#D8DCE3 60%,#8E929E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rx-statstrip span{color:var(--rx-mute);font-size:12px;font-weight:650}
+.rx-have-cta{display:flex;flex-direction:column;gap:4px;margin:0 0 14px;padding:16px;border-radius:18px;text-decoration:none;border:1px solid rgba(229,9,20,.45);background:linear-gradient(180deg,rgba(229,9,20,.18),rgba(18,19,24,.95))}
+.rx-have-cta b{color:var(--rx-white);font-size:20px}
+.rx-have-cta span{color:var(--rx-silver)}
+.rx-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.rx-chip{min-height:36px;border:1px solid var(--rx-line);border-radius:999px;background:var(--rx-steel);color:var(--rx-white);padding:0 12px;cursor:pointer}
+.rx-explain ol{margin:8px 0 14px;padding-left:18px;color:var(--rx-silver)}
+.rx-admin-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.rx-admin-list li{padding:10px 12px;border:1px solid var(--rx-line);border-radius:12px;background:var(--rx-card);color:var(--rx-silver)}
+.rx-admin-list code{color:var(--rx-white)}
 .rx-meta{color:var(--rx-mute);font-size:13px}
 .rx-badge{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border-radius:999px;background:var(--rx-ruby);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em}
 .rx-badge.rx-wanted{background:transparent;color:var(--rx-white);border:1px solid var(--rx-silver);letter-spacing:.12em}

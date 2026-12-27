@@ -12,12 +12,17 @@
     for (var i = 1; i <= 5; i++) out += i <= full ? '★' : '☆';
     return out;
   }
+  function roleBit(label, role) {
+    if (!role || !role.count) return '<span>' + label + ' New</span>';
+    return '<span>' + label + ' ' + esc(role.stars.toFixed(1)) + ' (' + esc(role.deals) + ')</span>';
+  }
   function ratingHtml(agg) {
     if (!agg) return '';
+    if (!agg.overallCount) {
+      return '<div class="rx-rating"><b>New</b><span>Seller New</span><span>Buyer New</span><span>Barter New</span></div>';
+    }
     return '<div class="rx-rating"><b>' + esc(agg.overall.toFixed(1)) + '</b> <span class="rx-stars" aria-label="' + esc(agg.overall.toFixed(1)) + ' stars">' + stars(agg.overall) + '</span>' +
-      '<span>Seller ' + esc(agg.seller.stars.toFixed(1)) + ' (' + esc(agg.seller.deals) + ')</span>' +
-      '<span>Buyer ' + esc(agg.buyer.stars.toFixed(1)) + ' (' + esc(agg.buyer.deals) + ')</span>' +
-      '<span>Barter ' + esc(agg.barter.stars.toFixed(1)) + ' (' + esc(agg.barter.deals) + ')</span></div>';
+      roleBit('Seller', agg.seller) + roleBit('Buyer', agg.buyer) + roleBit('Barter', agg.barter) + '</div>';
   }
   function memberOf(data, handle) {
     return ((data && data.members) || []).filter(function (m) { return m.handle === handle; })[0] || { handle: handle };
