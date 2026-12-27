@@ -11,6 +11,13 @@
   "kv_namespaces": [
     { "binding": "EXIT", "id": "REPLACE_AFTER_wrangler_kv_namespace_create" }
   ],
+  "d1_databases": [
+    {
+      "binding": "INTEL",
+      "database_name": "trd-intel-db",
+      "database_id": "048cd27e-dab2-4116-982d-ccf5de578c9c"
+    }
+  ],
   "send_email": [
     {
       "name": "EMAIL",

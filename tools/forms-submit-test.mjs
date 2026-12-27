@@ -72,6 +72,7 @@ try {
         await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true }) });
       });
       await page.goto(base + '/suggest.html', { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => typeof window.trdFormContext === 'function', { timeout: 10000 });
       await page.waitForSelector('.trs-form textarea[name="suggestion"]', { timeout: 15000 });
       await page.fill('.trs-form textarea[name="suggestion"]', 'Please add a print stylesheet');
       await page.click('.trs-send');
@@ -90,6 +91,7 @@ try {
         await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true }) });
       });
       await page.goto(base + '/suggest.html', { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => typeof window.trdFormContext === 'function', { timeout: 10000 });
       await page.waitForSelector('.trs-form textarea[name="suggestion"]');
       await page.fill('.trs-form textarea[name="suggestion"]', 'Keep this suggestion');
       await page.click('.trs-send');
@@ -109,6 +111,7 @@ try {
         await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true }) });
       });
       await page.goto(base + '/sponsor.html', { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => typeof window.trdFormContext === 'function', { timeout: 10000 });
       await page.fill('#sp-form input[name="name"]', 'Pat Lee');
       await page.fill('#sp-form input[name="email"]', 'pat@example.com');
       await page.fill('#sp-form textarea[name="message"]', 'Interested in a year');
@@ -121,6 +124,7 @@ try {
         await route.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ success: false }) });
       });
       await page.goto(base + '/de/sponsor.html', { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => typeof window.trdFormContext === 'function', { timeout: 10000 });
       await page.fill('#sp-form input[name="name"]', 'Pat Lee');
       await page.fill('#sp-form input[name="email"]', 'pat@example.com');
       await page.fill('#sp-form textarea[name="message"]', 'Keep this note');
@@ -139,6 +143,7 @@ try {
         await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true }) });
       });
       await page.goto(base + '/swap-shop/', { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => typeof window.trdFormContext === 'function', { timeout: 10000 });
       await page.check('#ssu-form input[name="sauce"]');
       await page.fill('#ssu-email', 'sam@example.com');
       await page.click('#ssu-form .ssu-send');
@@ -150,6 +155,7 @@ try {
         await route.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ success: false }) });
       });
       await page.goto(base + '/swap-shop/', { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => typeof window.trdFormContext === 'function', { timeout: 10000 });
       await page.check('#ssu-form input[name="newsletter"]');
       await page.fill('#ssu-email', 'sam@example.com');
       await page.click('#ssu-form .ssu-send');
@@ -162,6 +168,7 @@ try {
   await withPage(browser, { width: 1280, height: 800 }, async (page) => {
     await mockApi(page, async () => {});
     await page.goto(base + '/sponsor.html', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => typeof window.trdFormContext === 'function', { timeout: 10000 });
     await page.fill('#sp-form input[name="name"]', 'Pat Lee');
     await page.fill('#sp-form input[name="email"]', 'pat@example.com');
     await page.fill('#sp-form textarea[name="message"]', 'Keep this note');

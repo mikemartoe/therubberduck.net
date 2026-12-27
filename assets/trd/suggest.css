@@ -3,7 +3,7 @@
    #trd-suggest, #trd-suggest-fx or .trs-dlg so page styles and these never collide.
    Include once per page, in <head>, before duckpod:
      <link rel="stylesheet" href="/assets/trd/suggest.css" data-trd-keep>
-     <script src="/assets/trd/suggest.js?v=ctxfix1" data-trd-keep></script>                      */
+     <script src="/assets/trd/suggest.js?v=signal1" data-trd-keep></script>                      */
 
 @font-face{font-family:'TRS Courier';src:url('/assets/trd/fonts/CourierPrime-Regular.woff2') format('woff2'),url('/assets/trd/fonts/CourierPrime-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'TRS Courier';src:url('/assets/trd/fonts/CourierPrime-Bold.woff2') format('woff2'),url('/assets/trd/fonts/CourierPrime-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
@@ -75,8 +75,8 @@
    standing on the duck's baseline and never taller than the duck (64px tall on desktop, 54px on phones: the height of the duck's
    own picture plus its glow; the duck button is 84px / 68px).
    At every width the box takes the bottom-right corner and the duck steps left of it
-   (html.trs-box-r moves .trd-sup; set by suggest.js?v=ctxfix1 only while the opener is shown).
-   If the album player or its "Drag me anywhere" hint is in the way, suggest.js?v=ctxfix1 lifts the box above the duck
+   (html.trs-box-r moves .trd-sup; set by suggest.js?v=signal1 only while the opener is shown).
+   If the album player or its "Drag me anywhere" hint is in the way, suggest.js?v=signal1 lifts the box above the duck
    (measures and sets --trs-r / --trs-b / --trs-lift). Without a duck it sits in the corner.
    Tooltip on hover/focus; one soft glow on first load only. */
 #trd-suggest-fx .trs-tab{

@@ -424,7 +424,7 @@ footer a{margin:0 6px;white-space:nowrap;color:#e9d8b2}
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://therubberduck.net/fr/sponsor.html#page","url":"https://therubberduck.net/fr/sponsor.html","name":"Sponsoring du site | Annonces format carte de visite, 50 $ par mois | The Rubber Duck™","description":"Sponsor therubberduck.net with a 2 x 3 inch digital ad, the size of a business card, on the Sponsors page: $50 a month, $100 for 3 months, $175 for 6 months or $500 for a full year. You pay, we write and design the ad, and it goes up after you approve it.","isPartOf":{"@id":"https://therubberduck.net/#website"},"publisher":{"@id":"https://therubberduck.net/#org"},"inLanguage":"fr-FR","breadcrumb":{"@id":"https://therubberduck.net/fr/sponsor.html#crumbs"}},{"@type":"BreadcrumbList","@id":"https://therubberduck.net/fr/sponsor.html#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://therubberduck.net/"},{"@type":"ListItem","position":2,"name":"Rubberduck Business &amp; Service Sponsors","item":"https://therubberduck.net/sponsor.html"}]}]}</script>
 <link rel="stylesheet" href="/assets/trd/sitenav.css?v=20261226ng">
-<script src="/assets/trd/analytics.js?v=ctxfix1" data-trd-keep></script>
+<script src="/assets/trd/analytics.js?v=20261221sb" data-trd-keep></script>
 <link rel="stylesheet" href="/assets/trd/i18n.css?v=20261126sl">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1311,7 +1311,6 @@ var SPONSOR = {
     fetch(SPONSOR.FORM_ENDPOINT,opts)
       .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(r.ok&&(j.success===true||String(j.success)==='true'))return j;throw new Error('refused')})})
       .then(function(j){clearTimeout(timer);f.reset();msg.textContent='Thank you, '+nm.split(/\s+/)[0]+'. Your note is in. We will reply by email soon.';
-        try{if(window.trdFormSubmitEvent)window.trdFormSubmitEvent('sponsor',j&&j.id)}catch(x){}
         if(window.trdTrack)try{trdTrack('event/sponsor-inquiry','Sponsor inquiry sent')}catch(e){}},
         function(){clearTimeout(timer);msg.innerHTML='That did not go through. Please try again in a minute, or message <a href="https://x.com/TheRubberDuck79">@TheRubberDuck79</a> on X.'})
       .then(function(){busy=false;btn.disabled=false;btn.textContent='Send it'});

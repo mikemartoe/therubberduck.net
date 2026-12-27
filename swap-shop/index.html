@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/assets/swap-shop/swap-shop-apple.css?v=20261226a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Rubber Duck Swap Shop & Exchange", "url": "https://therubberduck.net/swap-shop/", "isPartOf": {"@type": "WebSite", "name": "The Rubber Duck", "url": "https://therubberduck.net/"}}</script>
 <script data-goatcounter="https://therubberduck.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="/assets/trd/analytics.js?v=ctxfix1" data-trd-keep></script>
+<script src="/assets/trd/analytics.js?v=20261221sb" data-trd-keep></script>
 <link rel="stylesheet" href="/assets/xrp/xrp-buttons.css?v=1">
 </head>
 <body class="ss">
@@ -129,7 +129,6 @@
       .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(r.ok&&(j.success===true||String(j.success)==='true'))return j;throw new Error('refused')})})
       .then(function(j){
         clearTimeout(timer);
-        try{if(window.trdFormSubmitEvent)window.trdFormSubmitEvent('signup',j&&j.id)}catch(x){}
         var extra='';
         if(E.newsletter.checked||E.sauce.checked) extra+=' To also get it straight from Substack, <a href="https://therubberduck78.substack.com/subscribe?email='+encodeURIComponent(em)+'" target="_blank" rel="noopener">press subscribe on Substack</a>.';
         if(E.prayer.checked) extra+=' To confirm Evening Prayer, you can also use the <a href="/scripture.html">Daily Evening Scripture signup</a>.';

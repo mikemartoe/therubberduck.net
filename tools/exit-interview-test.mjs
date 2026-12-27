@@ -83,6 +83,7 @@ try {
         });
       });
       await openDebrief(page, base);
+      await page.waitForFunction(() => typeof window.trdFormContext === 'function', { timeout: 10000 });
       await page.fill('#trd-exit textarea[name="review"]', 'Keep this answer');
       await page.click('#trd-exit .xe-send');
       await page.waitForSelector('#trd-exit.is-done', { timeout: 5000 });

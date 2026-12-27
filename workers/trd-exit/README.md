@@ -6,6 +6,8 @@ Those forms used to post straight to FormSubmit.co. That host now answers the br
 
 Each saved row is tagged with `type`: `exit`, `suggestion`, `sponsor`, or `signup`. After a successful save, the Worker emails `NOTIFY_EMAIL` in the background from `forms@therubberduck.net`. A missing or failed email never fails the visitor's submission.
 
+The Worker also binds the existing TRD Intelligence D1 database `trd-intel-db`. After the KV save, it looks up the visit by `context.sid` and `context.vid`, fills landing path, first external referrer, UTM values, visit seconds, last search, and search count, then writes one `form_submit` event for that session. A missing session or any D1 error is ignored.
+
 ## Deploy order
 
 1. Create the KV namespace:
@@ -15,10 +17,11 @@ Each saved row is tagged with `type`: `exit`, `suggestion`, `sponsor`, or `signu
    `npx wrangler secret put EXIT_READ_TOKEN`
    `npx wrangler secret put NOTIFY_EMAIL`
 4. Confirm Email Sending is enabled for `therubberduck.net` and that `forms@therubberduck.net` can send. The domain already uses Cloudflare Email Routing; sending still needs Email Service onboarded for this domain.
-5. Deploy this Worker **before** the site starts posting to `/api/exit`:
+5. The D1 binding uses the existing `trd-intel-db` database. Do not create a new database.
+6. Deploy this Worker **before** the site starts posting to `/api/exit`:
    `npx wrangler deploy`
-6. Confirm `GET https://therubberduck.net/api/exit/health` returns `{"ok":true,"service":"trd-exit"}`.
-7. Then publish the site assets (`exit-interview.js`, `suggest.js`, sponsor pages, Swap Shop signup, `sw.js`, cache-bust query).
+7. Confirm `GET https://therubberduck.net/api/exit/health` returns `{"ok":true,"service":"trd-exit"}`.
+8. Then publish the site assets (`form-context.js`, `exit-interview.js`, `suggest.js`, sponsor pages, Swap Shop signup, `sw.js`, cache-bust query).
 
 Read saved rows with:
 

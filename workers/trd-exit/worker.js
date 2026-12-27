@@ -224,9 +224,63 @@ async function save(request, env, origin, ctx) {
   };
   await env.EXIT.put('sub:' + type + ':' + row.at + ':' + row.id, JSON.stringify(row));
   console.log(JSON.stringify({ event: 'form_saved', id: row.id, type }));
-  if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(notify(env, row));
-  else notify(env, row);
+  const background = Promise.all([notify(env, row), enrichFromIntel(env, row)]);
+  if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(background);
+  else background.catch(() => {});
   return json({ success: true, id: row.id, type }, 200, origin);
+}
+
+async function enrichFromIntel(env, row) {
+  try {
+    if (!env.INTEL || !row.context || !row.context.sid || !row.context.vid) return;
+    const session = await env.INTEL.prepare(
+      'SELECT session_id, visitor_id, ip_hash, started_at, landing_path, referrer, referrer_host, utm_source, utm_medium, utm_campaign FROM sessions WHERE session_id = ? AND visitor_id = ?'
+    ).bind(row.context.sid, row.context.vid).first();
+    if (!session) return;
+    const last = await env.INTEL.prepare(
+      "SELECT query, room, result_count, ts FROM events WHERE session_id = ? AND event_type = 'search' ORDER BY ts DESC LIMIT 1"
+    ).bind(session.session_id).first();
+    const countRow = await env.INTEL.prepare(
+      "SELECT COUNT(*) AS c FROM events WHERE session_id = ? AND event_type = 'search'"
+    ).bind(session.session_id).first();
+    const context = { ...row.context };
+    if (session.landing_path) context.landing_path = clip(session.landing_path, 256);
+    if (session.referrer_host && session.referrer) context.first_referrer = clip(session.referrer, 400);
+    if (session.utm_source) context.utm_source = clip(session.utm_source, 64);
+    if (session.utm_medium) context.utm_medium = clip(session.utm_medium, 64);
+    if (session.utm_campaign) context.utm_campaign = clip(session.utm_campaign, 64);
+    if (Number.isFinite(Number(session.started_at))) {
+      context.visit_seconds = Math.max(0, Math.round((Date.now() - Number(session.started_at)) / 1000));
+    }
+    context.search_count = Number(countRow && countRow.c) || 0;
+    if (last) {
+      context.last_search = {
+        query: clip(last.query, 180),
+        room: clip(last.room, 40),
+        result_count: last.result_count == null ? null : Number(last.result_count),
+        timestamp: Number(last.ts) || 0
+      };
+    }
+    const updated = { ...row, context };
+    await env.EXIT.put('sub:' + row.type + ':' + row.at + ':' + row.id, JSON.stringify(updated));
+    await env.INTEL.prepare(
+      'INSERT INTO events (ts, session_id, visitor_id, ip_hash, event_type, path, room, target, query, result_count, meta_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+    ).bind(
+      Date.now(),
+      session.session_id,
+      session.visitor_id,
+      session.ip_hash,
+      'form_submit',
+      clip(row.context.path, 256),
+      '',
+      row.type,
+      '',
+      null,
+      JSON.stringify({ submission_id: row.id })
+    ).run();
+  } catch (err) {
+    console.error(JSON.stringify({ event: 'form_intel_enrich_failed', id: row.id, message: String(err && err.message || err) }));
+  }
 }
 
 async function report(request, env, origin) {

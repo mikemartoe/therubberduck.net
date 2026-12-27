@@ -411,7 +411,7 @@
         var m = String(j.message || '');
         throw new Error(/activat/i.test(m) ? 'activation' : 'refused');
       });
-    }).then(function (j) { clearTimeout(timer); try { if (W.trdFormSubmitEvent) W.trdFormSubmitEvent('suggestion', j && j.id); } catch (x) {} return true; }, function (err) { clearTimeout(timer); throw err; });
+    }).then(function () { clearTimeout(timer); return true; }, function (err) { clearTimeout(timer); throw err; });
   }
   on(form, 'submit', function (e) {
     e.preventDefault();
@@ -481,6 +481,13 @@
   /* ================= start ================= */
   if (D.readyState === 'loading') on(D, 'DOMContentLoaded', boot); else boot();
   W.trdSuggest = { open: open, close: close, config: CONFIG };
+  if (!D.querySelector('script[src*="/assets/trd/form-context.js"]')) {
+    var fc = D.createElement('script');
+    fc.src = '/assets/trd/form-context.js?v=ctxfix1';
+    fc.defer = true;
+    fc.setAttribute('data-trd-keep', '');
+    (D.head || D.documentElement).appendChild(fc);
+  }
   if (!D.querySelector('script[src*="/assets/trd/exit-interview.js"]')) {
     var ex = D.createElement('script');
     ex.src = '/assets/trd/exit-interview.js?v=ctxfix1';

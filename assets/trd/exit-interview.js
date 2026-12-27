@@ -247,7 +247,6 @@
       setBusy(false);
       root.classList.add('is-done');
       mark();
-      try { if (W.trdFormSubmitEvent) W.trdFormSubmitEvent('exit', j && j.id); } catch (x) {}
       try { root.querySelector('.xe-close').focus(); } catch (x) {}
     }, function () {
       W.clearTimeout(timer);

@@ -35,8 +35,46 @@ function ctx() {
 }
 
 const sent = [];
+const intelEvents = [];
+function intelDb({ fail = false } = {}) {
+  return {
+    prepare(sql) {
+      const stmt = {
+        sql,
+        args: [],
+        bind(...args) { stmt.args = args; return stmt; },
+        async first() {
+          if (fail) throw new Error('d1 down');
+          if (sql.includes('FROM sessions')) {
+            if (stmt.args[0] === 'sid-1' && stmt.args[1] === 'vid-1') {
+              return {
+                session_id: 'sid-1', visitor_id: 'vid-1', ip_hash: 'abc123',
+                started_at: Date.now() - 45000,
+                landing_path: '/ledger.html', referrer: 'https://example.com/from',
+                referrer_host: 'example.com', utm_source: 'x', utm_medium: 'social', utm_campaign: 'drop'
+              };
+            }
+            return null;
+          }
+          if (sql.includes("event_type = 'search'") && sql.includes('ORDER BY')) {
+            return { query: 'epstein', room: 'ledger', result_count: 3, ts: 1700000000000 };
+          }
+          if (sql.includes('COUNT(*)')) return { c: 2 };
+          return null;
+        },
+        async run() {
+          if (fail) throw new Error('d1 down');
+          intelEvents.push({ sql, args: stmt.args });
+          return { success: true };
+        }
+      };
+      return stmt;
+    }
+  };
+}
 const env = {
   EXIT: kv(),
+  INTEL: intelDb(),
   EXIT_READ_TOKEN: 'test-token',
   NOTIFY_EMAIL: 'notify@example.com',
   EMAIL: {
@@ -81,6 +119,17 @@ assert.equal(storedExitRow.context.country, 'US');
 assert.equal(storedExitRow.context.timezone, 'America/Chicago');
 assert.equal(storedExitRow.context.device, 'desktop');
 assert.equal(storedExitRow.context.opened_by, 'exit-intent');
+assert.equal(storedExitRow.context.landing_path, '/ledger.html');
+assert.equal(storedExitRow.context.first_referrer, 'https://example.com/from');
+assert.equal(storedExitRow.context.utm_source, 'x');
+assert.equal(storedExitRow.context.search_count, 2);
+assert.equal(storedExitRow.context.last_search.query, 'epstein');
+assert.equal(intelEvents.length, 1);
+assert.equal(intelEvents[0].args[4], 'form_submit');
+assert.equal(intelEvents[0].args[7], 'exit');
+assert.equal(intelEvents[0].args[3], 'abc123');
+assert.equal(JSON.parse(intelEvents[0].args[10]).submission_id, savedBody.id);
+assert.equal(String(intelEvents[0].args[10]).includes('Solid'), false);
 
 const c2 = ctx();
 const suggestion = await worker.fetch(req('/api/exit', {
@@ -168,5 +217,18 @@ const savedDespiteMail = await worker.fetch(req('/api/exit', {
 }), failing, c6);
 assert.equal(savedDespiteMail.status, 200);
 await Promise.all(c6.pending);
+
+const d1Fail = {
+  EXIT: kv(),
+  INTEL: intelDb({ fail: true }),
+  EXIT_READ_TOKEN: 'test-token'
+};
+const c7 = ctx();
+const savedDespiteD1 = await worker.fetch(req('/api/exit', {
+  method: 'POST',
+  body: { type: 'suggestion', suggestion: 'Still save', context: { sid: 'sid-1', vid: 'vid-1' } }
+}), d1Fail, c7);
+assert.equal(savedDespiteD1.status, 200);
+await Promise.all(c7.pending);
 
 console.log('trd-exit worker tests passed');

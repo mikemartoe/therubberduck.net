@@ -55,7 +55,7 @@
   // --- Swap Shop "before you leave" note (PREVIEW 2026-12-21, preview/swap-shop-open-badge) ---
   if (!document.querySelector('script[src*="/assets/trd/swap-shop-note.js"]')) {
     var sn = document.createElement('script');
-    sn.src = '/assets/trd/swap-shop-note.js?v=20261221a';
+    sn.src = '/assets/trd/swap-shop-note.js?v=20261227mb';
     sn.defer = true;
     sn.setAttribute('data-trd-keep', '');
     (document.head || document.documentElement).appendChild(sn);
@@ -63,16 +63,9 @@
   // --- TRD Intelligence first-party beacon (salted IP hashes on edge; zero cookies) ---
   if (!document.querySelector('script[src*="/assets/trd/intel.js"]')) {
     var ti = document.createElement('script');
-    ti.src = '/assets/trd/intel.js?v=ctxfix1';
+    ti.src = '/assets/trd/intel.js?v=20261221a';
     ti.defer = true;
     ti.setAttribute('data-trd-keep', '');
     (document.head || document.documentElement).appendChild(ti);
-  }
-  if (!document.querySelector('script[src*="/assets/trd/form-context.js"]')) {
-    var fc = document.createElement('script');
-    fc.src = '/assets/trd/form-context.js?v=ctxfix1';
-    fc.defer = true;
-    fc.setAttribute('data-trd-keep', '');
-    (document.head || document.documentElement).appendChild(fc);
   }
 })();

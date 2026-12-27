@@ -67,53 +67,6 @@
     var room = classifyRoom(path);
     var params = null;
     try { params = new URLSearchParams(location.search); } catch (_) {}
-    var VISIT_KEY = 'trd_visit';
-
-    function readVisit() {
-      try { return JSON.parse(sessionStorage.getItem(VISIT_KEY) || 'null'); } catch (_) { return null; }
-    }
-    function writeVisit(v) {
-      try { sessionStorage.setItem(VISIT_KEY, JSON.stringify(v)); } catch (_) {}
-    }
-    function rememberVisitStart() {
-      try {
-        var cur = readVisit();
-        if (cur && cur.sid === ids.sid) return;
-        var ref = document.referrer || '';
-        var external = '';
-        try {
-          if (ref) {
-            var u = new URL(ref);
-            if (u.hostname && u.hostname.indexOf('therubberduck.net') === -1) external = String(ref).slice(0, 400);
-          }
-        } catch (_) {}
-        writeVisit({
-          sid: ids.sid,
-          landing_path: path,
-          first_referrer: external,
-          utm_source: params ? String(params.get('utm_source') || '').slice(0, 64) : '',
-          utm_medium: params ? String(params.get('utm_medium') || '').slice(0, 64) : '',
-          utm_campaign: params ? String(params.get('utm_campaign') || '').slice(0, 64) : '',
-          search_count: 0,
-          started_at: Date.now()
-        });
-      } catch (_) {}
-    }
-    function rememberSearch(q, roomName, rc) {
-      try {
-        var cur = readVisit();
-        if (!cur || cur.sid !== ids.sid) return;
-        cur.search_count = (Number(cur.search_count) || 0) + 1;
-        cur.last_search = {
-          query: String(q || '').slice(0, 180),
-          room: String(roomName || room || '').slice(0, 40),
-          result_count: rc != null && isFinite(Number(rc)) ? Number(rc) : null,
-          timestamp: Date.now()
-        };
-        writeVisit(cur);
-      } catch (_) {}
-    }
-    rememberVisitStart();
 
     var metaBase = {
       sid: ids.sid,
@@ -294,7 +247,6 @@
             if (!q || q.length < 2 || q === lastQ) return;
             lastQ = q;
             var rc = parseCountEl(countId, emptyId);
-            rememberSearch(q, roomName, rc);
             push('search', { r: roomName, q: q.slice(0, 180), rc: rc });
           }, 800);
         }, { passive: true });
@@ -316,7 +268,6 @@
             if (!q) return;
             var out = document.getElementById('ft-out');
             var hits = out ? out.querySelectorAll('.ft-hit').length : null;
-            rememberSearch(q, 'search', hits);
             push('search', { r: 'search', q: q.slice(0, 180), rc: hits });
           }, 300);
         });
@@ -486,12 +437,5 @@
         push(hbType, { r: room, k: path, m: { sec: hbCount * 30 } });
       }, 30000);
     }
-
-    try {
-      window.trdIntel = {
-        event: function (type, opts) { try { push(type, opts || {}); } catch (_) {} },
-        visit: function () { return readVisit(); }
-      };
-    } catch (_) {}
   } catch (_) {}
 })();
