@@ -4,7 +4,7 @@
      offline page is shown instead. Drop pages are never cached here.
    - Everything else goes straight to the network (normal HTTP caching).
    - Handles push alerts (new drops, daily Deltas digest). */
-var VERSION = 'trd-shell-20261227o';
+var VERSION = 'trd-shell-20261227p';
 var SHELL = [
   '/offline.html',
   '/assets/trd/pwa.css?v=20261030a',
@@ -50,6 +50,7 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.indexOf('/api/') === 0) return;
   if (req.mode === 'navigate') {
     /* Never show the offline page for a hiccup: retry the page twice, and only
        fall back to offline.html when the device itself reports no connection.

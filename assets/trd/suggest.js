@@ -5,7 +5,7 @@
    every body swap, so a half-written card is never lost.
    Include once per page, in <head>, BEFORE duckpod.js:
      <link rel="stylesheet" href="/assets/trd/suggest.css" data-trd-keep>
-     <script src="/assets/trd/suggest.js?v=signal1" data-trd-keep></script>
+     <script src="/assets/trd/suggest.js?v=ctxfix1" data-trd-keep></script>
    Direct link: https://therubberduck.net/suggest.html (a page with <body data-trs-page>) opens the card on load
    and holds the wooden box in its own <div id="trs-slot">. Share bar: once the card is open, a Share row
    (assets/trd/share.js, loaded on first open if the page has not loaded it) sits beside Close and always
@@ -14,21 +14,14 @@
   'use strict';
 
   /* ======================= CONFIG: edit here ===========================
-     ENDPOINT: where cards are posted (FormSubmit.co, free, no account).
-       NEEDS ONE-TIME ACTIVATION. The first card ever sent from the live site
-       makes FormSubmit email therubberduk@gmail.com an "Activate Form" link.
-       Click it once; cards sent before that are delivered after activation.
-       Optional, after activation: FormSubmit's email also gives a random
-       string. Swap it in for the address below to keep the address out of
-       the page source:  'https://formsubmit.co/ajax/<random-string>'
-       (FormSubmit treats that as a new form, so it may ask to activate once more.)
+     ENDPOINT: same-origin Worker that stores Suggestion Box cards (workers/trd-exit/).
      Set ENDPOINT to '' to switch sending off (the card says the box is closed).
      SHOW_TAB: the "Suggestions" opener, a small hand-painted suggestion box beside the support duck
        on every page and at every width (never taller than the duck; a little smaller on phones).
        The box takes the bottom-right corner and the duck steps left of it at every width.
        If the album player is in the way the box stands above the duck instead.  */
   var CONFIG = {
-    ENDPOINT: 'https://formsubmit.co/ajax/therubberduk@gmail.com',
+    ENDPOINT: '/api/exit',
     SUBJECT: 'Suggestion Box: therubberduck.net',
     SHOW_TAB: true,
     SHARE_URL: 'https://therubberduck.net/suggest.html',          // what the in-box Share row shares
@@ -397,19 +390,28 @@
     if (!CONFIG.ENDPOINT) return Promise.reject(new Error('closed'));
     var em = inEmail.value.trim(), nm = inName.value.trim();
     var data = {
-      _subject: CONFIG.SUBJECT, _template: 'table', _captcha: 'false',
+      type: 'suggestion',
       suggestion: ta.value.trim(),
       name: nm || '(not given)',
-      page: location.href
+      page: location.href,
+      _honey: ''
     };
     if (em) { data.email = em; data._replyto = em; }
-    return fetch(CONFIG.ENDPOINT, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data)
-    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
-      if (r.ok && String(j.success) === 'true') return true;              // FormSubmit answers 200 + "false" on refusals
-      var m = String(j.message || '');
-      throw new Error(/activat/i.test(m) ? 'activation' : 'refused');
-    }); });
+    try { if (W.trdFormContext) data.context = W.trdFormContext(); } catch (x) {}
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = _st(function () { if (ctrl) try { ctrl.abort(); } catch (x) {} }, 12000);
+    var opts = {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data), credentials: 'same-origin'
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(CONFIG.ENDPOINT, opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.ok && (j.success === true || String(j.success) === 'true')) return j;
+        var m = String(j.message || '');
+        throw new Error(/activat/i.test(m) ? 'activation' : 'refused');
+      });
+    }).then(function () { clearTimeout(timer); return true; }, function (err) { clearTimeout(timer); throw err; });
   }
   on(form, 'submit', function (e) {
     e.preventDefault();
@@ -479,9 +481,16 @@
   /* ================= start ================= */
   if (D.readyState === 'loading') on(D, 'DOMContentLoaded', boot); else boot();
   W.trdSuggest = { open: open, close: close, config: CONFIG };
+  if (!D.querySelector('script[src*="/assets/trd/form-context.js"]')) {
+    var fc = D.createElement('script');
+    fc.src = '/assets/trd/form-context.js?v=ctxfix1';
+    fc.defer = true;
+    fc.setAttribute('data-trd-keep', '');
+    (D.head || D.documentElement).appendChild(fc);
+  }
   if (!D.querySelector('script[src*="/assets/trd/exit-interview.js"]')) {
     var ex = D.createElement('script');
-    ex.src = '/assets/trd/exit-interview.js?v=20261227mb';
+    ex.src = '/assets/trd/exit-interview.js?v=ctxfix1';
     ex.defer = true;
     ex.setAttribute('data-trd-keep', '');
     (D.head || D.documentElement).appendChild(ex);
