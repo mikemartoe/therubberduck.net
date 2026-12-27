@@ -25,8 +25,10 @@ Add a new weekly issue
    Dates are YYYY-MM-DD. "published" is the date in Eastern time.
 2. Run:  python3 tools/newsletter-archive-build.py
    Add --check to confirm newsletter/index.html is up to date without writing it.
-3. Update the "read the latest Duck Sauce newsletter" link in the .sig-letter block of
-   newsroom.html so it points to the new latest issue.
+3. The same run points the "read the latest Duck Sauce newsletter" link in the
+   .sig-letter block of newsroom.html at the newest issue in issues.json. A small
+   script on newsroom.html also reads /newsletter/issues.json in the browser, so the
+   link follows the newest issue even before the next build.
 
 The page header and footer are copied from newsroom.html on every build, so the archive
 keeps the site's current chrome. This script does not touch sitemaps, sw.js or locale pages.
@@ -292,6 +294,18 @@ def render(issues):
 """
 
 
+def point_latest_link(newsroom, issues):
+    """Point the static "read the latest Duck Sauce newsletter" href in newsroom.html at the newest issue."""
+    if not issues:
+        return newsroom
+    latest = issues[0]["url"]
+    pat = re.compile(r'(<a class="sig-letter-go" href=")([^"]*)("[^>]*>read the latest Duck Sauce newsletter</a>)')
+    found = pat.findall(newsroom)
+    if len(found) != 1:
+        sys.exit(f"expected one 'read the latest Duck Sauce newsletter' link in newsroom.html, found {len(found)}")
+    return pat.sub(lambda m: m.group(1) + html.escape(latest, quote=True) + m.group(3), newsroom, count=1)
+
+
 def main():
     ap = argparse.ArgumentParser(description="Build /newsletter/index.html from newsletter/issues.json.")
     ap.add_argument("--check", action="store_true", help="exit 1 if newsletter/index.html is out of date; write nothing")
@@ -299,12 +313,23 @@ def main():
     issues = load_issues()
     page = render(issues)
     old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else None
+    newsroom_old = open(CHROME, encoding="utf-8").read()
+    newsroom_new = point_latest_link(newsroom_old, issues)
     if args.check:
+        stale = False
         if old != page:
             print("newsletter/index.html is out of date; run python3 tools/newsletter-archive-build.py")
+            stale = True
+        if newsroom_new != newsroom_old:
+            print("the latest Duck Sauce link in newsroom.html is out of date; run python3 tools/newsletter-archive-build.py")
+            stale = True
+        if stale:
             sys.exit(1)
-        print("newsletter/index.html is up to date")
+        print("newsletter/index.html and the newsroom.html latest link are up to date")
         return
+    if newsroom_new != newsroom_old:
+        open(CHROME, "w", encoding="utf-8").write(newsroom_new)
+        print(f"updated the latest Duck Sauce link in newsroom.html ({issues[0]['url']})")
     if old == page:
         print(f"newsletter/index.html unchanged ({len(issues)} issues)")
         return

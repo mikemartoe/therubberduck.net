@@ -432,7 +432,7 @@
     add('link', { rel: 'stylesheet', href: '/assets/trd/signup-pop.css?v=20261123f2' });
   }
   if (!D.querySelector('script[src*="signup-pop.js"]')) {
-    add('script', { src: '/assets/trd/signup-pop.js?v=nl3', defer: '' });
+    add('script', { src: '/assets/trd/signup-pop.js?v=20261227ds1', defer: '' });
   }
   // --- Swap Shop "before you leave" note (PREVIEW 2026-12-21, preview/swap-shop-open-badge) ---
   if (!document.querySelector('script[src*="/assets/trd/swap-shop-note.js"]')) {
