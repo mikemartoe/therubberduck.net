@@ -1,111 +1,167 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>THE SIGNAL | The Rubber Duck</title>
+    <title>THE SIGNAL | breaking news, a narrative tracker by The Rubber Duck</title>
     <link>https://therubberduck.net/newsroom.html</link>
     <atom:link href="https://therubberduck.net/newsroom/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>original news, commentary and dispatches by the rubber duck.</description>
+    <description>breaking news and a narrative tracker by the rubber duck. stories tracked as they break, with original news, commentary and dispatches.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 27 Dec 2026 08:20:00 -0500</lastBuildDate>
-    <image><url>https://therubberduck.net/favicon-192.png</url><title>THE SIGNAL | The Rubber Duck</title><link>https://therubberduck.net/newsroom.html</link></image>
+    <lastBuildDate>Sun, 27 Dec 2026 18:00:00 -0500</lastBuildDate>
+    <image><url>https://therubberduck.net/favicon-192.png</url><title>THE SIGNAL | breaking news, a narrative tracker by The Rubber Duck</title><link>https://therubberduck.net/newsroom.html</link></image>
+    <item>
+      <title>FAA reroutes flights into South Florida airports through 9 PM ET and cites only "special operations"</title>
+      <link>https://therubberduck.net/newsroom/faa-south-florida-reroutes-special-operations/</link>
+      <guid isPermaLink="true">https://therubberduck.net/newsroom/faa-south-florida-reroutes-special-operations/</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 -0500</pubDate>
+      <dc:date>2026-12-27T18:00:00-05:00</dc:date>
+      <atom:updated>2026-12-27T18:00:00-05:00</atom:updated>
+      <dc:creator>The Rubber Duck</dc:creator>
+      <category>news</category>
+      <description>the FAA has required reroutes for flights into South Florida airports, most of them through 9 PM ET Sunday, and the advisories give the reason only as "special operations" or "special ops." routes from the north into Fort Lauderdale and Miami join arrival paths that run south over the Atlantic. most listed routes into Boca Raton come in from the north and west on the VUUDU THREE arrival, and one Boca route comes in from the east by way of Freeport. a separate VIP flight restriction around West Palm Beach runs through 11:59 PM ET on Jan. 3, 2027. the FAA does not say the reroutes are tied to that restriction.</description>
+      <enclosure url="https://therubberduck.net/newsroom/faa-south-florida-reroutes-special-operations/hero.png?v=brk3" type="image/png" length="130752"/>
+    </item>
+    <item>
+      <title>Trump says he will ban money transfers to Somalia through an upcoming executive order</title>
+      <link>https://therubberduck.net/newsroom/trump-somalia-remittances-ban-upcoming-executive-order/</link>
+      <guid isPermaLink="true">https://therubberduck.net/newsroom/trump-somalia-remittances-ban-upcoming-executive-order/</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 -0500</pubDate>
+      <dc:date>2026-12-27T18:00:00-05:00</dc:date>
+      <atom:updated>2026-12-27T18:00:00-05:00</atom:updated>
+      <dc:creator>The Rubber Duck</dc:creator>
+      <category>news</category>
+      <description>at 12:02 PM ET Sunday, President Trump posted on Truth Social that he is directing his administration to ban money transfers, or remittances, from the United States to Somalia. he said the ban "will soon be fully-implemented via an upcoming Executive Order." as of about 5:50 PM ET, no such order appeared on the Federal Register's list of executive orders or on the White House presidential actions page.</description>
+      <enclosure url="https://therubberduck.net/newsroom/trump-somalia-remittances-ban-upcoming-executive-order/hero.png?v=brk3" type="image/png" length="121291"/>
+    </item>
+    <item>
+      <title>Trump says he won't sign the chip export bill but will let it become law</title>
+      <link>https://therubberduck.net/newsroom/trump-will-not-sign-chip-export-bill-allows-it-to-become-law/</link>
+      <guid isPermaLink="true">https://therubberduck.net/newsroom/trump-will-not-sign-chip-export-bill-allows-it-to-become-law/</guid>
+      <pubDate>Sun, 27 Dec 2026 18:00:00 -0500</pubDate>
+      <dc:date>2026-12-27T18:00:00-05:00</dc:date>
+      <atom:updated>2026-12-27T18:00:00-05:00</atom:updated>
+      <dc:creator>The Rubber Duck</dc:creator>
+      <category>news</category>
+      <description>at 4:26 PM ET Sunday, President Trump posted on Truth Social that he is "not going to sign the Export Controls Modernization Act of 2026" but will "allow this misguided Legislation to move forward." AP reported the bill will become law on Jan. 1. Congress.gov shows the bill, S. 6088, was presented to the president on Dec. 21.</description>
+      <enclosure url="https://therubberduck.net/newsroom/trump-will-not-sign-chip-export-bill-allows-it-to-become-law/hero.png?v=brk3" type="image/png" length="119283"/>
+    </item>
     <item>
       <title>a U.S. warship off Cuba led one front page all morning. most others did not lead with it</title>
       <link>https://therubberduck.net/newsroom/cuba-warship-florida-tankers-and-a-decision-weeks-away/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/cuba-warship-florida-tankers-and-a-decision-weeks-away/</guid>
       <pubDate>Sun, 27 Dec 2026 08:20:00 -0500</pubDate>
+      <dc:date>2026-12-27T08:20:00-05:00</dc:date>
+      <atom:updated>2026-12-27T18:00:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
-      <description>the Drudge Report led every snapshot from 4:15 to 7:15 AM ET Sunday with &quot;US WARSHIP OFF CUBA&quot; and &quot;AIR FORCE TANKERS LAND IN FLORIDA.&quot; AP and CNN carried Cuba stories, but neither led with Cuba, and the New York Times front page carried no Cuba headline. NBC News reported on Dec 24 that President Trump said his administration would &quot;figure it out&quot; over the next couple of weeks whether military action against Cuba is needed, and Breitbart&#x27;s headline Saturday night put that as a decision in the &quot;next couple of weeks.&quot; here is what is on the record, how several headlines changed between 4:15 and 7:15 AM ET, and which reports are still unconfirmed.</description>
-      <enclosure url="https://therubberduck.net/newsroom/cuba-warship-florida-tankers-and-a-decision-weeks-away/hero.png?v=signal1" type="image/png" length="148503"/>
+      <description>the Drudge Report led every snapshot from 4:15 to 7:15 AM ET Sunday with "US WARSHIP OFF CUBA" and "AIR FORCE TANKERS LAND IN FLORIDA." AP and CNN carried Cuba stories, but neither led with Cuba, and the New York Times front page carried no Cuba headline. NBC News reported on Dec 24 that President Trump said his administration would "figure it out" over the next couple of weeks whether military action against Cuba is needed, and Breitbart's headline Saturday night put that as a decision in the "next couple of weeks." here is what is on the record, how several headlines changed between 4:15 and 7:15 AM ET, and which reports are still unconfirmed.</description>
+      <enclosure url="https://therubberduck.net/newsroom/cuba-warship-florida-tankers-and-a-decision-weeks-away/hero.png?v=signal1" type="image/png" length="148412"/>
     </item>
     <item>
       <title>did CBS get the Iowa lead plume story wrong? EPA and the White House say yes</title>
       <link>https://therubberduck.net/newsroom/did-cbs-get-the-iowa-lead-plume-story-wrong/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/did-cbs-get-the-iowa-lead-plume-story-wrong/</guid>
       <pubDate>Thu, 24 Dec 2026 08:20:00 -0500</pubDate>
+      <dc:date>2026-12-24T08:20:00-05:00</dc:date>
+      <atom:updated>2026-12-24T08:20:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
-      <description>CBS News Chicago reported that scientists who helped build the EPA&#x27;s air detection system say its sensors &quot;likely missed&quot; the plume from the Army&#x27;s Nov. 25 lead azide detonation in Iowa. EPA Administrator Lee Zeldin, reposted by the White House, called the story &quot;Disgustingly deceptive garbage,&quot; and a University of Iowa team monitoring the same area found no detectable plume. here is what each side says, what the measurements show, and how the Christmas Eve front pages changed between 4:15 and 7:15 AM ET.</description>
+      <description>CBS News Chicago reported that scientists who helped build the EPA's air detection system say its sensors "likely missed" the plume from the Army's Nov. 25 lead azide detonation in Iowa. EPA Administrator Lee Zeldin, reposted by the White House, called the story "Disgustingly deceptive garbage," and a University of Iowa team monitoring the same area found no detectable plume. here is what each side says, what the measurements show, and how the Christmas Eve front pages changed between 4:15 and 7:15 AM ET.</description>
       <enclosure url="https://therubberduck.net/newsroom/did-cbs-get-the-iowa-lead-plume-story-wrong/hero.png" type="image/png" length="130410"/>
     </item>
     <item>
-      <title>&quot;about to win&quot; vs. Rubio's Saturday &quot;No&quot;, Drudge's 7:15 AM Red Cross flip, and two stories front pages buried all morning</title>
+      <title>"about to win" vs. Rubio's Saturday "No", Drudge's 7:15 AM Red Cross flip, and two stories front pages buried all morning</title>
       <link>https://therubberduck.net/newsroom/about-to-win-vs-rubio-no-and-the-715-red-cross-flip/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/about-to-win-vs-rubio-no-and-the-715-red-cross-flip/</guid>
       <pubDate>Tue, 22 Dec 2026 08:20:00 -0500</pubDate>
+      <dc:date>2026-12-22T08:20:00-05:00</dc:date>
+      <atom:updated>2026-12-22T08:20:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
-      <description>between 4:15 and 7:15 AM ET on Tuesday, Dec 22, overnight headlines spliced Secretary of State Marco Rubio&#x27;s Saturday Dec 19 G20 interview against President Trump&#x27;s Dec 21 Truth Social posts, Drudge swapped its main banner to &quot;RED CROSS LAND GRAB SPARKS FURY&quot;, and two major stories — a spy-agency China-meddling witness and Kansas&#x27;s AI cyberattack disaster — never cracked a single mainstream front page.</description>
+      <description>between 4:15 and 7:15 AM ET on Tuesday, Dec 22, overnight headlines spliced Secretary of State Marco Rubio's Saturday Dec 19 G20 interview against President Trump's Dec 21 Truth Social posts, Drudge swapped its main banner to "RED CROSS LAND GRAB SPARKS FURY", and two major stories — a spy-agency China-meddling witness and Kansas's AI cyberattack disaster — never cracked a single mainstream front page.</description>
       <enclosure url="https://therubberduck.net/newsroom/about-to-win-vs-rubio-no-and-the-715-red-cross-flip/hero.png" type="image/png" length="78767"/>
     </item>
     <item>
-      <title>DEVELOPING: Congress said &quot;permanent&quot; — the Red Cross headquarters, what Q asked then, and the $25 million deal reported now</title>
+      <title>DEVELOPING: Congress said "permanent" — the Red Cross headquarters, what Q asked then, and the $25 million deal reported now</title>
       <link>https://therubberduck.net/newsroom/developing-congress-said-permanent-red-cross-headquarters-q-then-trump-now/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/developing-congress-said-permanent-red-cross-headquarters-q-then-trump-now/</guid>
       <pubDate>Mon, 21 Dec 2026 18:50:00 -0500</pubDate>
+      <dc:date>2026-12-21T18:50:00-05:00</dc:date>
+      <atom:updated>2026-12-21T18:50:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
       <description>the Washington Post reports that GSA agreed Monday to sell the federally owned Red Cross headquarters complex next to the White House to President Trump's library foundation for $25 million. here is what federal law says about that property, what the Q drops asked about the Red Cross in 2017–2019, and what to keep your own eyes open for next.</description>
       <enclosure url="https://therubberduck.net/newsroom/developing-congress-said-permanent-red-cross-headquarters-q-then-trump-now/hero-1600x900.jpg" type="image/jpeg" length="183215"/>
     </item>
     <item>
-      <title>&quot;temporarily classified&quot; at 7:14 AM, WSJ's peace-gambit warning, and the Epstein slide: what shifted between 4:15 and 7:15 AM</title>
+      <title>"temporarily classified" at 7:14 AM, WSJ's peace-gambit warning, and the Epstein slide: what shifted between 4:15 and 7:15 AM</title>
       <link>https://therubberduck.net/newsroom/temporarily-classified-peace-gambit-and-the-epstein-slide/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/temporarily-classified-peace-gambit-and-the-epstein-slide/</guid>
       <pubDate>Sun, 20 Dec 2026 09:48:00 -0500</pubDate>
+      <dc:date>2026-12-20T09:48:00-05:00</dc:date>
+      <atom:updated>2026-12-20T09:48:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
-      <description>between 4:15 and 7:15 AM ET on Sunday, Dec 20, President Trump announced a submitted, &quot;temporarily classified&quot; election-fraud and foreign-interference report, shared a Mar-a-Lago peace-talks clip 13 minutes after WSJ warned of a &quot;New Russian Sphere of Influence&quot;, and reposted a defense of his Epstein veto right as CNN and Drudge bumped Epstein off the top slot.</description>
+      <description>between 4:15 and 7:15 AM ET on Sunday, Dec 20, President Trump announced a submitted, "temporarily classified" election-fraud and foreign-interference report, shared a Mar-a-Lago peace-talks clip 13 minutes after WSJ warned of a "New Russian Sphere of Influence", and reposted a defense of his Epstein veto right as CNN and Drudge bumped Epstein off the top slot.</description>
       <enclosure url="https://therubberduck.net/images/newsroom/og/temporarily-classified-peace-gambit-and-the-epstein-slide.jpg" type="image/jpeg" length="102925"/>
     </item>
     <item>
-      <title>&quot;bypasses Congress&quot; or &quot;notifies Congress&quot;? two verbs for one arms sale, the West Bank operation front pages skipped, and what changed between 4:15 and 7:15 AM</title>
+      <title>"bypasses Congress" or "notifies Congress"? two verbs for one arms sale, the West Bank operation front pages skipped, and what changed between 4:15 and 7:15 AM</title>
       <link>https://therubberduck.net/newsroom/bypasses-or-notifies-two-verbs-one-morning/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/bypasses-or-notifies-two-verbs-one-morning/</guid>
       <pubDate>Sat, 19 Dec 2026 12:48:00 -0500</pubDate>
+      <dc:date>2026-12-19T12:48:00-05:00</dc:date>
+      <atom:updated>2026-12-19T12:48:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
       <description>between 4:15 and 7:15 AM ET on Saturday, Dec 19, mainstream front pages rotated to tequila waste, Luigi Mangione, and DOJ memos while Israel launched a major West Bank military operation, eight oil tankers were reportedly struck in the Strait of Hormuz, and the $7B–$7.8B Israel arms story switched verbs overnight.</description>
       <enclosure url="https://therubberduck.net/images/newsroom/og/bypasses-or-notifies-two-verbs-one-morning.jpg" type="image/jpeg" length="141155"/>
     </item>
     <item>
-      <title>&quot;blocks release&quot; or &quot;already released&quot;? the Epstein veto, the line most front pages left out, and this morning&#x27;s override vote</title>
-      <link>https://therubberduck.net/newsroom/epstein-veto-blocked-or-already-released/</link>
-      <guid isPermaLink="true">https://therubberduck.net/newsroom/epstein-veto-blocked-or-already-released/</guid>
-      <pubDate>Thu, 17 Dec 2026 22:08:00 -0500</pubDate>
-      <dc:creator>The Rubber Duck</dc:creator>
-      <category>news</category>
-      <description>overnight, the headlines said President Trump &quot;blocks release&quot; of more Epstein files. his veto message says &quot;we have already released every permissible Epstein document&quot; and that the bill &quot;would not result in additional public transparency.&quot; here are both claims side by side, the &quot;special attention&quot; line most front pages left out, the override vote set for this morning, and how the front pages changed between 4:25 and 7:26 AM ET.</description>
-      <enclosure url="https://therubberduck.net/images/newsroom/og/epstein-veto-blocked-or-already-released.jpg" type="image/jpeg" length="136526"/>
-    </item>
-    <item>
-      <title>&quot;angry bird&quot; or deal-maker? a leaked UK memo, Trump&#x27;s words at Doral, and two scoreboards for one G20</title>
-      <link>https://therubberduck.net/newsroom/angry-bird-memo-vs-the-doral-record/</link>
-      <guid isPermaLink="true">https://therubberduck.net/newsroom/angry-bird-memo-vs-the-doral-record/</guid>
-      <pubDate>Thu, 17 Dec 2026 22:08:00 -0500</pubDate>
-      <dc:creator>The Rubber Duck</dc:creator>
-      <category>news</category>
-      <description>a leaked memo from Britain&#x27;s ambassador in Washington suggests President Trump&#x27;s friendship with Vladimir Putin is &quot;blocking progress&quot; toward ending the war in Ukraine, and Drudge has run it since before 4:27 AM ET as &quot;Trump blocking peace.&quot; on the record at Doral on Tuesday, the president said &quot;I believe that Putin wants to make a deal.&quot; here are this morning&#x27;s three discernment flags, side by side, plus how the front pages changed between 4:27 and 7:28 AM ET.</description>
-      <enclosure url="https://therubberduck.net/images/newsroom/og/angry-bird-memo-vs-the-doral-record.jpg" type="image/jpeg" length="131841"/>
-    </item>
-    <item>
-      <title>&quot;complete&quot; or conditional? trump&#x27;s christmas ceasefire, putin&#x27;s legitimacy line, and the moscow headline that says dec 24-25</title>
+      <title>"complete" or conditional? trump's christmas ceasefire, putin's legitimacy line, and the moscow headline that says dec 24-25</title>
       <link>https://therubberduck.net/newsroom/complete-or-conditional-christmas-ceasefire/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/complete-or-conditional-christmas-ceasefire/</guid>
       <pubDate>Thu, 17 Dec 2026 22:08:00 -0500</pubDate>
+      <dc:date>2026-12-17T22:08:00-05:00</dc:date>
+      <atom:updated>2026-12-17T22:08:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
-      <description>at Doral on Monday, President Trump said Russia and Ukraine agreed to a &quot;complete ceasefire&quot; for christmas. Putin, addressing the summit by video, added that Ukraine&#x27;s authorities &quot;have to confirm their legitimacy.&quot; by 5:01 AM ET Tuesday, a Reuters headline from Moscow said Russia would observe a ceasefire &quot;on December 24-25,&quot; while the same Reuters story reports that Zelenskiy confirmed the agreement and gives a window running to 00:01 on Dec 26. here are this morning&#x27;s four discernment flags, side by side, plus how the front pages changed between 4:27 and 7:26 AM ET.</description>
+      <description>at Doral on Monday, President Trump said Russia and Ukraine agreed to a "complete ceasefire" for christmas. Putin, addressing the summit by video, added that Ukraine's authorities "have to confirm their legitimacy." by 5:01 AM ET Tuesday, a Reuters headline from Moscow said Russia would observe a ceasefire "on December 24-25," while the same Reuters story reports that Zelenskiy confirmed the agreement and gives a window running to 00:01 on Dec 26. here are this morning's four discernment flags, side by side, plus how the front pages changed between 4:27 and 7:26 AM ET.</description>
       <enclosure url="https://therubberduck.net/images/newsroom/og/complete-or-conditional-christmas-ceasefire.jpg" type="image/jpeg" length="144385"/>
     </item>
     <item>
-      <title>two morning headlines, two on-record answers: the Hormuz mines claim and the G20 &quot;windfall&quot;</title>
+      <title>"blocks release" or "already released"? the Epstein veto, the line most front pages left out, and this morning's override vote</title>
+      <link>https://therubberduck.net/newsroom/epstein-veto-blocked-or-already-released/</link>
+      <guid isPermaLink="true">https://therubberduck.net/newsroom/epstein-veto-blocked-or-already-released/</guid>
+      <pubDate>Thu, 17 Dec 2026 22:08:00 -0500</pubDate>
+      <dc:date>2026-12-17T22:08:00-05:00</dc:date>
+      <atom:updated>2026-12-17T22:08:00-05:00</atom:updated>
+      <dc:creator>The Rubber Duck</dc:creator>
+      <category>news</category>
+      <description>overnight, the headlines said President Trump "blocks release" of more Epstein files. his veto message says "we have already released every permissible Epstein document" and that the bill "would not result in additional public transparency." here are both claims side by side, the "special attention" line most front pages left out, the override vote set for this morning, and how the front pages changed between 4:25 and 7:26 AM ET.</description>
+      <enclosure url="https://therubberduck.net/images/newsroom/og/epstein-veto-blocked-or-already-released.jpg" type="image/jpeg" length="136526"/>
+    </item>
+    <item>
+      <title>"angry bird" or deal-maker? a leaked UK memo, Trump's words at Doral, and two scoreboards for one G20</title>
+      <link>https://therubberduck.net/newsroom/angry-bird-memo-vs-the-doral-record/</link>
+      <guid isPermaLink="true">https://therubberduck.net/newsroom/angry-bird-memo-vs-the-doral-record/</guid>
+      <pubDate>Thu, 17 Dec 2026 22:08:00 -0500</pubDate>
+      <dc:date>2026-12-17T22:08:00-05:00</dc:date>
+      <atom:updated>2026-12-17T22:08:00-05:00</atom:updated>
+      <dc:creator>The Rubber Duck</dc:creator>
+      <category>news</category>
+      <description>a leaked memo from Britain's ambassador in Washington suggests President Trump's friendship with Vladimir Putin is "blocking progress" toward ending the war in Ukraine, and Drudge has run it since before 4:27 AM ET as "Trump blocking peace." on the record at Doral on Tuesday, the president said "I believe that Putin wants to make a deal." here are this morning's three discernment flags, side by side, plus how the front pages changed between 4:27 and 7:28 AM ET.</description>
+      <enclosure url="https://therubberduck.net/images/newsroom/og/angry-bird-memo-vs-the-doral-record.jpg" type="image/jpeg" length="131841"/>
+    </item>
+    <item>
+      <title>two morning headlines, two on-record answers: the Hormuz mines claim and the G20 "windfall"</title>
       <link>https://therubberduck.net/newsroom/two-morning-headlines-two-on-record-answers/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/two-morning-headlines-two-on-record-answers/</guid>
       <pubDate>Mon, 14 Dec 2026 17:52:00 -0500</pubDate>
+      <dc:date>2026-12-14T17:52:00-05:00</dc:date>
+      <atom:updated>2026-12-14T17:52:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
-      <description>Reuters carried Iran&#x27;s claim that four tankers were burning on mines in the Strait of Hormuz, and Drudge led the morning with &quot;G20 WINDFALL.&quot; CENTCOM and the White House are each on the record with a different account. here are both sides, side by side, plus how the front pages changed between 4:28 and 8:05 AM ET.</description>
+      <description>Reuters carried Iran's claim that four tankers were burning on mines in the Strait of Hormuz, and Drudge led the morning with "G20 WINDFALL." CENTCOM and the White House are each on the record with a different account. here are both sides, side by side, plus how the front pages changed between 4:28 and 8:05 AM ET.</description>
       <enclosure url="https://therubberduck.net/images/newsroom/og/two-morning-headlines-two-on-record-answers.jpg" type="image/jpeg" length="135206"/>
     </item>
     <item>
@@ -113,6 +169,8 @@
       <link>https://therubberduck.net/newsroom/trump-wrote-the-fed-board-directly/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/trump-wrote-the-fed-board-directly/</guid>
       <pubDate>Wed, 09 Dec 2026 12:43:00 -0500</pubDate>
+      <dc:date>2026-12-09T12:43:00-05:00</dc:date>
+      <atom:updated>2026-12-09T12:43:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
       <description>a Saturday email to all seven Fed governors, a Tuesday-night letter on Truth Social, and a rate decision due at 2 p.m. Eastern. the quotes, the timeline and what is still open.</description>
@@ -123,6 +181,8 @@
       <link>https://therubberduck.net/newsroom/two-tankers-hit-one-jet-down/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/two-tankers-hit-one-jet-down/</guid>
       <pubDate>Sun, 06 Dec 2026 13:08:00 -0500</pubDate>
+      <dc:date>2026-12-06T13:08:00-05:00</dc:date>
+      <atom:updated>2026-12-06T13:08:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
       <description>a war was moving in the water this morning. the front pages were not. two tankers reported hit, one F-16 down, and the investigation still open.</description>
@@ -133,6 +193,8 @@
       <link>https://therubberduck.net/newsroom/nasas-project-blue-beam/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/nasas-project-blue-beam/</guid>
       <pubDate>Sat, 28 Nov 2026 17:14:00 -0500</pubDate>
+      <dc:date>2026-11-28T17:14:00-05:00</dc:date>
+      <atom:updated>2026-11-28T17:14:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
       <description>The Rubber Duck presents Serge Monast's 1994 NWO plans for Tesla Project Blue Beam, foiled. Four steps, rewritten plain, with his sources attached.</description>
@@ -143,6 +205,8 @@
       <link>https://therubberduck.net/newsroom/donald-trump-spotlight-strikes-again/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/donald-trump-spotlight-strikes-again/</guid>
       <pubDate>Tue, 10 Nov 2026 00:00:00 -0500</pubDate>
+      <dc:date>2026-11-10T00:00:00-05:00</dc:date>
+      <atom:updated>2026-11-10T00:00:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
       <description>‼️DONALD TRUMP SPOTLIGHT STRIKES AGAIN‼️ while lobbying Trump for Nvidia chip sales to China - Jensen Huang got rolled up in a BEIJING BANG BANG HONEY🍯TRAP!</description>
@@ -153,6 +217,8 @@
       <link>https://therubberduck.net/newsroom/new-israeli-leadership-will-investigate-failures-that-allowed-october-7-hamas-attack/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/new-israeli-leadership-will-investigate-failures-that-allowed-october-7-hamas-attack/</guid>
       <pubDate>Tue, 10 Nov 2026 00:00:00 -0500</pubDate>
+      <dc:date>2026-11-10T00:00:00-05:00</dc:date>
+      <atom:updated>2026-11-10T00:00:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
       <description>👉🏼 Eisenkot's Yashar party, under authority of the new parliament sworn in on today, also said it will MASS REPEAL Netanyahu's overhaul of the judiciary they tried to investigate him for crimes against humanity.</description>
@@ -163,6 +229,8 @@
       <link>https://therubberduck.net/newsroom/break-the-tv-spell/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/break-the-tv-spell/</guid>
       <pubDate>Wed, 23 Sep 2026 00:00:00 -0500</pubDate>
+      <dc:date>2026-09-23T00:00:00-05:00</dc:date>
+      <atom:updated>2026-09-23T00:00:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>commentary</category>
       <description>LL🪄🪄 this will change the entire course of your life starting now. guaranteed. ---------- this is a relatively simple mind conditioning technique I…</description>
@@ -173,6 +241,8 @@
       <link>https://therubberduck.net/newsroom/how-to-leave-the-9-to-5-slave-system/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/how-to-leave-the-9-to-5-slave-system/</guid>
       <pubDate>Thu, 20 Aug 2026 00:00:00 -0500</pubDate>
+      <dc:date>2026-08-20T00:00:00-05:00</dc:date>
+      <atom:updated>2026-08-20T00:00:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>commentary</category>
       <description>without skipping a beat or disrupting your life in any way shape or form. 👉🏼 I will roll this out over a series of posts, or perhaps I'll make a thread.…</description>
@@ -183,6 +253,8 @@
       <link>https://therubberduck.net/newsroom/mossad-clinton-video-2016/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/mossad-clinton-video-2016/</guid>
       <pubDate>Thu, 16 Apr 2026 00:00:00 -0500</pubDate>
+      <dc:date>2026-04-16T00:00:00-05:00</dc:date>
+      <atom:updated>2026-04-16T00:00:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
       <description>In 2016 it was alleged that there was a clandestine lsraeli intelligence video recording featuring former President Bill Clinton engaging in shocking acts…</description>
@@ -193,6 +265,8 @@
       <link>https://therubberduck.net/newsroom/qproof-iran-delta-2019/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/qproof-iran-delta-2019/</guid>
       <pubDate>Sat, 07 Mar 2026 00:00:00 -0500</pubDate>
+      <dc:date>2026-03-07T00:00:00-05:00</dc:date>
+      <atom:updated>2026-03-07T00:00:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
       <description>We stand TOGETHER in this FIGHT. WWG1WGA!!! -Q 👉 the text on the sign in the cover image is Persian ("باغ شهر ناهارجان") and translates to: "Naharjan…</description>
@@ -203,6 +277,8 @@
       <link>https://therubberduck.net/newsroom/iraq-pallets-of-cash-timeline/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/iraq-pallets-of-cash-timeline/</guid>
       <pubDate>Wed, 04 Mar 2026 00:00:00 -0500</pubDate>
+      <dc:date>2026-03-04T00:00:00-05:00</dc:date>
+      <atom:updated>2026-03-04T00:00:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
       <description>Between 2003 and 2016 , the United States oversaw the transfer of tens of billions of dollars in cash into Iraq — the largest physical movement of…</description>
@@ -213,6 +289,8 @@
       <link>https://therubberduck.net/newsroom/satans-dollar-decoded/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/satans-dollar-decoded/</guid>
       <pubDate>Mon, 09 Feb 2026 00:00:00 -0500</pubDate>
+      <dc:date>2026-02-09T00:00:00-05:00</dc:date>
+      <atom:updated>2026-02-09T00:00:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
       <description>AND WHY WE NEED TO DESTROY IT! There are unmistakable Masonic symbols embedded in the dollar bill. Taken together, they point to the construction of a new…</description>
@@ -223,6 +301,8 @@
       <link>https://therubberduck.net/newsroom/usa-civil-flag-of-peacetime/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/usa-civil-flag-of-peacetime/</guid>
       <pubDate>Thu, 05 Feb 2026 00:00:00 -0500</pubDate>
+      <dc:date>2026-02-05T00:00:00-05:00</dc:date>
+      <atom:updated>2026-02-05T00:00:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
       <description>Feb 5, 2026 By: The Rubber Duck ™ The “Old Glory” (“Stars &amp; Stripes”) flag with which most people are familiar is the official “Military Flag of…</description>
@@ -233,6 +313,8 @@
       <link>https://therubberduck.net/newsroom/trump-the-man-in-the-arena/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/trump-the-man-in-the-arena/</guid>
       <pubDate>Wed, 21 Jan 2026 00:00:00 -0500</pubDate>
+      <dc:date>2026-01-21T00:00:00-05:00</dc:date>
+      <atom:updated>2026-01-21T00:00:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
       <description>YOU SHOULD BE HERE: at this point - if you're able to look and hear past the hyperbolic noise on TV and the internet... you should be able to discern that…</description>
@@ -243,6 +325,8 @@
       <link>https://therubberduck.net/newsroom/i-mean-its-the-only-explanation/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/i-mean-its-the-only-explanation/</guid>
       <pubDate>Sun, 02 Nov 2025 00:00:00 -0500</pubDate>
+      <dc:date>2025-11-02T00:00:00-05:00</dc:date>
+      <atom:updated>2025-11-02T00:00:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>commentary</category>
       <description>once the masses find out what they did and what they've been doing all along - and for how long. here's a story I made up. follow me here... humans don't…</description>
@@ -253,6 +337,8 @@
       <link>https://therubberduck.net/newsroom/i-wouldnt-worry-about-anything-being-hidden/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/i-wouldnt-worry-about-anything-being-hidden/</guid>
       <pubDate>Fri, 28 Feb 2025 00:00:00 -0500</pubDate>
+      <dc:date>2025-02-28T00:00:00-05:00</dc:date>
+      <atom:updated>2025-02-28T00:00:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>commentary</category>
       <description>at this point folks. I was butthurt and upset yesterday just like many of you because I'm a normal person not an npc. truth is - there was no outrage in…</description>
@@ -263,6 +349,8 @@
       <link>https://therubberduck.net/newsroom/they-didnt-need-a-back-door/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/they-didnt-need-a-back-door/</guid>
       <pubDate>Fri, 29 Nov 2024 00:00:00 -0500</pubDate>
+      <dc:date>2024-11-29T00:00:00-05:00</dc:date>
+      <atom:updated>2024-11-29T00:00:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>commentary</category>
       <description>they had the key and came right through the front - in fact, they were inside all along.they would've never EVER been able to do that if og anons were not…</description>
@@ -273,6 +361,8 @@
       <link>https://therubberduck.net/newsroom/epstein-dentist-chair-daily-mail-2016/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/epstein-dentist-chair-daily-mail-2016/</guid>
       <pubDate>Fri, 24 May 2024 00:00:00 -0500</pubDate>
+      <dc:date>2024-05-24T00:00:00-05:00</dc:date>
+      <atom:updated>2024-05-24T00:00:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
       <description>Republished from the Daily Mail (2016): A fully equipped dentist's chair, close-up photographs of young girls' backsides and a snap of a pedophile meeting…</description>
@@ -283,6 +373,8 @@
       <link>https://therubberduck.net/newsroom/my-opinion-on-things/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/my-opinion-on-things/</guid>
       <pubDate>Fri, 10 May 2024 00:00:00 -0500</pubDate>
+      <dc:date>2024-05-10T00:00:00-05:00</dc:date>
+      <atom:updated>2024-05-10T00:00:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>commentary</category>
       <description>people have to see the whole thing come down with their own eyes [and it is, and will, completely] because as you can tell - not nearly enough believed us…</description>
@@ -293,6 +385,8 @@
       <link>https://therubberduck.net/newsroom/covid19-was-not-about-a-virus/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/covid19-was-not-about-a-virus/</guid>
       <pubDate>Sat, 09 Mar 2024 00:00:00 -0500</pubDate>
+      <dc:date>2024-03-09T00:00:00-05:00</dc:date>
+      <atom:updated>2024-03-09T00:00:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>commentary</category>
       <description>US! don't be silly, and don't feel guilty. you were up against the greatest liars &amp; deceivers earth has ever seen - all working together with otherworldly…</description>
@@ -303,6 +397,8 @@
       <link>https://therubberduck.net/newsroom/come-and-let-me-blow-your-mind/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/come-and-let-me-blow-your-mind/</guid>
       <pubDate>Fri, 30 Jun 2023 00:00:00 -0500</pubDate>
+      <dc:date>2023-06-30T00:00:00-05:00</dc:date>
+      <atom:updated>2023-06-30T00:00:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>commentary</category>
       <description>everything that you are seeing and hearing on the tv &amp; internet is a white hat disclosure operation - or the plan, or the destruction of the old guard.…</description>
@@ -313,6 +409,8 @@
       <link>https://therubberduck.net/newsroom/a-ducks-take-thread-2020/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/a-ducks-take-thread-2020/</guid>
       <pubDate>Sat, 24 Oct 2020 00:00:00 -0500</pubDate>
+      <dc:date>2020-10-24T00:00:00-05:00</dc:date>
+      <atom:updated>2020-10-24T00:00:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>commentary</category>
       <description>🚨A DUCK’S TAKE - THREAD: it’s simple. no other country on earth could’ve ever defeated the United States. We all knew that. We all slept well knowing…</description>

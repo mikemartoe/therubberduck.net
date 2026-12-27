@@ -90,3 +90,7 @@ python3 brand/the-signal/make_graphics.py --input brand/the-signal/sample-dispat
 The generator writes a 1600×900 hero and a side-by-side consistency card in the navy-and-gold newsroom style. Use `--dispatch newsroom/<slug>` to write `hero.png` and the consistency card into an article folder.
 
 Keep Field Dispatch numbering. Byline is The Rubber Duck. Do not put a personal name on the graphics.
+
+## Breaking news
+
+Breaking items are data in `newsroom/breaking.json`. Rebuild with `python3 tools/newsroom-breaking.py`. See `tools/newsroom-breaking.md`. Morning dispatches, from the 4:15–7:15 AM ET snapshots, remain one part of THE SIGNAL.
