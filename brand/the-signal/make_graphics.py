@@ -655,7 +655,7 @@ def render_newsletter_banner() -> Image.Image:
     d.rectangle([26, 26, w - 27, h - 27], outline=GOLD, width=2)
     draw_sealed_letter(im, 64, 78, 340, 250)
     d = ImageDraw.Draw(im)
-    title = "THE SIGNAL Newsletter"
+    title = "Duck Sauce Newsletter"
     title_font = cinzel(48, 700)
     d.text((460, 108), title, font=title_font, fill=INK)
     d.line([(460, 186), (460 + d.textlength(title, font=title_font), 186)], fill=GOLD, width=2)
@@ -699,7 +699,7 @@ def render_newsroom_brand(out_dir: Path):
 
 
 def render_newsletter_brand(out_dir: Path):
-    """THE SIGNAL newsletter: cream letter paper, sealed envelope, no waveform."""
+    """Duck Sauce newsletter: cream letter paper, sealed envelope, no waveform."""
     out_dir.mkdir(parents=True, exist_ok=True)
     render_newsletter_logo(1024).save(out_dir / "newsletter-logo-square.png", optimize=True)
     render_newsletter_divider().save(out_dir / "newsletter-divider.png")
@@ -789,7 +789,7 @@ def main():
     ap.add_argument("--out", default=str(HERE), help="output directory")
     ap.add_argument("--input", help="JSON file with hero/card fields")
     ap.add_argument("--brand", action="store_true", help="write the newsroom brand kit")
-    ap.add_argument("--newsletter", action="store_true", help="write THE SIGNAL newsletter art")
+    ap.add_argument("--newsletter", action="store_true", help="write Duck Sauce newsletter art")
     ap.add_argument("--site", action="store_true", help="also write app/cassette/icon art into the site")
     ap.add_argument("--dispatch", help="directory to write hero.png and consistency card")
     args = ap.parse_args()

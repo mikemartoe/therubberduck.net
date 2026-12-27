@@ -1,5 +1,5 @@
 {
-  "_comment": "THE SIGNAL newsletter: the weekly Sunday recap from The Rubber Duck on Substack (https://therubberduck78.substack.com). Weekly recap issues only, not the daily Substack posts. Add a new issue as one object in 'issues' (any order; the build sorts newest first), then run: python3 tools/newsletter-archive-build.py. See tools/newsletter-archive-build.py --help.",
+  "_comment": "Duck Sauce: the weekly Sunday recap from The Rubber Duck on Substack (https://therubberduck78.substack.com). Weekly recap issues only, not the daily Substack posts. Add a new issue as one object in 'issues' (any order; the build sorts newest first), then run: python3 tools/newsletter-archive-build.py. See tools/newsletter-archive-build.py --help.",
   "issues": [
     {
       "week": "Dec 14 – 20, 2026",

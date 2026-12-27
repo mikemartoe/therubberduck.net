@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build /newsletter/index.html, the archive of THE SIGNAL newsletter.
+"""Build /newsletter/index.html, the archive of Duck Sauce.
 
-THE SIGNAL newsletter is the weekly Sunday recap from The Rubber Duck, published on
+Duck Sauce is the weekly Sunday recap from The Rubber Duck, published on
 Substack at https://therubberduck78.substack.com. It is separate from the daily
 THE SIGNAL newsroom (/newsroom.html). Do not describe the newsletter as breaking news.
 
@@ -18,14 +18,14 @@ Add a new weekly issue
        "published": "2026-12-27",
        "url": "https://therubberduck78.substack.com/p/<slug>",
        "original_title": "<the Substack title, exactly as posted>",
-       "published_as": "THE SIGNAL newsletter",
+       "published_as": "Duck Sauce",
        "summary": "<one or two factual sentences drawn from that issue>"
      }
    "published_as" is the name printed on that issue (older issues were published as THE SAUCE).
    Dates are YYYY-MM-DD. "published" is the date in Eastern time.
 2. Run:  python3 tools/newsletter-archive-build.py
    Add --check to confirm newsletter/index.html is up to date without writing it.
-3. Update the "read this week's THE SIGNAL newsletter" link in the .sig-letter block of
+3. Update the "read the latest Duck Sauce newsletter" link in the .sig-letter block of
    newsroom.html so it points to the new latest issue.
 
 The page header and footer are copied from newsroom.html on every build, so the archive
@@ -48,12 +48,12 @@ SITE = "https://therubberduck.net"
 PAGE = SITE + "/newsletter/"
 SUBSTACK = "https://therubberduck78.substack.com/"
 SUBSCRIBE = "https://therubberduck78.substack.com/subscribe"
-COVER = SITE + "/brand/the-signal/newsletter-cover.png"
-TITLE = "THE SIGNAL newsletter | the weekly Sunday recap from The Rubber Duck™"
-DESC = ("THE SIGNAL newsletter is the weekly Sunday recap from The Rubber Duck: the week's stories, "
+COVER = SITE + "/brand/the-signal/duck-sauce-cover.png"
+OG = SITE + "/brand/the-signal/duck-sauce-og.png"  # 1200x630 share image derived from the Duck Sauce cover
+TITLE = "Duck Sauce | the weekly Sunday recap from The Rubber Duck™"
+DESC = ("Duck Sauce is the weekly Sunday recap from The Rubber Duck: the week's stories, "
         "what's new on the site, merch, the broadcast schedule, and scripture. Every weekly issue, newest first.")
-COVER_ALT = ("THE SIGNAL newsletter cover: cream letter paper with a sealed envelope and a gold wax seal, "
-             "the wordmark THE SIGNAL NEWSLETTER, and the line a weekly letter from The Rubber Duck.")
+COVER_ALT = ("Duck Sauce newsletter cover: cream letter paper with a sealed envelope, The Rubber Duck avatar in a gold ring in the middle of the envelope, the wordmark DUCK SAUCE NEWSLETTER, and the line a weekly letter from The Rubber Duck.")
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -127,8 +127,8 @@ def jsonld(issues):
                 "@type": "Article",
                 "@id": it["url"],
                 "url": it["url"],
-                "name": f"THE SIGNAL newsletter, week of {it['week']}",
-                "headline": f"THE SIGNAL newsletter, week of {it['week']}",
+                "name": f"Duck Sauce, week of {it['week']}",
+                "headline": f"Duck Sauce, week of {it['week']}",
                 "alternativeHeadline": it.get("original_title", ""),
                 "datePublished": it["published"],
                 "description": it["summary"],
@@ -160,8 +160,8 @@ def jsonld(issues):
         {
             "@type": "Periodical",
             "@id": series_id,
-            "name": "THE SIGNAL newsletter",
-            "alternateName": ["THE SIGNAL newsletter, the weekly Sunday recap", "THE SAUCE"],
+            "name": "Duck Sauce",
+            "alternateName": ["Duck Sauce newsletter", "Duck Sauce, the weekly Sunday recap", "THE SAUCE"],
             "url": SUBSTACK,
             "description": "The weekly Sunday recap from The Rubber Duck, published on Substack.",
             "publisher": {"@id": SITE + "/#org"},
@@ -180,7 +180,7 @@ def jsonld(issues):
             "inLanguage": "en",
             "mainEntity": {
                 "@type": "ItemList",
-                "name": "THE SIGNAL newsletter issues",
+                "name": "Duck Sauce issues",
                 "itemListOrder": "https://schema.org/ItemListOrderDescending",
                 "numberOfItems": len(issues),
                 "itemListElement": items,
@@ -191,7 +191,7 @@ def jsonld(issues):
             "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": "THE SIGNAL", "item": SITE + "/newsroom.html"},
-                {"@type": "ListItem", "position": 3, "name": "THE SIGNAL newsletter", "item": PAGE},
+                {"@type": "ListItem", "position": 3, "name": "Duck Sauce", "item": PAGE},
             ],
         },
     ]
@@ -203,13 +203,13 @@ def render(issues):
     rows = []
     for n, it in enumerate(issues):
         latest = ' <span class="nl-latest">latest issue</span>' if n == 0 else ""
-        label = f"THE SIGNAL newsletter, week of {it['week']}"
+        label = f"Duck Sauce, week of {it['week']}"
         meta = f"published {esc(nice_date(it['published']))}"
-        if it.get("published_as") and it["published_as"] != "THE SIGNAL newsletter":
+        if it.get("published_as") and it["published_as"] != "Duck Sauce":
             meta += f" · published as {esc(it['published_as'])}"
         rows.append(
             f'<li class="nl-issue">\n'
-            f'<img src="../brand/the-signal/newsletter-logo-square.png" width="1024" height="1024" alt="" loading="lazy" decoding="async">\n'
+            f'<img src="../brand/the-signal/duck-sauce-logo-square.png" width="1024" height="1024" alt="" loading="lazy" decoding="async">\n'
             f'<div>\n'
             f'<p class="nl-week">week of {esc(it["week"])}{latest}</p>\n'
             f'<h3><a href="{esc(it["url"])}" target="_blank" rel="noopener">{esc(label)}</a></h3>\n'
@@ -235,13 +235,13 @@ def render(issues):
 <meta property="og:title" content="{esc(TITLE)}">
 <meta property="og:description" content="{esc(DESC)}">
 <meta property="og:url" content="{PAGE}">
-<meta property="og:image" content="{COVER}">
-<meta property="og:image:width" content="1456"><meta property="og:image:height" content="816"><meta property="og:image:alt" content="{esc(COVER_ALT)}">
+<meta property="og:image" content="{OG}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{esc(COVER_ALT)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@TheRubberDuck79">
 <meta name="twitter:title" content="{esc(TITLE)}">
 <meta name="twitter:description" content="{esc(DESC)}">
-<meta name="twitter:image" content="{COVER}">
+<meta name="twitter:image" content="{OG}">
 <meta name="twitter:image:alt" content="{esc(COVER_ALT)}">
 <meta name="theme-color" content="#0C1020">
 <link rel="icon" href="../favicon-duck-white.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-duck-white-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -256,25 +256,25 @@ def render(issues):
 <script data-goatcounter="https://therubberduck.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../assets/trd/appbar.js?v=20261219qdl"></script>
 <link rel="stylesheet" href="../assets/trd/sitenav.css?v=20261226ng">
-<link rel="stylesheet" href="newsletter.css?v=20261227nl1">
+<link rel="stylesheet" href="newsletter.css?v=20261227ds1">
 <script type="application/ld+json">{jsonld(issues)}</script>
 <script src="../assets/trd/analytics.js?v=20261221sb" data-trd-keep></script>
 </head>
 {header}<main class="nl-room" id="main">
 <div class="nl-wrap">
-<nav class="nl-crumbs" aria-label="Breadcrumb"><a href="../">Home</a> <span aria-hidden="true">&rsaquo;</span> <a href="../newsroom.html">THE SIGNAL</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">THE SIGNAL newsletter</span></nav>
+<nav class="nl-crumbs" aria-label="Breadcrumb"><a href="../">Home</a> <span aria-hidden="true">&rsaquo;</span> <a href="../newsroom.html">THE SIGNAL</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Duck Sauce</span></nav>
 <article class="nl-paper">
-<img class="nl-cover" src="../brand/the-signal/newsletter-cover.png" width="1456" height="816" alt="{esc(COVER_ALT)}" decoding="async">
+<img class="nl-cover" src="../brand/the-signal/duck-sauce-cover.png" width="1456" height="816" alt="{esc(COVER_ALT)}" decoding="async">
 <p class="nl-kicker">the weekly letter · every Sunday</p>
-<h1>THE SIGNAL newsletter<small>the weekly Sunday recap</small></h1>
+<h1>Duck Sauce<small>the weekly Sunday recap</small></h1>
 <span class="nl-rule" aria-hidden="true"></span>
-<p class="nl-lede">THE SIGNAL newsletter is the weekly Sunday recap from The Rubber Duck, sent to subscribers on Substack.</p>
+<p class="nl-lede">Duck Sauce is the weekly Sunday recap from The Rubber Duck, sent to subscribers on Substack.</p>
 <p class="nl-sub">Each issue gathers the week in review: the week's stories, what's new on therubberduck.net, merch, the broadcast schedule, and scripture. It is separate from THE SIGNAL newsroom, the daily narrative tracker.</p>
 <div class="nl-actions">
 <a class="nl-btn" href="{SUBSCRIBE}" target="_blank" rel="noopener">subscribe on Substack</a>
 <a class="nl-btn alt" href="{esc(latest_url)}" target="_blank" rel="noopener">read the latest issue</a>
 </div>
-<img class="nl-divider" src="../brand/the-signal/newsletter-divider.png" width="1200" height="48" alt="" aria-hidden="true" loading="lazy" decoding="async">
+<img class="nl-divider" src="../brand/the-signal/duck-sauce-divider.png" width="1200" height="48" alt="" aria-hidden="true" loading="lazy" decoding="async">
 <section aria-labelledby="nl-issues-h">
 <h2 id="nl-issues-h">every weekly issue</h2>
 <p class="nl-count">{count_txt} Earlier issues were published as THE SAUCE.</p>
@@ -282,8 +282,8 @@ def render(issues):
 {chr(10).join(rows)}
 </ol>
 </section>
-<img class="nl-divider" src="../brand/the-signal/newsletter-divider.png" width="1200" height="48" alt="" aria-hidden="true" loading="lazy" decoding="async">
-<p class="nl-about">Looking for the daily reporting? Visit <a href="../newsroom.html">THE SIGNAL newsroom</a>, a narrative tracker by The Rubber Duck. To get the weekly recap by email, <a href="{SUBSCRIBE}" target="_blank" rel="noopener">subscribe to THE SIGNAL newsletter on Substack</a>.</p>
+<img class="nl-divider" src="../brand/the-signal/duck-sauce-divider.png" width="1200" height="48" alt="" aria-hidden="true" loading="lazy" decoding="async">
+<p class="nl-about">Looking for the daily reporting? Visit <a href="../newsroom.html">THE SIGNAL newsroom</a>, a narrative tracker by The Rubber Duck. To get the weekly recap by email, <a href="{SUBSCRIBE}" target="_blank" rel="noopener">subscribe to Duck Sauce on Substack</a>.</p>
 </article>
 </div>
 </main>
