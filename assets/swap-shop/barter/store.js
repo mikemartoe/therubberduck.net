@@ -1,40 +1,25 @@
-/* Local preview store for listings, onboarding counts, trades, and ciphertext messages. */
+/* Shared backend store. Seed JSON stays in the repo for unit tests only. */
 (function (root) {
   'use strict';
-  var LIST_KEY = 'trd.swapBarter.listings.v3';
-  var TRADE_KEY = 'trd.swapBarter.lifecycle.v3';
-  var MSG_KEY = 'trd.swapBarter.messages.v2';
-  var KEYS_KEY = 'trd.swapBarter.e2ee.v2';
-  var REVIEW_KEY = 'trd.swapBarter.reviews.v1';
-  var DEAL_KEY = 'trd.swapBarter.deals.v1';
+  var KEYS_KEY = 'trd.swapBarter.e2ee.v3';
+  var cache = { listings: null, reviews: null, deals: null, trades: null, messages: null };
 
   function read(key, fallback) {
     try { return JSON.parse(localStorage.getItem(key) || 'null') || fallback; } catch (e) { return fallback; }
   }
   function write(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
 
-  function seed() {
-    return fetch('/swap-shop/barter/data/listings.json', { cache: 'no-store' }).then(function (r) { return r.json(); });
-  }
-
   function loadListings() {
-    var saved = read(LIST_KEY, null);
-    if (saved && saved.listings) return Promise.resolve(saved);
-    return seed().then(function (data) {
-      write(LIST_KEY, data);
-      if (!read(REVIEW_KEY, null)) write(REVIEW_KEY, data.reviews || []);
-      if (!read(DEAL_KEY, null)) write(DEAL_KEY, data.deals || []);
-      return data;
+    return TrdSwapApi.get('/api/swap/listings').then(function (data) {
+      cache.listings = data.listings || [];
+      return { listings: cache.listings, members: data.members || [], mixedFeed: true };
     });
   }
 
-  function saveListings(data) { write(LIST_KEY, data); }
-
   function addListing(listing) {
-    return loadListings().then(function (data) {
-      data.listings.unshift(listing);
-      saveListings(data);
-      return listing;
+    return TrdSwapApi.post('/api/swap/listings', listing).then(function (data) {
+      if (!data._ok) throw new Error(data.error || 'listing failed');
+      return data;
     });
   }
 
@@ -49,25 +34,56 @@
     });
   }
 
+  function loadReviews() {
+    return cache.reviews || [];
+  }
+  function loadDeals() {
+    return cache.deals || [];
+  }
+  function loadTrades() {
+    return cache.trades || [];
+  }
+
+  function refreshTrust() {
+    return Promise.all([
+      TrdSwapApi.get('/api/swap/reviews'),
+      TrdSwapSession.ready().then(function (m) {
+        return m ? TrdSwapApi.get('/api/swap/deals') : { deals: [], trades: [] };
+      }),
+      TrdSwapSession.ready().then(function (m) {
+        return m ? TrdSwapApi.get('/api/swap/reviews?mine=1') : { reviews: [] };
+      })
+    ]).then(function (rows) {
+      cache.reviews = (rows[2].reviews && rows[2].reviews.length ? rows[2].reviews : rows[0].reviews) || [];
+      cache.deals = rows[1].deals || [];
+      cache.trades = rows[1].trades || [];
+      return cache;
+    });
+  }
+
   var api = {
     loadListings: loadListings,
-    saveListings: saveListings,
+    saveListings: function () {},
     addListing: addListing,
     countsFor: countsFor,
-    loadTrades: function () { return read(TRADE_KEY, []); },
-    saveTrades: function (t) { write(TRADE_KEY, t); },
-    loadMessages: function () { return read(MSG_KEY, []); },
-    saveMessages: function (m) { write(MSG_KEY, m); },
+    loadTrades: loadTrades,
+    saveTrades: function () {},
+    loadMessages: function () { return cache.messages || []; },
+    saveMessages: function (m) { cache.messages = m; },
     loadKeys: function () { return read(KEYS_KEY, {}); },
     saveKeys: function (k) { write(KEYS_KEY, k); },
-    loadReviews: function () { return read(REVIEW_KEY, []); },
-    saveReviews: function (rows) { write(REVIEW_KEY, rows); },
-    loadDeals: function () { return read(DEAL_KEY, []); },
-    saveDeals: function (rows) { write(DEAL_KEY, rows); },
+    loadReviews: loadReviews,
+    saveReviews: function () {},
+    loadDeals: loadDeals,
+    saveDeals: function () {},
+    refreshTrust: refreshTrust,
     ensureTrustSeed: function () {
-      return loadListings().then(function (data) {
-        if (!read(REVIEW_KEY, null)) write(REVIEW_KEY, data.reviews || []);
-        if (!read(DEAL_KEY, null)) write(DEAL_KEY, data.deals || []);
+      return TrdSwapSession.ready().then(function () {
+        return Promise.all([loadListings(), refreshTrust()]);
+      }).then(function (rows) {
+        var data = rows[0];
+        data.reviews = cache.reviews;
+        data.deals = cache.deals;
         return data;
       });
     }

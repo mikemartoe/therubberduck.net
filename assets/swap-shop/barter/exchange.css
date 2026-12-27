@@ -28,6 +28,19 @@ body.rx{
   -webkit-font-smoothing:antialiased;
 }
 body.rx a{color:var(--rx-silver)}
+body.rx .trd-onair-strip{display:none!important}
+body.rx .trd-onair,body.rx .trd-onair.rx-onair{
+  position:fixed!important;left:auto!important;right:12px!important;top:auto!important;
+  bottom:calc(var(--rx-tab) + 12px)!important;z-index:44;
+}
+@media (max-width:899px){
+  body.rx .trd-onair .oa-box{width:64px;height:28px}
+  body.rx .trd-onair .oa-on{font-size:14px}
+}
+@media (min-width:900px){
+  body.rx .trd-onair,body.rx .trd-onair.rx-onair{right:16px!important;bottom:16px!important}
+}
+.rx-main{padding-bottom:calc(var(--rx-tab) + 72px)}
 .rx-preview{
   background:var(--rx-ruby-deep);
   color:var(--rx-white);
@@ -90,7 +103,7 @@ body.rx a{color:var(--rx-silver)}
 .rx-seg button{flex:1;background:transparent;color:var(--rx-silver);white-space:nowrap;padding:0 10px}
 .rx-seg button[aria-selected=true],.rx-seg button[aria-pressed=true]{background:var(--rx-ruby);color:#fff}
 .rx-pills{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
-.rx-pill{flex:none;padding:0 14px;background:var(--rx-card);color:var(--rx-white);border:1px solid var(--rx-line)}
+.rx-pill{flex:none;padding:0 14px;background:var(--rx-card);color:var(--rx-white);border:1px solid var(--rx-line);text-decoration:none;display:inline-flex;align-items:center}
 .rx-pill[aria-pressed=true]{background:var(--rx-ruby);border-color:var(--rx-ruby);color:#fff}
 .rx-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px}
 .rx-toolbar .rx-select{width:auto;min-width:140px}
@@ -102,10 +115,34 @@ body.rx a{color:var(--rx-silver)}
 }
 .rx-card h3{margin:6px 0;font-size:17px;letter-spacing:-0.03em;color:var(--rx-white)}
 .rx-thumb{height:148px;border-radius:14px;background:var(--rx-surface);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rx-thumb-lg{height:280px}
 .rx-thumb img{width:100%;height:100%;object-fit:contain}
-.rx-ph{color:var(--rx-mute);font-weight:700}
+.rx-art{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:
+  radial-gradient(circle at 50% 42%,rgba(216,220,227,.16),transparent 46%),
+  linear-gradient(180deg,#2C2E38,#121318 68%,#0A0A0D)}
+.rx-art-svg{width:112px;height:112px}
+.rx-match-block{margin:16px 0}
+.rx-match-block h2{margin:0 0 12px}
+.rx-terms{margin:6px 0;color:var(--rx-white);font-weight:650}
+.rx-statstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.rx-statstrip article{background:linear-gradient(180deg,rgba(44,46,56,.7),rgba(18,19,24,.95));border:1px solid var(--rx-line);border-radius:16px;padding:12px;text-align:center}
+.rx-statstrip b{display:block;font-size:28px;letter-spacing:-0.04em;background:linear-gradient(180deg,#fff,#D8DCE3 60%,#8E929E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rx-statstrip span{color:var(--rx-mute);font-size:12px;font-weight:650}
+.rx-have-cta{display:flex;flex-direction:column;gap:4px;margin:0 0 14px;padding:16px;border-radius:18px;text-decoration:none;border:1px solid rgba(229,9,20,.45);background:linear-gradient(180deg,rgba(229,9,20,.18),rgba(18,19,24,.95))}
+.rx-have-cta b{color:var(--rx-white);font-size:20px}
+.rx-have-cta span{color:var(--rx-silver)}
+.rx-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.rx-chip{min-height:36px;border:1px solid var(--rx-line);border-radius:999px;background:var(--rx-steel);color:var(--rx-white);padding:0 12px;cursor:pointer}
+.rx-explain ol{margin:8px 0 14px;padding-left:18px;color:var(--rx-silver)}
+.rx-admin-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.rx-admin-list li{padding:10px 12px;border:1px solid var(--rx-line);border-radius:12px;background:var(--rx-card);color:var(--rx-silver)}
+.rx-admin-list code{color:var(--rx-white)}
 .rx-meta{color:var(--rx-mute);font-size:13px}
 .rx-badge{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border-radius:999px;background:var(--rx-ruby);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em}
+.rx-badge.rx-wanted{background:transparent;color:var(--rx-white);border:1px solid var(--rx-silver);letter-spacing:.12em}
+.rx-badge.rx-supply{background:var(--rx-steel);margin-left:6px}
+.rx-card-want{border-color:rgba(216,220,227,.38)}
+.rx-demand{margin:0 0 14px}
 .rx-btn{display:inline-flex;align-items:center;justify-content:center;padding:0 16px;text-decoration:none;background:var(--rx-steel);color:var(--rx-white)}
 .rx-btn.primary{background:var(--rx-ruby);color:#fff}
 .rx-btn.primary:hover{background:var(--rx-ruby-hover)}

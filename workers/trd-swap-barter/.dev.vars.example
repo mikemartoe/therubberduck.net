@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local wrangler. Never commit real secrets.
+ADMIN_EMAIL=therubberduk@gmail.com
+ADMIN_BOOTSTRAP_SECRET=replace-with-a-long-random-secret
+SESSION_SECRET=replace-with-a-long-random-secret
+AUTH_DEV_ECHO=1

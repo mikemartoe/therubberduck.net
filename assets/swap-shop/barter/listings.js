@@ -111,7 +111,7 @@
 
   function matchWantToHave(want, haves) {
     var wantTokens = tokens(want.title + ' ' + want.summary + ' ' + want.acceptsInTrade);
-    return (haves || []).filter(function (h) { return h.kind === 'have'; }).map(function (have) {
+    return (haves || []).filter(function (h) { return h.kind === 'have' || h.kind === 'sale'; }).map(function (have) {
       var haveTokens = tokens(have.title + ' ' + have.summary + ' ' + have.acceptsInTrade);
       var overlap = wantTokens.filter(function (t) { return haveTokens.indexOf(t) >= 0; });
       var score = overlap.length + (have.category === want.category ? 2 : 0);
