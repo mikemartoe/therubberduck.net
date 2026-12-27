@@ -1,0 +1,32 @@
+{
+  // Site form store for therubberduck.net.
+  // Create the KV namespace first, then paste its id below. Do not deploy from CI without that id.
+  "name": "trd-exit",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-27",
+  "routes": [
+    { "pattern": "therubberduck.net/api/exit*", "zone_name": "therubberduck.net" },
+    { "pattern": "www.therubberduck.net/api/exit*", "zone_name": "therubberduck.net" }
+  ],
+  "kv_namespaces": [
+    { "binding": "EXIT", "id": "be4b5bcf290c43c5873eea9400ca0931" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "INTEL",
+      "database_name": "trd-intel-db",
+      "database_id": "048cd27e-dab2-4116-982d-ccf5de578c9c"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["forms@therubberduck.net"]
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+  }
+}
