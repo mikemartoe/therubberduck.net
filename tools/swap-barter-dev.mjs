@@ -85,6 +85,17 @@ server.on('upgrade', (req, socket, head) => {
     psocket.pipe(socket);
     socket.pipe(psocket);
   });
+  proxy.on('response', (pres) => {
+    const chunks = [];
+    pres.on('data', (chunk) => chunks.push(chunk));
+    pres.on('end', () => {
+      const body = Buffer.concat(chunks);
+      socket.write('HTTP/1.1 ' + pres.statusCode + ' ' + (pres.statusMessage || '') + '\r\n' +
+        Object.entries(pres.headers).map(([k, v]) => `${k}: ${v}`).join('\r\n') +
+        '\r\n\r\n');
+      socket.end(body);
+    });
+  });
   proxy.on('error', () => socket.destroy());
   proxy.end();
 });

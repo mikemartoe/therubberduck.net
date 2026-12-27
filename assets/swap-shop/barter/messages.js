@@ -29,7 +29,16 @@
       return;
     }
     if (!peer) {
-      root.innerHTML = '<section class="rx-card"><h1>Encrypted messages</h1><p>Open a listing and message that member. Private keys stay on this device.</p></section>';
+      var rooms = await TrdSwapApi.get('/api/swap/negotiate/rooms');
+      var roomRows = (rooms.rooms || []).map(function (r) {
+        var other = r.partyA === member.handle ? r.partyB : r.partyA;
+        return '<p><button type="button" class="rx-btn" data-room="' + esc(r.id) + '">Negotiating Room with @' + esc(other) + '</button></p>';
+      }).join('');
+      root.innerHTML = '<section class="rx-card"><h1>Encrypted messages</h1><p>Open a listing and message that member. Private keys stay on this device.</p>' +
+        (roomRows ? '<h2>Negotiating Rooms</h2>' + roomRows : '') + '</section>';
+      root.querySelectorAll('[data-room]').forEach(function (btn) {
+        btn.addEventListener('click', function () { TrdNegotiate.openRoom(btn.getAttribute('data-room')); });
+      });
       return;
     }
     var me = await identityFor(member.handle);
@@ -53,11 +62,16 @@
         '<p class="rx-meta">Ciphertext only: ' + esc((m.envelope.ciphertext || '').slice(0, 24)) + '…</p></div>');
     }
     root.innerHTML = '<section class="rx-card"><h1>Encrypted messages with @' + esc(peer) + '</h1>' +
+      (listingId ? '<p><button type="button" class="rx-btn primary" id="rx-nego-from-msg">Open Negotiating Room</button></p>' : '') +
       '<p class="rx-muted">Encrypted in the browser with ECDH P-256 and AES-GCM. The server stores ciphertext only. Private keys stay on this device. A new device or cleared site data cannot read old messages. Community chat and blog are not end-to-end encrypted. The site does not hold escrow.</p>' +
       (peerKey._ok ? '' : '<p class="rx-note">@' + esc(peer) + ' has not published a message key from their device yet.</p>') +
       '<div class="rx-chat">' + (rows.join('') || '<p class="rx-muted">No messages yet.</p>') + '</div>' +
       '<form class="rx-form" id="rx-msg-form"><label>Message or shipping note<textarea class="rx-field" name="body" required></textarea></label>' +
       '<button class="rx-btn primary" type="submit">Send encrypted message</button></form></section>';
+    var negoBtn = document.getElementById('rx-nego-from-msg');
+    if (negoBtn) negoBtn.addEventListener('click', function () {
+      TrdNegotiate.open({ listingId: listingId, peer: peer });
+    });
     var form = document.getElementById('rx-msg-form');
     if (!form) return;
     form.addEventListener('submit', async function (ev) {

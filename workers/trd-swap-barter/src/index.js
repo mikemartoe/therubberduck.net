@@ -6,11 +6,12 @@
 */
 import { previewRates } from './preview-rates.js';
 import { CommunityRoom } from './chat-room.js';
+import { MemberInbox, NegotiateRoom } from './negotiate-room.js';
 import {
   b64url, b64urlToBytes, parseAttestation, verifyAssertion, verifyClientData, verifyRpId
 } from './webauthn.js';
 
-export { CommunityRoom };
+export { CommunityRoom, MemberInbox, NegotiateRoom };
 
 const CATEGORIES = [
   'Books & Collectibles', 'Tools & Hobby', 'Low-Risk Tech & Gear',
@@ -173,6 +174,16 @@ CREATE TABLE IF NOT EXISTS messages (id TEXT PRIMARY KEY, from_handle TEXT NOT N
 CREATE TABLE IF NOT EXISTS public_keys (handle TEXT PRIMARY KEY, public_jwk TEXT NOT NULL, updated_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS recovery_codes (code_hash TEXT PRIMARY KEY, member_id TEXT NOT NULL, expires_at TEXT NOT NULL, used INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS rate_limits (bucket TEXT PRIMARY KEY, n INTEGER NOT NULL, reset_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS negotiate_rooms (id TEXT PRIMARY KEY, listing_id TEXT NOT NULL, trade_id TEXT, deal_id TEXT, party_a TEXT NOT NULL, party_b TEXT NOT NULL, created_by TEXT NOT NULL, state TEXT NOT NULL, proposal_from TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS negotiate_messages (id TEXT PRIMARY KEY, room_id TEXT NOT NULL, from_handle TEXT NOT NULL, kind TEXT NOT NULL, alg TEXT, iv TEXT NOT NULL, ciphertext TEXT NOT NULL, sender_pub TEXT, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS negotiate_reads (room_id TEXT NOT NULL, handle TEXT NOT NULL, last_read_at TEXT NOT NULL, PRIMARY KEY (room_id, handle));
+CREATE TABLE IF NOT EXISTS negotiate_notices (id TEXT PRIMARY KEY, handle TEXT NOT NULL, room_id TEXT NOT NULL, listing_id TEXT, kind TEXT NOT NULL, from_handle TEXT, created_at TEXT NOT NULL, seen INTEGER NOT NULL DEFAULT 0);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_negotiate_pair ON negotiate_rooms(listing_id, party_a, party_b);
+CREATE INDEX IF NOT EXISTS idx_negotiate_party_a ON negotiate_rooms(party_a, updated_at);
+CREATE INDEX IF NOT EXISTS idx_negotiate_party_b ON negotiate_rooms(party_b, updated_at);
+CREATE INDEX IF NOT EXISTS idx_negotiate_listing ON negotiate_rooms(listing_id, updated_at);
+CREATE INDEX IF NOT EXISTS idx_negotiate_messages_room ON negotiate_messages(room_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_negotiate_notices_handle ON negotiate_notices(handle, seen, created_at);
 `);
 
 async function rateLimit(env, request, key, limit, windowMs) {
@@ -417,6 +428,114 @@ function originOf(request) {
 
 async function chatStub(env) {
   return env.CHAT.getByName('community');
+}
+
+function pairHandles(a, b) {
+  return [a, b].sort();
+}
+
+function roomPublic(row) {
+  return {
+    id: row.id,
+    listingId: row.listing_id,
+    tradeId: row.trade_id || null,
+    dealId: row.deal_id || null,
+    partyA: row.party_a,
+    partyB: row.party_b,
+    createdBy: row.created_by,
+    state: row.state,
+    proposalFrom: row.proposal_from || null,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at
+  };
+}
+
+function isRoomParty(row, handle) {
+  return !!row && (row.party_a === handle || row.party_b === handle);
+}
+
+function otherParty(row, handle) {
+  return row.party_a === handle ? row.party_b : row.party_a;
+}
+
+async function listingById(env, id) {
+  if (!id) return null;
+  return env.DB.prepare('SELECT * FROM listings WHERE id = ?').bind(id).first();
+}
+
+async function canOpenRoom(env, listing, me, peer) {
+  if (!listing || !peer || peer === me) return false;
+  const peerMember = await env.DB.prepare('SELECT handle FROM members WHERE handle = ?').bind(peer).first();
+  if (!peerMember) return false;
+  if (listing.handle === me || listing.handle === peer) {
+    if (listing.handle === peer && listing.handle !== me) return true;
+    const trade = await env.DB.prepare(
+      'SELECT id FROM trades WHERE listing_id = ? AND ((actor_handle = ? AND owner_handle = ?) OR (actor_handle = ? AND owner_handle = ?))'
+    ).bind(listing.id, me, peer, peer, me).first();
+    if (trade) return true;
+    const offer = await env.DB.prepare(
+      'SELECT id FROM want_offers WHERE want_id = ? AND from_handle = ?'
+    ).bind(listing.id, listing.handle === me ? peer : me).first();
+    if (offer) return true;
+    const deal = await env.DB.prepare('SELECT participants FROM deals WHERE listing_id = ?').bind(listing.id).first();
+    if (deal) {
+      const parts = JSON.parse(deal.participants || '[]');
+      if (parts.includes(me) && parts.includes(peer)) return true;
+    }
+    const existing = await env.DB.prepare(
+      'SELECT id FROM negotiate_rooms WHERE listing_id = ? AND ((party_a = ? AND party_b = ?) OR (party_a = ? AND party_b = ?))'
+    ).bind(listing.id, me, peer, peer, me).first();
+    return !!existing;
+  }
+  return false;
+}
+
+async function notifyMember(env, handle, notice) {
+  const id = crypto.randomUUID();
+  const at = new Date().toISOString();
+  await env.DB.prepare(
+    'INSERT INTO negotiate_notices (id, handle, room_id, listing_id, kind, from_handle, created_at, seen) VALUES (?, ?, ?, ?, ?, ?, ?, 0)'
+  ).bind(id, handle, notice.roomId, notice.listingId || null, notice.kind, notice.from || null, at).run();
+  try {
+    await env.INBOX.getByName(handle).fetch(new Request('https://inbox/notify', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ type: 'notice', notice: { id, roomId: notice.roomId, listingId: notice.listingId || null, kind: notice.kind, from: notice.from || null, at } })
+    }));
+  } catch (err) { /* live notice is best-effort; D1 keeps the unread row */ }
+}
+
+async function publishRoom(env, roomId, payload) {
+  try {
+    await env.NEGOTIATE.getByName(roomId).fetch(new Request('https://negotiate/publish', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload)
+    }));
+  } catch (err) { /* live fanout is best-effort; history stays in D1 */ }
+}
+
+async function carryAgreementIntoTrade(env, room) {
+  const listing = await listingById(env, room.listing_id);
+  if (!listing) return null;
+  const owner = listing.handle;
+  const actor = room.party_a === owner ? room.party_b : room.party_a;
+  let trade = await env.DB.prepare(
+    'SELECT * FROM trades WHERE listing_id = ? AND actor_handle = ? AND owner_handle = ?'
+  ).bind(listing.id, actor, owner).first();
+  const now = new Date().toISOString();
+  if (!trade) {
+    const id = 'tr-' + crypto.randomUUID();
+    await env.DB.prepare(
+      'INSERT INTO trades (id, listing_id, actor_handle, owner_handle, state, updated_at) VALUES (?, ?, ?, ?, ?, ?)'
+    ).bind(id, listing.id, actor, owner, 'locked', now).run();
+    trade = await env.DB.prepare('SELECT * FROM trades WHERE id = ?').bind(id).first();
+  } else if (['listed', 'offer', 'negotiation'].includes(trade.state)) {
+    await env.DB.prepare('UPDATE trades SET state = ?, updated_at = ? WHERE id = ?').bind('locked', now, trade.id).run();
+    trade = { ...trade, state: 'locked' };
+  }
+  await env.DB.prepare('UPDATE negotiate_rooms SET trade_id = ?, updated_at = ? WHERE id = ?').bind(trade.id, now, room.id).run();
+  return trade;
 }
 
 export default {
@@ -1148,6 +1267,210 @@ export default {
           'INSERT INTO messages (id, from_handle, to_handle, listing_id, alg, iv, ciphertext, sender_pub, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
         ).bind(id, got.member.handle, to, clip(body.listingId, 80) || null, clip(envelope.alg, 40), clip(envelope.iv, 80), clip(envelope.ciphertext, 8000), body.senderPub ? JSON.stringify(body.senderPub) : null, new Date().toISOString()).run();
         return json(request, env, { stored: true, id, ciphertextOnly: true });
+      }
+
+      if (path === '/api/swap/negotiate/inbox/ws') {
+        const got = await requirePaid(env, request);
+        if (got.error) return got.error;
+        return env.INBOX.getByName(got.member.handle).fetch(request);
+      }
+
+      if (request.method === 'GET' && path === '/api/swap/negotiate/notices') {
+        const got = await requirePaid(env, request);
+        if (got.error) return got.error;
+        const rows = await env.DB.prepare(
+          'SELECT id, room_id, listing_id, kind, from_handle, created_at, seen FROM negotiate_notices WHERE handle = ? ORDER BY created_at DESC LIMIT 40'
+        ).bind(got.member.handle).all();
+        return json(request, env, {
+          notices: (rows.results || []).map((n) => ({
+            id: n.id, roomId: n.room_id, listingId: n.listing_id, kind: n.kind,
+            from: n.from_handle, at: n.created_at, seen: !!n.seen
+          }))
+        });
+      }
+
+      if (request.method === 'POST' && path === '/api/swap/negotiate/notices/seen') {
+        const got = await requirePaid(env, request);
+        if (got.error) return got.error;
+        const body = await readJson(request);
+        if (body.roomId) {
+          await env.DB.prepare('UPDATE negotiate_notices SET seen = 1 WHERE handle = ? AND room_id = ?').bind(got.member.handle, clip(body.roomId, 80)).run();
+        } else {
+          await env.DB.prepare('UPDATE negotiate_notices SET seen = 1 WHERE handle = ?').bind(got.member.handle).run();
+        }
+        return json(request, env, { ok: true });
+      }
+
+      if (request.method === 'GET' && path === '/api/swap/negotiate/rooms') {
+        const got = await requirePaid(env, request);
+        if (got.error) return got.error;
+        const listingId = clip(url.searchParams.get('listingId'), 80);
+        const rows = listingId
+          ? await env.DB.prepare(
+            'SELECT * FROM negotiate_rooms WHERE listing_id = ? AND (party_a = ? OR party_b = ?) ORDER BY updated_at DESC'
+          ).bind(listingId, got.member.handle, got.member.handle).all()
+          : await env.DB.prepare(
+            'SELECT * FROM negotiate_rooms WHERE party_a = ? OR party_b = ? ORDER BY updated_at DESC LIMIT 40'
+          ).bind(got.member.handle, got.member.handle).all();
+        return json(request, env, { rooms: (rows.results || []).map(roomPublic) });
+      }
+
+      if (request.method === 'POST' && path === '/api/swap/negotiate/rooms') {
+        const got = await requirePaid(env, request);
+        if (got.error) return got.error;
+        const body = await readJson(request);
+        let listingId = clip(body.listingId, 80);
+        let tradeId = clip(body.tradeId, 80) || null;
+        let dealId = clip(body.dealId, 80) || null;
+        let peer = handleOf(body.peer);
+        if (dealId) {
+          const deal = await env.DB.prepare('SELECT * FROM deals WHERE id = ?').bind(dealId).first();
+          if (!deal) return json(request, env, { error: 'deal not found' }, 404);
+          const parts = JSON.parse(deal.participants || '[]');
+          if (!parts.includes(got.member.handle)) return json(request, env, { error: 'not a participant' }, 403);
+          listingId = listingId || deal.listing_id;
+          peer = peer || parts.find((h) => h !== got.member.handle);
+        }
+        if (tradeId) {
+          const trade = await env.DB.prepare('SELECT * FROM trades WHERE id = ?').bind(tradeId).first();
+          if (!trade) return json(request, env, { error: 'trade not found' }, 404);
+          if (trade.actor_handle !== got.member.handle && trade.owner_handle !== got.member.handle) {
+            return json(request, env, { error: 'not a participant' }, 403);
+          }
+          listingId = listingId || trade.listing_id;
+          peer = peer || (trade.actor_handle === got.member.handle ? trade.owner_handle : trade.actor_handle);
+        }
+        const listing = await listingById(env, listingId);
+        if (!listing) return json(request, env, { error: 'listing not found' }, 404);
+        if (!peer) peer = listing.handle === got.member.handle ? '' : listing.handle;
+        if (!(await canOpenRoom(env, listing, got.member.handle, peer))) {
+          return json(request, env, { error: 'cannot open a room with that member' }, 403);
+        }
+        const [partyA, partyB] = pairHandles(got.member.handle, peer);
+        let room = await env.DB.prepare(
+          'SELECT * FROM negotiate_rooms WHERE listing_id = ? AND party_a = ? AND party_b = ?'
+        ).bind(listing.id, partyA, partyB).first();
+        const now = new Date().toISOString();
+        let created = false;
+        if (!room) {
+          const id = 'nr-' + crypto.randomUUID();
+          const trade = tradeId ? { id: tradeId } : await env.DB.prepare(
+            'SELECT id FROM trades WHERE listing_id = ? AND ((actor_handle = ? AND owner_handle = ?) OR (actor_handle = ? AND owner_handle = ?))'
+          ).bind(listing.id, got.member.handle, peer, peer, got.member.handle).first();
+          await env.DB.prepare(
+            'INSERT INTO negotiate_rooms (id, listing_id, trade_id, deal_id, party_a, party_b, created_by, state, proposal_from, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+          ).bind(id, listing.id, trade ? trade.id : null, dealId, partyA, partyB, got.member.handle, 'open', null, now, now).run();
+          room = await env.DB.prepare('SELECT * FROM negotiate_rooms WHERE id = ?').bind(id).first();
+          created = true;
+          await notifyMember(env, peer, { roomId: room.id, listingId: listing.id, kind: 'opened', from: got.member.handle });
+        }
+        return json(request, env, {
+          room: roomPublic(room),
+          listing: { id: listing.id, title: listing.title, kind: listing.kind, handle: listing.handle },
+          created
+        });
+      }
+
+      const roomMatch = path.match(/^\/api\/swap\/negotiate\/rooms\/([^/]+)$/);
+      if (request.method === 'GET' && roomMatch) {
+        const got = await requirePaid(env, request);
+        if (got.error) return got.error;
+        const room = await env.DB.prepare('SELECT * FROM negotiate_rooms WHERE id = ?').bind(roomMatch[1]).first();
+        if (!room) return json(request, env, { error: 'not found' }, 404);
+        if (!isRoomParty(room, got.member.handle)) return json(request, env, { error: 'not a participant' }, 403);
+        const listing = await listingById(env, room.listing_id);
+        const rows = await env.DB.prepare(
+          'SELECT * FROM negotiate_messages WHERE room_id = ? ORDER BY created_at ASC LIMIT 200'
+        ).bind(room.id).all();
+        await env.DB.prepare(
+          'INSERT OR REPLACE INTO negotiate_reads (room_id, handle, last_read_at) VALUES (?, ?, ?)'
+        ).bind(room.id, got.member.handle, new Date().toISOString()).run();
+        await env.DB.prepare('UPDATE negotiate_notices SET seen = 1 WHERE handle = ? AND room_id = ?').bind(got.member.handle, room.id).run();
+        return json(request, env, {
+          room: roomPublic(room),
+          listing: listing ? { id: listing.id, title: listing.title, kind: listing.kind, handle: listing.handle, estimatedValue: listing.estimated_value, acceptsInTrade: listing.accepts_in_trade } : null,
+          messages: (rows.results || []).map((m) => ({
+            id: m.id, from: m.from_handle, kind: m.kind,
+            envelope: { alg: m.alg, iv: m.iv, ciphertext: m.ciphertext },
+            senderPub: m.sender_pub ? JSON.parse(m.sender_pub) : null,
+            at: m.created_at
+          })),
+          ciphertextOnly: true
+        });
+      }
+
+      const roomWsMatch = path.match(/^\/api\/swap\/negotiate\/rooms\/([^/]+)\/ws$/);
+      if (roomWsMatch) {
+        const got = await requirePaid(env, request);
+        if (got.error) return got.error;
+        const room = await env.DB.prepare('SELECT * FROM negotiate_rooms WHERE id = ?').bind(roomWsMatch[1]).first();
+        if (!room) return json(request, env, { error: 'not found' }, 404);
+        if (!isRoomParty(room, got.member.handle)) return json(request, env, { error: 'not a participant' }, 403);
+        return env.NEGOTIATE.getByName(room.id).fetch(request);
+      }
+
+      const roomMsgMatch = path.match(/^\/api\/swap\/negotiate\/rooms\/([^/]+)\/messages$/);
+      if (request.method === 'POST' && roomMsgMatch) {
+        const got = await requirePaid(env, request);
+        if (got.error) return got.error;
+        if (!(await rateLimit(env, request, 'negotiate', 40, 60_000))) return json(request, env, { error: 'rate limited' }, 429);
+        const room = await env.DB.prepare('SELECT * FROM negotiate_rooms WHERE id = ?').bind(roomMsgMatch[1]).first();
+        if (!room) return json(request, env, { error: 'not found' }, 404);
+        if (!isRoomParty(room, got.member.handle)) return json(request, env, { error: 'not a participant' }, 403);
+        const body = await readJson(request);
+        if (body.plaintext || body.text || body.terms || (body.envelope && body.envelope.plaintext)) {
+          return json(request, env, { error: 'plaintext rejected' }, 400);
+        }
+        const envelope = body.envelope || {};
+        if (!envelope.ciphertext || !envelope.iv) return json(request, env, { error: 'ciphertext required' }, 400);
+        const kind = ['chat', 'proposal', 'counter', 'accept'].includes(body.kind) ? body.kind : 'chat';
+        if (kind === 'accept') {
+          if (room.state === 'agreed') return json(request, env, { error: 'already agreed' }, 409);
+          if (!room.proposal_from || room.proposal_from === got.member.handle) {
+            return json(request, env, { error: 'accept the other member\'s proposal' }, 400);
+          }
+        }
+        if ((kind === 'proposal' || kind === 'counter') && room.state === 'agreed') {
+          return json(request, env, { error: 'agreement already reached' }, 409);
+        }
+        const id = crypto.randomUUID();
+        const now = new Date().toISOString();
+        await env.DB.prepare(
+          'INSERT INTO negotiate_messages (id, room_id, from_handle, kind, alg, iv, ciphertext, sender_pub, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+        ).bind(
+          id, room.id, got.member.handle, kind, clip(envelope.alg, 40), clip(envelope.iv, 80),
+          clip(envelope.ciphertext, 8000), body.senderPub ? JSON.stringify(body.senderPub) : null, now
+        ).run();
+        let nextState = room.state;
+        let proposalFrom = room.proposal_from;
+        if (kind === 'proposal' || kind === 'counter') {
+          nextState = 'proposed';
+          proposalFrom = got.member.handle;
+        }
+        let trade = null;
+        if (kind === 'accept') {
+          nextState = 'agreed';
+          trade = await carryAgreementIntoTrade(env, room);
+        }
+        await env.DB.prepare(
+          'UPDATE negotiate_rooms SET state = ?, proposal_from = ?, updated_at = ? WHERE id = ?'
+        ).bind(nextState, proposalFrom, now, room.id).run();
+        const message = {
+          id, from: got.member.handle, kind,
+          envelope: { alg: clip(envelope.alg, 40), iv: clip(envelope.iv, 80), ciphertext: clip(envelope.ciphertext, 8000) },
+          senderPub: body.senderPub || null,
+          at: now
+        };
+        const updated = await env.DB.prepare('SELECT * FROM negotiate_rooms WHERE id = ?').bind(room.id).first();
+        await publishRoom(env, room.id, { type: 'message', room: roomPublic(updated), message, trade: trade ? { id: trade.id, state: trade.state } : null });
+        const peer = otherParty(room, got.member.handle);
+        await notifyMember(env, peer, {
+          roomId: room.id,
+          listingId: room.listing_id,
+          kind: kind === 'chat' ? 'message' : kind,
+          from: got.member.handle
+        });
+        return json(request, env, { stored: true, ciphertextOnly: true, message, room: roomPublic(updated), trade: trade ? { id: trade.id, state: trade.state, listingId: trade.listing_id } : null });
       }
 
       if (request.method === 'GET' && path === '/api/swap/founding') {

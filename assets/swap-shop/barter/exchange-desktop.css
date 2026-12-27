@@ -17,3 +17,5 @@
 .rx-tabbar{display:none}
 .rx-tier{grid-template-columns:repeat(3,minmax(0,1fr))}
 .rx-sheet{left:auto;right:24px;bottom:24px;width:420px;border-radius:18px;border:1px solid var(--rx-line)}
+.rx-nego-toast{left:24px;right:auto;bottom:24px;width:360px}
+.rx-nego{left:24px;right:auto;bottom:24px;width:400px;max-height:min(72vh,620px);border-radius:18px;border:1px solid var(--rx-line);padding-bottom:16px}
