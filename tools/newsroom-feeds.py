@@ -73,13 +73,13 @@ def rss(items):
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>THE SIGNAL | The Rubber Duck</title>
+    <title>THE SIGNAL | breaking news, a narrative tracker by The Rubber Duck</title>
     <link>{SITE}/newsroom.html</link>
     <atom:link href="{SITE}/newsroom/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>original news, commentary and dispatches by the rubber duck.</description>
+    <description>breaking news and a narrative tracker by the rubber duck. stories tracked as they break, with original news, commentary and dispatches.</description>
     <language>en-us</language>
     <lastBuildDate>{format_datetime(now)}</lastBuildDate>
-    <image><url>{SITE}/favicon-192.png</url><title>THE SIGNAL | The Rubber Duck</title><link>{SITE}/newsroom.html</link></image>
+    <image><url>{SITE}/favicon-192.png</url><title>THE SIGNAL | breaking news, a narrative tracker by The Rubber Duck</title><link>{SITE}/newsroom.html</link></image>
 {chr(10).join(rows)}
   </channel>
 </rss>
