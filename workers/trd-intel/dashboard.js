@@ -616,7 +616,7 @@ tr.clickable:hover td{background:rgba(227,168,43,.07)}
           '<div><strong>Earlier searches:</strong> '+((b.earlier_searches||[]).length ? esc(b.earlier_searches.map(function(q){ return '"'+q+'"'; }).join(', ')) + (b.earlier_search_count > b.earlier_searches.length ? ' (+'+(b.earlier_search_count - b.earlier_searches.length)+' more)' : '') : 'None')+'</div>';
 
         var opened = a.next_opened ? esc(a.next_opened.label) + ' <span style="color:var(--muted)">('+fmtDur(a.next_opened.seconds_after)+' later'+(a.opened_before_next_search ? '' : ', after searching again')+')</span>' : 'Nothing opened';
-        var spent = a.active_seconds_after != null ? fmtDur(a.active_seconds_after) + ' active' : fmtDur(a.elapsed_seconds_after);
+        var spent = fmtDur(a.elapsed_seconds_after);
         var after = '<div><strong>Next opened:</strong> '+opened+'</div>' +
           '<div><strong>Time afterward:</strong> '+esc(spent)+'</div>' +
           '<div><strong>Searched again:</strong> '+(a.searched_again ? 'Yes, "'+esc(a.next_query)+'"' : 'No')+'</div>' +
