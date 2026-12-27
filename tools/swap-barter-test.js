@@ -125,6 +125,18 @@ assert(!/#E4C98A|#D0AF6C|k-gold|--gold/.test(landing), 'landing has no gold toke
 assert(!landing.includes('gc.zgo.at'), 'no goatcounter on beta landing');
 assert(!landing.includes('sandbox escrow'), 'no escrow checkout on landing');
 assert(!/Tier 2/.test(landing), 'no Tier 2 escrow flow on landing');
+const notice = 'Proprietary concept of The Rubber Duck™';
+const barterPages = fs.readdirSync(path.join(__dirname, '../swap-shop/barter'), { recursive: true })
+  .filter(name => String(name).endsWith('.html'));
+assert(barterPages.length === 14, 'fourteen Exchange beta pages');
+for (const name of barterPages) {
+  const html = fs.readFileSync(path.join(__dirname, '../swap-shop/barter', name), 'utf8');
+  assert(html.includes(notice), name + ' shows the proprietary concept notice');
+  assert(!/patent pending/i.test(html), name + ' has no patent claim');
+  assert(html.includes('noindex, nofollow'), name + ' stays noindex, nofollow');
+}
+assert(!/patent pending/i.test(fs.readFileSync(path.join(__dirname, '../assets/swap-shop/barter/exchange.css'), 'utf8')), 'Exchange CSS has no patent claim');
+assert(fs.readFileSync(path.join(__dirname, '../assets/swap-shop/barter/exchange.css'), 'utf8').includes('.rx-legal'), 'Exchange CSS styles the proprietary notice');
 
 const tradeHtml = fs.readFileSync(path.join(__dirname, '../swap-shop/barter/trade/index.html'), 'utf8');
 assert(!tradeHtml.includes('escrow.js'), 'trade page does not load escrow adapter');
