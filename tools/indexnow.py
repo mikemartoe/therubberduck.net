@@ -43,8 +43,76 @@ def find_key() -> tuple[str, Path]:
     return keys[0]
 
 
+
+# Closed beta, private API, and the private dashboard are never submitted.
+EXCLUDED_PREFIXES = ("swap-shop/barter", "api/swap", "intel")
+
+
+def normalize_path(path: str) -> str:
+    return path.replace("\\", "/").lstrip("./")
+
+
+def is_excluded_path(path: str) -> bool:
+    path = normalize_path(path).strip("/")
+    for prefix in EXCLUDED_PREFIXES:
+        if path == prefix or path.startswith(prefix + "/"):
+            return True
+    return False
+
+
+def url_path(url: str) -> str:
+    if url.startswith(SITE + "/"):
+        return url[len(SITE) + 1 :]
+    if url.rstrip("/") == SITE:
+        return ""
+    return url
+
+
+def is_excluded_url(url: str) -> bool:
+    return is_excluded_path(url_path(url))
+
+
+def robots_noindex(html: str | None) -> bool:
+    if not html:
+        return False
+    import re
+
+    for tag in re.findall(r"<meta\b[^>]*>", html, flags=re.I):
+        if not re.search(r"""\bname\s*=\s*["']robots["']""", tag, flags=re.I):
+            continue
+        content = re.search(r"""\bcontent\s*=\s*["']([^"']*)["']""", tag, flags=re.I)
+        if content and re.search(r"\bnoindex\b", content.group(1), flags=re.I):
+            return True
+    return False
+
+
+def git_file(rev: str, path: str) -> str | None:
+    import subprocess
+
+    proc = subprocess.run(
+        ["git", "show", f"{rev}:{path}"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        return None
+    return proc.stdout
+
+
+def html_path_for_url(url: str) -> str | None:
+    path = url_path(url)
+    if path == "" or path.endswith("/"):
+        return (path + "index.html") if path else "index.html"
+    if path.endswith(".html"):
+        return path
+    return None
+
+
 def to_url(path: str) -> str | None:
-    path = path.replace("\\", "/").lstrip("./")
+    path = normalize_path(path)
+    if is_excluded_path(path):
+        return None
     if path.endswith(".html"):
         if path in {"offline.html", "404.html"}:
             return None
@@ -68,9 +136,18 @@ def changed_urls(base: str, head: str) -> list[str]:
     )
     urls = []
     for line in out.splitlines():
-        u = to_url(line.strip())
-        if u:
-            urls.append(u)
+        path = normalize_path(line.strip())
+        u = to_url(path)
+        if not u:
+            continue
+        if path.endswith(".html"):
+            head_html = git_file(head, path)
+            if robots_noindex(head_html):
+                base_html = git_file(base, path)
+                newly_noindex = base_html is not None and not robots_noindex(base_html)
+                if not newly_noindex:
+                    continue
+        urls.append(u)
     return sorted(set(urls))
 
 
@@ -99,9 +176,15 @@ def sitemap_urls() -> list[str]:
     seen = set()
     out = []
     for u in urls:
-        if u not in seen and u.startswith(SITE):
-            seen.add(u)
-            out.append(u)
+        if u in seen or not u.startswith(SITE):
+            continue
+        if is_excluded_url(u):
+            continue
+        html_path = html_path_for_url(u)
+        if html_path and robots_noindex(git_file("HEAD", html_path)):
+            continue
+        seen.add(u)
+        out.append(u)
     return out
 
 
