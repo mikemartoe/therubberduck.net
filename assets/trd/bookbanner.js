@@ -36,7 +36,7 @@
   var W = window, D = document;
   if (W.trdBook) return;
   /* Duck Pod drops page observers on soft navigation; recover the real constructor
-     (this file loads before duckpod.js, like suggest.js). */
+     (this file loads before duckpod.js, like suggest.js?v=signal1). */
   var MO = W.MutationObserver;
   try { var probe = new MO(function () {}); if (probe.constructor) MO = probe.constructor; probe.disconnect(); } catch (e) {}
 

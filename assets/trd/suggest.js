@@ -5,7 +5,7 @@
    every body swap, so a half-written card is never lost.
    Include once per page, in <head>, BEFORE duckpod.js:
      <link rel="stylesheet" href="/assets/trd/suggest.css" data-trd-keep>
-     <script src="/assets/trd/suggest.js" data-trd-keep></script>
+     <script src="/assets/trd/suggest.js?v=signal1" data-trd-keep></script>
    Direct link: https://therubberduck.net/suggest.html (a page with <body data-trs-page>) opens the card on load
    and holds the wooden box in its own <div id="trs-slot">. Share bar: once the card is open, a Share row
    (assets/trd/share.js, loaded on first open if the page has not loaded it) sits beside Close and always

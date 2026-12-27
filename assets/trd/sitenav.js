@@ -295,7 +295,7 @@
   var MO = W.MutationObserver; try { var pr = new MO(function () {}); if (pr.constructor) MO = pr.constructor; pr.disconnect(); } catch (x) {}
   function watch() { if (D.body) new MO(current).observe(D.body, { childList: true }); }
   if (D.readyState === 'loading') on(D, 'DOMContentLoaded', function () { current(); watch(); }); else watch();
-  /* the site footer is always the last thing on the page: the suggestion section (suggest.js) and anything
+  /* the site footer is always the last thing on the page: the suggestion section (suggest.js?v=signal1) and anything
      else added to the end of <body> goes above it */
   function footLast() {
     var f = D.querySelector('footer.site-foot'), b = D.body; if (!f || !b) return;
@@ -305,7 +305,7 @@
   }
   if (D.body) { footLast(); new MO(footLast).observe(D.body, { childList: true }); }
   else on(D, 'DOMContentLoaded', function () { footLast(); new MO(footLast).observe(D.body, { childList: true }); });
-  /* footer: 'Suggestion box' opens the same card as the corner box (suggest.js); without it, go to the X profile */
+  /* footer: 'Suggestion box' opens the same card as the corner box (suggest.js?v=signal1); without it, go to the X profile */
   on(D, 'click', function (e) {
     var b = e.target && e.target.closest && e.target.closest('[data-sug-open]'); if (!b) return;
     if (W.trdSuggest && W.trdSuggest.open) { e.preventDefault(); W.trdSuggest.open(e); }

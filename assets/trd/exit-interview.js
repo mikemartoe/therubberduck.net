@@ -1,5 +1,5 @@
 /* Visitor Debriefing / Exit Interview for therubberduck.net (Duck approved, Dec 26, 2026).
-   Form TRD-EXIT-01. Loaded by suggest.js so it rides with the Suggestion Box.
+   Form TRD-EXIT-01. Loaded by suggest.js?v=signal1 so it rides with the Suggestion Box.
    Shows once per visitor, on exit intent, and can be reopened from the Suggestion Box card.
    Submissions go to the Suggestion Box FormSubmit inbox (therubberduk@gmail.com).
    Force it with ?debrief=1. */
