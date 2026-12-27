@@ -910,7 +910,7 @@ html.lrail #lrail #ldock .lx-media .chip{padding:0 4px;font-size:10px;letter-spa
 <script src="data/drop-image-text.js?v=20261218a" defer></script>
 <script src="data/drop-image-files.js?v=20261109p1" defer></script>
 <script src="data/drop-media-keywords.js?v=20261218a" defer></script>
-<script src="assets/trd/ledger-search.js?v=20261226qdl" defer></script>
+<script src="assets/trd/ledger-search.js?v=20261227sf1" defer></script>
 <script src="assets/trd/ledger-starter.js?v=20261221s" defer></script>
 <script src="assets/trd/ledger-path.js?v=20261221s" defer></script>
 <script type="application/json" class="data">{"brand":{"label":"The Q-drop Ledger","logo":"images/brand/wordmark.svg","href":"#main"},"links":[{"label":"The record","href":"#archive"},{"label":"Photo Search","href":"/ledger.html?view=photos"},{"label":"Calendar","href":"#calendar"},{"label":"Method","href":"#method"},{"label":"Album","href":"album.html"},{"label":"Process","href":"process.html"}],"cta":{"label":"New? Start here","href":"#start-here"}}</script>
@@ -1839,6 +1839,11 @@ function __trdLedgerMain(){
       if(state.sort==='newest') rows.sort(function(a,b){return b.n-a.n;});
       if(state.sort==='oldest') rows.sort(function(a,b){return a.t-b.t;});
       if(state.sort==='number') rows.sort(function(a,b){return a.n-b.n;});
+    }
+    /* Bare year 2017-2022: the drop with that number stays first, whatever the sort. */
+    if(res.pin!=null){
+      var pinAt=-1; rows.forEach(function(r,i){ if(r.n===res.pin) pinAt=i; });
+      if(pinAt>0) rows.unshift(rows.splice(pinAt,1)[0]);
     }
     state.filtered=rows;
     var pages=Math.max(1,Math.ceil(rows.length/PER));

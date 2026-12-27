@@ -561,12 +561,15 @@ body.eol footer.site-foot{padding-bottom:92px}
 
   function applyFilter(){
     var q=(qInp?qInp.value:'').trim().toLowerCase();
+    /* Hyphens, underscores and spaces all count the same ("baby-deed" finds "baby deed of land recording"). */
+    var flatQ=function(x){ return String(x||'').replace(/[-_]+/g,' ').replace(/\s+/g,' '); };
+    q=flatQ(q);
     var shown=0;
     groups.forEach(function(g){
       var gShow=0;
       g.querySelectorAll('.doc-row').forEach(function(r){
         var okCat=(activeCat==='all'||r.dataset.cat===activeCat);
-        var okQ=(!q||r.dataset.name.indexOf(q)!==-1);
+        var okQ=(!q||flatQ(r.dataset.name).indexOf(q)!==-1);
         var show=okCat&&okQ;
         r.hidden=!show;
         if(show){ gShow++; shown++; }
