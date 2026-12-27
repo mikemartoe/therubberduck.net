@@ -1,4 +1,4 @@
-/* DUCK SAUCE story share: visible front-page OG card + X / Facebook / Text / Email / Copy link.
+/* THE SIGNAL story share: visible front-page OG card + X / Facebook / Text / Email / Copy link.
    Native Share sheet on phones that support navigator.share. Built with assets/trd/share.js. */
 (function () {
   'use strict';

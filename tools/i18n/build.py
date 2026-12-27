@@ -2,7 +2,7 @@
 """Build locale trees for therubberduck.net and patch English originals with hreflang.
 
 Only chrome, homepage, merch/shop, sponsor, join and process are localized.
-Archive bodies (drops, X posts, PDFs, DUCK SAUCE articles) stay English.
+Archive bodies (drops, X posts, PDFs, THE SIGNAL articles) stay English.
 """
 from __future__ import annotations
 
@@ -46,7 +46,7 @@ GLOSSARY = [
     "TRD-MVP",
     "TRD-022",
     "TRD",
-    "DUCK SAUCE",
+    "THE SIGNAL",
     "Q drop",
     "Q drops",
     "The Red Pill Album",

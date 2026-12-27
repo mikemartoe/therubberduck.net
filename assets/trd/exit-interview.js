@@ -112,7 +112,7 @@
         '<div class="xe-body">' +
           '<section class="xe-sec"><h3><b>01</b> Quick debriefing</h3>' +
             '<p class="xe-q">What brought you in today?</p>' +
-            pillGroup('brought', ['Q-drop Ledger', 'Videos / Docs', 'Red Pill Album', 'Newsroom / Duck Sauce', 'Merch &amp; Exchange Mall', 'Just Exploring']) +
+            pillGroup('brought', ['Q-drop Ledger', 'Videos / Docs', 'Red Pill Album', 'Newsroom / THE SIGNAL', 'Merch &amp; Exchange Mall', 'Just Exploring']) +
             '<p class="xe-q" style="margin-top:8px">Did you find what you came for?</p>' +
             pillGroup('found', ['Yes', 'Mostly', 'Couldn’t find it']) +
           '</section>' +

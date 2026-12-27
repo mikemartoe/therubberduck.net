@@ -34,7 +34,7 @@ const LABELS = {
   lyric: 'Lyric',
   listen: 'Recording',
   video: 'Video',
-  ducksauce: 'Duck Sauce',
+  ducksauce: 'THE SIGNAL',
 };
 
 function arg(name, fallback) {
@@ -431,7 +431,7 @@ const scif = arg('--scif', SCIF_R2);
   end();
   console.log('Videos ' + videos);
 
-  /* DUCK SAUCE articles (newsroom/<slug>/index.html). One record per section: the opening, then each <h2>.
+  /* THE SIGNAL articles (newsroom/<slug>/index.html). One record per section: the opening, then each <h2>.
      Sections link to the heading with a text fragment. Support box, share row and back link are not indexed.
      New articles are picked up on the next build; nothing here lists slugs. */
   begin('ducksauce');
@@ -470,7 +470,7 @@ const scif = arg('--scif', SCIF_R2);
     if (any) articles++;
   }
   end();
-  console.log('Duck Sauce articles ' + articles + '; sections ' + dsSections);
+  console.log('THE SIGNAL articles ' + articles + '; sections ' + dsSections);
   flush();
 
   /* Inverted index, sharded by prefix. A shard over SHARD_MAX chars is split. */

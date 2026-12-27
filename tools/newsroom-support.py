@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply the reusable 'support the mission' block to every DUCK SAUCE article.
+"""Apply the reusable 'support the mission' block to every THE SIGNAL article.
 
   python3 tools/newsroom-support.py         # write
   python3 tools/newsroom-support.py --dry   # report only
