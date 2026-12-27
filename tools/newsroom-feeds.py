@@ -48,7 +48,7 @@ def stories():
             url=f'{SITE}/newsroom/{slug}/', desc=html.unescape(desc.group(1)) if desc else '',
             pub=parse_date(art['datePublished']), mod=parse_date(art.get('dateModified') or art['datePublished']),
             img=img, lang=art.get('inLanguage', 'en')))
-    out.sort(key=lambda x: x['pub'], reverse=True)
+    out.sort(key=lambda x: x['mod'] or x['pub'], reverse=True)
     return out
 
 def rss(items):
@@ -66,6 +66,8 @@ def rss(items):
       <link>{it["url"]}</link>
       <guid isPermaLink="true">{it["url"]}</guid>
       <pubDate>{format_datetime(it["pub"])}</pubDate>
+      <dc:date>{it["pub"].isoformat()}</dc:date>
+      <atom:updated>{it["mod"].isoformat()}</atom:updated>
       <dc:creator>{PUB}</dc:creator>
       <category>{"commentary" if it["type"] == "SocialMediaPosting" or it["type"] == "OpinionNewsArticle" else "news"}</category>
       <description>{escape(it["desc"])}</description>{enc}
@@ -73,13 +75,13 @@ def rss(items):
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>THE SIGNAL | The Rubber Duck</title>
+    <title>THE SIGNAL | breaking news, a narrative tracker by The Rubber Duck</title>
     <link>{SITE}/newsroom.html</link>
     <atom:link href="{SITE}/newsroom/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>original news, commentary and dispatches by the rubber duck.</description>
+    <description>breaking news and a narrative tracker by the rubber duck. stories tracked as they break, with original news, commentary and dispatches.</description>
     <language>en-us</language>
     <lastBuildDate>{format_datetime(now)}</lastBuildDate>
-    <image><url>{SITE}/favicon-192.png</url><title>THE SIGNAL | The Rubber Duck</title><link>{SITE}/newsroom.html</link></image>
+    <image><url>{SITE}/favicon-192.png</url><title>THE SIGNAL | breaking news, a narrative tracker by The Rubber Duck</title><link>{SITE}/newsroom.html</link></image>
 {chr(10).join(rows)}
   </channel>
 </rss>
@@ -123,7 +125,7 @@ def sync_news_index(count, now):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--now'); ap.add_argument('--dry', action='store_true')
     a = ap.parse_args()
-    now = dt.datetime.fromisoformat(a.now) if a.now else dt.datetime.now(dt.timezone.utc)
+    now = dt.datetime.fromisoformat(a.now) if a.now else dt.datetime.now(ET)
     items = stories()
     feed = rss(items); sm, n = news_sitemap(items, now)
     if not a.dry:
