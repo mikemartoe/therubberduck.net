@@ -13,7 +13,7 @@
   var TIMEOUT_MS = 12000;
   var sending = false;
   var path = location.pathname || '/';
-  if (/^\/(swap-shop|store|gear|christmas|offline|404)/.test(path) || /^\/(workers|tools)\//.test(path)) return;
+  if (/^\/(swap-shop|store|gear|christmas|bundles|offline|404)/.test(path) || /^\/(workers|tools)\//.test(path)) return;
 
   var forced = /(?:\?|&)debrief=1(?:&|$)/.test(location.search);
   var started = Date.now();

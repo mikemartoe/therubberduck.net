@@ -62,10 +62,10 @@
     });
   }
 
-  // ---------- Christmas bundles ----------
+  // ---------- New Year Mission Bundles (internal slug stays christmas-bundle*) ----------
   function bundles() {
-    document.querySelectorAll('section.xb[id^="christmas-bundle"]').forEach(function (sec) {
-      var slug = sec.id;
+    document.querySelectorAll('section.xb[data-slug^="christmas-bundle"]').forEach(function (sec) {
+      var slug = sec.getAttribute('data-slug');
       if (KNOWN.indexOf(slug) < 0) return;
       sec.querySelectorAll('a.xb-buy').forEach(function (buy) {
         if (buy.parentNode.querySelector('.xrp-pay')) return;
@@ -187,7 +187,7 @@
     if (/^\/gear\.html$/.test(location.pathname)) {
       var sign = document.querySelector('.sign'); bar(sign, 'after');
       gearCards(); bundles();
-    } else if (/^\/christmas\/?$/.test(path)) {
+    } else if (/^\/(christmas|bundles)\/?$/.test(path)) {
       bar(document.querySelector('main') || document.body.firstElementChild, 'before'); bundles();
     } else if (/^\/shop\//.test(path)) {
       bar(document.querySelector('main h1') || document.querySelector('main'), 'after'); shopPage();
