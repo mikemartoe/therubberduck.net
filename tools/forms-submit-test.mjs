@@ -68,6 +68,7 @@ try {
         const body = route.request().postDataJSON();
         assert.equal(body.type, 'suggestion');
         assert.equal(body.suggestion, 'Please add a print stylesheet');
+        assert.equal(body.context && body.context.path, '/suggest.html');
         await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true }) });
       });
       await page.goto(base + '/suggest.html', { waitUntil: 'domcontentloaded' });
@@ -104,6 +105,7 @@ try {
         const body = route.request().postDataJSON();
         assert.equal(body.type, 'sponsor');
         assert.equal(body.email, 'pat@example.com');
+        assert.equal(body.context && body.context.path, '/sponsor.html');
         await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true }) });
       });
       await page.goto(base + '/sponsor.html', { waitUntil: 'domcontentloaded' });
@@ -133,6 +135,7 @@ try {
         const body = route.request().postDataJSON();
         assert.equal(body.type, 'signup');
         assert.equal(body.email, 'sam@example.com');
+        assert.equal(body.context && body.context.path.indexOf('/swap-shop') === 0, true);
         await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true }) });
       });
       await page.goto(base + '/swap-shop/', { waitUntil: 'domcontentloaded' });

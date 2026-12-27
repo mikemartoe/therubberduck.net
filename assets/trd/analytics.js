@@ -63,9 +63,16 @@
   // --- TRD Intelligence first-party beacon (salted IP hashes on edge; zero cookies) ---
   if (!document.querySelector('script[src*="/assets/trd/intel.js"]')) {
     var ti = document.createElement('script');
-    ti.src = '/assets/trd/intel.js?v=20261221a';
+    ti.src = '/assets/trd/intel.js?v=ctxfix1';
     ti.defer = true;
     ti.setAttribute('data-trd-keep', '');
     (document.head || document.documentElement).appendChild(ti);
+  }
+  if (!document.querySelector('script[src*="/assets/trd/form-context.js"]')) {
+    var fc = document.createElement('script');
+    fc.src = '/assets/trd/form-context.js?v=ctxfix1';
+    fc.defer = true;
+    fc.setAttribute('data-trd-keep', '');
+    (document.head || document.documentElement).appendChild(fc);
   }
 })();

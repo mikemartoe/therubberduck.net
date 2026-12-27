@@ -23,7 +23,8 @@ function corsHeaders(origin) {
     'Access-Control-Allow-Headers': 'Content-Type, Accept, Authorization',
     'Access-Control-Max-Age': '86400',
     'Vary': 'Origin',
-    'Cache-Control': 'no-store'
+    'Cache-Control': 'no-store',
+    'X-Robots-Tag': 'noindex, nofollow'
   };
 }
 
@@ -83,16 +84,66 @@ function fieldLimit(key) {
   return 400;
 }
 
+const RESERVED = new Set(['id', 'at', 'type', 'fields', 'context', 'submission_id', 'submitted_at']);
+
 function preserveFields(src) {
   const fields = {};
   for (const [key, value] of Object.entries(src)) {
-    if (key === '_honey' || key === 'type') continue;
+    if (key === '_honey' || RESERVED.has(key)) continue;
     if (value == null) continue;
     if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
       fields[key] = clip(value, fieldLimit(key));
     }
   }
   return fields;
+}
+
+function clipNum(value, max) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return 0;
+  return Math.max(0, Math.min(max, Math.round(n)));
+}
+
+function deviceType(uaRaw) {
+  const ua = String(uaRaw || '');
+  if (/bot|crawl|spider|slurp|curl|wget|python|headless/i.test(ua)) return 'bot';
+  if (/ipad|tablet|playbook|silk/i.test(ua) || (/android/i.test(ua) && !/mobile/i.test(ua))) return 'tablet';
+  if (/mobi|iphone|ipod|android|blackberry|iemobile|opera mini/i.test(ua)) return 'mobile';
+  return 'desktop';
+}
+
+function sanitizeContext(raw, request) {
+  const src = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+  const ctx = {};
+  const strings = {
+    sid: 64, vid: 64, path: 256, referrer: 400, page_lang: 32, browser_lang: 32,
+    hash: 120, open_item: 120, landing_path: 256, first_referrer: 400,
+    utm_source: 64, utm_medium: 64, utm_campaign: 64, opened_by: 40
+  };
+  for (const [key, n] of Object.entries(strings)) {
+    const v = clip(src[key], n);
+    if (v) ctx[key] = v;
+  }
+  if (src.vw != null) ctx.vw = clipNum(src.vw, 10000);
+  if (src.vh != null) ctx.vh = clipNum(src.vh, 10000);
+  if (src.visit_seconds != null) ctx.visit_seconds = clipNum(src.visit_seconds, 86400);
+  if (src.search_count != null) ctx.search_count = clipNum(src.search_count, 10000);
+  if (typeof src.standalone === 'boolean') ctx.standalone = src.standalone;
+  if (src.last_search && typeof src.last_search === 'object') {
+    ctx.last_search = {
+      query: clip(src.last_search.query, 180),
+      room: clip(src.last_search.room, 40),
+      result_count: src.last_search.result_count == null ? null : clipNum(src.last_search.result_count, 100000),
+      timestamp: clipNum(src.last_search.timestamp, 1e15)
+    };
+  }
+  const cf = request.cf || {};
+  const country = clip(cf.country, 8);
+  const timezone = clip(cf.timezone, 64);
+  if (country) ctx.country = country;
+  if (timezone) ctx.timezone = timezone;
+  ctx.device = deviceType(request.headers.get('User-Agent'));
+  return ctx;
 }
 
 function visitorEmail(fields) {
@@ -157,12 +208,19 @@ async function save(request, env, origin, ctx) {
     fields.name = fields.name || '(not given)';
     fields.public_ok = fields.public_ok === 'yes' ? 'yes' : 'no';
   }
+  let context = {};
+  try { context = sanitizeContext(src.context, request); } catch { context = { device: deviceType(request.headers.get('User-Agent')) }; }
+  const id = crypto.randomUUID();
+  const at = new Date().toISOString();
   const row = {
-    id: crypto.randomUUID(),
-    at: new Date().toISOString(),
+    ...fields,
+    id,
+    at,
+    submission_id: id,
+    submitted_at: at,
     type,
     fields,
-    ...fields
+    context
   };
   await env.EXIT.put('sub:' + type + ':' + row.at + ':' + row.id, JSON.stringify(row));
   console.log(JSON.stringify({ event: 'form_saved', id: row.id, type }));
@@ -208,7 +266,7 @@ export default {
     const url = new URL(request.url);
     const origin = request.headers.get('Origin') || '';
     if (request.method === 'OPTIONS') {
-      if (!originAllowed(origin)) return new Response(null, { status: 403 });
+      if (!originAllowed(origin)) return new Response(null, { status: 403, headers: { 'X-Robots-Tag': 'noindex, nofollow' } });
       return new Response(null, { status: 204, headers: corsHeaders(origin || 'https://therubberduck.net') });
     }
     if (url.pathname === '/api/exit/health' && request.method === 'GET') {

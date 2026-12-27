@@ -72,6 +72,10 @@ try {
         hits += 1;
         const body = route.request().postDataJSON();
         assert.equal(body.review, 'Keep this answer');
+        assert.equal(body.context && body.context.path, '/');
+        assert.equal(body.context.opened_by, 'debrief-query');
+        assert.equal(typeof body.context.page_lang, 'string');
+        assert.equal(typeof body.context.browser_lang, 'string');
         await route.fulfill({
           status: 200,
           contentType: 'application/json',

@@ -18,6 +18,7 @@
   var forced = /(?:\?|&)debrief=1(?:&|$)/.test(location.search);
   var started = Date.now();
   var shown = false;
+  var openedBy = '';
   var root = null;
 
   function seen() {
@@ -178,6 +179,7 @@
     root.hidden = false;
     root.classList.remove('is-done');
     shown = true;
+    if (!openedBy) openedBy = forced ? 'debrief-query' : (manual ? 'button' : 'exit-intent');
     if (!manual) mark();
     try { root.querySelector('.xe-x').focus(); } catch (e) {}
   }
@@ -220,6 +222,9 @@
       page: location.href,
       _honey: ''
     };
+    try {
+      if (W.trdFormContext) data.context = W.trdFormContext({ opened_by: openedBy || (forced ? 'debrief-query' : 'unknown') });
+    } catch (x) {}
     msg.classList.remove('is-error');
     msg.textContent = '';
     setBusy(true);
@@ -234,14 +239,15 @@
     if (ctrl) opts.signal = ctrl.signal;
     fetch(ENDPOINT, opts).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (r.ok && (j.success === true || String(j.success) === 'true')) return true;
+        if (r.ok && (j.success === true || String(j.success) === 'true')) return j;
         throw new Error('refused');
       });
-    }).then(function () {
+    }).then(function (j) {
       W.clearTimeout(timer);
       setBusy(false);
       root.classList.add('is-done');
       mark();
+      try { if (W.trdFormSubmitEvent) W.trdFormSubmitEvent('exit', j && j.id); } catch (x) {}
       try { root.querySelector('.xe-close').focus(); } catch (x) {}
     }, function () {
       W.clearTimeout(timer);
@@ -260,6 +266,7 @@
       var dlg = D.querySelector('.trs-dlg');
       if (dlg && dlg.open && W.trdSuggest && W.trdSuggest.close) W.trdSuggest.close();
       else if (dlg && dlg.open) dlg.close();
+      openedBy = 'button';
       show(true);
     });
     form.appendChild(b);
@@ -273,20 +280,20 @@
 
   function boot() {
     addTrigger();
-    if (forced) { show(true); return; }
+    if (forced) { openedBy = 'debrief-query'; show(true); return; }
     if (seen()) return;
-    D.addEventListener('mouseout', onExit);
+    D.addEventListener('mouseout', function (e) { openedBy = openedBy || 'exit-intent'; onExit(e); });
     var lastY = W.scrollY || 0;
     var up = 0;
     W.addEventListener('scroll', function () {
       var y = W.scrollY || 0;
       if (y < lastY) up += lastY - y; else up = 0;
       lastY = y;
-      if (W.matchMedia && W.matchMedia('(pointer:coarse)').matches && y < 40 && up > 280 && Date.now() - started > 15000) show(false);
+      if (W.matchMedia && W.matchMedia('(pointer:coarse)').matches && y < 40 && up > 280 && Date.now() - started > 15000) { openedBy = 'scroll'; show(false); }
     }, { passive: true });
   }
 
-  W.trdExitInterview = { show: function () { show(true); }, hide: hide };
+  W.trdExitInterview = { show: function () { openedBy = openedBy || 'api'; show(true); }, hide: hide };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot); else boot();
   var mo = new MutationObserver(function () { addTrigger(); });
   mo.observe(D.documentElement, { childList: true, subtree: true });

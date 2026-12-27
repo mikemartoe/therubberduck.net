@@ -5,7 +5,7 @@
    every body swap, so a half-written card is never lost.
    Include once per page, in <head>, BEFORE duckpod.js:
      <link rel="stylesheet" href="/assets/trd/suggest.css" data-trd-keep>
-     <script src="/assets/trd/suggest.js?v=formsfix1" data-trd-keep></script>
+     <script src="/assets/trd/suggest.js?v=ctxfix1" data-trd-keep></script>
    Direct link: https://therubberduck.net/suggest.html (a page with <body data-trs-page>) opens the card on load
    and holds the wooden box in its own <div id="trs-slot">. Share bar: once the card is open, a Share row
    (assets/trd/share.js, loaded on first open if the page has not loaded it) sits beside Close and always
@@ -397,6 +397,7 @@
       _honey: ''
     };
     if (em) { data.email = em; data._replyto = em; }
+    try { if (W.trdFormContext) data.context = W.trdFormContext(); } catch (x) {}
     var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
     var timer = _st(function () { if (ctrl) try { ctrl.abort(); } catch (x) {} }, 12000);
     var opts = {
@@ -406,11 +407,11 @@
     if (ctrl) opts.signal = ctrl.signal;
     return fetch(CONFIG.ENDPOINT, opts).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (r.ok && (j.success === true || String(j.success) === 'true')) return true;
+        if (r.ok && (j.success === true || String(j.success) === 'true')) return j;
         var m = String(j.message || '');
         throw new Error(/activat/i.test(m) ? 'activation' : 'refused');
       });
-    }).then(function (ok) { clearTimeout(timer); return ok; }, function (err) { clearTimeout(timer); throw err; });
+    }).then(function (j) { clearTimeout(timer); try { if (W.trdFormSubmitEvent) W.trdFormSubmitEvent('suggestion', j && j.id); } catch (x) {} return true; }, function (err) { clearTimeout(timer); throw err; });
   }
   on(form, 'submit', function (e) {
     e.preventDefault();
@@ -482,7 +483,7 @@
   W.trdSuggest = { open: open, close: close, config: CONFIG };
   if (!D.querySelector('script[src*="/assets/trd/exit-interview.js"]')) {
     var ex = D.createElement('script');
-    ex.src = '/assets/trd/exit-interview.js?v=formsfix1';
+    ex.src = '/assets/trd/exit-interview.js?v=ctxfix1';
     ex.defer = true;
     ex.setAttribute('data-trd-keep', '');
     (D.head || D.documentElement).appendChild(ex);

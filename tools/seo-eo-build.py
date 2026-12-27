@@ -404,7 +404,7 @@ def build_eo_page(r: dict, raw_text: str, prev_r: dict | None, next_r: dict | No
 
 {FOOTER_HTML}
 
-<script src="/assets/trd/suggest.js?v=formsfix1" defer></script>
+<script src="/assets/trd/suggest.js?v=ctxfix1" defer></script>
 <script>
 (function(){{
   var b=document.getElementById('eolShareBtn'),m=document.getElementById('eolShareMsg');

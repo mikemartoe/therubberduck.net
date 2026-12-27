@@ -13,15 +13,17 @@ function kv() {
   };
 }
 
-function req(path, { method = 'GET', origin = 'https://therubberduck.net', body, token } = {}) {
-  const headers = { Origin: origin };
+function req(path, { method = 'GET', origin = 'https://therubberduck.net', body, token, ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' } = {}) {
+  const headers = { Origin: origin, 'User-Agent': ua };
   if (body != null) headers['Content-Type'] = 'application/json';
   if (token) headers.Authorization = 'Bearer ' + token;
-  return new Request('https://therubberduck.net' + path, {
+  const request = new Request('https://therubberduck.net' + path, {
     method,
     headers,
     body: body != null ? JSON.stringify(body) : undefined
   });
+  request.cf = { country: 'US', timezone: 'America/Chicago' };
+  return request;
 }
 
 function ctx() {
@@ -44,12 +46,16 @@ const env = {
 
 const health = await worker.fetch(req('/api/exit/health'), env, ctx());
 assert.equal(health.status, 200);
+assert.equal(health.headers.get('X-Robots-Tag'), 'noindex, nofollow');
 assert.equal((await health.json()).ok, true);
 
 const c1 = ctx();
 const saved = await worker.fetch(req('/api/exit', {
   method: 'POST',
-  body: { type: 'exit', brought: 'Just Exploring', found: 'Yes', rating: '5', review: 'Solid', name: 'Pat', public_ok: 'yes', page: 'https://therubberduck.net/' }
+  body: {
+    type: 'exit', brought: 'Just Exploring', found: 'Yes', rating: '5', review: 'Solid', name: 'Pat', public_ok: 'yes', page: 'https://therubberduck.net/',
+    id: 'client-id', at: 'client-at', fields: { review: 'overwrite' }, context: { sid: 'sid-1', vid: 'vid-1', path: '/', page_lang: 'en', browser_lang: 'en-US', opened_by: 'exit-intent', visit_seconds: 42 }
+  }
 }), env, c1);
 assert.equal(saved.status, 200);
 const savedBody = await saved.json();
@@ -60,6 +66,21 @@ assert.equal(sent.length, 1);
 assert.equal(sent[0].from.email, 'forms@therubberduck.net');
 assert.equal(sent[0].to, 'notify@example.com');
 assert.equal(sent[0].replyTo, undefined);
+assert.equal(sent[0].text.includes('sid-1'), false);
+assert.equal(sent[0].text.includes('America/Chicago'), false);
+
+const storedExit = [...env.EXIT.store.entries()].find(([k]) => k.startsWith('sub:exit:'));
+const storedExitRow = JSON.parse(storedExit[1]);
+assert.equal(storedExitRow.id, savedBody.id);
+assert.equal(storedExitRow.submission_id, savedBody.id);
+assert.equal(storedExitRow.submitted_at, storedExitRow.at);
+assert.notEqual(storedExitRow.id, 'client-id');
+assert.equal(storedExitRow.fields.review, 'Solid');
+assert.equal(storedExitRow.context.sid, 'sid-1');
+assert.equal(storedExitRow.context.country, 'US');
+assert.equal(storedExitRow.context.timezone, 'America/Chicago');
+assert.equal(storedExitRow.context.device, 'desktop');
+assert.equal(storedExitRow.context.opened_by, 'exit-intent');
 
 const c2 = ctx();
 const suggestion = await worker.fetch(req('/api/exit', {
@@ -86,6 +107,12 @@ const signup = await worker.fetch(req('/api/exit', {
 assert.equal((await signup.json()).type, 'signup');
 await Promise.all(c4.pending);
 
+const noContext = await worker.fetch(req('/api/exit', {
+  method: 'POST',
+  body: { type: 'suggestion', suggestion: 'No context here' }
+}), env, ctx());
+assert.equal(noContext.status, 200);
+
 const honey = await worker.fetch(req('/api/exit', {
   method: 'POST',
   body: { type: 'suggestion', suggestion: 'bot', _honey: 'spam' }
@@ -97,7 +124,7 @@ assert.equal(denied.status, 401);
 
 const report = await worker.fetch(req('/api/exit/report', { token: 'test-token' }), env, ctx());
 const reportBody = await report.json();
-assert.equal(reportBody.count, 4);
+assert.equal(reportBody.count, 5);
 assert.equal(reportBody.submissions.some((row) => row.fields && row.fields.suggestion === 'Add a darker theme'), true);
 
 const filtered = await worker.fetch(req('/api/exit/report?type=sponsor', { token: 'test-token' }), env, ctx());
