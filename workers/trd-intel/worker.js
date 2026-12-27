@@ -516,13 +516,13 @@ async function handleApiSearchIntent(env, sinceMs, range) {
     const ph = chunk.map(() => '?').join(',');
     const [sr, ev, se] = await Promise.all([
       env.DB.prepare(
-        `SELECT id, ts, session_id, event_type, path, room, query, result_count FROM events WHERE session_id IN (${ph}) AND event_type = 'search' ORDER BY ts ASC LIMIT ${SI_MAX_SEARCH_ROWS}`
+        `SELECT id, ts, session_id, event_type, path, room, query, result_count, meta_json FROM events WHERE session_id IN (${ph}) AND event_type = 'search' ORDER BY ts ASC LIMIT ${SI_MAX_SEARCH_ROWS}`
       ).bind(...chunk).all(),
       env.DB.prepare(
         `SELECT id, ts, session_id, event_type, path, room, target, meta_json FROM events WHERE session_id IN (${ph}) AND event_type != 'video_heartbeat' AND event_type != 'listen_heartbeat' ORDER BY ts ASC LIMIT ${SI_MAX_EVENT_ROWS}`
       ).bind(...chunk).all(),
       env.DB.prepare(
-        `SELECT session_id, started_at, last_seen_at, landing_path, referrer, referrer_host, utm_source, utm_medium, utm_campaign, country, device_type, is_returning FROM sessions WHERE session_id IN (${ph})`
+        `SELECT session_id, visitor_id, started_at, last_seen_at, landing_path, referrer, referrer_host, utm_source, utm_medium, utm_campaign, country, device_type, is_returning FROM sessions WHERE session_id IN (${ph})`
       ).bind(...chunk).all(),
     ]);
     searches.push(...(sr.results || []));

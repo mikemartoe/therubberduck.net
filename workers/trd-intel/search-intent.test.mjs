@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildEpisodes, classifyRelation, isTypingStep, languageFromPath, parseFeed,
-  headlineForDate, sanitizeSubmission, buildSearchIntent, etDate, roomLabel,
+  headlineForDate, sanitizeSubmission, buildSearchIntent, etDate, roomLabel, settledStep,
 } from './search-intent.js';
 
 const T0 = Date.parse('2026-12-25T17:24:23Z');
@@ -30,7 +30,9 @@ test('relation flags rewording, repeats and unrelated new searches', () => {
   assert.equal(classifyRelation(prev, { query: 'calandra', start_ts: T0 + 30000 }), 'rewording');
   assert.equal(classifyRelation({ query: '115', end_ts: T0 }, { query: '115', start_ts: T0 + 60000 }), 'repeat');
   assert.equal(classifyRelation({ query: 'Jefferson', result_count: 1, end_ts: T0 }, { query: '211', start_ts: T0 + 300000 }), 'new_search');
-  assert.equal(classifyRelation({ query: '1908', result_count: 0, end_ts: T0 }, { query: 'Founding', start_ts: T0 + 60000 }), 'rewording');
+  assert.equal(classifyRelation({ query: '1908', result_count: 0, end_ts: T0 }, { query: 'Founding', start_ts: T0 + 60000 }), 'new_search');
+  assert.equal(classifyRelation({ query: '167', result_count: 1, end_ts: T0 }, { query: '168', start_ts: T0 + 12000 }), 'new_search');
+  assert.equal(classifyRelation({ query: '1425', result_count: 1, end_ts: T0 }, { query: '1426', start_ts: T0 + 2000 }), 'new_search');
 });
 
 test('language comes from locale folders and ledger is named Q Drop Ledger', () => {
@@ -97,11 +99,11 @@ test('intent record joins before, after, context and exit feedback', () => {
   assert.equal(first.relation, 'first');
   assert.equal(first.after.searched_again, true);
   assert.equal(first.after.next_query, '1909');
-  assert.equal(first.abandoned, false);
+  assert.equal(first.abandoned, undefined);
   assert.equal(first.before.landing_path, '/');
   assert.equal(first.before.referrer, 'https://www.google.com/');
   assert.equal(first.before.utm_source, 'x');
-  assert.equal(second.relation, 'rewording');
+  assert.equal(second.relation, 'new_search');
   assert.deepEqual(second.before.earlier_searches, ['1908']);
   assert.equal(second.after.next_opened.label, 'Q Drop 1909');
   assert.equal(second.after.opened_before_next_search, true);
@@ -121,10 +123,44 @@ test('intent record joins before, after, context and exit feedback', () => {
   assert.equal(out.voice_search.available, false);
 });
 
-test('a search with nothing opened and no later search is abandoned', () => {
+test('a search with nothing opened is not labeled abandoned', () => {
   const sid = 'sessB';
   const searches = [{ id: 1, ts: T0, session_id: sid, event_type: 'search', path: '/ledger.html', room: 'ledger', query: 'zzz', result_count: 0 }];
-  const out = buildSearchIntent({ searches, sessionEvents: searches, sessions: [{ session_id: sid, last_seen_at: T0 + 1000 }], submissions: [], feedItems: [], sinceMs: 0, range: '24h' });
-  assert.equal(out.episodes[0].abandoned, true);
-  assert.equal(out.summary.abandoned, 1);
+  const out = buildSearchIntent({ searches, sessionEvents: searches, sessions: [{ session_id: sid, visitor_id: 'v1', last_seen_at: T0 + 1000 }], submissions: [], feedItems: [], sinceMs: 0, range: '24h' });
+  assert.equal(out.episodes[0].abandoned, undefined);
+  assert.equal(out.summary.abandoned, undefined);
+  assert.equal(out.episodes[0].outcome, 'no_results');
+  assert.equal(out.summary.zero_results, 1);
+});
+
+test('backspacing keeps the completed query and clearing is not a new search', () => {
+  const rows = [
+    { ts: T0, session_id: 's', room: 'ledger', query: '1952', result_count: 0 },
+    { ts: T0 + 4000, session_id: 's', room: 'ledger', query: '19', result_count: 1 },
+    { ts: T0 + 40000, session_id: 's', room: 'ledger', query: '2030', result_count: 0 },
+    { ts: T0 + 70000, session_id: 's', room: 'ledger', query: '20', result_count: 1 },
+    { ts: T0 + 72000, session_id: 's', room: 'ledger', query: '2011', result_count: 0 },
+  ];
+  const eps = buildEpisodes(rows);
+  assert.deepEqual(eps.map((e) => e.query), ['1952', '2030', '2011']);
+  assert.equal(eps[0].result_count, 0);
+});
+
+test('older nonzero result counts are unknown, zero stays reliable', () => {
+  const sid = 'sessC';
+  const searches = [
+    { id: 1, ts: T0, session_id: sid, event_type: 'search', path: '/ledger.html', room: 'ledger', query: '2233', result_count: 1 },
+    { id: 2, ts: T0 + 60000, session_id: sid, event_type: 'search', path: '/ledger.html', room: 'ledger', query: '1952', result_count: 0 },
+    { id: 3, ts: T0 + 120000, session_id: sid, event_type: 'search', path: '/ledger.html', room: 'ledger', query: 'wood', result_count: 12, meta_json: '{"rcv":2}' },
+  ];
+  const out = buildSearchIntent({ searches, sessionEvents: searches, sessions: [{ session_id: sid, visitor_id: 'v1', last_seen_at: T0 + 130000 }], submissions: [], feedItems: [], sinceMs: 0, range: '7d' });
+  const byQ = Object.fromEntries(out.episodes.map((e) => [e.query, e]));
+  assert.equal(byQ['2233'].result_count, null);
+  assert.equal(byQ['2233'].result_count_known, false);
+  assert.equal(byQ['1952'].result_count, 0);
+  assert.equal(byQ['1952'].year_read, true);
+  assert.equal(byQ['wood'].result_count, 12);
+  assert.equal(out.summary.results_unknown, 1);
+  assert.equal(out.summary.found_results, 1);
+  assert.equal(out.summary.zero_results_year_read, 1);
 });

@@ -527,23 +527,24 @@ tr.clickable:hover td{background:rgba(227,168,43,.07)}
     return '<span class="tag '+cls+'">'+esc(labels[rel]||rel)+'</span>';
   }
   function rcCell(r){
-    if(r.result_count == null) return '<span style="color:var(--muted)">n/a</span>';
+    if(r.result_count == null) return '<span style="color:var(--muted)">unknown</span>';
     return r.result_count === 0 ? '<span class="tag t-gov">0</span>' : esc(r.result_count);
   }
   function renderSearchIntent(d){
     var k = d.summary || {};
     var html = '<div class="kpis">' +
       '<div class="kpi"><div class="lbl">Typed Searches</div><div class="val">'+num(k.searches)+'</div><div class="sub">'+num(k.logged_search_events)+' logged steps in '+num(k.visits)+' visits</div></div>' +
-      '<div class="kpi"><div class="lbl">Found Nothing</div><div class="val">'+num(k.zero_results)+'</div><div class="sub">Result count 0</div></div>' +
-      '<div class="kpi"><div class="lbl">Reworded</div><div class="val">'+num(k.reworded)+'</div><div class="sub">Followed a previous search in the visit</div></div>' +
-      '<div class="kpi"><div class="lbl">Abandoned</div><div class="val">'+num(k.abandoned)+'</div><div class="sub">No item opened and no further search</div></div>' +
+      '<div class="kpi"><div class="lbl">Found Results</div><div class="val">'+num(k.found_results)+'</div><div class="sub">Known result count above 0</div></div>' +
+      '<div class="kpi"><div class="lbl">Found Nothing</div><div class="val">'+num(k.zero_results)+'</div><div class="sub">'+num(k.zero_results_year_read)+' were bare years on the Q Drop Ledger</div></div>' +
+      '<div class="kpi"><div class="lbl">Results Unknown</div><div class="val">'+num(k.results_unknown)+'</div><div class="sub">Older counts other than 0 are not reliable</div></div>' +
       '<div class="kpi"><div class="lbl">Opened an Item</div><div class="val">'+num(k.opened_result)+'</div><div class="sub">Item opened before the next search</div></div>' +
+      '<div class="kpi"><div class="lbl">Reworded</div><div class="val">'+num(k.reworded)+'</div><div class="sub">Similar wording, not a different drop number</div></div>' +
       '<div class="kpi"><div class="lbl">Exit Feedback</div><div class="val">'+num((d.exit_feedback||[]).length)+'</div><div class="sub">'+num(k.with_exit_feedback)+' searches in visits with feedback</div></div>' +
       '</div>';
 
     html += '<div class="grid2">';
     html += tableCard('Searches That Found Nothing', 'Ranked by how often, result count 0', [
-      { label:'Query', render:function(r){ return '<strong>"'+esc(r.query)+'"</strong>'; } },
+      { label:'Query', render:function(r){ return '<strong>"'+esc(r.query)+'"</strong>'+(r.year_read ? '<br><span style="color:var(--muted);font-size:11px">Read as a year, not drop #'+esc(r.query)+'</span>' : ''); } },
       { label:'Room', render:function(r){ return esc(r.room_label); } },
       { label:'Times', key:'count', num:true },
       { label:'Visits', key:'visits', num:true },
@@ -554,7 +555,9 @@ tr.clickable:hover td{background:rgba(227,168,43,.07)}
       { label:'Room', render:function(r){ return esc(r.room_label); } },
       { label:'Times', key:'count', num:true },
       { label:'Nothing', key:'zero', num:true },
-      { label:'Abandoned', key:'abandoned', num:true }
+      { label:'Found', key:'found', num:true },
+      { label:'Unknown', key:'unknown', num:true },
+      { label:'Opened', key:'opened', num:true }
     ], d.top_queries, 'No searches in this window.');
     html += '</div>';
 
@@ -580,12 +583,12 @@ tr.clickable:hover td{background:rgba(227,168,43,.07)}
       { label:'Reworded To', render:function(r){ return '<strong>"'+esc(r.query)+'"</strong>'; } },
       { label:'Results', render:rcCell, num:true }
     ], d.reworded, 'No reworded searches in this window.', function(r){ return ' class="clickable" data-sid="'+esc(r.session_id)+'"'; });
-    html += tableCard('Abandoned Searches', 'Nothing opened afterward and no further search in the visit', [
+    html += tableCard('Opened an Item', 'An item was opened before the next search. Reading drop text inline is not tracked.', [
       { label:'When (ET)', render:function(r){ return esc(r.time_et); } },
       { label:'Query', render:function(r){ return '<strong>"'+esc(r.query)+'"</strong>'; } },
       { label:'Room', render:function(r){ return esc(r.room_label); } },
       { label:'Results', render:rcCell, num:true }
-    ], d.abandoned, 'No abandoned searches in this window.', function(r){ return ' class="clickable" data-sid="'+esc(r.session_id)+'"'; });
+    ], d.opened, 'No opened items after a search in this window.', function(r){ return ' class="clickable" data-sid="'+esc(r.session_id)+'"'; });
     html += '</div>';
 
     html += tableCard('Exit Feedback Joined to the Visit', 'Brought, found, rating and review. Names are never shown.', [
@@ -607,7 +610,8 @@ tr.clickable:hover td{background:rgba(227,168,43,.07)}
         var search = '<strong>"'+esc(r.query)+'"</strong><br><span style="color:var(--muted)">'+esc(r.room_label)+' &middot; results: </span>'+rcCell(r)+'<br>'+relTag(r.relation);
         if(r.previous_query && r.relation !== 'first') search += ' <span style="color:var(--muted);font-size:12px">after "'+esc(r.previous_query)+'"</span>';
         if(r.typing_steps > 1) search += '<div style="color:var(--muted);font-size:11px">'+esc(r.typing_steps)+' typing steps: '+esc((r.typed_variants||[]).join(' > '))+'</div>';
-        if(r.abandoned) search += ' <span class="tag t-gov">Abandoned</span>';
+        if(r.opened_item) search += ' <span class="tag t-edu">Opened an item</span>';
+        if(r.year_read) search += ' <span class="tag t-warn">Read as a year</span>';
 
         var utm = [b.utm_source, b.utm_medium, b.utm_campaign].filter(Boolean).join(' / ');
         var before = '<div><strong>Landed:</strong> <span class="mono">'+esc(b.landing_path || 'Unknown')+'</span></div>' +
@@ -640,6 +644,7 @@ tr.clickable:hover td{background:rgba(227,168,43,.07)}
 
     var notes = (d.tracking_notes || []).slice();
     if(d.voice_search && d.voice_search.note) notes.unshift(d.voice_search.note);
+    if(k.visitors) notes.unshift('One visitor accounts for '+num(k.top_visitor_searches)+' of '+num(k.searches)+' typed searches ('+esc(k.top_visitor_share)+'%) across '+num(k.visitors)+' visitors.');
     if(notes.length){
       html += '<div class="card" style="margin-top:16px"><h2>How this is measured</h2><ul style="margin:0;padding-left:18px;color:var(--muted);font-size:12px">';
       notes.forEach(function(n){ html += '<li>'+esc(n)+'</li>'; });
