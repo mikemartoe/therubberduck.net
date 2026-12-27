@@ -158,6 +158,36 @@ body.eol footer.site-foot{padding-bottom:92px}
   .doc-btn{width:100%;justify-content:center}
   .sf-in-3{grid-template-columns:1fr}
 }
+
+/* Synced seminar documents (preview): a card under the player while Part N mentions a document. */
+.doc-cues{margin-top:16px}
+.doc-cues[hidden],.doc-cue[hidden],.doc-moments[hidden]{display:none}
+.doc-cue{position:relative;background:linear-gradient(180deg,var(--af1-navy-mid),var(--af1-navy-deep));border:1px solid rgba(208,175,108,.55);border-left:4px solid var(--af1-gold-leaf);border-radius:6px;padding:14px 48px 16px 18px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.doc-cue-kicker{margin:0 0 6px;font-family:var(--font-display);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--af1-gold-bright)}
+.doc-cue-kicker .dc-time{color:var(--cream);letter-spacing:.06em;margin-left:6px}
+.doc-cue-docs{display:grid;gap:12px}
+.doc-cue-doc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
+.doc-cue-doc + .doc-cue-doc{padding-top:12px;border-top:1px solid rgba(208,175,108,.22)}
+.doc-cue-title{margin:0;flex:1 1 260px;font-family:var(--font-display);font-weight:700;font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.25;color:var(--af1-white)}
+.doc-cue-links{display:flex;flex-wrap:wrap;gap:8px}
+.doc-cue a.doc-cue-link{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:4px;border:1px solid var(--af1-gold-bright);background:var(--af1-gold-leaf);color:#0E1224 !important;font-family:var(--font-display);font-weight:700;font-size:13px;letter-spacing:.04em;text-decoration:none;line-height:1.2}
+.doc-cue a.doc-cue-link:hover,.doc-cue a.doc-cue-link:focus-visible{background:var(--af1-gold-bright);color:#0E1224 !important}
+.doc-cue-link small{font-weight:500;opacity:.85}
+.doc-cue-close{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:4px;border:1px solid rgba(208,175,108,.4);background:rgba(12,16,32,.6);color:var(--af1-gold-bright);font-size:20px;line-height:1;cursor:pointer}
+.doc-cue-close:hover,.doc-cue-close:focus-visible{border-color:var(--af1-gold-bright);color:var(--af1-white)}
+.doc-moments{margin-top:12px}
+.doc-moments-lbl{margin:0 0 8px;font-family:var(--font-display);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.doc-moments-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.doc-moments-list button{display:inline-flex;align-items:baseline;gap:8px;max-width:100%;padding:7px 11px;border-radius:4px;border:1px solid rgba(208,175,108,.4);background:rgba(12,16,32,.75);color:var(--cream);cursor:pointer;text-align:left;font-family:var(--font-display);font-size:13px;line-height:1.3}
+.doc-moments-list button:hover,.doc-moments-list button:focus-visible{border-color:var(--af1-gold-bright);color:var(--af1-white);background:var(--af1-navy-mid)}
+.doc-moments-list button[aria-current="true"]{border-color:var(--af1-gold-bright);box-shadow:inset 0 0 0 1px var(--af1-gold-leaf)}
+.doc-moments-list time{color:var(--af1-gold-bright);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:560px){
+  .doc-cue{padding:12px 46px 14px 14px}
+  .doc-cue-links{width:100%}
+  .doc-cue a.doc-cue-link{width:100%;justify-content:center;text-align:center;white-space:nowrap}
+  .doc-cue-link small{white-space:nowrap}
+}
 </style>
 </head>
 <body class="eol">
@@ -237,6 +267,17 @@ body.eol footer.site-foot{padding-bottom:92px}
             </div>
             <div class="vshare" id="ds-vid-share"></div>
           </div>
+        </div>
+        <div class="doc-cues" id="ds-doc-cues" hidden>
+          <aside class="doc-cue" id="ds-doc-cue" aria-labelledby="ds-doc-cue-title" hidden>
+            <button type="button" class="doc-cue-close" id="ds-doc-cue-close" aria-label="Hide this document">&times;</button>
+            <p class="doc-cue-kicker">Document mentioned now<span class="dc-time" id="ds-doc-cue-time"></span></p>
+            <div class="doc-cue-docs" id="ds-doc-cue-docs"></div>
+          </aside>
+          <nav class="doc-moments" id="ds-doc-moments" aria-label="Document moments in this part" hidden>
+            <p class="doc-moments-lbl">Documents mentioned in this part</p>
+            <ul class="doc-moments-list" id="ds-doc-moments-list"></ul>
+          </nav>
         </div>
         <div class="ep-bar">
           <p class="ep-lbl">select any part of the 8-part out of babylon seminar:</p>
@@ -533,6 +574,141 @@ body.eol footer.site-foot{padding-bottom:92px}
       applyFilter();
     });
   }
+})();
+</script>
+<script>
+/* Synced seminar documents (preview). Reads /out-of-babylon/doc-cues.json and shows the matching
+   document under the player while an Out of Babylon part (1-8) is inside one of its cues. */
+(function(){
+  var wrap=document.getElementById('ds-doc-cues');
+  var card=document.getElementById('ds-doc-cue');
+  var docsEl=document.getElementById('ds-doc-cue-docs');
+  var timeEl=document.getElementById('ds-doc-cue-time');
+  var closeBtn=document.getElementById('ds-doc-cue-close');
+  var moments=document.getElementById('ds-doc-moments');
+  var momentsList=document.getElementById('ds-doc-moments-list');
+  var stage=document.getElementById('ds-stage');
+  var eps=document.getElementById('ds-eps');
+  var more=document.getElementById('ds-more');
+  if(!wrap||!card||!stage||!window.fetch) return;
+  var cues=[], shownKey=null, dismissed={}, listPart=null, pendingSeek=null;
+
+  function currentPart(){
+    if(more && more.querySelector('.mv-pick[aria-pressed="true"]')) return 0;
+    var b=eps && eps.querySelector('.ep-btn[aria-pressed="true"]');
+    var p=b ? parseInt(b.dataset.part,10) : 0;
+    return (p>=1 && p<=8) ? p : 0;
+  }
+  function video(){ return stage.querySelector('video.feature'); }
+  function fmt(t){ t=Math.floor(t); var h=Math.floor(t/3600), m=Math.floor((t%3600)/60), s=t%60; return h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
+  function key(c){ return c.part+'@'+c.start; }
+  function verb(label){ return (label==='PDF'||label==='Image') ? 'Open ' : 'Download '; }
+
+  function linkEl(l, docTitle){
+    var a=document.createElement('a');
+    a.className='doc-cue-link';
+    a.href=l.href; a.target='_blank'; a.rel='noopener';
+    a.appendChild(document.createTextNode(verb(l.label)+l.label));
+    if(l.note){ var sm=document.createElement('small'); sm.textContent=' \u00b7 '+l.note; a.appendChild(sm); }
+    a.setAttribute('aria-label', verb(l.label)+docTitle+(l.note?' ('+l.note+', '+l.label+')':' ('+l.label+')'));
+    return a;
+  }
+  function docBlock(title, links, idAttr){
+    var d=document.createElement('div'); d.className='doc-cue-doc';
+    var h=document.createElement('p'); h.className='doc-cue-title'; h.textContent=title;
+    if(idAttr) h.id=idAttr;
+    var ls=document.createElement('div'); ls.className='doc-cue-links';
+    (links||[]).forEach(function(l){ ls.appendChild(linkEl(l,title)); });
+    d.appendChild(h); d.appendChild(ls);
+    return d;
+  }
+  function render(c){
+    docsEl.innerHTML='';
+    if(c.documents && c.documents.length){
+      c.documents.forEach(function(d,i){ docsEl.appendChild(docBlock(d.title,d.links,i===0?'ds-doc-cue-title':null)); });
+    } else {
+      docsEl.appendChild(docBlock(c.title,c.links,'ds-doc-cue-title'));
+    }
+    timeEl.textContent='\u00b7 '+fmt(c.start);
+  }
+  function hideCard(){
+    if(!card.hidden){ card.hidden=true; }
+    shownKey=null;
+  }
+  function renderMoments(part){
+    if(listPart===part) return;
+    listPart=part;
+    momentsList.innerHTML='';
+    var list=cues.filter(function(c){ return c.part===part; });
+    list.forEach(function(c){
+      var li=document.createElement('li');
+      var b=document.createElement('button'); b.type='button'; b.dataset.start=c.start;
+      var t=document.createElement('time'); t.textContent=fmt(c.start);
+      var n=document.createElement('span'); n.textContent=c.title;
+      b.appendChild(t); b.appendChild(n);
+      b.setAttribute('aria-label','Jump to '+fmt(c.start)+': '+c.title);
+      li.appendChild(b); momentsList.appendChild(li);
+    });
+    moments.hidden=(list.length===0);
+  }
+  function update(){
+    var part=currentPart();
+    if(!part){ hideCard(); wrap.hidden=true; renderMoments(0); return; }
+    renderMoments(part);
+    wrap.hidden=moments.hidden;
+    var v=video();
+    if(!v){ hideCard(); markCurrent(null); return; }
+    var t=v.currentTime||0, hit=null;
+    for(var i=0;i<cues.length;i++){ var c=cues[i]; if(c.part===part && t>=c.start && t<c.end){ hit=c; break; } }
+    markCurrent(hit);
+    if(!hit){ hideCard(); return; }
+    var k=key(hit);
+    if(dismissed[k]){ if(shownKey!==null) hideCard(); return; }
+    if(shownKey!==k){ render(hit); shownKey=k; card.hidden=false; wrap.hidden=false; }
+  }
+  function markCurrent(hit){
+    var k=hit?String(hit.start):null;
+    [].forEach.call(momentsList.querySelectorAll('button'),function(b){
+      if(k!==null && b.dataset.start===k) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current');
+    });
+  }
+  function seekTo(t){
+    var v=video();
+    if(!v){
+      pendingSeek=t;
+      var pb=document.getElementById('ds-play');
+      if(pb) pb.click();
+      v=video();
+    }
+    if(!v) return;
+    var go=function(){ try{ v.currentTime=t; }catch(e){} pendingSeek=null; v.play().catch(function(){}); update(); };
+    if(v.readyState>=1) go(); else v.addEventListener('loadedmetadata',go,{once:true});
+  }
+  momentsList.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    var t=parseFloat(b.dataset.start);
+    cues.forEach(function(c){ if(c.part===currentPart() && c.start===t) delete dismissed[key(c)]; });
+    seekTo(t);
+  });
+  closeBtn.addEventListener('click',function(){
+    var part=currentPart(), v=video();
+    if(v){ cues.forEach(function(c){ if(c.part===part && v.currentTime>=c.start && v.currentTime<c.end) dismissed[key(c)]=true; }); }
+    hideCard();
+  });
+  ['timeupdate','seeked','seeking','loadedmetadata','play','pause','ended','emptied'].forEach(function(ev){
+    stage.addEventListener(ev,function(e){
+      if(pendingSeek!==null && ev==='loadedmetadata' && e.target && e.target.tagName==='VIDEO'){ try{ e.target.currentTime=pendingSeek; }catch(err){} pendingSeek=null; }
+      update();
+    },true);
+  });
+  if(eps) eps.addEventListener('click',function(){ pendingSeek=null; setTimeout(update,0); });
+  if(more) more.addEventListener('click',function(){ pendingSeek=null; setTimeout(update,0); });
+  stage.addEventListener('click',function(){ setTimeout(update,0); });
+
+  fetch('/out-of-babylon/doc-cues.json',{credentials:'same-origin'}).then(function(r){ if(!r.ok) throw new Error('cues '+r.status); return r.json(); }).then(function(data){
+    cues=(data && data.cues ? data.cues : []).filter(function(c){ return c.part>=1 && c.part<=8 && typeof c.start==='number' && typeof c.end==='number'; });
+    update();
+  }).catch(function(){ /* no cue data: leave the player as it was */ });
 })();
 </script>
 <script src="/assets/trd/app-nav.js?v=20261226f" defer data-trd-keep></script>
