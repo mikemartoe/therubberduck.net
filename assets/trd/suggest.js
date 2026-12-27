@@ -5,7 +5,7 @@
    every body swap, so a half-written card is never lost.
    Include once per page, in <head>, BEFORE duckpod.js:
      <link rel="stylesheet" href="/assets/trd/suggest.css" data-trd-keep>
-     <script src="/assets/trd/suggest.js?v=signal1" data-trd-keep></script>
+     <script src="/assets/trd/suggest.js?v=exitfix1" data-trd-keep></script>
    Direct link: https://therubberduck.net/suggest.html (a page with <body data-trs-page>) opens the card on load
    and holds the wooden box in its own <div id="trs-slot">. Share bar: once the card is open, a Share row
    (assets/trd/share.js, loaded on first open if the page has not loaded it) sits beside Close and always
@@ -481,7 +481,7 @@
   W.trdSuggest = { open: open, close: close, config: CONFIG };
   if (!D.querySelector('script[src*="/assets/trd/exit-interview.js"]')) {
     var ex = D.createElement('script');
-    ex.src = '/assets/trd/exit-interview.js?v=signal1';
+    ex.src = '/assets/trd/exit-interview.js?v=exitfix1';
     ex.defer = true;
     ex.setAttribute('data-trd-keep', '');
     (D.head || D.documentElement).appendChild(ex);

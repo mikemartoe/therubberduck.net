@@ -1,14 +1,17 @@
 /* Visitor Debriefing / Exit Interview for therubberduck.net (Duck approved, Dec 26, 2026).
-   Form TRD-EXIT-01. Loaded by suggest.js?v=signal1 so it rides with the Suggestion Box.
+   Form TRD-EXIT-01. Loaded by suggest.js so it rides with the Suggestion Box.
    Shows once per visitor, on exit intent, and can be reopened from the Suggestion Box card.
-   Submissions go to the Suggestion Box FormSubmit inbox (therubberduk@gmail.com).
+   Submissions post to the same-origin Worker at /api/exit (workers/trd-exit/).
    Force it with ?debrief=1. */
 (function () {
   'use strict';
   var W = window, D = document;
   if (W.trdExitInterview) return;
   var KEY = 'trd-exit-01';
-  var ENDPOINT = 'https://formsubmit.co/ajax/therubberduk@gmail.com';
+  var ENDPOINT = '/api/exit';
+  if (typeof W.TRD_EXIT_ENDPOINT === 'string') ENDPOINT = W.TRD_EXIT_ENDPOINT;
+  var TIMEOUT_MS = 12000;
+  var sending = false;
   var path = location.pathname || '/';
   if (/^\/(swap-shop|store|gear|christmas|offline|404)/.test(path) || /^\/(workers|tools)\//.test(path)) return;
 
@@ -68,8 +71,10 @@
       '#trd-exit .xe-actions{display:flex;gap:8px;align-items:center;padding:8px 22px 14px;border-top:1px solid rgba(208,175,108,.35)}',
       '#trd-exit .xe-btn{appearance:none;cursor:pointer;font-family:Cinzel,"Times New Roman",serif;letter-spacing:.1em;text-transform:uppercase;font-size:12px;font-weight:700;padding:10px 12px;border-radius:2px}',
       '#trd-exit .xe-primary{flex:1;background:#D0AF6C;color:#0C1020;border:1px solid #E4C98A}',
+      '#trd-exit .xe-primary:disabled{opacity:.7;cursor:wait}',
       '#trd-exit .xe-ghost{background:transparent;color:#E4C98A;border:1px solid #D0AF6C}',
-      '#trd-exit .xe-msg{margin:0;padding:0 22px 10px;font-size:13px;color:#E4C98A;text-align:center}',
+      '#trd-exit .xe-msg{margin:0;padding:0 22px 10px;font-size:14px;color:#E4C98A;text-align:center}',
+      '#trd-exit .xe-msg.is-error{color:#F6F1E4}',
       '#trd-exit .xe-msg:empty{display:none}',
       '#trd-exit .xe-done{display:none;padding:28px 24px 22px;text-align:center}',
       '#trd-exit.is-done .xe-body,#trd-exit.is-done .xe-actions,#trd-exit.is-done .xe-rule,#trd-exit.is-done .xe-msg{display:none}',
@@ -179,46 +184,67 @@
   function hide() {
     if (!root) return;
     root.hidden = true;
+    sending = false;
     mark();
+  }
+
+  function setBusy(busy) {
+    var send = root.querySelector('.xe-send');
+    sending = busy;
+    send.disabled = busy;
+    send.textContent = busy ? 'Sending...' : 'Submit debriefing';
+    root.setAttribute('aria-busy', busy ? 'true' : 'false');
+  }
+
+  function showError(text) {
+    var msg = root.querySelector('.xe-msg');
+    msg.classList.add('is-error');
+    msg.textContent = text;
+    setBusy(false);
   }
 
   function submit(e) {
     e.preventDefault();
+    if (sending) return;
     var form = root.querySelector('form');
     var msg = root.querySelector('.xe-msg');
-    var send = root.querySelector('.xe-send');
     if (form.elements._honey && form.elements._honey.value) { root.classList.add('is-done'); mark(); return; }
     var data = {
-      _subject: 'Visitor Debriefing TRD-EXIT-01: therubberduck.net',
-      _template: 'table',
-      _captcha: 'false',
       brought: chosen('brought') || '(not given)',
       found: chosen('found') || '(not given)',
       rating: root.getAttribute('data-rating') || '(not given)',
       review: (form.elements.review.value || '').trim() || '(not given)',
       name: (form.elements.name.value || '').trim() || '(not given)',
       public_ok: form.elements.public_ok.checked ? 'yes' : 'no',
-      page: location.href
+      page: location.href,
+      _honey: ''
     };
-    send.disabled = true;
-    send.textContent = 'Sending...';
+    msg.classList.remove('is-error');
     msg.textContent = '';
-    fetch(ENDPOINT, {
+    setBusy(true);
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = W.setTimeout(function () { if (ctrl) try { ctrl.abort(); } catch (x) {} }, TIMEOUT_MS);
+    var opts = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(data)
-    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
-      if (r.ok && String(j.success) === 'true') return true;
-      throw new Error('refused');
-    }); }).then(function () {
-      send.disabled = false;
-      send.textContent = 'Submit debriefing';
+      body: JSON.stringify(data),
+      credentials: 'same-origin'
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch(ENDPOINT, opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.ok && (j.success === true || String(j.success) === 'true')) return true;
+        throw new Error('refused');
+      });
+    }).then(function () {
+      W.clearTimeout(timer);
+      setBusy(false);
       root.classList.add('is-done');
       mark();
+      try { root.querySelector('.xe-close').focus(); } catch (x) {}
     }, function () {
-      send.disabled = false;
-      send.textContent = 'Submit debriefing';
-      msg.textContent = 'The debriefing did not go through. Please try again, or Skip & Exit.';
+      W.clearTimeout(timer);
+      showError('The debriefing did not go through. Your answers are still here. Please try again, or close this card.');
     });
   }
 

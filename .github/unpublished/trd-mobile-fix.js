@@ -6,7 +6,7 @@
 const RAW = 'https://raw.githubusercontent.com/mikemartoe/therubberduck.net/main';
 const PROXY = new Set([
   '/assets/trd/suggest.css',
-  '/assets/trd/suggest.js?v=signal1',
+  '/assets/trd/suggest.js?v=exitfix1',
   '/assets/trd/bookbanner.css',
   '/assets/trd/bookbanner.js',
 ]);
