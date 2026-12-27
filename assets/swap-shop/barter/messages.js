@@ -1,11 +1,10 @@
-/* E2EE trade messages. Browser encrypts; preview store keeps ciphertext only. */
+/* E2EE trade messages. Browser encrypts; server stores ciphertext only. */
 (function () {
   'use strict';
   var root = document.getElementById('bb-messages') || document.getElementById('rx-messages');
   if (!root) return;
-  var member = TrdSwapSession.requireMember();
   var params = new URLSearchParams(location.search);
-  var peer = (params.get('with') || 'duckcards').replace(/^@+/, '');
+  var peer = (params.get('with') || '').replace(/^@+/, '');
   var listingId = params.get('listing') || '';
 
   function esc(s) {
@@ -24,39 +23,49 @@
   }
 
   async function render() {
+    var member = await TrdSwapSession.ready();
     if (!member) {
-      member = TrdSwapSession.demoLogin('previewduck');
+      root.innerHTML = '<p class="rx-note">Sign in to use encrypted messages. <a href="/swap-shop/barter/signin/?next=/swap-shop/barter/messages/">Member sign-in</a></p>';
+      return;
+    }
+    if (!peer) {
+      root.innerHTML = '<section class="rx-card"><h1>Encrypted messages</h1><p>Open a listing and message that member. Private keys stay on this device.</p></section>';
+      return;
     }
     var me = await identityFor(member.handle);
-    var them = await identityFor(peer);
-    var msgs = TrdSwapStore.loadMessages().filter(function (m) {
-      return (m.from === member.handle && m.to === peer) || (m.from === peer && m.to === member.handle);
-    });
+    await TrdSwapApi.post('/api/swap/keys', { publicJwk: me.publicJwk });
+    var peerKey = await TrdSwapApi.get('/api/swap/keys?handle=' + encodeURIComponent(peer));
+    var inbox = await TrdSwapApi.get('/api/swap/messages?with=' + encodeURIComponent(peer));
+    if (inbox._status === 402) {
+      root.innerHTML = '<p class="rx-note">Paid membership is required for encrypted messages. Community Chat and Blog stay free. Ask the owner to confirm PayPal Personal payment.</p>';
+      return;
+    }
     var rows = [];
+    var msgs = inbox.messages || [];
     for (var i = 0; i < msgs.length; i++) {
       var m = msgs[i];
-      var text = await TrdSwapE2EE.decryptMessage(me.privateJwk, them.publicJwk, m.envelope);
+      var text = '[Unable to decrypt on this device]';
+      try {
+        var otherPub = m.from === member.handle ? (peerKey.publicJwk) : (m.senderPub || peerKey.publicJwk);
+        if (otherPub) text = await TrdSwapE2EE.decryptMessage(me.privateJwk, otherPub, m.envelope);
+      } catch (e) {}
       rows.push('<div class="rx-bubble"><b>@' + esc(m.from) + '</b><p>' + esc(text) + '</p>' +
-        '<p class="rx-meta">Ciphertext only: ' + esc(m.envelope.ciphertext.slice(0, 24)) + '…</p></div>');
+        '<p class="rx-meta">Ciphertext only: ' + esc((m.envelope.ciphertext || '').slice(0, 24)) + '…</p></div>');
     }
     root.innerHTML = '<section class="rx-card"><h1>Encrypted messages with @' + esc(peer) + '</h1>' +
-      '<p class="rx-muted">Encrypted in the browser with ECDH P-256 and AES-GCM. Private keys stay on this device. The site does not hold escrow.</p>' +
+      '<p class="rx-muted">Encrypted in the browser with ECDH P-256 and AES-GCM. The server stores ciphertext only. Private keys stay on this device. A new device or cleared site data cannot read old messages. Community chat and blog are not end-to-end encrypted. The site does not hold escrow.</p>' +
+      (peerKey._ok ? '' : '<p class="rx-note">@' + esc(peer) + ' has not published a message key from their device yet.</p>') +
       '<div class="rx-chat">' + (rows.join('') || '<p class="rx-muted">No messages yet.</p>') + '</div>' +
       '<form class="rx-form" id="rx-msg-form"><label>Message or shipping note<textarea class="rx-field" name="body" required></textarea></label>' +
       '<button class="rx-btn primary" type="submit">Send encrypted message</button></form></section>';
-    document.getElementById('rx-msg-form').addEventListener('submit', async function (ev) {
+    var form = document.getElementById('rx-msg-form');
+    if (!form) return;
+    form.addEventListener('submit', async function (ev) {
       ev.preventDefault();
       var body = ev.target.body.value.trim();
-      if (!body) return;
-      var envelope = await TrdSwapE2EE.encryptMessage(me.privateJwk, them.publicJwk, body);
-      var all = TrdSwapStore.loadMessages();
-      all.push({ id: 'msg-' + Date.now().toString(36), from: member.handle, to: peer, listingId: listingId, envelope: envelope, at: new Date().toISOString() });
-      TrdSwapStore.saveMessages(all);
-      fetch('/api/swap/messages', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-swap-member': member.handle },
-        body: JSON.stringify({ from: member.handle, to: peer, envelope: envelope })
-      }).catch(function () {});
+      if (!body || !peerKey.publicJwk) return;
+      var envelope = await TrdSwapE2EE.encryptMessage(me.privateJwk, peerKey.publicJwk, body);
+      await TrdSwapApi.post('/api/swap/messages', { to: peer, listingId: listingId, envelope: envelope, senderPub: me.publicJwk });
       render();
     });
   }

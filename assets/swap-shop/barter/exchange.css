@@ -106,6 +106,10 @@ body.rx a{color:var(--rx-silver)}
 .rx-ph{color:var(--rx-mute);font-weight:700}
 .rx-meta{color:var(--rx-mute);font-size:13px}
 .rx-badge{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border-radius:999px;background:var(--rx-ruby);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em}
+.rx-badge.rx-wanted{background:transparent;color:var(--rx-white);border:1px solid var(--rx-silver);letter-spacing:.12em}
+.rx-badge.rx-supply{background:var(--rx-steel);margin-left:6px}
+.rx-card-want{border-color:rgba(216,220,227,.38)}
+.rx-demand{margin:0 0 14px}
 .rx-btn{display:inline-flex;align-items:center;justify-content:center;padding:0 16px;text-decoration:none;background:var(--rx-steel);color:var(--rx-white)}
 .rx-btn.primary{background:var(--rx-ruby);color:#fff}
 .rx-btn.primary:hover{background:var(--rx-ruby-hover)}

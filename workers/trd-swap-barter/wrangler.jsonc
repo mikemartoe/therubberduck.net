@@ -1,7 +1,7 @@
 {
   "name": "trd-swap-barter",
   "main": "src/index.js",
-  "compatibility_date": "2026-12-23",
+  "compatibility_date": "2026-12-27",
   "observability": {
     "enabled": true,
     "traces": { "enabled": true }
@@ -10,6 +10,19 @@
     { "pattern": "therubberduck.net/api/swap/*", "zone_name": "therubberduck.net" }
   ],
   "vars": {
-    "SWAP_BARTER_MODE": "preview"
-  }
+    "SWAP_BARTER_MODE": "preview",
+    "RP_ID": "therubberduck.net",
+    "PUBLIC_ORIGIN": "https://therubberduck.net"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "trd-swap-barter",
+      "database_id": "00000000-0000-4000-8000-000000000015"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "CHAT", "class_name": "CommunityRoom" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CommunityRoom"] }]
 }

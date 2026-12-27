@@ -27,17 +27,19 @@
   }
 
   function banner() {
-    var member = window.TrdSwapSession && TrdSwapSession.get();
-    if (!member || !window.TrdSwapStore || !window.TrdSwapRatings) return;
-    TrdSwapStore.ensureTrustSeed().then(function () {
-      var pending = TrdSwapRatings.pendingFor(member.handle, TrdSwapStore.loadDeals(), TrdSwapStore.loadReviews());
-      if (!pending.length) return;
-      var bar = document.createElement('div');
-      bar.className = 'rx-review-banner';
-      bar.innerHTML = '<b>Mandatory review pending.</b> A completed deal stays open until you submit an Admin-Monitored Review. You are not in good standing until then. ' +
-        '<a href="/swap-shop/barter/listing/?id=' + encodeURIComponent(pending[0].listingId) + '&review=1">Write the review</a>';
-      var main = document.querySelector('.rx-main');
-      if (main) main.insertBefore(bar, main.firstChild);
+    if (!window.TrdSwapSession || !window.TrdSwapStore || !window.TrdSwapRatings) return;
+    TrdSwapSession.ready().then(function (member) {
+      if (!member) return;
+      return TrdSwapStore.ensureTrustSeed().then(function () {
+        var pending = TrdSwapRatings.pendingFor(member.handle, TrdSwapStore.loadDeals(), TrdSwapStore.loadReviews());
+        if (!pending.length) return;
+        var bar = document.createElement('div');
+        bar.className = 'rx-review-banner';
+        bar.innerHTML = '<b>Mandatory review pending.</b> A completed deal stays open until you submit an Admin-Monitored Review. You are not in good standing until then. ' +
+          '<a href="/swap-shop/barter/listing/?id=' + encodeURIComponent(pending[0].listingId) + '&review=1">Write the review</a>';
+        var main = document.querySelector('.rx-main');
+        if (main) main.insertBefore(bar, main.firstChild);
+      });
     });
   }
 

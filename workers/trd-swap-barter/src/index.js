@@ -1,169 +1,1137 @@
-/* Swap Shop v2 adapters. NOT DEPLOYED until the owner reviews the preview.
-   Day-1 trades are peer-to-peer. This Worker does not open, fund, or hold escrow.
-   Secrets (Wrangler only): SHIPPO_API_KEY, EASYPOST_API_KEY, TURNSTILE_SECRET_KEY
+/* Swap Shop & Exchange shared backend.
+   Peer-to-peer only. This Worker never holds funds or escrow.
+   Secrets: ADMIN_EMAIL, ADMIN_BOOTSTRAP_SECRET, SESSION_SECRET,
+   optional SHIPPO_API_KEY, EASYPOST_API_KEY, TURNSTILE_SECRET_KEY.
+   AUTH_DEV_ECHO=1 is local-only and must never be set in production.
 */
 import { previewRates } from './preview-rates.js';
+import { CommunityRoom } from './chat-room.js';
+import {
+  b64url, b64urlToBytes, parseAttestation, verifyAssertion, verifyClientData
+} from './webauthn.js';
 
-const ALLOWED_ORIGIN = 'https://therubberduck.net';
-const hits = new Map();
+export { CommunityRoom };
 
-function corsHeaders(request) {
+const CATEGORIES = [
+  'Books & Collectibles', 'Tools & Hobby', 'Low-Risk Tech & Gear',
+  'Home & Garden', 'Local Services & Skills'
+];
+const KINDS = ['have', 'sale', 'want'];
+const PLANS = ['monthly', 'annual', 'founding', 'complimentary'];
+const PHOTO_MAX = 400_000;
+const HANDLE_RE = /^[a-z0-9_]{3,24}$/;
+const EMAIL_RE = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
+
+let schemaReady = false;
+
+function allowedOrigin(request, env) {
   const origin = request.headers.get('Origin') || '';
-  const allow = origin === ALLOWED_ORIGIN || origin.startsWith('http://127.0.0.1') || origin.startsWith('http://localhost');
+  const pub = env.PUBLIC_ORIGIN || 'https://therubberduck.net';
+  if (!origin) return pub;
+  if (origin === pub) return origin;
+  if (origin.startsWith('http://127.0.0.1') || origin.startsWith('http://localhost')) return origin;
+  return pub;
+}
+
+function corsHeaders(request, env) {
   return {
-    'access-control-allow-origin': allow ? origin || ALLOWED_ORIGIN : ALLOWED_ORIGIN,
-    'access-control-allow-methods': 'GET,POST,OPTIONS',
-    'access-control-allow-headers': 'content-type,x-swap-member,cf-turnstile-response',
-    'x-robots-tag': 'noindex, noarchive',
+    'access-control-allow-origin': allowedOrigin(request, env),
+    'access-control-allow-credentials': 'true',
+    'access-control-allow-methods': 'GET,POST,PATCH,OPTIONS',
+    'access-control-allow-headers': 'content-type,cf-turnstile-response',
+    'x-robots-tag': 'noindex, nofollow, noarchive',
     'referrer-policy': 'no-referrer',
     'x-content-type-options': 'nosniff',
+    'cache-control': 'no-store'
   };
 }
 
-const json = (request, obj, status = 200) =>
-  new Response(JSON.stringify(obj), {
+function json(request, env, obj, status = 200, extra = {}) {
+  return new Response(JSON.stringify(obj), {
     status,
-    headers: {
-      'content-type': 'application/json; charset=utf-8',
-      'cache-control': 'no-store',
-      ...corsHeaders(request),
-    },
+    headers: { 'content-type': 'application/json; charset=utf-8', ...corsHeaders(request, env), ...extra }
   });
+}
 
-function rateLimit(request) {
-  const ip = request.headers.get('CF-Connecting-IP') || 'local';
-  const now = Date.now();
-  const row = hits.get(ip) || { n: 0, t: now };
-  if (now - row.t > 60_000) {
-    row.n = 0;
-    row.t = now;
+function cookieSecure(request) {
+  return new URL(request.url).protocol === 'https:' ? '; Secure' : '';
+}
+
+function sessionCookie(request, token, maxAge) {
+  return `swap_session=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${maxAge}${cookieSecure(request)}`;
+}
+
+function clearCookie(request) {
+  return `swap_session=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0${cookieSecure(request)}`;
+}
+
+function readCookie(request, name) {
+  const raw = request.headers.get('Cookie') || '';
+  const parts = raw.split(';');
+  for (const part of parts) {
+    const [k, ...rest] = part.trim().split('=');
+    if (k === name) return rest.join('=');
   }
-  row.n += 1;
-  hits.set(ip, row);
-  return row.n <= 60;
+  return '';
+}
+
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function timingSafeEqual(a, b) {
+  const aa = new TextEncoder().encode(String(a || ''));
+  const bb = new TextEncoder().encode(String(b || ''));
+  if (aa.length !== bb.length) return false;
+  let out = 0;
+  for (let i = 0; i < aa.length; i++) out |= aa[i] ^ bb[i];
+  return out === 0;
+}
+
+function randomToken(bytes = 32) {
+  const buf = new Uint8Array(bytes);
+  crypto.getRandomValues(buf);
+  return b64url(buf);
+}
+
+function sixDigit() {
+  const buf = new Uint32Array(1);
+  crypto.getRandomValues(buf);
+  return String(buf[0] % 1000000).padStart(6, '0');
+}
+
+function containsPii(value) {
+  const s = String(value || '');
+  if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(s)) return true;
+  if (/\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b/.test(s)) return true;
+  if (/\b\d{1,5}\s+[A-Za-z0-9.'-]+\s+(st|street|ave|avenue|rd|road|blvd|ln|drive|dr)\b/i.test(s)) return true;
+  return false;
+}
+
+function clip(s, n) {
+  return String(s || '').trim().slice(0, n);
+}
+
+function handleOf(s) {
+  return String(s || '').replace(/^@+/, '').trim().toLowerCase();
+}
+
+async function ensureSchema(env) {
+  if (schemaReady) return;
+  const sql = await SCHEMA_SQL;
+  await env.DB.exec(sql);
+  schemaReady = true;
+}
+
+const SCHEMA_SQL = Promise.resolve(`
+CREATE TABLE IF NOT EXISTS members (id TEXT PRIMARY KEY, email TEXT UNIQUE, handle TEXT UNIQUE NOT NULL, is_admin INTEGER NOT NULL DEFAULT 0, paid_plan TEXT, paid_until TEXT, founding INTEGER NOT NULL DEFAULT 0, complimentary INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, member_id TEXT NOT NULL, expires_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS invites (code TEXT PRIMARY KEY, created_by TEXT, max_uses INTEGER NOT NULL DEFAULT 1, uses INTEGER NOT NULL DEFAULT 0, expires_at TEXT, note TEXT, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS allowlist (email TEXT PRIMARY KEY, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS otp_codes (email TEXT PRIMARY KEY, code_hash TEXT NOT NULL, expires_at TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, pending_handle TEXT, pending_invite TEXT);
+CREATE TABLE IF NOT EXISTS passkeys (cred_id TEXT PRIMARY KEY, member_id TEXT NOT NULL, public_jwk TEXT NOT NULL, sign_count INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS webauthn_challenges (id TEXT PRIMARY KEY, member_id TEXT, email TEXT, handle TEXT, invite TEXT, challenge TEXT NOT NULL, purpose TEXT NOT NULL, expires_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS listings (id TEXT PRIMARY KEY, kind TEXT NOT NULL, category TEXT NOT NULL, title TEXT NOT NULL, summary TEXT NOT NULL, condition_or_scope TEXT NOT NULL, estimated_value REAL NOT NULL DEFAULT 0, accepts_in_trade TEXT, open_to_offers INTEGER NOT NULL DEFAULT 0, bulky INTEGER NOT NULL DEFAULT 0, fulfillment TEXT NOT NULL, trade_modes TEXT NOT NULL, item_or_service TEXT NOT NULL, location TEXT, handle TEXT NOT NULL, ownership_photo INTEGER NOT NULL DEFAULT 0, example INTEGER NOT NULL DEFAULT 0, linked_want_id TEXT, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS listing_photos (id TEXT PRIMARY KEY, listing_id TEXT NOT NULL, content_type TEXT NOT NULL, bytes BLOB NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS want_offers (id TEXT PRIMARY KEY, want_id TEXT NOT NULL, from_handle TEXT NOT NULL, listing_id TEXT, note TEXT, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS trades (id TEXT PRIMARY KEY, listing_id TEXT NOT NULL, actor_handle TEXT NOT NULL, owner_handle TEXT NOT NULL, state TEXT NOT NULL, updated_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS deals (id TEXT PRIMARY KEY, listing_id TEXT NOT NULL, title TEXT NOT NULL, mode TEXT NOT NULL, state TEXT NOT NULL, participants TEXT NOT NULL, roles TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY, deal_id TEXT NOT NULL, from_handle TEXT NOT NULL, to_handle TEXT NOT NULL, role TEXT NOT NULL, stars INTEGER NOT NULL, text TEXT NOT NULL, status TEXT NOT NULL, admin_note TEXT, created_at TEXT NOT NULL, moderated_at TEXT);
+CREATE TABLE IF NOT EXISTS blog_posts (id TEXT PRIMARY KEY, handle TEXT NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS chat_messages (id TEXT PRIMARY KEY, handle TEXT NOT NULL, text TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS messages (id TEXT PRIMARY KEY, from_handle TEXT NOT NULL, to_handle TEXT NOT NULL, listing_id TEXT, alg TEXT, iv TEXT NOT NULL, ciphertext TEXT NOT NULL, sender_pub TEXT, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS public_keys (handle TEXT PRIMARY KEY, public_jwk TEXT NOT NULL, updated_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS rate_limits (bucket TEXT PRIMARY KEY, n INTEGER NOT NULL, reset_at INTEGER NOT NULL);
+`);
+
+async function rateLimit(env, request, key, limit, windowMs) {
+  const ip = request.headers.get('CF-Connecting-IP') || 'local';
+  const bucket = `${key}:${ip}`;
+  const now = Date.now();
+  const row = await env.DB.prepare('SELECT n, reset_at FROM rate_limits WHERE bucket = ?').bind(bucket).first();
+  if (!row || now > row.reset_at) {
+    await env.DB.prepare('INSERT OR REPLACE INTO rate_limits (bucket, n, reset_at) VALUES (?, 1, ?)').bind(bucket, now + windowMs).run();
+    return true;
+  }
+  if (row.n >= limit) return false;
+  await env.DB.prepare('UPDATE rate_limits SET n = n + 1 WHERE bucket = ?').bind(bucket).run();
+  return true;
 }
 
 async function readJson(request) {
   const text = await request.text();
   if (!text) return {};
+  if (text.length > 700_000) throw new Error('payload too large');
   return JSON.parse(text);
 }
 
-function memberOf(request) {
-  return (request.headers.get('x-swap-member') || '').replace(/^@+/, '').trim();
+function publicMember(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    handle: row.handle,
+    admin: !!row.is_admin,
+    paidPlan: row.paid_plan || null,
+    paidUntil: row.paid_until || null,
+    founding: !!row.founding,
+    complimentary: !!row.complimentary,
+    paid: isPaid(row)
+  };
 }
 
-function publicListing(listing, member) {
-  const out = {
-    id: listing.id,
-    kind: listing.kind,
-    category: listing.category,
-    title: listing.title,
-    handle: listing.handle,
-    estimatedValue: listing.estimatedValue,
-    fulfillment: listing.fulfillment,
-    tradeModes: listing.tradeModes || [],
+function isPaid(row) {
+  if (!row) return false;
+  if (row.is_admin || row.complimentary || row.founding) return true;
+  if (!row.paid_plan) return false;
+  if (row.paid_plan === 'founding' || row.paid_plan === 'complimentary') return true;
+  if (!row.paid_until) return true;
+  return Date.parse(row.paid_until) > Date.now();
+}
+
+async function memberFromRequest(env, request) {
+  const token = readCookie(request, 'swap_session');
+  if (!token) return null;
+  const hash = await sha256Hex(token + (env.SESSION_SECRET || 'dev'));
+  const sess = await env.DB.prepare('SELECT member_id, expires_at FROM sessions WHERE token_hash = ?').bind(hash).first();
+  if (!sess || Date.parse(sess.expires_at) < Date.now()) return null;
+  return env.DB.prepare('SELECT * FROM members WHERE id = ?').bind(sess.member_id).first();
+}
+
+async function createSession(env, request, memberId) {
+  const token = randomToken();
+  const hash = await sha256Hex(token + (env.SESSION_SECRET || 'dev'));
+  const expires = new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString();
+  await env.DB.prepare('INSERT INTO sessions (token_hash, member_id, expires_at) VALUES (?, ?, ?)').bind(hash, memberId, expires).run();
+  return sessionCookie(request, token, 30 * 24 * 3600);
+}
+
+function listingFromRow(row, photos) {
+  return {
+    id: row.id,
+    kind: row.kind,
+    category: row.category,
+    title: row.title,
+    summary: row.summary,
+    conditionOrScope: row.condition_or_scope,
+    estimatedValue: row.estimated_value,
+    acceptsInTrade: row.accepts_in_trade,
+    openToOffers: !!row.open_to_offers,
+    bulky: !!row.bulky,
+    fulfillment: row.fulfillment,
+    tradeModes: JSON.parse(row.trade_modes || '[]'),
+    itemOrService: row.item_or_service,
+    location: row.location,
+    handle: row.handle,
+    ownershipPhoto: !!row.ownership_photo,
+    example: !!row.example,
+    linkedWantId: row.linked_want_id || null,
+    photos: photos || [],
+    createdAt: row.created_at
   };
-  if (member) {
-    out.summary = listing.summary;
-    out.conditionOrScope = listing.conditionOrScope;
-    out.acceptsInTrade = listing.acceptsInTrade;
-  } else {
-    out.gated = true;
+}
+
+async function photosFor(env, listingId) {
+  const rows = await env.DB.prepare('SELECT id FROM listing_photos WHERE listing_id = ? ORDER BY created_at ASC').bind(listingId).all();
+  return (rows.results || []).map((r) => `/api/swap/photos/${r.id}`);
+}
+
+async function allListings(env) {
+  const rows = await env.DB.prepare('SELECT * FROM listings WHERE example = 0 ORDER BY created_at DESC LIMIT 200').all();
+  const out = [];
+  for (const row of rows.results || []) {
+    out.push(listingFromRow(row, await photosFor(env, row.id)));
   }
   return out;
 }
 
-const memory = { messages: [] };
+function tokens(s) {
+  return String(s || '').toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length > 2);
+}
+
+function scoreMatch(a, b) {
+  const at = tokens(`${a.title} ${a.summary} ${a.acceptsInTrade} ${a.category}`);
+  const bt = tokens(`${b.title} ${b.summary} ${b.acceptsInTrade} ${b.category}`);
+  const overlap = at.filter((t) => bt.includes(t));
+  return overlap.length + (a.category === b.category ? 2 : 0);
+}
+
+function matchWantsToSupply(supply, listings) {
+  return listings.filter((l) => l.kind === 'want' && l.id !== supply.id).map((want) => ({
+    listing: want, score: scoreMatch(supply, want)
+  })).filter((m) => m.score > 0).sort((a, b) => b.score - a.score).slice(0, 8);
+}
+
+function matchSupplyToWant(want, listings) {
+  return listings.filter((l) => (l.kind === 'have' || l.kind === 'sale') && l.id !== want.id).map((supply) => ({
+    listing: supply, score: scoreMatch(want, supply)
+  })).filter((m) => m.score > 0).sort((a, b) => b.score - a.score).slice(0, 8);
+}
+
+async function pendingReviews(env, handle) {
+  const deals = await env.DB.prepare("SELECT * FROM deals WHERE state IN ('awaiting_reviews','completed')").all();
+  const reviews = await env.DB.prepare('SELECT deal_id, from_handle FROM reviews').all();
+  const have = new Set((reviews.results || []).map((r) => `${r.deal_id}:${r.from_handle}`));
+  return (deals.results || []).filter((d) => {
+    const parts = JSON.parse(d.participants || '[]');
+    return parts.includes(handle) && !have.has(`${d.id}:${handle}`);
+  });
+}
+
+async function requireMember(env, request) {
+  const member = await memberFromRequest(env, request);
+  if (!member) return { error: json(request, env, { error: 'sign in required' }, 401) };
+  return { member };
+}
+
+async function requirePaid(env, request) {
+  const got = await requireMember(env, request);
+  if (got.error) return got;
+  if (!isPaid(got.member)) return { error: json(request, env, { error: 'paid membership required', paid: false }, 402) };
+  const pending = await pendingReviews(env, got.member.handle);
+  if (pending.length) return { error: json(request, env, { error: 'mandatory review pending', pending: pending.map((d) => d.id) }, 403) };
+  return got;
+}
+
+async function requireAdmin(env, request) {
+  const got = await requireMember(env, request);
+  if (got.error) return got;
+  const adminEmail = String(env.ADMIN_EMAIL || '').trim().toLowerCase();
+  if (!got.member.is_admin || !adminEmail || String(got.member.email || '').toLowerCase() !== adminEmail) {
+    return { error: json(request, env, { error: 'admin required' }, 403) };
+  }
+  return got;
+}
+
+async function sendOtpEmail(env, email, code) {
+  if (env.EMAIL && typeof env.EMAIL.send === 'function') {
+    await env.EMAIL.send({
+      from: { email: 'swap@therubberduck.net', name: 'Rubber Duck Swap Shop' },
+      to: [{ email }],
+      subject: 'Your Swap Shop sign-in code',
+      text: `Your closed-beta sign-in code is ${code}. It expires in 10 minutes. If you did not request this, ignore this email.`,
+      html: `<p>Your closed-beta sign-in code is <b>${code}</b>.</p><p>It expires in 10 minutes.</p>`
+    });
+    return true;
+  }
+  return false;
+}
+
+async function issueOtp(env, email, extra = {}) {
+  const code = sixDigit();
+  const hash = await sha256Hex(code + (env.SESSION_SECRET || 'dev'));
+  const expires = new Date(Date.now() + 10 * 60 * 1000).toISOString();
+  await env.DB.prepare(
+    'INSERT OR REPLACE INTO otp_codes (email, code_hash, expires_at, attempts, pending_handle, pending_invite) VALUES (?, ?, ?, 0, ?, ?)'
+  ).bind(email, hash, expires, extra.handle || null, extra.invite || null).run();
+  const sent = await sendOtpEmail(env, email, code);
+  const echo = env.AUTH_DEV_ECHO === '1' ? code : undefined;
+  return { sent, echo };
+}
+
+async function inviteOk(env, code, email) {
+  if (email) {
+    const allowed = await env.DB.prepare('SELECT email FROM allowlist WHERE email = ?').bind(email).first();
+    if (allowed) return true;
+  }
+  if (!code) return false;
+  const invite = await env.DB.prepare('SELECT * FROM invites WHERE code = ?').bind(code).first();
+  if (!invite) return false;
+  if (invite.expires_at && Date.parse(invite.expires_at) < Date.now()) return false;
+  if (invite.uses >= invite.max_uses) return false;
+  return true;
+}
+
+async function consumeInvite(env, code, email) {
+  if (!(await inviteOk(env, code, email))) return false;
+  if (email) {
+    const allowed = await env.DB.prepare('SELECT email FROM allowlist WHERE email = ?').bind(email).first();
+    if (allowed) return true;
+  }
+  await env.DB.prepare('UPDATE invites SET uses = uses + 1 WHERE code = ?').bind(code).run();
+  return true;
+}
+
+function rpId(env, request) {
+  const host = new URL(request.url).hostname;
+  if (host === 'localhost' || host === '127.0.0.1') return host;
+  return env.RP_ID || 'therubberduck.net';
+}
+
+function originOf(request) {
+  return request.headers.get('Origin') || new URL(request.url).origin;
+}
+
+async function chatStub(env) {
+  return env.CHAT.getByName('community');
+}
 
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') {
-      return new Response(null, { status: 204, headers: corsHeaders(request) });
+      return new Response(null, { status: 204, headers: corsHeaders(request, env) });
     }
-    if (!rateLimit(request)) return json(request, { error: 'rate limited' }, 429);
+    await ensureSchema(env);
+    const allLimit = env.AUTH_DEV_ECHO === '1' ? 2000 : 120;
+    if (!(await rateLimit(env, request, 'all', allLimit, 60_000))) {
+      return json(request, env, { error: 'rate limited' }, 429);
+    }
 
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '') || '/';
 
-    if (request.method === 'GET' && path === '/api/swap/health') {
-      return json(request, {
-        ok: true,
-        mode: env.SWAP_BARTER_MODE || 'preview',
-        shippo: !!env.SHIPPO_API_KEY,
-        easypost: !!env.EASYPOST_API_KEY,
-        turnstile: !!env.TURNSTILE_SECRET_KEY,
-        escrow: false,
-      });
-    }
+    try {
+      if (request.method === 'GET' && path === '/api/swap/health') {
+        return json(request, env, {
+          ok: true,
+          mode: env.SWAP_BARTER_MODE || 'preview',
+          escrow: false,
+          email: !!env.EMAIL,
+          photos: 'd1',
+          chat: 'durable-object'
+        });
+      }
 
-    if (request.method === 'POST' && path === '/api/swap/rates') {
-      const body = await readJson(request);
-      try {
-        if (env.SHIPPO_API_KEY) {
-          const parcel = body.parcel || {};
-          const res = await fetch('https://api.goshippo.com/shipments/', {
-            method: 'POST',
-            headers: {
-              Authorization: `ShippoToken ${env.SHIPPO_API_KEY}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              address_from: { zip: String(body.fromZip || ''), country: 'US' },
-              address_to: { zip: String(body.toZip || ''), country: 'US' },
-              parcels: [{
-                length: String(parcel.lengthIn || 1),
-                width: String(parcel.widthIn || 1),
-                height: String(parcel.heightIn || 1),
-                distance_unit: 'in',
-                weight: String(parcel.weightLb || 1),
-                mass_unit: 'lb',
-              }],
-              async: false,
-            }),
-          });
-          if (res.ok) {
-            const data = await res.json();
-            return json(request, { source: 'live', provider: 'shippo', options: data.rates || [] });
+      if (request.method === 'GET' && path === '/api/swap/me') {
+        const member = await memberFromRequest(env, request);
+        if (!member) return json(request, env, { member: null });
+        const pending = await pendingReviews(env, member.handle);
+        return json(request, env, { member: publicMember(member), pendingReviews: pending.length });
+      }
+
+      if (request.method === 'POST' && path === '/api/swap/auth/logout') {
+        const token = readCookie(request, 'swap_session');
+        if (token) {
+          const hash = await sha256Hex(token + (env.SESSION_SECRET || 'dev'));
+          await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(hash).run();
+        }
+        return json(request, env, { ok: true }, 200, { 'set-cookie': clearCookie(request) });
+      }
+
+      if (request.method === 'POST' && path === '/api/swap/auth/start') {
+        if (!(await rateLimit(env, request, 'auth', 8, 60_000))) return json(request, env, { error: 'rate limited' }, 429);
+        const body = await readJson(request);
+        const email = clip(body.email, 120).toLowerCase();
+        const handle = handleOf(body.handle);
+        const invite = clip(body.invite, 64);
+        if (!EMAIL_RE.test(email)) return json(request, env, { error: 'valid email required' }, 400);
+        const adminEmail = String(env.ADMIN_EMAIL || '').trim().toLowerCase();
+        const existing = await env.DB.prepare('SELECT * FROM members WHERE email = ?').bind(email).first();
+        if (!existing) {
+          if (email !== adminEmail) {
+            if (!HANDLE_RE.test(handle)) return json(request, env, { error: 'handle must be 3-24 letters, numbers, or underscore' }, 400);
+            const taken = await env.DB.prepare('SELECT id FROM members WHERE handle = ?').bind(handle).first();
+            if (taken) return json(request, env, { error: 'handle taken' }, 409);
+            const invited = await inviteOk(env, invite, email);
+            if (!invited) return json(request, env, { error: 'invite code or allowlist required' }, 403);
           }
         }
-      } catch (err) {
-        console.error(JSON.stringify({ msg: 'live rates failed, using preview', err: String(err) }));
+        const otp = await issueOtp(env, email, { handle: existing ? existing.handle : (email === adminEmail ? (handle || 'owner') : handle), invite });
+        return json(request, env, {
+          ok: true,
+          delivery: otp.sent ? 'email' : (otp.echo ? 'dev' : 'pending'),
+          devCode: otp.echo
+        });
       }
-      return json(request, previewRates(body));
-    }
 
-    if (request.method === 'POST' && path === '/api/swap/webhooks/tracking') {
-      const body = await readJson(request);
-      console.log(JSON.stringify({ msg: 'tracking webhook', event: body.event || body.tracking_status || 'unknown' }));
-      return json(request, { received: true });
-    }
+      if (request.method === 'POST' && path === '/api/swap/auth/verify') {
+        if (!(await rateLimit(env, request, 'authv', 12, 60_000))) return json(request, env, { error: 'rate limited' }, 429);
+        const body = await readJson(request);
+        const email = clip(body.email, 120).toLowerCase();
+        const code = clip(body.code, 12);
+        const row = await env.DB.prepare('SELECT * FROM otp_codes WHERE email = ?').bind(email).first();
+        if (!row || Date.parse(row.expires_at) < Date.now()) return json(request, env, { error: 'code expired' }, 400);
+        if (row.attempts >= 5) return json(request, env, { error: 'too many attempts' }, 429);
+        const hash = await sha256Hex(code + (env.SESSION_SECRET || 'dev'));
+        if (!timingSafeEqual(hash, row.code_hash)) {
+          await env.DB.prepare('UPDATE otp_codes SET attempts = attempts + 1 WHERE email = ?').bind(email).run();
+          return json(request, env, { error: 'invalid code' }, 401);
+        }
+        await env.DB.prepare('DELETE FROM otp_codes WHERE email = ?').bind(email).run();
+        let member = await env.DB.prepare('SELECT * FROM members WHERE email = ?').bind(email).first();
+        const adminEmail = String(env.ADMIN_EMAIL || '').trim().toLowerCase();
+        if (!member) {
+          const handle = email === adminEmail ? handleOf(body.handle || row.pending_handle || 'owner') : handleOf(row.pending_handle);
+          if (!HANDLE_RE.test(handle)) return json(request, env, { error: 'handle required' }, 400);
+          if (email !== adminEmail) {
+            const invited = await consumeInvite(env, row.pending_invite, email);
+            if (!invited) return json(request, env, { error: 'invite code or allowlist required' }, 403);
+          }
+          const id = crypto.randomUUID();
+          await env.DB.prepare(
+            'INSERT INTO members (id, email, handle, is_admin, created_at) VALUES (?, ?, ?, ?, ?)'
+          ).bind(id, email, handle, email === adminEmail ? 1 : 0, new Date().toISOString()).run();
+          member = await env.DB.prepare('SELECT * FROM members WHERE id = ?').bind(id).first();
+        } else if (email === adminEmail && !member.is_admin) {
+          await env.DB.prepare('UPDATE members SET is_admin = 1 WHERE id = ?').bind(member.id).run();
+          member.is_admin = 1;
+        }
+        const cookie = await createSession(env, request, member.id);
+        return json(request, env, { ok: true, member: publicMember(member) }, 200, { 'set-cookie': cookie });
+      }
 
-    if (request.method === 'GET' && path === '/api/swap/listings') {
-      return json(request, { error: 'listings preview uses the static seed; member session required for details' }, 401);
-    }
+      if (request.method === 'POST' && path === '/api/swap/auth/passkey/register/options') {
+        const body = await readJson(request);
+        const member = await memberFromRequest(env, request);
+        const challenge = randomToken(32);
+        const id = crypto.randomUUID();
+        await env.DB.prepare(
+          'INSERT INTO webauthn_challenges (id, member_id, email, handle, invite, challenge, purpose, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+        ).bind(id, member ? member.id : null, clip(body.email, 120).toLowerCase() || null, handleOf(body.handle) || null, clip(body.invite, 64) || null, challenge, 'register', new Date(Date.now() + 5 * 60 * 1000).toISOString()).run();
+        const userHandle = member ? member.handle : handleOf(body.handle);
+        return json(request, env, {
+          challengeId: id,
+          publicKey: {
+            challenge,
+            rp: { name: 'Rubber Duck Swap Shop', id: rpId(env, request) },
+            user: { id: b64url(new TextEncoder().encode(member ? member.id : userHandle || 'new')), name: userHandle || 'member', displayName: userHandle || 'member' },
+            pubKeyCredParams: [{ type: 'public-key', alg: -7 }],
+            authenticatorSelection: { residentKey: 'preferred', userVerification: 'preferred' },
+            timeout: 60000
+          }
+        });
+      }
 
-    if (request.method === 'POST' && path === '/api/swap/messages') {
-      const member = memberOf(request);
-      if (!member) return json(request, { error: 'member session required' }, 401);
-      const body = await readJson(request);
-      const envelope = body.envelope || {};
-      if (!envelope.ciphertext || !envelope.iv) return json(request, { error: 'ciphertext required' }, 400);
-      if (body.plaintext || envelope.plaintext) return json(request, { error: 'plaintext rejected' }, 400);
-      const stored = {
-        id: crypto.randomUUID(),
-        from: member,
-        to: String(body.to || ''),
-        envelope: { alg: envelope.alg, iv: envelope.iv, ciphertext: envelope.ciphertext },
-      };
-      memory.messages.push(stored);
-      return json(request, { stored: true, id: stored.id, ciphertextOnly: true });
-    }
+      if (request.method === 'POST' && path === '/api/swap/auth/passkey/register') {
+        const body = await readJson(request);
+        const ch = await env.DB.prepare('SELECT * FROM webauthn_challenges WHERE id = ?').bind(body.challengeId).first();
+        if (!ch || ch.purpose !== 'register' || Date.parse(ch.expires_at) < Date.now()) return json(request, env, { error: 'challenge expired' }, 400);
+        const clientDataJSON = b64urlToBytes(body.response.clientDataJSON);
+        await verifyClientData(clientDataJSON, 'webauthn.create', ch.challenge, originOf(request));
+        const parsed = parseAttestation(b64urlToBytes(body.response.attestationObject));
+        let member = await memberFromRequest(env, request);
+        if (!member) {
+          const email = (ch.email || '').toLowerCase();
+          const handle = handleOf(ch.handle);
+          if (!HANDLE_RE.test(handle)) return json(request, env, { error: 'handle required' }, 400);
+          const invited = await consumeInvite(env, ch.invite, email);
+          const adminEmail = String(env.ADMIN_EMAIL || '').trim().toLowerCase();
+          if (!invited && email !== adminEmail) return json(request, env, { error: 'invite code or allowlist required' }, 403);
+          const id = crypto.randomUUID();
+          await env.DB.prepare(
+            'INSERT INTO members (id, email, handle, is_admin, created_at) VALUES (?, ?, ?, ?, ?)'
+          ).bind(id, email || null, handle, email && email === adminEmail ? 1 : 0, new Date().toISOString()).run();
+          member = await env.DB.prepare('SELECT * FROM members WHERE id = ?').bind(id).first();
+        }
+        await env.DB.prepare(
+          'INSERT INTO passkeys (cred_id, member_id, public_jwk, sign_count, created_at) VALUES (?, ?, ?, ?, ?)'
+        ).bind(parsed.credId, member.id, JSON.stringify(parsed.publicJwk), parsed.signCount || 0, new Date().toISOString()).run();
+        await env.DB.prepare('DELETE FROM webauthn_challenges WHERE id = ?').bind(ch.id).run();
+        const cookie = await createSession(env, request, member.id);
+        return json(request, env, { ok: true, member: publicMember(member) }, 200, { 'set-cookie': cookie });
+      }
 
-    if (path.startsWith('/api/swap/escrow')) {
-      return json(request, { error: 'Swap Shop does not operate escrow. Optional protection is arranged outside therubberduck.net.' }, 410);
-    }
+      if (request.method === 'POST' && path === '/api/swap/auth/passkey/login/options') {
+        const challenge = randomToken(32);
+        const id = crypto.randomUUID();
+        await env.DB.prepare(
+          'INSERT INTO webauthn_challenges (id, challenge, purpose, expires_at) VALUES (?, ?, ?, ?)'
+        ).bind(id, challenge, 'login', new Date(Date.now() + 5 * 60 * 1000).toISOString()).run();
+        return json(request, env, {
+          challengeId: id,
+          publicKey: {
+            challenge,
+            rpId: rpId(env, request),
+            userVerification: 'preferred',
+            timeout: 60000
+          }
+        });
+      }
 
-    return json(request, { error: 'not found' }, 404);
-  },
+      if (request.method === 'POST' && path === '/api/swap/auth/passkey/login') {
+        const body = await readJson(request);
+        const ch = await env.DB.prepare('SELECT * FROM webauthn_challenges WHERE id = ?').bind(body.challengeId).first();
+        if (!ch || ch.purpose !== 'login' || Date.parse(ch.expires_at) < Date.now()) return json(request, env, { error: 'challenge expired' }, 400);
+        const credId = body.id;
+        const passkey = await env.DB.prepare('SELECT * FROM passkeys WHERE cred_id = ?').bind(credId).first();
+        if (!passkey) return json(request, env, { error: 'unknown passkey' }, 401);
+        const clientDataJSON = b64urlToBytes(body.response.clientDataJSON);
+        await verifyClientData(clientDataJSON, 'webauthn.get', ch.challenge, originOf(request));
+        await verifyAssertion({
+          publicJwk: JSON.parse(passkey.public_jwk),
+          authenticatorData: b64urlToBytes(body.response.authenticatorData),
+          clientDataJSON,
+          signature: b64urlToBytes(body.response.signature)
+        });
+        await env.DB.prepare('DELETE FROM webauthn_challenges WHERE id = ?').bind(ch.id).run();
+        const member = await env.DB.prepare('SELECT * FROM members WHERE id = ?').bind(passkey.member_id).first();
+        const cookie = await createSession(env, request, member.id);
+        return json(request, env, { ok: true, member: publicMember(member) }, 200, { 'set-cookie': cookie });
+      }
+
+      if (request.method === 'POST' && path === '/api/swap/auth/admin-bootstrap') {
+        const body = await readJson(request);
+        const secret = String(env.ADMIN_BOOTSTRAP_SECRET || '');
+        const adminEmail = String(env.ADMIN_EMAIL || '').trim().toLowerCase();
+        if (!secret || !timingSafeEqual(body.secret, secret)) return json(request, env, { error: 'bootstrap rejected' }, 403);
+        if (!adminEmail || clip(body.email, 120).toLowerCase() !== adminEmail) return json(request, env, { error: 'bootstrap rejected' }, 403);
+        let member = await env.DB.prepare('SELECT * FROM members WHERE email = ?').bind(adminEmail).first();
+        if (!member) {
+          const id = crypto.randomUUID();
+          await env.DB.prepare(
+            'INSERT INTO members (id, email, handle, is_admin, complimentary, created_at) VALUES (?, ?, ?, 1, 1, ?)'
+          ).bind(id, adminEmail, handleOf(body.handle || 'owner'), new Date().toISOString()).run();
+          member = await env.DB.prepare('SELECT * FROM members WHERE id = ?').bind(id).first();
+        }
+        const cookie = await createSession(env, request, member.id);
+        return json(request, env, { ok: true, member: publicMember(member) }, 200, { 'set-cookie': cookie });
+      }
+
+      if (request.method === 'GET' && path === '/api/swap/demand') {
+        const listings = await allListings(env);
+        const wants = listings.filter((l) => l.kind === 'want');
+        const byCategory = {};
+        for (const cat of CATEGORIES) byCategory[cat] = 0;
+        let budget = 0;
+        for (const want of wants) {
+          byCategory[want.category] = (byCategory[want.category] || 0) + 1;
+          budget += Number(want.estimatedValue) || 0;
+        }
+        const fulfilled = await env.DB.prepare(
+          "SELECT COUNT(*) AS n FROM deals WHERE state IN ('awaiting_reviews','closed','completed')"
+        ).first();
+        return json(request, env, {
+          liveWants: wants.length,
+          liveSupply: listings.filter((l) => l.kind !== 'want').length,
+          byCategory,
+          wantBudgetTotal: budget,
+          needsFulfilled: fulfilled ? fulfilled.n : 0,
+          honest: true
+        });
+      }
+
+      if (request.method === 'POST' && path === '/api/swap/have') {
+        const body = await readJson(request);
+        const items = Array.isArray(body.items) ? body.items : String(body.text || '').split(/\n|,/);
+        const queries = items.map((s) => clip(s, 80)).filter(Boolean).slice(0, 20);
+        const listings = await allListings(env);
+        const wants = listings.filter((l) => l.kind === 'want');
+        const results = queries.map((query) => {
+          const probe = { title: query, summary: query, acceptsInTrade: '', category: '' };
+          const matches = wants.map((want) => ({
+            listing: want,
+            score: scoreMatch(probe, want)
+          })).filter((m) => m.score > 0).sort((a, b) => b.score - a.score).slice(0, 8);
+          const potentialValue = matches.reduce((sum, m) => sum + (Number(m.listing.estimatedValue) || 0), 0);
+          return {
+            query,
+            matches: matches.map((m) => ({
+              id: m.listing.id,
+              title: m.listing.title,
+              handle: m.listing.handle,
+              estimatedValue: m.listing.estimatedValue,
+              category: m.listing.category,
+              score: m.score
+            })),
+            peopleWanting: matches.length,
+            potentialValue
+          };
+        });
+        return json(request, env, { results, honest: true });
+      }
+
+      if (request.method === 'GET' && path === '/api/swap/listings') {
+        const member = await memberFromRequest(env, request);
+        const listings = await allListings(env);
+        const kind = url.searchParams.get('kind');
+        const q = (url.searchParams.get('q') || '').toLowerCase();
+        let rows = listings;
+        if (kind && KINDS.includes(kind)) rows = rows.filter((l) => l.kind === kind);
+        if (q) rows = rows.filter((l) => `${l.title} ${l.summary} ${l.category} ${l.handle} ${l.location || ''}`.toLowerCase().includes(q));
+        const members = await env.DB.prepare('SELECT handle FROM members').all();
+        return json(request, env, {
+          listings: rows,
+          members: (members.results || []).map((m) => ({ handle: m.handle })),
+          mixedFeed: true,
+          signedIn: !!member
+        });
+      }
+
+      const listingMatch = path.match(/^\/api\/swap\/listings\/([^/]+)$/);
+      if (request.method === 'GET' && listingMatch) {
+        const row = await env.DB.prepare('SELECT * FROM listings WHERE id = ?').bind(listingMatch[1]).first();
+        if (!row || row.example) return json(request, env, { error: 'not found' }, 404);
+        const listing = listingFromRow(row, await photosFor(env, row.id));
+        const listings = await allListings(env);
+        const matches = listing.kind === 'want' ? matchSupplyToWant(listing, listings) : matchWantsToSupply(listing, listings);
+        const offers = listing.kind === 'want'
+          ? (await env.DB.prepare('SELECT * FROM want_offers WHERE want_id = ? ORDER BY created_at DESC').bind(listing.id).all()).results || []
+          : [];
+        const linked = listing.linkedWantId
+          ? listingFromRow(await env.DB.prepare('SELECT * FROM listings WHERE id = ?').bind(listing.linkedWantId).first() || {}, [])
+          : null;
+        const supply = listing.kind === 'want'
+          ? (await env.DB.prepare('SELECT * FROM listings WHERE linked_want_id = ? AND example = 0').bind(listing.id).all()).results || []
+          : [];
+        return json(request, env, {
+          listing,
+          matches: matches.map((m) => ({ id: m.listing.id, title: m.listing.title, handle: m.listing.handle, kind: m.listing.kind, score: m.score })),
+          offers,
+          linkedWant: linked && linked.id ? { id: linked.id, title: linked.title, handle: linked.handle } : null,
+          supplyForWant: supply.map((s) => listingFromRow(s, []))
+        });
+      }
+
+      if (request.method === 'POST' && path === '/api/swap/listings') {
+        const got = await requirePaid(env, request);
+        if (got.error) return got.error;
+        const body = await readJson(request);
+        const kind = KINDS.includes(body.kind) ? body.kind : 'have';
+        const listing = {
+          id: 'lst-' + crypto.randomUUID(),
+          kind,
+          category: CATEGORIES.includes(body.category) ? body.category : CATEGORIES[0],
+          title: clip(body.title, 120),
+          summary: clip(body.summary, 800),
+          conditionOrScope: clip(body.conditionOrScope, 400),
+          estimatedValue: Number(body.estimatedValue) || 0,
+          acceptsInTrade: clip(body.acceptsInTrade, 240),
+          openToOffers: !!body.openToOffers,
+          bulky: !!body.bulky,
+          fulfillment: body.bulky ? 'local' : clip(body.fulfillment || 'either', 16),
+          tradeModes: Array.isArray(body.tradeModes) && body.tradeModes.length ? body.tradeModes.slice(0, 4) : ['barter'],
+          itemOrService: body.category === 'Local Services & Skills' ? 'service' : (body.itemOrService === 'service' ? 'service' : 'item'),
+          location: clip(body.location, 80),
+          handle: got.member.handle,
+          ownershipPhoto: !!body.ownershipPhoto,
+          linkedWantId: body.linkedWantId ? clip(body.linkedWantId, 80) : null
+        };
+        if (!listing.title) return json(request, env, { error: 'title required' }, 400);
+        if ([listing.title, listing.summary, listing.conditionOrScope, listing.acceptsInTrade, listing.location].some(containsPii)) {
+          return json(request, env, { error: 'listings cannot include email, phone, or street address' }, 400);
+        }
+        if (listing.kind === 'have' && !listing.ownershipPhoto) return json(request, env, { error: 'HAVE listings need a timestamped ownership photo' }, 400);
+        if (listing.linkedWantId) {
+          const want = await env.DB.prepare("SELECT id, kind FROM listings WHERE id = ?").bind(listing.linkedWantId).first();
+          if (!want || want.kind !== 'want') return json(request, env, { error: 'linked want not found' }, 400);
+        }
+        await env.DB.prepare(
+          `INSERT INTO listings (id, kind, category, title, summary, condition_or_scope, estimated_value, accepts_in_trade, open_to_offers, bulky, fulfillment, trade_modes, item_or_service, location, handle, ownership_photo, example, linked_want_id, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)`
+        ).bind(
+          listing.id, listing.kind, listing.category, listing.title, listing.summary, listing.conditionOrScope,
+          listing.estimatedValue, listing.acceptsInTrade, listing.openToOffers ? 1 : 0, listing.bulky ? 1 : 0,
+          listing.fulfillment, JSON.stringify(listing.tradeModes), listing.itemOrService, listing.location,
+          listing.handle, listing.ownershipPhoto ? 1 : 0, listing.linkedWantId, new Date().toISOString()
+        ).run();
+        if (body.photo && body.photo.data && body.photo.type) {
+          const raw = Uint8Array.from(atob(body.photo.data), (c) => c.charCodeAt(0));
+          if (raw.byteLength > PHOTO_MAX) return json(request, env, { error: 'photo too large' }, 400);
+          if (!/^image\/(jpeg|png|webp)$/.test(body.photo.type)) return json(request, env, { error: 'photo must be jpeg, png, or webp' }, 400);
+          const pid = crypto.randomUUID();
+          await env.DB.prepare(
+            'INSERT INTO listing_photos (id, listing_id, content_type, bytes, created_at) VALUES (?, ?, ?, ?, ?)'
+          ).bind(pid, listing.id, body.photo.type, raw.buffer, new Date().toISOString()).run();
+        }
+        const listings = await allListings(env);
+        const created = listings.find((l) => l.id === listing.id);
+        const matchingWants = created && created.kind !== 'want' ? matchWantsToSupply(created, listings) : [];
+        return json(request, env, { listing: created, matchingWants: matchingWants.map((m) => ({ id: m.listing.id, title: m.listing.title, handle: m.listing.handle })) });
+      }
+
+      const photoMatch = path.match(/^\/api\/swap\/photos\/([^/]+)$/);
+      if (request.method === 'GET' && photoMatch) {
+        const row = await env.DB.prepare('SELECT content_type, bytes FROM listing_photos WHERE id = ?').bind(photoMatch[1]).first();
+        if (!row) return json(request, env, { error: 'not found' }, 404);
+        return new Response(row.bytes, {
+          headers: { 'content-type': row.content_type, 'cache-control': 'private, max-age=300', ...corsHeaders(request, env) }
+        });
+      }
+
+      const offerMatch = path.match(/^\/api\/swap\/wants\/([^/]+)\/offer$/);
+      if (request.method === 'POST' && offerMatch) {
+        const got = await requirePaid(env, request);
+        if (got.error) return got.error;
+        const want = await env.DB.prepare("SELECT * FROM listings WHERE id = ? AND kind = 'want'").bind(offerMatch[1]).first();
+        if (!want) return json(request, env, { error: 'want not found' }, 404);
+        const body = await readJson(request);
+        const id = crypto.randomUUID();
+        await env.DB.prepare(
+          'INSERT INTO want_offers (id, want_id, from_handle, listing_id, note, created_at) VALUES (?, ?, ?, ?, ?, ?)'
+        ).bind(id, want.id, got.member.handle, clip(body.listingId, 80) || null, clip(body.note, 280), new Date().toISOString()).run();
+        return json(request, env, { ok: true, id, wantId: want.id });
+      }
+
+      if (request.method === 'GET' && path === '/api/swap/matches') {
+        const listings = await allListings(env);
+        const listingId = url.searchParams.get('listingId');
+        if (listingId) {
+          const listing = listings.find((l) => l.id === listingId);
+          if (!listing) return json(request, env, { error: 'not found' }, 404);
+          const matches = listing.kind === 'want' ? matchSupplyToWant(listing, listings) : matchWantsToSupply(listing, listings);
+          return json(request, env, { matches });
+        }
+        const member = await memberFromRequest(env, request);
+        if (!member) return json(request, env, { matches: [] });
+        const mine = listings.filter((l) => l.handle === member.handle && l.kind !== 'want');
+        const matches = [];
+        for (const supply of mine) {
+          for (const m of matchWantsToSupply(supply, listings)) matches.push({ supplyId: supply.id, want: m.listing, score: m.score });
+        }
+        return json(request, env, { matches: matches.slice(0, 20) });
+      }
+
+      if (request.method === 'GET' && path === '/api/swap/members') {
+        const handle = handleOf(url.searchParams.get('handle'));
+        const member = await env.DB.prepare('SELECT handle FROM members WHERE handle = ?').bind(handle).first();
+        const listings = (await allListings(env)).filter((l) => l.handle === handle);
+        const reviews = await env.DB.prepare("SELECT * FROM reviews WHERE to_handle = ? AND status = 'approved' ORDER BY created_at DESC").bind(handle).all();
+        return json(request, env, {
+          member: member || { handle },
+          listings,
+          reviews: (reviews.results || []).map((r) => ({
+            id: r.id, from: r.from_handle, to: r.to_handle, role: r.role, stars: r.stars, text: r.text, status: r.status
+          }))
+        });
+      }
+
+      if (request.method === 'GET' && path === '/api/swap/deals') {
+        const got = await requireMember(env, request);
+        if (got.error) return got.error;
+        const rows = await env.DB.prepare('SELECT * FROM deals ORDER BY created_at DESC LIMIT 100').all();
+        const deals = (rows.results || []).filter((d) => JSON.parse(d.participants || '[]').includes(got.member.handle) || got.member.is_admin)
+          .map((d) => ({
+            id: d.id, listingId: d.listing_id, title: d.title, mode: d.mode, state: d.state,
+            participants: JSON.parse(d.participants || '[]'), roles: JSON.parse(d.roles || '{}')
+          }));
+        const trades = await env.DB.prepare('SELECT * FROM trades WHERE actor_handle = ? OR owner_handle = ?').bind(got.member.handle, got.member.handle).all();
+        return json(request, env, {
+          deals,
+          trades: (trades.results || []).map((t) => ({
+            id: t.id, listingId: t.listing_id, actorHandle: t.actor_handle, ownerHandle: t.owner_handle, state: t.state
+          }))
+        });
+      }
+
+      if (request.method === 'POST' && path === '/api/swap/trades') {
+        const got = await requirePaid(env, request);
+        if (got.error) return got.error;
+        const body = await readJson(request);
+        const listing = await env.DB.prepare('SELECT * FROM listings WHERE id = ?').bind(clip(body.listingId, 80)).first();
+        if (!listing) return json(request, env, { error: 'listing not found' }, 404);
+        if (listing.handle === got.member.handle) return json(request, env, { error: 'cannot trade your own listing' }, 400);
+        let trade = await env.DB.prepare('SELECT * FROM trades WHERE listing_id = ? AND (actor_handle = ? OR owner_handle = ?)').bind(listing.id, got.member.handle, got.member.handle).first();
+        if (!trade) {
+          const id = 'tr-' + crypto.randomUUID();
+          await env.DB.prepare(
+            'INSERT INTO trades (id, listing_id, actor_handle, owner_handle, state, updated_at) VALUES (?, ?, ?, ?, ?, ?)'
+          ).bind(id, listing.id, got.member.handle, listing.handle, 'listed', new Date().toISOString()).run();
+          trade = await env.DB.prepare('SELECT * FROM trades WHERE id = ?').bind(id).first();
+        }
+        const action = clip(body.action, 24);
+        const map = {
+          listed: { offer: 'offer' },
+          offer: { negotiate: 'negotiation', accept: 'locked' },
+          negotiation: { accept: 'locked', offer: 'offer' },
+          locked: { ship: 'fulfilling', pickup: 'fulfilling' },
+          fulfilling: { deliver: 'delivered', dispute: 'disputed' },
+          delivered: { confirm: 'completed', dispute: 'disputed' },
+          disputed: { resolve: 'completed' }
+        };
+        const next = (map[trade.state] && map[trade.state][action]) || trade.state;
+        await env.DB.prepare('UPDATE trades SET state = ?, updated_at = ? WHERE id = ?').bind(next, new Date().toISOString(), trade.id).run();
+        let deal = await env.DB.prepare('SELECT * FROM deals WHERE listing_id = ?').bind(listing.id).first();
+        if (next === 'completed') {
+          const mode = listing.kind === 'sale' ? 'sale' : 'barter';
+          const roles = {};
+          if (mode === 'sale') {
+            roles[listing.handle] = 'seller';
+            roles[trade.actor_handle] = 'buyer';
+          } else {
+            roles[listing.handle] = 'barter';
+            roles[trade.actor_handle] = 'barter';
+          }
+          if (!deal) {
+            const dealId = 'deal-' + crypto.randomUUID();
+            await env.DB.prepare(
+              'INSERT INTO deals (id, listing_id, title, mode, state, participants, roles, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+            ).bind(dealId, listing.id, listing.title, mode, 'awaiting_reviews', JSON.stringify([listing.handle, trade.actor_handle]), JSON.stringify(roles), new Date().toISOString()).run();
+            deal = await env.DB.prepare('SELECT * FROM deals WHERE id = ?').bind(dealId).first();
+          } else {
+            await env.DB.prepare("UPDATE deals SET state = 'awaiting_reviews' WHERE id = ?").bind(deal.id).run();
+          }
+        }
+        return json(request, env, { trade: { ...trade, state: next }, deal: deal ? { id: deal.id, state: next === 'completed' ? 'awaiting_reviews' : deal.state, listingId: listing.id } : null });
+      }
+
+      if (request.method === 'GET' && path === '/api/swap/reviews') {
+        const member = await memberFromRequest(env, request);
+        const mine = url.searchParams.get('mine') === '1';
+        if (mine) {
+          const got = await requireMember(env, request);
+          if (got.error) return got.error;
+          const rows = await env.DB.prepare('SELECT * FROM reviews WHERE from_handle = ? OR to_handle = ?').bind(got.member.handle, got.member.handle).all();
+          return json(request, env, {
+            reviews: (rows.results || []).map((r) => ({
+              id: r.id, dealId: r.deal_id, from: r.from_handle, to: r.to_handle, role: r.role,
+              stars: r.stars, text: r.text, status: r.status, adminNote: r.admin_note
+            }))
+          });
+        }
+        const rows = await env.DB.prepare("SELECT id, deal_id, from_handle, to_handle, role, stars, text, status FROM reviews WHERE status = 'approved'").all();
+        return json(request, env, {
+          reviews: (rows.results || []).map((r) => ({
+            id: r.id, dealId: r.deal_id, from: r.from_handle, to: r.to_handle, role: r.role, stars: r.stars, text: r.text, status: r.status
+          })),
+          signedIn: !!member
+        });
+      }
+
+      if (request.method === 'POST' && path === '/api/swap/reviews') {
+        const got = await requireMember(env, request);
+        if (got.error) return got.error;
+        const body = await readJson(request);
+        const deal = await env.DB.prepare('SELECT * FROM deals WHERE id = ?').bind(clip(body.dealId, 80)).first();
+        if (!deal) return json(request, env, { error: 'deal not found' }, 404);
+        const parts = JSON.parse(deal.participants || '[]');
+        if (!parts.includes(got.member.handle)) return json(request, env, { error: 'not a participant' }, 403);
+        const to = parts.find((h) => h !== got.member.handle);
+        const stars = Math.round(Number(body.stars) || 0);
+        const text = clip(body.text, 800);
+        const role = ['seller', 'buyer', 'barter'].includes(body.role) ? body.role : 'barter';
+        if (stars < 1 || stars > 5 || text.length < 8) return json(request, env, { error: 'star rating and written review required' }, 400);
+        if (containsPii(text)) return json(request, env, { error: 'reviews cannot include email, phone, or street address' }, 400);
+        const existing = await env.DB.prepare('SELECT id FROM reviews WHERE deal_id = ? AND from_handle = ?').bind(deal.id, got.member.handle).first();
+        if (existing) return json(request, env, { error: 'review already submitted' }, 409);
+        const id = 'rv-' + crypto.randomUUID();
+        await env.DB.prepare(
+          'INSERT INTO reviews (id, deal_id, from_handle, to_handle, role, stars, text, status, admin_note, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+        ).bind(id, deal.id, got.member.handle, to, role, stars, text, 'pending', '', new Date().toISOString()).run();
+        const both = await env.DB.prepare('SELECT from_handle FROM reviews WHERE deal_id = ?').bind(deal.id).all();
+        const reviewed = new Set((both.results || []).map((r) => r.from_handle));
+        if (parts.every((h) => reviewed.has(h))) {
+          await env.DB.prepare("UPDATE deals SET state = 'closed' WHERE id = ?").bind(deal.id).run();
+        }
+        return json(request, env, { ok: true, id, status: 'pending' });
+      }
+
+      if (request.method === 'GET' && path === '/api/swap/blog') {
+        const rows = await env.DB.prepare('SELECT * FROM blog_posts ORDER BY created_at DESC LIMIT 50').all();
+        return json(request, env, { posts: (rows.results || []).map((p) => ({ id: p.id, handle: p.handle, title: p.title, body: p.body, at: p.created_at })) });
+      }
+
+      if (request.method === 'POST' && path === '/api/swap/blog') {
+        const got = await requireMember(env, request);
+        if (got.error) return got.error;
+        const body = await readJson(request);
+        const title = clip(body.title, 120);
+        const text = clip(body.body, 2000);
+        if (!title || !text) return json(request, env, { error: 'title and post required' }, 400);
+        if (containsPii(title) || containsPii(text)) return json(request, env, { error: 'posts cannot include email, phone, or street address' }, 400);
+        const id = crypto.randomUUID();
+        await env.DB.prepare('INSERT INTO blog_posts (id, handle, title, body, created_at) VALUES (?, ?, ?, ?, ?)').bind(id, got.member.handle, title, text, new Date().toISOString()).run();
+        return json(request, env, { post: { id, handle: got.member.handle, title, body: text } });
+      }
+
+      if (path === '/api/swap/chat/ws') {
+        const got = await requireMember(env, request);
+        if (got.error) return got.error;
+        return (await chatStub(env)).fetch(request);
+      }
+
+      if (request.method === 'GET' && path === '/api/swap/chat') {
+        const stub = await chatStub(env);
+        const hist = await stub.fetch(new Request('https://chat/history'));
+        const data = await hist.json();
+        if (!(data.messages || []).length) {
+          const rows = await env.DB.prepare('SELECT id, handle, text, created_at AS at FROM chat_messages ORDER BY created_at ASC LIMIT 200').all();
+          return json(request, env, { messages: rows.results || [] });
+        }
+        return json(request, env, data);
+      }
+
+      if (request.method === 'POST' && path === '/api/swap/chat') {
+        const got = await requireMember(env, request);
+        if (got.error) return got.error;
+        if (!(await rateLimit(env, request, 'chat', 20, 60_000))) return json(request, env, { error: 'rate limited' }, 429);
+        const body = await readJson(request);
+        const text = clip(body.text, 280);
+        if (!text) return json(request, env, { error: 'message required' }, 400);
+        if (containsPii(text)) return json(request, env, { error: 'chat cannot include email, phone, or street address' }, 400);
+        const stub = await chatStub(env);
+        const published = await stub.fetch(new Request('https://chat/publish', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ handle: got.member.handle, text })
+        }));
+        const data = await published.json();
+        await env.DB.prepare('INSERT INTO chat_messages (id, handle, text, created_at) VALUES (?, ?, ?, ?)').bind(data.message.id, data.message.handle, data.message.text, data.message.at).run();
+        return json(request, env, data);
+      }
+
+      if (request.method === 'POST' && path === '/api/swap/keys') {
+        const got = await requireMember(env, request);
+        if (got.error) return got.error;
+        const body = await readJson(request);
+        if (!body.publicJwk || body.privateJwk) return json(request, env, { error: 'public key only' }, 400);
+        await env.DB.prepare('INSERT OR REPLACE INTO public_keys (handle, public_jwk, updated_at) VALUES (?, ?, ?)').bind(got.member.handle, JSON.stringify(body.publicJwk), new Date().toISOString()).run();
+        return json(request, env, { ok: true });
+      }
+
+      if (request.method === 'GET' && path === '/api/swap/keys') {
+        const handle = handleOf(url.searchParams.get('handle'));
+        const row = await env.DB.prepare('SELECT public_jwk FROM public_keys WHERE handle = ?').bind(handle).first();
+        if (!row) return json(request, env, { error: 'no public key yet' }, 404);
+        return json(request, env, { handle, publicJwk: JSON.parse(row.public_jwk) });
+      }
+
+      if (request.method === 'GET' && path === '/api/swap/messages') {
+        const got = await requirePaid(env, request);
+        if (got.error) return got.error;
+        const peer = handleOf(url.searchParams.get('with'));
+        const rows = await env.DB.prepare(
+          'SELECT * FROM messages WHERE (from_handle = ? AND to_handle = ?) OR (from_handle = ? AND to_handle = ?) ORDER BY created_at ASC LIMIT 200'
+        ).bind(got.member.handle, peer, peer, got.member.handle).all();
+        return json(request, env, {
+          messages: (rows.results || []).map((m) => ({
+            id: m.id, from: m.from_handle, to: m.to_handle, listingId: m.listing_id,
+            envelope: { alg: m.alg, iv: m.iv, ciphertext: m.ciphertext },
+            senderPub: m.sender_pub ? JSON.parse(m.sender_pub) : null,
+            at: m.created_at
+          })),
+          ciphertextOnly: true
+        });
+      }
+
+      if (request.method === 'POST' && path === '/api/swap/messages') {
+        const got = await requirePaid(env, request);
+        if (got.error) return got.error;
+        const body = await readJson(request);
+        if (body.plaintext || (body.envelope && body.envelope.plaintext)) return json(request, env, { error: 'plaintext rejected' }, 400);
+        const envelope = body.envelope || {};
+        if (!envelope.ciphertext || !envelope.iv) return json(request, env, { error: 'ciphertext required' }, 400);
+        const to = handleOf(body.to);
+        if (!to) return json(request, env, { error: 'recipient required' }, 400);
+        const id = crypto.randomUUID();
+        await env.DB.prepare(
+          'INSERT INTO messages (id, from_handle, to_handle, listing_id, alg, iv, ciphertext, sender_pub, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+        ).bind(id, got.member.handle, to, clip(body.listingId, 80) || null, clip(envelope.alg, 40), clip(envelope.iv, 80), clip(envelope.ciphertext, 8000), body.senderPub ? JSON.stringify(body.senderPub) : null, new Date().toISOString()).run();
+        return json(request, env, { stored: true, id, ciphertextOnly: true });
+      }
+
+      if (request.method === 'GET' && path === '/api/swap/founding') {
+        const row = await env.DB.prepare('SELECT COUNT(*) AS n FROM members WHERE founding = 1').first();
+        return json(request, env, { count: row ? row.n : 0, cap: 50 });
+      }
+
+      if (path.startsWith('/api/swap/admin/')) {
+        const got = await requireAdmin(env, request);
+        if (got.error) return got.error;
+
+        if (request.method === 'GET' && path === '/api/swap/admin/reviews') {
+          const status = url.searchParams.get('status') || 'pending';
+          const rows = status === 'all'
+            ? await env.DB.prepare('SELECT * FROM reviews ORDER BY created_at DESC').all()
+            : await env.DB.prepare('SELECT * FROM reviews WHERE status = ? ORDER BY created_at DESC').bind(status).all();
+          return json(request, env, { reviews: rows.results || [] });
+        }
+
+        if (request.method === 'POST' && path === '/api/swap/admin/reviews') {
+          const body = await readJson(request);
+          const review = await env.DB.prepare('SELECT * FROM reviews WHERE id = ?').bind(clip(body.id, 80)).first();
+          if (!review) return json(request, env, { error: 'not found' }, 404);
+          const action = clip(body.action, 16);
+          const next = action === 'approve' ? 'approved' : action === 'hold' ? 'flagged' : action === 'reject' ? 'rejected' : '';
+          if (!next) return json(request, env, { error: 'unknown action' }, 400);
+          const note = clip(body.note, 400);
+          if ((next === 'flagged' || next === 'rejected') && !note) return json(request, env, { error: 'moderation reason required' }, 400);
+          await env.DB.prepare('UPDATE reviews SET status = ?, admin_note = ?, moderated_at = ? WHERE id = ?').bind(next, note, new Date().toISOString(), review.id).run();
+          return json(request, env, { ok: true, status: next });
+        }
+
+        if (request.method === 'GET' && path === '/api/swap/admin/members') {
+          const rows = await env.DB.prepare('SELECT id, email, handle, is_admin, paid_plan, paid_until, founding, complimentary, created_at FROM members ORDER BY created_at DESC').all();
+          return json(request, env, { members: rows.results || [] });
+        }
+
+        if (request.method === 'POST' && path === '/api/swap/admin/members') {
+          const body = await readJson(request);
+          const handle = handleOf(body.handle);
+          const member = await env.DB.prepare('SELECT * FROM members WHERE handle = ?').bind(handle).first();
+          if (!member) return json(request, env, { error: 'member not found' }, 404);
+          const plan = PLANS.includes(body.plan) ? body.plan : null;
+          if (!plan) return json(request, env, { error: 'plan required' }, 400);
+          if (plan === 'founding') {
+            const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM members WHERE founding = 1').first();
+            if ((count && count.n >= 50) && !member.founding) return json(request, env, { error: 'founding cap reached' }, 409);
+          }
+          let until = null;
+          if (plan === 'monthly') until = new Date(Date.now() + 31 * 24 * 3600 * 1000).toISOString();
+          if (plan === 'annual') until = new Date(Date.now() + 366 * 24 * 3600 * 1000).toISOString();
+          await env.DB.prepare(
+            'UPDATE members SET paid_plan = ?, paid_until = ?, founding = ?, complimentary = ? WHERE id = ?'
+          ).bind(plan, until, plan === 'founding' ? 1 : 0, plan === 'complimentary' ? 1 : 0, member.id).run();
+          return json(request, env, { ok: true, handle, plan });
+        }
+
+        if (request.method === 'POST' && path === '/api/swap/admin/invites') {
+          const body = await readJson(request);
+          const code = clip(body.code, 64) || randomToken(9);
+          await env.DB.prepare(
+            'INSERT INTO invites (code, created_by, max_uses, uses, expires_at, note, created_at) VALUES (?, ?, ?, 0, ?, ?, ?)'
+          ).bind(code, got.member.handle, Number(body.maxUses) || 1, body.expiresAt || null, clip(body.note, 120), new Date().toISOString()).run();
+          return json(request, env, { code });
+        }
+
+        if (request.method === 'GET' && path === '/api/swap/admin/invites') {
+          const rows = await env.DB.prepare('SELECT code, max_uses, uses, expires_at, note, created_at FROM invites ORDER BY created_at DESC').all();
+          return json(request, env, { invites: rows.results || [] });
+        }
+
+        if (request.method === 'POST' && path === '/api/swap/admin/allowlist') {
+          const body = await readJson(request);
+          const email = clip(body.email, 120).toLowerCase();
+          if (!EMAIL_RE.test(email)) return json(request, env, { error: 'valid email required' }, 400);
+          await env.DB.prepare('INSERT OR REPLACE INTO allowlist (email, created_at) VALUES (?, ?)').bind(email, new Date().toISOString()).run();
+          return json(request, env, { ok: true, email });
+        }
+
+        return json(request, env, { error: 'not found' }, 404);
+      }
+
+      if (request.method === 'POST' && path === '/api/swap/rates') {
+        const body = await readJson(request);
+        try {
+          if (env.SHIPPO_API_KEY) {
+            const parcel = body.parcel || {};
+            const res = await fetch('https://api.goshippo.com/shipments/', {
+              method: 'POST',
+              headers: { Authorization: `ShippoToken ${env.SHIPPO_API_KEY}`, 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                address_from: { zip: String(body.fromZip || ''), country: 'US' },
+                address_to: { zip: String(body.toZip || ''), country: 'US' },
+                parcels: [{
+                  length: String(parcel.lengthIn || 1), width: String(parcel.widthIn || 1), height: String(parcel.heightIn || 1),
+                  distance_unit: 'in', weight: String(parcel.weightLb || 1), mass_unit: 'lb'
+                }],
+                async: false
+              })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              return json(request, env, { source: 'live', provider: 'shippo', options: data.rates || [] });
+            }
+          }
+        } catch (err) {
+          console.error(JSON.stringify({ msg: 'live rates failed, using preview', err: String(err) }));
+        }
+        return json(request, env, previewRates(body));
+      }
+
+      if (request.method === 'POST' && path === '/api/swap/webhooks/tracking') {
+        const body = await readJson(request);
+        console.log(JSON.stringify({ msg: 'tracking webhook', event: body.event || body.tracking_status || 'unknown' }));
+        return json(request, env, { received: true });
+      }
+
+      if (path.startsWith('/api/swap/escrow')) {
+        return json(request, env, { error: 'Swap Shop does not operate escrow. Optional protection is arranged outside therubberduck.net.' }, 410);
+      }
+
+      return json(request, env, { error: 'not found' }, 404);
+    } catch (err) {
+      console.error(JSON.stringify({ msg: 'swap worker error', err: String(err) }));
+      return json(request, env, { error: 'request failed' }, 400);
+    }
+  }
 };

@@ -1,21 +1,41 @@
-# trd-swap-barter (NOT DEPLOYED)
+# trd-swap-barter
 
-Preview adapters for Swap Shop v2. Do not deploy until the owner reviews the pull request.
+Shared backend for the unlisted Swap Shop & Exchange closed beta.
 
-Day-1 trades are peer-to-peer. This Worker does not open, fund, hold, or release escrow. Optional high-value protection, if members want it, is arranged outside therubberduck.net with a third-party service such as Escrow.com or Veriswap.
+This Worker is **not deployed** until the owner reviews the pull request. Do not deploy from this branch without an explicit owner request.
 
-## Routes (after a later approved deploy)
+Day-1 trades are peer-to-peer. This Worker does not open, fund, hold, or release escrow.
 
-- `POST /api/swap/rates` — Shippo/EasyPost if keys exist, else preview estimates
-- `POST /api/swap/webhooks/tracking` — carrier tracking webhook scaffolding
-- `POST /api/swap/messages` — stores ciphertext only; rejects plaintext
-- `GET /api/swap/health` — key presence booleans; `escrow: false`
-- `/api/swap/escrow/*` — returns 410
+## What it stores
 
-Anti-scraping: rate-limit hook, strict CORS, `X-Robots-Tag: noindex, noarchive`, Turnstile secret hook ready.
+- D1: members, sessions, invites, allowlist, listings (Wanted / For Barter / For Sale in one table), listing photos, want offers, trades, deals, reviews, blog, chat backup, ciphertext messages, public message keys
+- Durable Object `CommunityRoom`: live community chat over WebSocket
+- Listing photos live in D1 for the closed beta so R2 does not need to be enabled
+
+Production starts empty. Seed JSON in `swap-shop/barter/data/listings.json` is for unit tests only and is not loaded into D1.
+
+## Auth
+
+- Invite code or allowlist to join
+- Email one-time code and optional passkeys
+- Admin rights require a signed-in session whose email matches the `ADMIN_EMAIL` secret
+- `?admin=1` is ignored
 
 ## Secrets (never commit)
 
-- `SHIPPO_API_KEY`
-- `EASYPOST_API_KEY`
-- `TURNSTILE_SECRET_KEY`
+- `ADMIN_EMAIL`
+- `ADMIN_BOOTSTRAP_SECRET`
+- `SESSION_SECRET`
+- optional `SHIPPO_API_KEY`, `EASYPOST_API_KEY`, `TURNSTILE_SECRET_KEY`
+
+`AUTH_DEV_ECHO=1` is local-only.
+
+## Local
+
+```
+cp .dev.vars.example .dev.vars
+npm install
+npx wrangler dev --local --port 8787
+# another terminal, from repo root:
+node tools/swap-barter-dev.mjs
+```

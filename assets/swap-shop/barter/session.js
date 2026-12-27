@@ -1,23 +1,52 @@
-/* Preview member session. Public listing cards show handles only. */
+/* Server session for closed-beta members. No preview demo login. */
 (function (root) {
   'use strict';
-  var KEY = 'trd.swapBarter.member.v1';
-  function get() {
-    try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
-  }
-  function set(member) {
-    localStorage.setItem(KEY, JSON.stringify(member));
-  }
+  var cached = null;
+  var readyPromise = null;
+
+  function get() { return cached; }
+
+  function set(member) { cached = member; }
+
   function requireMember() {
-    var m = get();
-    if (m && m.handle) return m;
+    return cached && cached.handle ? cached : null;
+  }
+
+  function refresh() {
+    if (!root.TrdSwapApi) return Promise.resolve(null);
+    return TrdSwapApi.get('/api/swap/me').then(function (data) {
+      cached = data && data.member ? data.member : null;
+      return cached;
+    }).catch(function () {
+      cached = null;
+      return null;
+    });
+  }
+
+  function ready() {
+    if (!readyPromise) readyPromise = refresh();
+    return readyPromise;
+  }
+
+  function logout() {
+    return TrdSwapApi.post('/api/swap/auth/logout', {}).then(function () {
+      cached = null;
+      readyPromise = Promise.resolve(null);
+    });
+  }
+
+  function demoLogin() {
     return null;
   }
-  function demoLogin(handle) {
-    var h = String(handle || 'previewduck').replace(/^@+/, '');
-    var m = { handle: h, verified: true, preview: true };
-    set(m);
-    return m;
-  }
-  root.TrdSwapSession = { get: get, set: set, requireMember: requireMember, demoLogin: demoLogin };
+
+  root.TrdSwapSession = {
+    get: get,
+    set: set,
+    requireMember: requireMember,
+    refresh: refresh,
+    ready: ready,
+    logout: logout,
+    demoLogin: demoLogin
+  };
+  if (typeof document !== 'undefined') ready();
 })(typeof window !== 'undefined' ? window : globalThis);
