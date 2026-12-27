@@ -203,7 +203,18 @@
     if(raw){
       date=LX.parseDateQuery(raw);
       num=LX.parseNumber(raw);
-      if(num!==null){
+      var bareYear=/^20(17|18|19|20|21|22)$/.test(raw);
+      if(bareYear && num!==null){
+        /* Bare 2017-2022: that year's photos, with the same-numbered drop's photos first (as in the drops view). */
+        var yrecs=LX.search(raw,{noSyn:true}), yallow={};
+        (yrecs.rows||[]).forEach(function(r){ yallow[r.n]=1; });
+        rows=rows.filter(function(it){ return yallow[it.n]; });
+        var ypin=rows.filter(function(it){ return it.n===num; }), yrest=rows.filter(function(it){ return it.n!==num; });
+        rows=ypin.concat(yrest);
+        var ycount=yrest.length;
+        label='Photos posted in '+raw+(ycount?': '+ycount.toLocaleString('en-US')+' photo'+(ycount===1?'':'s'):': none')+(ypin.length?'. Photos from drop #'+num+' are shown first.':'.');
+        if(!rows.length) label='No photos posted in '+raw+', and no photos in drop #'+num+'.';
+      } else if(num!==null){
         rows=rows.filter(function(it){ return it.n===num; });
         label=rows.length?('Photos from Q drop #'+num+'.'):('No photos in drop #'+num+'.');
       } else if(date){
