@@ -320,13 +320,6 @@ export function buildSearchIntent({ searches, sessionEvents, sessions, submissio
       }
       const abandoned = !openedBeforeNext && !next;
 
-      let activeAfter = 0;
-      let sawLeave = false;
-      for (const e of evs) {
-        if (e.event_type !== 'page_leave' || e.ts < ep.end_ts) continue;
-        const m = parseMeta(e.meta_json);
-        if (m && Number.isFinite(Number(m.sec))) { activeAfter += Math.max(0, Number(m.sec)); sawLeave = true; }
-      }
       const elapsedAfter = Math.max(0, Math.round((lastTs - ep.end_ts) / 1000));
 
       const formsAfter = formsInVisit.filter((f) => !f.ts || f.ts >= ep.start_ts).map((f) => f.type);
@@ -366,7 +359,7 @@ export function buildSearchIntent({ searches, sessionEvents, sessions, submissio
         after: {
           next_opened: opened,
           opened_before_next_search: openedBeforeNext,
-          active_seconds_after: sawLeave ? activeAfter : null,
+          active_seconds_after: null,
           elapsed_seconds_after: elapsedAfter,
           searched_again: !!next,
           next_query: next ? next.query : '',
@@ -456,6 +449,7 @@ export function buildSearchIntent({ searches, sessionEvents, sessions, submissio
       'Searches are rebuilt from events already stored, so past visits are included.',
       'Live search boxes log partial typing; partial steps within 20 seconds are merged into one typed search.',
       'Language comes from the page path (locale folders); form submissions add page and browser language when present.',
+      'Time afterward is the time from the search to the last recorded activity in that visit.',
       'Saves and shares are not recorded as events yet, so they are not shown. Form submissions are shown when linked to the visit.',
     ],
     zero_results: zeroRanked,
