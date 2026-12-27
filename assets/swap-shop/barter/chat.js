@@ -1,86 +1,80 @@
-/* Free community chat and blog. Local preview plus BroadcastChannel. */
+/* Free community chat and blog on the shared backend. Chat is live via WebSocket. */
 (function () {
   'use strict';
   var chatRoot = document.getElementById('rx-chat');
   var blogRoot = document.getElementById('rx-blog');
   if (!chatRoot && !blogRoot) return;
-  var CHAT = 'rx.community.chat.v1';
-  var BLOG = 'rx.community.blog.v1';
-  var bc = ('BroadcastChannel' in window) ? new BroadcastChannel('rx-community') : null;
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
     });
   }
-  function read(key, fallback) {
-    try { return JSON.parse(localStorage.getItem(key) || 'null') || fallback; } catch (e) { return fallback; }
-  }
-  function seedChat() {
-    var rows = read(CHAT, null);
-    if (rows) return rows;
-    rows = [
-      { handle: 'duckcards', text: 'Closed beta is open. Post what you have and what you want.', at: '2026-12-26T12:00:00Z' },
-      { handle: 'gardenshare', text: 'Wanted: a push mower, local pickup. Happy to trade plants or tools.', at: '2026-12-26T12:05:00Z' }
-    ];
-    localStorage.setItem(CHAT, JSON.stringify(rows));
-    return rows;
-  }
-  function seedBlog() {
-    var rows = read(BLOG, null);
-    if (rows) return rows;
-    rows = [
-      { handle: 'localfix', title: 'How local skill swaps work', body: 'Meet in public, agree the scope, and confirm both sides when the work is done.', at: '2026-12-26T11:00:00Z' }
-    ];
-    localStorage.setItem(BLOG, JSON.stringify(rows));
-    return rows;
-  }
+  var messages = [];
   function renderChat() {
     if (!chatRoot) return;
-    var rows = seedChat();
-    chatRoot.innerHTML = rows.map(function (m) {
+    chatRoot.innerHTML = messages.map(function (m) {
       return '<div class="rx-bubble"><b>@' + esc(m.handle) + '</b><p>' + esc(m.text) + '</p></div>';
-    }).join('');
+    }).join('') || '<p class="rx-muted">No community messages yet.</p>';
     chatRoot.scrollTop = chatRoot.scrollHeight;
   }
-  function renderBlog() {
+  function renderBlog(posts) {
     if (!blogRoot) return;
-    blogRoot.innerHTML = seedBlog().map(function (p) {
+    blogRoot.innerHTML = (posts || []).map(function (p) {
       return '<article class="rx-card"><h3>' + esc(p.title) + '</h3><p class="rx-muted">@' + esc(p.handle) + '</p><p>' + esc(p.body) + '</p></article>';
-    }).join('');
+    }).join('') || '<p class="rx-muted">No community posts yet.</p>';
   }
-  function handle() {
-    var m = window.TrdSwapSession && TrdSwapSession.get();
-    return (m && m.handle) || localStorage.getItem('rx.visitor') || 'visitor';
+  function load() {
+    TrdSwapApi.get('/api/swap/chat').then(function (data) {
+      messages = data.messages || [];
+      renderChat();
+    });
+    TrdSwapApi.get('/api/swap/blog').then(function (data) { renderBlog(data.posts || []); });
+  }
+  function connectLive() {
+    if (!('WebSocket' in window)) return;
+    var proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+    try {
+      var ws = new WebSocket(proto + '//' + location.host + '/api/swap/chat/ws');
+      ws.onmessage = function (ev) {
+        try {
+          var data = JSON.parse(ev.data);
+          if (data.type === 'chat' && data.message) {
+            messages.push(data.message);
+            renderChat();
+          }
+        } catch (e) {}
+      };
+    } catch (e) {}
   }
   var chatForm = document.getElementById('rx-chat-form');
   if (chatForm) chatForm.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var text = chatForm.text.value.trim();
     if (!text) return;
-    var rows = seedChat();
-    rows.push({ handle: handle(), text: text, at: new Date().toISOString() });
-    localStorage.setItem(CHAT, JSON.stringify(rows));
-    if (bc) bc.postMessage({ type: 'chat' });
-    chatForm.reset();
-    renderChat();
-    fetch('/api/swap/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ handle: handle(), text: text }) }).catch(function () {});
+    TrdSwapSession.ready().then(function (member) {
+      if (!member) { location.href = '/swap-shop/barter/signin/?next=/swap-shop/barter/chat/'; return; }
+      return TrdSwapApi.post('/api/swap/chat', { text: text }).then(function (res) {
+        if (!res._ok) { alert(res.error || 'Could not send'); return; }
+        chatForm.reset();
+        if (!messages.some(function (m) { return m.id === res.message.id; })) messages.push(res.message);
+        renderChat();
+      });
+    });
   });
   var blogForm = document.getElementById('rx-blog-form');
   if (blogForm) blogForm.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var title = blogForm.title.value.trim();
-    var body = blogForm.body.value.trim();
-    if (!title || !body) return;
-    var rows = seedBlog();
-    rows.unshift({ handle: handle(), title: title, body: body, at: new Date().toISOString() });
-    localStorage.setItem(BLOG, JSON.stringify(rows));
-    if (bc) bc.postMessage({ type: 'blog' });
-    blogForm.reset();
-    renderBlog();
+    TrdSwapSession.ready().then(function (member) {
+      if (!member) { location.href = '/swap-shop/barter/signin/?next=/swap-shop/barter/chat/'; return; }
+      return TrdSwapApi.post('/api/swap/blog', { title: blogForm.title.value.trim(), body: blogForm.body.value.trim() }).then(function (res) {
+        if (!res._ok) { alert(res.error || 'Could not publish'); return; }
+        blogForm.reset();
+        load();
+      });
+    });
   });
-  if (bc) bc.onmessage = function () { renderChat(); renderBlog(); };
-  setInterval(function () { renderChat(); renderBlog(); }, 2500);
-  renderChat();
-  renderBlog();
+  load();
+  connectLive();
+  setInterval(load, 4000);
 })();

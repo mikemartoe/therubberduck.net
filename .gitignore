@@ -22,3 +22,9 @@ eo-library/pdfs/*.pdf
 
 # Packed Worker bundle (source is workers/trd-meme-desk/src)
 workers/trd-meme-desk/dist/
+
+# Swap Shop local Worker state and secrets
+workers/trd-swap-barter/.dev.vars
+workers/trd-swap-barter/.wrangler/
+workers/trd-swap-barter/node_modules/
+workers/trd-swap-barter/worker-configuration.d.ts

@@ -1,34 +1,15 @@
-/* Listing detail, matching, P2P lifecycle, and mandatory Admin-Monitored Reviews. */
+/* Listing detail, demand-supply matching, P2P lifecycle, and mandatory reviews. */
 (function () {
   'use strict';
   var root = document.getElementById('bb-listing') || document.getElementById('rx-listing');
   if (!root) return;
   var params = new URLSearchParams(location.search);
   var id = params.get('id');
-  var member = TrdSwapSession.get();
 
   function esc(s) { return TrdSwapTrust.esc(s); }
 
-  function currentDeal(listing, handle) {
-    var deals = TrdSwapStore.loadDeals();
-    var deal = deals.filter(function (d) { return d.listingId === listing.id; })[0];
-    if (deal) return deal;
-    var roles = TrdSwapRatings.dealRoles(listing, handle || 'previewduck');
-    return {
-      id: 'deal-' + listing.id,
-      listingId: listing.id,
-      title: listing.title,
-      mode: roles.mode,
-      state: 'listed',
-      participants: roles.participants,
-      roles: roles.roles
-    };
-  }
-
-  function saveDeal(deal) {
-    var all = TrdSwapStore.loadDeals().filter(function (d) { return d.id !== deal.id; });
-    all.push(deal);
-    TrdSwapStore.saveDeals(all);
+  function kindLabel(k) {
+    return k === 'want' ? 'WANTED' : k === 'sale' ? 'For Sale' : 'For Barter';
   }
 
   function reviewForm(deal, handle) {
@@ -46,116 +27,111 @@
   }
 
   TrdSwapStore.ensureTrustSeed().then(function (data) {
-    var listing = data.listings.filter(function (l) { return l.id === id; })[0];
-    if (!listing) {
-      root.innerHTML = '<p>Listing not found.</p>';
-      return;
-    }
-    if (!member) member = TrdSwapSession.demoLogin('previewduck');
-    var matches = listing.kind === 'want' ? TrdSwapListings.matchWantToHave(listing, data.listings) : [];
-    var trades = TrdSwapStore.loadTrades();
-    var trade = trades.filter(function (t) { return t.listingId === listing.id; })[0] || {
-      id: 'tr-' + listing.id, listingId: listing.id, state: 'listed'
-    };
-    var deal = currentDeal(listing, member.handle);
-    var agg = TrdSwapTrust.aggFor(data, listing.handle);
-    var pending = TrdSwapRatings.pendingFor(member.handle, TrdSwapStore.loadDeals(), TrdSwapStore.loadReviews());
-    var owes = pending.filter(function (d) { return d.listingId === listing.id; })[0];
-    var photo = (listing.photos && listing.photos[0]) ? '<div class="rx-thumb"><img src="' + esc(listing.photos[0]) + '" alt=""></div>' : '';
-    root.innerHTML = (owes || params.get('review') === '1' ? reviewForm(owes || deal, member.handle) : '') +
-      '<article class="rx-card">' + photo +
-      '<span class="rx-badge">' + esc(listing.kind === 'want' ? 'Wanted' : listing.kind === 'sale' ? 'For Sale' : 'For Barter') + '</span>' +
-      '<h1>' + esc(listing.title) + '</h1>' +
-      '<p class="rx-meta"><a href="/swap-shop/barter/member/?handle=' + encodeURIComponent(listing.handle) + '">@' + esc(listing.handle) + '</a> · ' + esc(TrdSwapListings.reputationTier(listing.completedTrades)) + '</p>' +
-      TrdSwapTrust.ratingHtml(agg) +
-      '<p>' + esc(listing.summary) + '</p>' +
-      (listing.kind === 'want' ? '<p class="rx-note">If you post a Wanted listing, add a photo of the item as it appears or appeared new. Someone may have an open-box or extra unopened version to offer.</p>' : '') +
-      '<table class="rx-table"><tbody>' +
-      '<tr><th>Condition or scope</th><td>' + esc(listing.conditionOrScope) + '</td></tr>' +
-      '<tr><th>Estimated value</th><td>$' + esc(listing.estimatedValue) + '</td></tr>' +
-      '<tr><th>Accepts in trade</th><td>' + esc(listing.acceptsInTrade) + '</td></tr>' +
-      '<tr><th>Ship or pickup</th><td>' + esc(listing.fulfillment) + '</td></tr>' +
-      '</tbody></table>' +
-      '<a class="rx-btn primary block" id="rx-offer" href="/swap-shop/barter/messages/?with=' + encodeURIComponent(listing.handle) + '&listing=' + encodeURIComponent(listing.id) + '">' +
-      (listing.kind === 'want' ? 'I Have This / Start Barter' : 'Propose a peer-to-peer trade') + '</a>' +
-      '</article>' +
-      (matches.length ? '<section class="rx-card"><h2>Matching barter listings</h2><ul>' + matches.slice(0, 5).map(function (m) {
-        return '<li><a href="/swap-shop/barter/listing/?id=' + encodeURIComponent(m.listing.id) + '">' + esc(m.listing.title) + '</a> · @' + esc(m.listing.handle) + '</li>';
-      }).join('') + '</ul></section>' : '') +
-      '<section class="rx-card"><h2>Trade lifecycle</h2>' +
-      '<p class="rx-muted">listed → offer → negotiation → both accept → shipment or pickup → delivery and two-sided confirmation → mandatory Admin-Monitored Reviews → closed.</p>' +
-      '<p>Current state: <b>' + esc(deal.state === 'listed' ? trade.state : deal.state) + '</b></p>' +
-      '<div class="rx-toolbar">' +
-      '<button type="button" class="rx-btn" data-act="offer">Send offer</button>' +
-      '<button type="button" class="rx-btn" data-act="negotiate">Negotiate</button>' +
-      '<button type="button" class="rx-btn" data-act="accept">Both accept</button>' +
-      '<button type="button" class="rx-btn" data-act="ship">Ship or pickup</button>' +
-      '<button type="button" class="rx-btn" data-act="deliver">Delivered</button>' +
-      '<button type="button" class="rx-btn primary" data-act="confirm">Confirm both sides</button>' +
-      '</div>' +
-      '<p class="rx-note">Peer-to-peer only. therubberduck.net does not hold items, money, or escrow. Optional high-value protection stays outside this site.</p>' +
-      '</section>';
-
-    var offer = document.getElementById('rx-offer');
-    if (offer && !TrdSwapRatings.goodStanding(member.handle, TrdSwapStore.loadDeals(), TrdSwapStore.loadReviews())) {
-      offer.addEventListener('click', function (ev) {
-        ev.preventDefault();
-        alert('Submit your mandatory Admin-Monitored Review before starting another deal.');
-      });
-    }
-
-    root.querySelectorAll('[data-act]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (!TrdSwapRatings.goodStanding(member.handle, TrdSwapStore.loadDeals(), TrdSwapStore.loadReviews()) && btn.getAttribute('data-act') !== 'confirm') {
-          alert('Submit your mandatory Admin-Monitored Review before continuing a new deal.');
-          return;
-        }
-        trade.state = TrdSwapListings.nextLifecycle(trade.state, btn.getAttribute('data-act'));
-        var all = TrdSwapStore.loadTrades().filter(function (t) { return t.listingId !== listing.id; });
-        all.push(trade);
-        TrdSwapStore.saveTrades(all);
-        if (trade.state === 'completed') {
-          var roles = TrdSwapRatings.dealRoles(listing, member.handle);
-          deal.mode = roles.mode;
-          deal.participants = roles.participants;
-          deal.roles = roles.roles;
-          deal.state = 'awaiting_reviews';
-          saveDeal(deal);
-        }
-        location.reload();
-      });
-    });
-
-    var form = document.getElementById('rx-review-form');
-    if (form) form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var target = owes || deal;
-      var other = (target.participants || []).filter(function (h) { return h !== member.handle; })[0];
-      var review = {
-        id: 'rv-' + Date.now().toString(36),
-        dealId: target.id,
-        from: member.handle,
-        to: other,
-        role: form.role.value,
-        stars: Number(form.stars.value),
-        text: form.text.value.trim(),
-        status: 'pending',
-        adminNote: '',
-        createdAt: new Date().toISOString()
-      };
-      var errors = TrdSwapRatings.validateReview(review);
-      var status = document.getElementById('rx-review-status');
-      if (errors.length) {
-        status.hidden = false;
-        status.textContent = errors.join('. ');
+    return TrdSwapApi.get('/api/swap/listings/' + encodeURIComponent(id)).then(function (detail) {
+      var listing = detail.listing;
+      var member = TrdSwapSession.get();
+      if (!listing) {
+        root.innerHTML = '<p>Listing not found.</p>';
         return;
       }
-      var reviews = TrdSwapStore.loadReviews().filter(function (r) { return !(r.dealId === review.dealId && r.from === review.from); });
-      reviews.push(review);
-      TrdSwapStore.saveReviews(reviews);
-      TrdSwapRatings.closeDealIfReady(target, reviews);
-      saveDeal(target);
-      location.href = '/swap-shop/barter/listing/?id=' + encodeURIComponent(listing.id);
+      if (!member) {
+        root.innerHTML = '<p class="rx-note">Sign in to view listing details. <a href="/swap-shop/barter/signin/">Member sign-in</a></p>';
+        return;
+      }
+      var deals = TrdSwapStore.loadDeals();
+      var deal = deals.filter(function (d) { return d.listingId === listing.id; })[0];
+      var trades = TrdSwapStore.loadTrades();
+      var trade = trades.filter(function (t) { return t.listing_id === listing.id || t.listingId === listing.id; })[0] || {
+        listingId: listing.id, state: 'listed'
+      };
+      var pending = TrdSwapRatings.pendingFor(member.handle, deals, TrdSwapStore.loadReviews());
+      var owes = pending.filter(function (d) { return d.listingId === listing.id; })[0];
+      var photo = '<div class="rx-thumb rx-thumb-lg">' + TrdSwapCards.thumb(listing) + '</div>';
+      var matches = detail.matches || [];
+      var matchTitle = listing.kind === 'want' ? 'Members who may have this' : 'Members looking for something like this';
+      var wantOffer = listing.kind === 'want' && listing.handle !== member.handle ?
+        '<section class="rx-card" id="rx-have-this"><h2>I have this</h2>' +
+        '<p>Tell this member what you can offer. You two set the trade.</p>' +
+        '<form class="rx-form" id="rx-want-offer"><label>What you can offer<textarea class="rx-field" name="note" maxlength="280" placeholder="I have this and can trade a drill or garden help."></textarea></label>' +
+        '<button class="rx-btn primary" type="submit">I have this</button></form>' +
+        '<p><a class="rx-btn" href="/swap-shop/barter/post/?kind=have&want=' + encodeURIComponent(listing.id) + '">List it for this request</a></p>' +
+        '<p class="rx-note" id="rx-offer-status" hidden></p></section>' : '';
+      root.innerHTML = (owes || params.get('review') === '1' ? reviewForm(owes || deal || { mode: listing.kind === 'sale' ? 'sale' : 'barter', participants: [listing.handle, member.handle], roles: {} }, member.handle) : '') +
+        wantOffer +
+        '<article class="rx-card' + (listing.kind === 'want' ? ' rx-card-want' : '') + '">' + photo +
+        '<span class="rx-badge' + (listing.kind === 'want' ? ' rx-wanted' : '') + '">' + esc(kindLabel(listing.kind)) + '</span>' +
+        '<h1>' + esc(listing.title) + '</h1>' +
+        '<p class="rx-meta"><a href="/swap-shop/barter/member/?handle=' + encodeURIComponent(listing.handle) + '">@' + esc(listing.handle) + '</a></p>' +
+        TrdSwapTrust.ratingHtml(TrdSwapTrust.aggFor(data, listing.handle)) +
+        '<p>' + esc(listing.summary) + '</p>' +
+        (listing.kind === 'want' ? '<p class="rx-note">If you have this, say so. You and this member can agree on the trade yourselves.</p>' : '') +
+        (detail.linkedWant ? '<p class="rx-muted">Offered for <a href="/swap-shop/barter/listing/?id=' + encodeURIComponent(detail.linkedWant.id) + '">' + esc(detail.linkedWant.title) + '</a></p>' : '') +
+        '<table class="rx-table"><tbody>' +
+        '<tr><th>Condition or scope</th><td>' + esc(listing.conditionOrScope) + '</td></tr>' +
+        (listing.kind === 'sale' && Number(listing.estimatedValue) > 0 ? '<tr><th>Asking price</th><td>$' + esc(listing.estimatedValue) + '</td></tr>' : '') +
+        '<tr><th>Would trade for</th><td>' + esc(listing.acceptsInTrade || 'Open to a fair trade') + '</td></tr>' +
+        '<tr><th>Pickup or shipping</th><td>' + esc(TrdSwapCards.fulfillmentLabel(listing.fulfillment)) + '</td></tr>' +
+        '</tbody></table>' +
+        (listing.handle === member.handle ? '' : '<a class="rx-btn primary block" id="rx-offer" href="/swap-shop/barter/messages/?with=' + encodeURIComponent(listing.handle) + '&listing=' + encodeURIComponent(listing.id) + '">' +
+        (listing.kind === 'want' ? 'Message the member who posted this want' : 'Propose a peer-to-peer trade') + '</a>') +
+        '</article>' +
+        (matches.length ? '<section class="rx-match-block"><h2>' + esc(matchTitle) + '</h2><div class="rx-grid">' + matches.slice(0, 5).map(function (m) {
+          return TrdSwapCards.card(m, data);
+        }).join('') + '</div></section>' : '') +
+        (listing.handle === member.handle ? '' :
+        '<section class="rx-card"><h2>Trade lifecycle</h2>' +
+        '<p class="rx-muted">listed → offer → negotiation → both accept → shipment or pickup → delivery and two-sided confirmation → mandatory Admin-Monitored Reviews → closed.</p>' +
+        '<p>Current state: <b>' + esc((deal && deal.state) || trade.state || 'listed') + '</b></p>' +
+        '<div class="rx-toolbar">' +
+        '<button type="button" class="rx-btn" data-act="offer">Send offer</button>' +
+        '<button type="button" class="rx-btn" data-act="negotiate">Negotiate</button>' +
+        '<button type="button" class="rx-btn" data-act="accept">Both accept</button>' +
+        '<button type="button" class="rx-btn" data-act="ship">Ship or pickup</button>' +
+        '<button type="button" class="rx-btn" data-act="deliver">Delivered</button>' +
+        '<button type="button" class="rx-btn primary" data-act="confirm">Confirm both sides</button>' +
+        '</div>' +
+        '<p class="rx-note">Peer-to-peer only. therubberduck.net does not hold items, money, or escrow. Optional high-value protection stays outside this site.</p>' +
+        '</section>');
+
+      var offerForm = document.getElementById('rx-want-offer');
+      if (offerForm) offerForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        TrdSwapApi.post('/api/swap/wants/' + encodeURIComponent(listing.id) + '/offer', { note: offerForm.note.value }).then(function (res) {
+          var st = document.getElementById('rx-offer-status');
+          st.hidden = false;
+          st.textContent = res._ok ? 'Offer recorded. Message the member to arrange the peer-to-peer trade.' : (res.error || 'Could not record offer');
+        });
+      });
+
+      root.querySelectorAll('[data-act]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          TrdSwapApi.post('/api/swap/trades', { listingId: listing.id, action: btn.getAttribute('data-act') }).then(function (res) {
+            if (!res._ok) { alert(res.error || 'Trade update failed'); return; }
+            location.reload();
+          });
+        });
+      });
+
+      var form = document.getElementById('rx-review-form');
+      if (form) form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var target = owes || deal;
+        if (!target) return;
+        TrdSwapApi.post('/api/swap/reviews', {
+          dealId: target.id,
+          role: form.role.value,
+          stars: Number(form.stars.value),
+          text: form.text.value.trim()
+        }).then(function (res) {
+          var status = document.getElementById('rx-review-status');
+          if (!res._ok) {
+            status.hidden = false;
+            status.textContent = res.error || 'Review failed';
+            return;
+          }
+          location.href = '/swap-shop/barter/listing/?id=' + encodeURIComponent(listing.id);
+        });
+      });
     });
   });
 })();
