@@ -47,12 +47,13 @@
         var on = card.querySelector('.sw.on');
         var color = on ? on.getAttribute('data-color') : (card.querySelector('select.csel') || {}).value;
         var special = card.classList.contains('special') || isSpecial(color);
+        var preview = slug === 'duck-beanie' && /\(preview\)/i.test(color || '');
         var sizeSel = card.querySelector('select.size');
         var img = card.querySelector('.photo img');
         var p = { type: typeOf(slug), item: slug, color: color || '', size: sizeSel ? sizeSel.value : '' };
         if (img) { var src = img.getAttribute('src') || ''; if (src.charAt(0) === '/') p.img = src; }
         a.href = url(p);
-        a.hidden = special; n.hidden = !special;
+        a.hidden = special || preview; n.hidden = !special;
       }
       buy.parentNode.insertBefore(a, buy.nextSibling);
       buy.parentNode.insertBefore(n, a.nextSibling);
@@ -102,10 +103,11 @@
         var on = ho.querySelector('.ho-c[aria-checked="true"]');
         var color = on ? on.getAttribute('data-l') : '';
         var special = isSpecial(color);
+        var preview = slug === 'duck-beanie' && /\(preview\)/i.test(color || '');
         var img = document.querySelector('.ho-doc img.prod');
         var p = { type: typeOf(slug), item: slug, color: color };
         if (img && (img.getAttribute('src') || '').charAt(0) === '/') p.img = img.getAttribute('src');
-        a.href = url(p); a.hidden = special; n.hidden = !special;
+        a.href = url(p); a.hidden = special || preview; n.hidden = !special;
       }
       var box = buy.parentNode; box.parentNode.insertBefore(a, box.nextSibling); box.parentNode.insertBefore(n, a.nextSibling);
       ho.addEventListener('click', function () { setTimeout(sync, 0); });

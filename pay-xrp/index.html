@@ -279,6 +279,12 @@ function loadCatalogs(){
   ]);
 }
 
+function beaniePreview(o){
+  if (!o || o.item !== 'duck-beanie') return false;
+  var c = String(o.color || '').toLowerCase().replace(/\(.*?\)/g, '').trim();
+  if (!c) return false;
+  return ['black','navy','gold'].indexOf(c) < 0;
+}
 function buildOrder(cat, swap){
   var type = (q.get('type') || 'merch').toLowerCase();
   if (type === 'swap' || type === 'swap-cart') {
@@ -383,6 +389,7 @@ $('form').addEventListener('submit', function(e){
     if (!shipping.name || !shipping.address1 || !shipping.city || !shipping.state || !/^\d{5}(-\d{4})?$/.test(shipping.zip)) { err.textContent = 'Please fill in your full US shipping address.'; return; }
   }
   if (order.special) { err.textContent = 'Gold and Hot Pink are special orders. Please pay for those by card for now.'; return; }
+  if (beaniePreview(order)) { err.textContent = 'Preview color only. Choose Black, Navy, or Gold to order.'; return; }
   if (order.min && order.subtotal < order.min) { err.textContent = 'Swap Shop orders have a $25 minimum.'; return; }
   $('lockbtn').disabled = true; $('lockbtn').textContent = 'Locking the live XRP price...';
   var body = { type: order.type, item: order.item, color: order.color, size: order.size, qty: order.qty, options: order.options, cart: order.cart, email: email, shipping: shipping };
@@ -432,6 +439,7 @@ loadCatalogs().then(function(r){
   if (!order) { fail(); return; }
   render(order);
   if (order.special) { $('formerr').textContent = 'Gold and Hot Pink are special orders. Please pay for those by card for now.'; $('lockbtn').disabled = true; }
+  if (beaniePreview(order)) { $('formerr').textContent = 'Preview color only. Choose Black, Navy, or Gold to order.'; $('lockbtn').disabled = true; }
 }).catch(function(){ fail('The XRP checkout could not load. Please refresh, or pay by card.'); });
 })();
 </script>
