@@ -39,7 +39,7 @@ RE_APPBAR = re.compile(r'<script src="/assets/trd/appbar\.js[^"]*"></script>\n')
 # Date pages are shareable like the Ledger drops and the Meme Dump (assets/trd/share.js): a "Share this date" bar
 # (preview card images/deltas/og/MM-DD.png, made by tools/deltas-cards.py) and the Ledger's compact row under every drop.
 SHARE_CSS = ('<link rel="stylesheet" href="/assets/trd/share.css?v=20261030c">\n'
-             '<link rel="stylesheet" href="/assets/seo/dx-share.css?v=1">\n')
+             '<link rel="stylesheet" href="/assets/seo/dx-share.css?v=signal1">\n')
 SHARE_JS = '<script src="/assets/trd/share.js?v=7861f370e4"></script><script src="/assets/seo/dx-share.js?v=1"></script>'
 DX_CARD = '/images/deltas/og/%s.png'
 IMG_BASE = 'https://memes.therubberduck.net/drops/img/'

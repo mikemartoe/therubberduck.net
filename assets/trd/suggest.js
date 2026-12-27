@@ -481,7 +481,7 @@
   W.trdSuggest = { open: open, close: close, config: CONFIG };
   if (!D.querySelector('script[src*="/assets/trd/exit-interview.js"]')) {
     var ex = D.createElement('script');
-    ex.src = '/assets/trd/exit-interview.js?v=20261226g';
+    ex.src = '/assets/trd/exit-interview.js?v=signal1';
     ex.defer = true;
     ex.setAttribute('data-trd-keep', '');
     (D.head || D.documentElement).appendChild(ex);

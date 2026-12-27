@@ -775,7 +775,7 @@ def render_site_art(root: Path):
     face.resize((200, 311), Image.Resampling.LANCZOS).save(root / "assets/trd/img/cassettes/face-ducksauce-200.jpg", quality=90)
 
     og = Image.open(HERE / "og-newsroom.png").convert("RGB")
-    og.save(root / "images/newsroom/og/newsroom.jpg", quality=90)
+    og.save(root / "images/newsroom/og/newsroom.jpg?v=signal1", quality=90)
 
 
 def main():

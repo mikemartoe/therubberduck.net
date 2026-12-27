@@ -12,13 +12,13 @@
   var W = window, D = document;
   if (W.trdNav) return;
   var on = function (t, ty, fn, o) { EventTarget.prototype.addEventListener.call(t, ty, fn, o); };
-  var IDX = '/assets/search/site-index.json?v=20261129q', data = null, loading = null, hay = null, sel = -1, last = '';
+  var IDX = '/assets/search/site-index.json?v=signal1', data = null, loading = null, hay = null, sel = -1, last = '';
   var RANK = [0, 6, 2, 3, 4, 1, 1, 7, 2, 1, 3];   /* Room, Q drop, PDF, Video, Recording, Collectible, Book, Meme, THE SIGNAL, Q proof, Song */
   function $(id) { return D.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fold(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'"); }
   /* search intents (assets/trd/search-intents.js): a whole-query question like "who is q" runs a better title search */
-  var INTENTS = '/assets/trd/search-intents.js?v=20261226qdl';
+  var INTENTS = '/assets/trd/search-intents.js?v=signal1';
   /* power syntax (assets/trd/search-syntax.js): quotes, OR, -word, dates and ranges, #10-20 lists; plain queries never touch it */
   var SYNTAX = '/assets/trd/search-syntax.js?v=d2c4c4598c';
   /* The title index URL carries a content hash (?h=) read from a tiny pointer file, so the big file can be kept for a long time
@@ -432,7 +432,7 @@
     add('link', { rel: 'stylesheet', href: '/assets/trd/signup-pop.css?v=20261123f2' });
   }
   if (!D.querySelector('script[src*="signup-pop.js"]')) {
-    add('script', { src: '/assets/trd/signup-pop.js?v=20261123f2', defer: '' });
+    add('script', { src: '/assets/trd/signup-pop.js?v=signal1', defer: '' });
   }
   // --- Swap Shop "before you leave" note (PREVIEW 2026-12-21, preview/swap-shop-open-badge) ---
   if (!document.querySelector('script[src*="/assets/trd/swap-shop-note.js"]')) {

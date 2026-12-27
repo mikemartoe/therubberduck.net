@@ -143,7 +143,7 @@ for r in d['rows']:
     rows.append(r)
 d['rows'] = rows
 wr('assets/search/site-index.json', json.dumps(d, ensure_ascii=False, separators=(',', ':')))
-s = rd('assets/trd/sitenav.js'); s = re.sub(r"site-index\.json\?v=20261128c", 'site-index.json?v=20261128d', s); wr('assets/trd/sitenav.js', s)
+s = rd('assets/trd/sitenav.js'); s = re.sub(r"site-index\.json\?v=20261128c", 'site-index.json?v=signal1', s); wr('assets/trd/sitenav.js', s)
 
 # 8. redirect stubs (GitHub Pages cannot send a 301; Cloudflare rules do that, see tools/cloudflare/)
 STUB = ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
