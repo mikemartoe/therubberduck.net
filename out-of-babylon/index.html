@@ -161,6 +161,16 @@ body.eol footer.site-foot{padding-bottom:92px}
 
 /* Synced seminar documents (preview): a card under the player while Part N mentions a document. */
 .doc-cues{margin-top:16px}
+.doc-cues:not(:has(.doc-moments:not([hidden]))){display:none}
+/* Card sits in the player grid: under the whole player on desktop, directly under the video when stacked. */
+.player-grid:has(> .doc-cue:not([hidden])){grid-template-areas:"stage info" "cue cue"}
+.player-grid:has(> .doc-cue:not([hidden])) > .stage{grid-area:stage}
+.player-grid:has(> .doc-cue:not([hidden])) > .vinfo{grid-area:info}
+.player-grid > .doc-cue{grid-area:cue;align-self:stretch;margin-top:-6px}
+@media (max-width:920px){
+  .player-grid:has(> .doc-cue:not([hidden])){grid-template-areas:"stage" "cue" "info"}
+  .player-grid > .doc-cue{margin-top:-8px}
+}
 .doc-cues[hidden],.doc-cue[hidden],.doc-moments[hidden]{display:none}
 .doc-cue{position:relative;background:linear-gradient(180deg,var(--af1-navy-mid),var(--af1-navy-deep));border:1px solid rgba(208,175,108,.55);border-left:4px solid var(--af1-gold-leaf);border-radius:6px;padding:14px 48px 16px 18px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
 .doc-cue-kicker{margin:0 0 6px;font-family:var(--font-display);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--af1-gold-bright)}
@@ -172,7 +182,7 @@ body.eol footer.site-foot{padding-bottom:92px}
 .doc-cue-links{display:flex;flex-wrap:wrap;gap:8px}
 .doc-cue a.doc-cue-link{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:4px;border:1px solid var(--af1-gold-bright);background:var(--af1-gold-leaf);color:#0E1224 !important;font-family:var(--font-display);font-weight:700;font-size:13px;letter-spacing:.04em;text-decoration:none;line-height:1.2}
 .doc-cue a.doc-cue-link:hover,.doc-cue a.doc-cue-link:focus-visible{background:var(--af1-gold-bright);color:#0E1224 !important}
-.doc-cue-link small{font-weight:500;opacity:.85}
+.doc-cue a.doc-cue-link small{font-weight:600;opacity:1;color:#0E1224 !important}
 .doc-cue-close{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:4px;border:1px solid rgba(208,175,108,.4);background:rgba(12,16,32,.6);color:var(--af1-gold-bright);font-size:20px;line-height:1;cursor:pointer}
 .doc-cue-close:hover,.doc-cue-close:focus-visible{border-color:var(--af1-gold-bright);color:var(--af1-white)}
 .doc-moments{margin-top:12px}
@@ -258,6 +268,11 @@ body.eol footer.site-foot{padding-bottom:92px}
               <span class="dur-badge" id="ds-dur">1:50:25</span>
             </button>
           </div>
+          <aside class="doc-cue" id="ds-doc-cue" aria-labelledby="ds-doc-cue-title" hidden>
+            <button type="button" class="doc-cue-close" id="ds-doc-cue-close" aria-label="Hide this document">&times;</button>
+            <p class="doc-cue-kicker">Document mentioned now<span class="dc-time" id="ds-doc-cue-time"></span></p>
+            <div class="doc-cue-docs" id="ds-doc-cue-docs"></div>
+          </aside>
           <div class="vinfo">
             <h3 id="ds-vtitle">Out of Babylon with David Straight Part 1</h3>
             <p class="vmeta" id="ds-vmeta">Part 1 of 8 · 1:50:25 · June 2021</p>
@@ -269,11 +284,6 @@ body.eol footer.site-foot{padding-bottom:92px}
           </div>
         </div>
         <div class="doc-cues" id="ds-doc-cues" hidden>
-          <aside class="doc-cue" id="ds-doc-cue" aria-labelledby="ds-doc-cue-title" hidden>
-            <button type="button" class="doc-cue-close" id="ds-doc-cue-close" aria-label="Hide this document">&times;</button>
-            <p class="doc-cue-kicker">Document mentioned now<span class="dc-time" id="ds-doc-cue-time"></span></p>
-            <div class="doc-cue-docs" id="ds-doc-cue-docs"></div>
-          </aside>
           <nav class="doc-moments" id="ds-doc-moments" aria-label="Document moments in this part" hidden>
             <p class="doc-moments-lbl">Documents mentioned in this part</p>
             <ul class="doc-moments-list" id="ds-doc-moments-list"></ul>
