@@ -739,6 +739,22 @@ function runSearch(raw){
     Object.keys(total).forEach(function(i){if(PHRASEHAY[i].indexOf(' '+key+' ')>-1)total[i]+=6});
   }
   SCORES=total;
+  /* Fallbacks, only when nothing matched:
+     a) "drop 1952" / "q drop 1952" / "drop #1952" search as "1952";
+     b) a joined word the memes write as two ("deepstate" -> "deep state"). */
+  if(!Object.keys(total).length){
+    var dm=key.match(/^(?:q\s+)?drops?\s+#?(\d{1,5})$/);
+    if(dm){
+      LASTQ=null; runSearch(dm[1]); LASTQ=key;
+    } else if(terms.length===1 && /^[a-z]{6,}$/.test(terms[0]) && !VOCAB[terms[0]]){
+      var w=terms[0], best=null;
+      for(var cut=3; cut<=w.length-3; cut++){
+        var a=w.slice(0,cut), b=w.slice(cut);
+        if(VOCAB[a] && VOCAB[b]){ best=a+' '+b; break; }
+      }
+      if(best){ LASTQ=null; runSearch(best); LASTQ=key; }
+    }
+  }
 }
 function matches(it,skip){
   if(SCORES&&!SCORES[it._i])return false;
