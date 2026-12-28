@@ -54,6 +54,20 @@ a{color:inherit}
 .nl-read{font:700 14px/1.3 'Courier Prime',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--nl-navy);text-underline-offset:3px}
 .nl-latest{display:inline-block;margin-left:8px;padding:1px 7px;border:1px solid var(--nl-gold);font:700 11px/1.5 'Courier Prime',monospace;letter-spacing:.12em;text-transform:uppercase;vertical-align:middle}
 
+.nl-back{margin:0 0 14px;font:400 15px/1.4 'Courier Prime',monospace;letter-spacing:.04em}
+.nl-back a{color:var(--nl-navy3);text-decoration:underline;text-decoration-color:var(--nl-gold);text-underline-offset:3px}
+.nl-byline{margin:0 0 18px;font:700 14px/1.3 'Courier Prime',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--nl-navy3)}
+.nl-issue-page h1{font-size:clamp(28px,5vw,46px)}
+.nl-issue-body{margin:8px 0 0}
+.nl-issue-body p{margin:0 0 1em}
+.nl-issue-body h2{margin:1.35em 0 .55em;scroll-margin-top:84px;font:700 clamp(22px,3.2vw,30px)/1.2 'Cinzel',Georgia,serif;letter-spacing:.03em;color:var(--nl-navy)}
+.nl-issue-body a{color:var(--nl-navy3);text-decoration:underline;text-decoration-color:var(--nl-gold);text-underline-offset:3px}
+.nl-issue-body blockquote{margin:0 0 1em;padding:.15em 0 .15em 1em;border-left:3px solid var(--nl-gold);color:var(--nl-navy2)}
+.nl-issue-body blockquote p{margin:0}
+.nl-cite{margin:0 0 1em}
+.nl-cite img{display:block;width:100%;height:auto;border:1px solid rgba(208,175,108,.75);background:#fff}
+.nl-back-end{margin:22px 0 0}
+
 .nl-about{margin:0;font-size:19px;line-height:1.55;color:var(--nl-navy2)}
 .nl-about a{color:var(--nl-navy3);text-decoration:underline;text-decoration-color:var(--nl-gold);text-underline-offset:3px}
 .nl-foot-links{margin:18px 0 0;font-size:18px}

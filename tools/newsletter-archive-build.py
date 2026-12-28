@@ -108,8 +108,8 @@ def load_issues():
         for key in ("week", "week_start", "week_end", "published", "url", "summary"):
             if not it.get(key):
                 sys.exit(f"issue missing {key}: {it}")
-        if not it["url"].startswith(SUBSTACK + "p/"):
-            sys.exit(f"issue url is not a Substack post: {it['url']}")
+        if not (it["url"].startswith(SUBSTACK + "p/") or it["url"].startswith(SITE + "/newsletter/")):
+            sys.exit(f"issue url is not a Substack post or an on-site newsletter page: {it['url']}")
         if it["url"] in seen:
             sys.exit(f"duplicate issue url: {it['url']}")
         seen.add(it["url"])
@@ -200,6 +200,14 @@ def jsonld(issues):
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
+def issue_href(url):
+    """On-site issues stay on this host with a relative href; Substack issues open in a new tab."""
+    prefix = SITE + "/newsletter/"
+    if url.startswith(prefix):
+        return url[len(prefix):], "", ""
+    return url, ' target="_blank" rel="noopener"', " on Substack"
+
+
 def render(issues):
     header, footer = chrome()
     rows = []
@@ -209,20 +217,21 @@ def render(issues):
         meta = f"published {esc(nice_date(it['published']))}"
         if it.get("published_as") and it["published_as"] != "Duck Sauce":
             meta += f" · published as {esc(it['published_as'])}"
+        href, extra, where = issue_href(it["url"])
         rows.append(
             f'<li class="nl-issue">\n'
             f'<img src="../brand/the-signal/duck-sauce-logo-square.png" width="1024" height="1024" alt="" loading="lazy" decoding="async">\n'
             f'<div>\n'
             f'<p class="nl-week">week of {esc(it["week"])}{latest}</p>\n'
-            f'<h3><a href="{esc(it["url"])}" target="_blank" rel="noopener">{esc(label)}</a></h3>\n'
+            f'<h3><a href="{esc(href)}"{extra}>{esc(label)}</a></h3>\n'
             f'<p class="nl-meta">{meta}</p>\n'
             f'<p class="nl-sum">{esc(it["summary"])}</p>\n'
-            f'<a class="nl-read" href="{esc(it["url"])}" target="_blank" rel="noopener">read the week of {esc(it["week"])} issue on Substack</a>\n'
+            f'<a class="nl-read" href="{esc(href)}"{extra}>read the week of {esc(it["week"])} issue{where}</a>\n'
             f'</div>\n</li>'
         )
     count = len(issues)
     count_txt = f"{count} weekly issue{'s' if count != 1 else ''}, newest first."
-    latest_url = issues[0]["url"] if issues else SUBSTACK
+    latest_url, latest_extra, _latest_where = issue_href(issues[0]["url"] if issues else SUBSTACK)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -258,7 +267,7 @@ def render(issues):
 <script data-goatcounter="https://therubberduck.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../assets/trd/appbar.js?v=20261219qdl"></script>
 <link rel="stylesheet" href="../assets/trd/sitenav.css?v=20261226ng">
-<link rel="stylesheet" href="newsletter.css?v=20261227ds1">
+<link rel="stylesheet" href="newsletter.css?v=20261227ds2">
 <script type="application/ld+json">{jsonld(issues)}</script>
 <script src="../assets/trd/analytics.js?v=20261221sb" data-trd-keep></script>
 </head>
@@ -274,7 +283,7 @@ def render(issues):
 <p class="nl-sub">Each issue gathers the week in review: the week's stories, what's new on therubberduck.net, merch, the broadcast schedule, and scripture. It is separate from THE SIGNAL newsroom, the daily narrative tracker.</p>
 <div class="nl-actions">
 <a class="nl-btn" href="{SUBSCRIBE}" target="_blank" rel="noopener">subscribe on Substack</a>
-<a class="nl-btn alt" href="{esc(latest_url)}" target="_blank" rel="noopener">read the latest issue</a>
+<a class="nl-btn alt" href="{esc(latest_url)}"{latest_extra}>read the latest issue</a>
 </div>
 <img class="nl-divider" src="../brand/the-signal/duck-sauce-divider.png" width="1200" height="48" alt="" aria-hidden="true" loading="lazy" decoding="async">
 <section aria-labelledby="nl-issues-h">

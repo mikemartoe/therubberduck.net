@@ -2,6 +2,16 @@
   "_comment": "Duck Sauce: the weekly Sunday recap from The Rubber Duck on Substack (https://therubberduck78.substack.com). Weekly recap issues only, not the daily Substack posts. Add a new issue as one object in 'issues' (any order; the build sorts newest first), then run: python3 tools/newsletter-archive-build.py. See tools/newsletter-archive-build.py --help.",
   "issues": [
     {
+      "week": "Dec 21 – 27, 2026",
+      "week_start": "2026-12-21",
+      "week_end": "2026-12-27",
+      "published": "2026-12-27",
+      "url": "https://therubberduck.net/newsletter/2026-12-27/",
+      "original_title": "a U.S. warship off Cuba and the week's top stories",
+      "published_as": "Duck Sauce",
+      "summary": "a U.S. Navy warship was filmed off Cuba, the Washington Post reported a $25 million deal to sell the federal Red Cross headquarters, and Secretary of State Marco Rubio's Saturday interview on the Iran war ran in Monday's headlines."
+    },
+    {
       "week": "Dec 14 – 20, 2026",
       "week_start": "2026-12-14",
       "week_end": "2026-12-20",
