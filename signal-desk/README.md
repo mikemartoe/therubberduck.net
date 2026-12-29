@@ -41,7 +41,7 @@ Block types: `p`, `h2`, `h3`, `quote`, `ul`, `ol`, `image`, `map`, `video`, `emb
 
 Headline capitals are stored exactly as typed.
 
-Save keeps a draft. Publish writes `/newsroom/<slug>/` with the existing THE SIGNAL article template, then rebuilds listings, sitemaps, llms files, search index and `sw.js`.
+Save keeps a draft. Publish writes `/newsroom/<slug>/` with the existing THE SIGNAL article template, then rebuilds listings, sitemaps, llms files, search index and `sw.js`, and commits that result to `main` as The Rubber Duck `<noreply@therubberduck.net>`. The published app needs `GITHUB_TOKEN` (fine-grained, repo `mikemartoe/therubberduck.net`, Contents read and write) so Publish can post to therubberduck.net.
 
 ## Convert a live article
 
