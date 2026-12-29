@@ -36,6 +36,32 @@ ET = ZoneInfo("America/New_York")
 STATUSES = ("reported claim", "what was said", "what changed", "verified", "watch")
 ALLOWED_TAGS = {"p", "br", "strong", "b", "em", "i", "a", "ul", "ol", "li"}
 VOID_TAGS = {"br"}
+SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+SAFE_MEDIA_RE = re.compile(r"^(?:cite/)?[A-Za-z0-9._-]+$")
+
+
+def safe_slug(slug):
+    s = str(slug or "").strip()
+    if not SLUG_RE.match(s) or len(s) > 80:
+        raise SystemExit("bad slug")
+    return s
+
+
+def inside(base: Path, candidate: Path) -> bool:
+    try:
+        candidate.resolve().relative_to(base.resolve())
+        return True
+    except (ValueError, OSError):
+        return False
+
+
+def safe_https_url(url):
+    u = str(url or "").strip()
+    if not re.match(r"^https://", u, re.I):
+        return ""
+    if re.search(r"[\s\"'<>]", u):
+        return ""
+    return u
 
 
 def load_breaking():
@@ -78,7 +104,7 @@ class Sanitizer(HTMLParser):
             for k, v in attrs:
                 if k.lower() == "href":
                     href = v or ""
-            if not re.match(r"^(https?:|/|#)", href, re.I):
+            if not re.match(r"^(https://|/|#)", href, re.I):
                 return
             self.out.append(
                 f'<a href="{e(href)}" target="_blank" rel="noopener noreferrer">'
@@ -168,7 +194,7 @@ def figure_html(block, preview=False):
     size = ""
     if w and h:
         size = f' width="{int(w)}" height="{int(h)}"'
-    href = block.get("href") or ""
+    href = safe_https_url(block.get("href") or "")
     img = f'<img src="{e(src)}" alt="{e(alt)}"{size} loading="lazy" decoding="async">'
     if href:
         img = f'<a href="{e(href)}" target="_blank" rel="noopener noreferrer">{img}</a>'
@@ -192,9 +218,11 @@ def video_html(block, preview=False):
 
 
 def embed_html(block):
-    url = (block.get("url") or "").strip()
+    url = safe_https_url(block.get("url") or "")
     caption = block.get("caption") or ""
     provider = (block.get("provider") or detect_provider(url) or "").lower()
+    if not url:
+        return ""
     cap = caption or url
     cap_html = (
         f'<figcaption>{e(cap)}. <a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(url)}</a></figcaption>'
@@ -258,7 +286,7 @@ def rumble_embed(url):
 
 
 def citation_block_html(cite):
-    url = cite.get("url") or ""
+    url = safe_https_url(cite.get("url") or "")
     excerpt = cite.get("excerpt") or cite.get("text") or ""
     shot = cite.get("screenshot") or cite.get("src") or ""
     bits = []
@@ -718,6 +746,7 @@ class StoryParser(HTMLParser):
 
 
 def extract_slug(slug):
+    slug = safe_slug(slug)
     path = ROOT / "newsroom" / slug / "index.html"
     raw = path.read_text(encoding="utf-8")
     parser = StoryParser()
@@ -923,30 +952,44 @@ def rebuild_search():
 def copy_media_into_article(doc, dest: Path, media_root: Path | None):
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "cite").mkdir(exist_ok=True)
+    media_base = media_root.resolve() if media_root else None
 
     def place(src, default_dir=""):
-        if not src or src.startswith("http") or src.startswith("data:"):
+        if not src:
             return src
-        name = Path(src).name
+        if str(src).startswith("https://"):
+            return safe_https_url(src) or ""
+        raw = str(src).replace("\\", "/")
+        if raw.startswith("/") or ".." in raw.split("/"):
+            return ""
+        name = Path(raw).name
+        if not name or name in (".", "..") or not re.match(r"^[A-Za-z0-9._-]+$", name):
+            return ""
         candidates = []
-        if media_root:
-            candidates.append(media_root / src)
-            candidates.append(media_root / name)
-        candidates.append(dest / src)
-        candidates.append(ROOT / src.lstrip("/"))
+        if media_base:
+            candidates.append(media_base / name)
+        if SAFE_MEDIA_RE.match(raw):
+            candidates.append(dest / raw)
         for cand in candidates:
-            if cand.exists() and cand.is_file():
-                target_dir = dest / default_dir if default_dir else dest
-                target_dir.mkdir(parents=True, exist_ok=True)
-                target = target_dir / name
-                if cand.resolve() != target.resolve():
-                    shutil.copy2(cand, target)
-                return f"{default_dir}{name}" if default_dir else name
-        return src
+            if not cand.exists() or not cand.is_file():
+                continue
+            allowed = inside(dest, cand) or (media_base is not None and inside(media_base, cand))
+            if not allowed:
+                continue
+            target_dir = dest / default_dir if default_dir else dest
+            target_dir.mkdir(parents=True, exist_ok=True)
+            target = target_dir / name
+            if not inside(dest, target):
+                continue
+            if cand.resolve() != target.resolve():
+                shutil.copy2(cand, target)
+            return f"{default_dir}{name}" if default_dir else name
+        return ""
 
     hero = doc.setdefault("hero", {})
     if hero.get("src"):
         placed = place(hero["src"])
+        hero["src"] = placed
         if placed.endswith((".png", ".jpg", ".jpeg", ".webp")) and Path(placed).name != "hero.png":
             src_path = dest / Path(placed).name
             if src_path.exists():
@@ -966,11 +1009,13 @@ def copy_media_into_article(doc, dest: Path, media_root: Path | None):
 
 
 def publish(doc, media_root=None, rebuild=True):
-    slug = doc.get("slug") or slugify(doc.get("headline") or "article")
+    slug = safe_slug(doc.get("slug") or slugify(doc.get("headline") or "article"))
     doc["slug"] = slug
     if not doc.get("headline"):
         raise SystemExit("headline is required")
-    dest = ROOT / "newsroom" / slug
+    dest = (ROOT / "newsroom" / slug).resolve()
+    if not inside(ROOT / "newsroom", dest):
+        raise SystemExit("bad slug")
     republish = (dest / "index.html").exists()
     if republish:
         doc["updated"] = now_et()
@@ -999,7 +1044,10 @@ def publish(doc, media_root=None, rebuild=True):
 
 
 def unpublish(slug, rebuild=True):
-    dest = ROOT / "newsroom" / slug
+    slug = safe_slug(slug)
+    dest = (ROOT / "newsroom" / slug).resolve()
+    if not inside(ROOT / "newsroom", dest):
+        raise SystemExit("bad slug")
     if dest.exists():
         shutil.rmtree(dest)
     data = remove_breaking_item(slug)

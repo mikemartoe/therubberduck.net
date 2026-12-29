@@ -56,28 +56,59 @@ function decodeHtml(s) {
 
 function mediaUrl(src) {
   if (!src) return "";
-  if (/^(https?:|\/|data:)/.test(src)) return src;
+  const raw = String(src);
+  if (raw.startsWith("/api/media/") || raw.startsWith("/newsroom/")) return raw;
+  if (/^https:\/\//i.test(raw)) return raw;
+  if (raw.includes("..") || raw.startsWith("/") || raw.includes("\\")) return "";
   const slug = state.doc?.slug;
-  return slug ? `/newsroom/${slug}/${src.replace(/^\.\//, "")}` : src;
+  if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return "";
+  return `/newsroom/${slug}/${raw.replace(/^\.\//, "")}`;
+}
+
+function sanitizeHtml(raw) {
+  const allowed = new Set(["P", "BR", "STRONG", "B", "EM", "I", "A", "UL", "OL", "LI"]);
+  const box = document.createElement("div");
+  box.innerHTML = String(raw || "");
+  const walk = (node) => {
+    [...node.childNodes].forEach((child) => {
+      if (child.nodeType === Node.TEXT_NODE) return;
+      if (child.nodeType !== Node.ELEMENT_NODE || !allowed.has(child.tagName)) {
+        child.replaceWith(document.createTextNode(child.textContent || ""));
+        return;
+      }
+      [...child.attributes].forEach((attr) => {
+        if (child.tagName === "A" && attr.name === "href" && /^(https:\/\/|\/|#)/i.test(attr.value)) return;
+        child.removeAttribute(attr.name);
+      });
+      if (child.tagName === "A") {
+        child.setAttribute("rel", "noopener noreferrer");
+        child.setAttribute("target", "_blank");
+      }
+      walk(child);
+    });
+  };
+  walk(box);
+  return box.innerHTML;
 }
 
 function blockInner(block) {
   const t = block.type || "p";
-  if (t === "p") return `<p class="editable" contenteditable="true" data-field="html">${block.html || ""}</p>`;
-  if (t === "h2" || t === "h3") return `<${t} class="editable" contenteditable="true" data-field="html">${block.html || block.text || ""}</${t}>`;
-  if (t === "quote") return `<blockquote class="editable" contenteditable="true" data-field="html">${block.html || block.text || ""}</blockquote>`;
+  if (t === "p") return `<p class="editable" contenteditable="true" data-field="html">${sanitizeHtml(block.html || "")}</p>`;
+  if (t === "h2" || t === "h3") return `<${t} class="editable" contenteditable="true" data-field="html">${sanitizeHtml(block.html || block.text || "")}</${t}>`;
+  if (t === "quote") return `<blockquote class="editable" contenteditable="true" data-field="html">${sanitizeHtml(block.html || block.text || "")}</blockquote>`;
   if (t === "ul" || t === "ol") {
-    const items = (block.items || [""]).map((it) => `<li class="editable" contenteditable="true">${typeof it === "string" ? it : (it.html || "")}</li>`).join("");
+    const items = (block.items || [""]).map((it) => `<li class="editable" contenteditable="true">${sanitizeHtml(typeof it === "string" ? it : (it.html || ""))}</li>`).join("");
     return `<${t}>${items}</${t}>`;
   }
   if (t === "image" || t === "map" || t === "citation") {
     const src = mediaUrl(block.src || (block.screenshot ? (String(block.screenshot).includes("/") ? block.screenshot : "cite/" + block.screenshot) : ""));
-    return `<figure class="${block.class || (t === "map" ? "sig-map" : "ds-fig")}">${src ? `<img src="${src}" alt="${escapeHtml(block.alt || "")}">` : `<p class="hint">Add a picture from the phone.</p>`}
-      <figcaption class="editable" contenteditable="true" data-field="caption">${block.caption_html || escapeHtml(block.caption || "")}</figcaption></figure>
+    const klass = t === "map" ? "sig-map" : "ds-fig";
+    return `<figure class="${klass}">${src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(block.alt || "")}">` : `<p class="hint">Add a picture from the phone.</p>`}
+      <figcaption class="editable" contenteditable="true" data-field="caption">${sanitizeHtml(block.caption_html || escapeHtml(block.caption || ""))}</figcaption></figure>
       <div class="meta-row"><label>alt text</label><input data-field="alt" value="${escapeHtml(block.alt || "")}"><label>credit</label><input data-field="credit" value="${escapeHtml(block.credit || "")}"></div>`;
   }
   if (t === "video") {
-    return `<figure class="ds-fig">${block.src ? `<video controls playsinline src="${mediaUrl(block.src)}"></video>` : `<p class="hint">Add a video from the phone.</p>`}
+    return `<figure class="ds-fig">${block.src ? `<video controls playsinline src="${escapeHtml(mediaUrl(block.src))}"></video>` : `<p class="hint">Add a video from the phone.</p>`}
       <figcaption class="editable" contenteditable="true" data-field="caption">${escapeHtml(block.caption || "")}</figcaption></figure>
       <div class="meta-row"><label>credit</label><input data-field="credit" value="${escapeHtml(block.credit || "")}"></div>`;
   }
@@ -86,7 +117,7 @@ function blockInner(block) {
       <figcaption class="editable" contenteditable="true" data-field="caption">${escapeHtml(block.caption || "")}</figcaption></figure>
       <div class="meta-row"><label>link</label><input data-field="url" value="${escapeHtml(block.url || "")}"></div>`;
   }
-  return `<p class="editable" contenteditable="true" data-field="html">${block.html || ""}</p>`;
+  return `<p class="editable" contenteditable="true" data-field="html">${sanitizeHtml(block.html || "")}</p>`;
 }
 
 function renderEditor() {
@@ -113,7 +144,7 @@ function renderEditor() {
       <h1 class="asis editable" contenteditable="true" id="headline">${escapeHtml(doc.headline || "")}</h1>
       <p class="byline">By The Rubber Duck™ · @TheRubberDuck79</p>
       <div class="story nodrop">
-        <figure class="ds-hero hero-edit">${heroSrc ? `<img src="${heroSrc}" alt="${escapeHtml(doc.hero?.alt || "")}">` : `<p class="hint">Hero / share image</p>`}
+        <figure class="ds-hero hero-edit">${heroSrc ? `<img src="${escapeHtml(heroSrc)}" alt="${escapeHtml(doc.hero?.alt || "")}">` : `<p class="hint">Hero / share image</p>`}
           <figcaption>${escapeHtml(doc.hero?.caption || "THE SIGNAL. graphic: The Rubber Duck newsroom.")}</figcaption></figure>
         <div class="meta-row">
           <label>hero / share image</label>
