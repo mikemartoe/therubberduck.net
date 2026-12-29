@@ -38,7 +38,7 @@ function bar(extra = "") {
 async function showList() {
   state.view = "list";
   const data = await api("/api/drafts");
-  const drafts = data.drafts.filter((d) => d.status !== "published").map((d) => `<button class="list-card" data-open="${d.id}"><b>${escapeHtml(decodeHtml(d.headline || d.slug))}</b><small>draft · ${escapeHtml(d.slug)}</small></button>`).join("") || `<p class="hint">No drafts yet.</p>`;
+  const drafts = data.drafts.filter((d) => d.status !== "published").map((d) => `<button class="list-card" data-open="${escapeHtml(d.id)}"><b>${escapeHtml(decodeHtml(d.headline || d.slug))}</b><small>draft · ${escapeHtml(d.slug)}</small></button>`).join("") || `<p class="hint">No drafts yet.</p>`;
   const pubs = data.published.map((d) => `<button class="list-card" data-live="${escapeHtml(d.slug)}"><b>${escapeHtml(decodeHtml(d.headline))}</b><small>published · ${escapeHtml(d.slug)}</small></button>`).join("");
   app.innerHTML = `${bar(`<button type="button" class="primary" data-act="new">New draft</button>`)}
     <div class="wrap"><h1>Drafts</h1>${drafts}<h1>Published</h1>${pubs}</div>`;
@@ -57,8 +57,8 @@ function decodeHtml(s) {
 function mediaUrl(src) {
   if (!src) return "";
   const raw = String(src);
-  if (raw.startsWith("/api/media/") || raw.startsWith("/newsroom/")) return raw;
-  if (/^https:\/\//i.test(raw)) return raw;
+  if (/^\/api\/media\/[0-9a-f-]{36}$/i.test(raw)) return raw;
+  if (/^\/newsroom\/[a-z0-9-]+\/(?:cite\/)?[A-Za-z0-9._-]+$/.test(raw)) return raw;
   if (raw.includes("..") || raw.startsWith("/") || raw.includes("\\")) return "";
   const slug = state.doc?.slug;
   if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return "";
@@ -66,29 +66,46 @@ function mediaUrl(src) {
 }
 
 function sanitizeHtml(raw) {
-  const allowed = new Set(["P", "BR", "STRONG", "B", "EM", "I", "A", "UL", "OL", "LI"]);
-  const box = document.createElement("div");
-  box.innerHTML = String(raw || "");
-  const walk = (node) => {
-    [...node.childNodes].forEach((child) => {
-      if (child.nodeType === Node.TEXT_NODE) return;
-      if (child.nodeType !== Node.ELEMENT_NODE || !allowed.has(child.tagName)) {
-        child.replaceWith(document.createTextNode(child.textContent || ""));
-        return;
+  const allowed = new Set(["p", "br", "strong", "b", "em", "i", "a", "ul", "ol", "li"]);
+  const src = String(raw || "");
+  let out = "";
+  const re = /<\/?([a-zA-Z][a-zA-Z0-9]*)\b([^>]*)>|([^<]+)|</g;
+  let m;
+  while ((m = re.exec(src))) {
+    if (m[3] != null) {
+      out += escapeHtml(m[3]);
+      continue;
+    }
+    if (!m[1]) {
+      out += "&lt;";
+      continue;
+    }
+    const tag = m[1].toLowerCase();
+    const closing = m[0].startsWith("</");
+    if (!allowed.has(tag)) continue;
+    if (tag === "br") {
+      out += "<br>";
+      continue;
+    }
+    if (closing) {
+      out += `</${tag}>`;
+      continue;
+    }
+    if (tag === "a") {
+      const href = (m[2].match(/\bhref\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/i) || [])[2]
+        || (m[2].match(/\bhref\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/i) || [])[3]
+        || (m[2].match(/\bhref\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/i) || [])[4]
+        || "";
+      if (/^(https:\/\/|\/|#)/i.test(href) && !/javascript:/i.test(href)) {
+        out += `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">`;
+      } else {
+        out += "<a>";
       }
-      [...child.attributes].forEach((attr) => {
-        if (child.tagName === "A" && attr.name === "href" && /^(https:\/\/|\/|#)/i.test(attr.value)) return;
-        child.removeAttribute(attr.name);
-      });
-      if (child.tagName === "A") {
-        child.setAttribute("rel", "noopener noreferrer");
-        child.setAttribute("target", "_blank");
-      }
-      walk(child);
-    });
-  };
-  walk(box);
-  return box.innerHTML;
+      continue;
+    }
+    out += `<${tag}>`;
+  }
+  return out;
 }
 
 function blockInner(block) {

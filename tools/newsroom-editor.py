@@ -55,6 +55,17 @@ def inside(base: Path, candidate: Path) -> bool:
         return False
 
 
+ALLOWED_EMBED_HOSTS = {
+    "x.com",
+    "twitter.com",
+    "truthsocial.com",
+    "youtube.com",
+    "youtu.be",
+    "youtube-nocookie.com",
+    "rumble.com",
+}
+
+
 def safe_https_url(url):
     u = str(url or "").strip()
     if not re.match(r"^https://", u, re.I):
@@ -62,6 +73,14 @@ def safe_https_url(url):
     if re.search(r"[\s\"'<>]", u):
         return ""
     return u
+
+
+def allowed_embed_url(url):
+    u = safe_https_url(url)
+    if not u:
+        return ""
+    host = re.sub(r"^www\.", "", re.sub(r"^https://", "", u, flags=re.I).split("/", 1)[0].lower())
+    return u if host in ALLOWED_EMBED_HOSTS else ""
 
 
 def load_breaking():
@@ -218,7 +237,7 @@ def video_html(block, preview=False):
 
 
 def embed_html(block):
-    url = safe_https_url(block.get("url") or "")
+    url = allowed_embed_url(block.get("url") or "")
     caption = block.get("caption") or ""
     provider = (block.get("provider") or detect_provider(url) or "").lower()
     if not url:
@@ -503,7 +522,7 @@ def render_article(doc, preview=False, asset_prefix="../../"):
 <meta name="theme-color" content="#0C1020">
 {head_assets}
 <style>.sheet h1.asis{{font-size:46px;line-height:1.06;margin:14px 0 12px}}@media(max-width:700px){{.sheet h1.asis{{font-size:30px;margin:12px 0 10px}}}}.story figure.ds-hero img,.story figure.ds-fig img{{width:100%;height:auto;display:block;border:1px solid rgba(208,175,108,.55)}}.story a{{color:#8FB8FF;text-decoration:underline}}</style>
-<script type="application/ld+json">{json.dumps(graph, ensure_ascii=False, separators=(",", ":"))}</script>
+<script type="application/ld+json">{json.dumps(graph, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")}</script>
 </head>
 <body>
 {nav}
@@ -1011,6 +1030,17 @@ def copy_media_into_article(doc, dest: Path, media_root: Path | None):
 def publish(doc, media_root=None, rebuild=True):
     slug = safe_slug(doc.get("slug") or slugify(doc.get("headline") or "article"))
     doc["slug"] = slug
+    doc["headline"] = str(doc.get("headline") or "")
+    doc["dek"] = str(doc.get("dek") or doc.get("summary") or "")
+    for block in doc.get("blocks") or []:
+        if block.get("html"):
+            block["html"] = sanitize_html(block.get("html"))
+        if block.get("caption_html"):
+            block["caption_html"] = sanitize_html(block.get("caption_html"))
+        if block.get("type") == "embed":
+            block["url"] = allowed_embed_url(block.get("url") or "")
+        if isinstance(block.get("items"), list):
+            block["items"] = [sanitize_html(it if isinstance(it, str) else (it or {}).get("html") or "") for it in block["items"]]
     if not doc.get("headline"):
         raise SystemExit("headline is required")
     dest = (ROOT / "newsroom" / slug).resolve()
