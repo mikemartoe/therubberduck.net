@@ -6,19 +6,19 @@
     <atom:link href="https://therubberduck.net/newsroom/feed.xml" rel="self" type="application/rss+xml"/>
     <description>breaking news and a narrative tracker by the rubber duck. stories tracked as they break, with original news, commentary and dispatches.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 27 Dec 2026 18:33:37 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 15:46:00 -0500</lastBuildDate>
     <image><url>https://therubberduck.net/favicon-192.png</url><title>THE SIGNAL | breaking news, a narrative tracker by The Rubber Duck</title><link>https://therubberduck.net/newsroom.html</link></image>
     <item>
-      <title>FAA reroutes flights into South Florida airports through 9 PM ET and cites only "special operations"</title>
-      <link>https://therubberduck.net/newsroom/faa-south-florida-reroutes-special-operations/</link>
-      <guid isPermaLink="true">https://therubberduck.net/newsroom/faa-south-florida-reroutes-special-operations/</guid>
-      <pubDate>Sun, 27 Dec 2026 18:33:37 -0500</pubDate>
-      <dc:date>2026-12-27T18:33:37-05:00</dc:date>
-      <atom:updated>2026-12-27T18:33:37-05:00</atom:updated>
+      <title>reports say Cuba has more than 300 military drones 90 miles from Florida. officials cite drones for Monday's strike</title>
+      <link>https://therubberduck.net/newsroom/cuba-drones-90-miles-from-florida/</link>
+      <guid isPermaLink="true">https://therubberduck.net/newsroom/cuba-drones-90-miles-from-florida/</guid>
+      <pubDate>Tue, 29 Dec 2026 15:46:00 -0500</pubDate>
+      <dc:date>2026-12-29T15:46:00-05:00</dc:date>
+      <atom:updated>2026-12-29T15:46:00-05:00</atom:updated>
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
-      <description>the FAA has required reroutes for flights into South Florida airports, most of them through 9 PM ET Sunday, and the advisories give the reason only as "special operations" or "special ops." routes from the north into Fort Lauderdale and Miami join arrival paths that run south over the Atlantic. most listed routes into Boca Raton come in from the north and west on the VUUDU THREE arrival, and one Boca route comes in from the east by way of Freeport. a separate VIP flight restriction around West Palm Beach runs through 11:59 PM ET on Jan. 3, 2027. the FAA does not say the reroutes are tied to that restriction.</description>
-      <enclosure url="https://therubberduck.net/newsroom/faa-south-florida-reroutes-special-operations/hero.png?v=brk3" type="image/png" length="131037"/>
+      <description>since May, Axios, DW and other outlets have reported that Cuba acquired more than 300 military drones from Russia and Iran, and in July former Florida Gov. Jeb Bush pointed to press reports of 300 of them while standing beside an Iranian Shahed-136. early Monday, Dec 28, U.S. forces struck a naval shipyard in the Port of Havana, and the White House, President Trump and the Pentagon said the target was Cuba's drone and missile program. the drone reports describe more than 300 drones of varying kinds, and no official statement has tied the strike to that number.</description>
+      <enclosure url="https://therubberduck.net/newsroom/cuba-drones-90-miles-from-florida/hero.png?v=brk3" type="image/png" length="143449"/>
     </item>
     <item>
       <title>Trump says he will ban money transfers to Somalia through an upcoming executive order</title>
@@ -30,7 +30,7 @@
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
       <description>at 12:02 PM ET Sunday, President Trump posted on Truth Social that he is directing his administration to ban money transfers, or remittances, from the United States to Somalia. he said the ban "will soon be fully-implemented via an upcoming Executive Order." as of about 5:50 PM ET, no such order appeared on the Federal Register's list of executive orders or on the White House presidential actions page.</description>
-      <enclosure url="https://therubberduck.net/newsroom/trump-somalia-remittances-ban-upcoming-executive-order/hero.png?v=brk3" type="image/png" length="121590"/>
+      <enclosure url="https://therubberduck.net/newsroom/trump-somalia-remittances-ban-upcoming-executive-order/hero.png?v=brk3" type="image/png" length="129777"/>
     </item>
     <item>
       <title>Trump says he won't sign the chip export bill but will let it become law</title>
@@ -42,7 +42,7 @@
       <dc:creator>The Rubber Duck</dc:creator>
       <category>news</category>
       <description>at 4:26 PM ET Sunday, President Trump posted on Truth Social that he is "not going to sign the Export Controls Modernization Act of 2026" but will "allow this misguided Legislation to move forward." AP reported the bill will become law on Jan. 1. Congress.gov shows the bill, S. 6088, was presented to the president on Dec. 21.</description>
-      <enclosure url="https://therubberduck.net/newsroom/trump-will-not-sign-chip-export-bill-allows-it-to-become-law/hero.png?v=brk3" type="image/png" length="119573"/>
+      <enclosure url="https://therubberduck.net/newsroom/trump-will-not-sign-chip-export-bill-allows-it-to-become-law/hero.png?v=brk3" type="image/png" length="128095"/>
     </item>
     <item>
       <title>a U.S. warship off Cuba led one front page all morning. most others did not lead with it</title>
@@ -55,6 +55,18 @@
       <category>news</category>
       <description>the Drudge Report led every snapshot from 4:15 to 7:15 AM ET Sunday with "US WARSHIP OFF CUBA" and "AIR FORCE TANKERS LAND IN FLORIDA." AP and CNN carried Cuba stories, but neither led with Cuba, and the New York Times front page carried no Cuba headline. NBC News reported on Dec 24 that President Trump said his administration would "figure it out" over the next couple of weeks whether military action against Cuba is needed, and Breitbart's headline Saturday night put that as a decision in the "next couple of weeks." here is what is on the record, how several headlines changed between 4:15 and 7:15 AM ET, and which reports are still unconfirmed.</description>
       <enclosure url="https://therubberduck.net/newsroom/cuba-warship-florida-tankers-and-a-decision-weeks-away/hero.png?v=signal1" type="image/png" length="148412"/>
+    </item>
+    <item>
+      <title>FAA reroutes flights into South Florida airports through 9 PM ET and cites only "special operations"</title>
+      <link>https://therubberduck.net/newsroom/faa-south-florida-reroutes-special-operations/</link>
+      <guid isPermaLink="true">https://therubberduck.net/newsroom/faa-south-florida-reroutes-special-operations/</guid>
+      <pubDate>Sun, 27 Dec 2026 18:33:37 -0500</pubDate>
+      <dc:date>2026-12-27T18:33:37-05:00</dc:date>
+      <atom:updated>2026-12-27T18:33:37-05:00</atom:updated>
+      <dc:creator>The Rubber Duck</dc:creator>
+      <category>news</category>
+      <description>the FAA has required reroutes for flights into South Florida airports, most of them through 9 PM ET Sunday, and the advisories give the reason only as "special operations" or "special ops." routes from the north into Fort Lauderdale and Miami join arrival paths that run south over the Atlantic. most listed routes into Boca Raton come in from the north and west on the VUUDU THREE arrival, and one Boca route comes in from the east by way of Freeport. a separate VIP flight restriction around West Palm Beach runs through 11:59 PM ET on Jan. 3, 2027. the FAA does not say the reroutes are tied to that restriction.</description>
+      <enclosure url="https://therubberduck.net/newsroom/faa-south-florida-reroutes-special-operations/hero.png?v=brk3" type="image/png" length="141458"/>
     </item>
     <item>
       <title>did CBS get the Iowa lead plume story wrong? EPA and the White House say yes</title>
@@ -117,6 +129,18 @@
       <enclosure url="https://therubberduck.net/images/newsroom/og/bypasses-or-notifies-two-verbs-one-morning.jpg" type="image/jpeg" length="141155"/>
     </item>
     <item>
+      <title>"angry bird" or deal-maker? a leaked UK memo, Trump's words at Doral, and two scoreboards for one G20</title>
+      <link>https://therubberduck.net/newsroom/angry-bird-memo-vs-the-doral-record/</link>
+      <guid isPermaLink="true">https://therubberduck.net/newsroom/angry-bird-memo-vs-the-doral-record/</guid>
+      <pubDate>Thu, 17 Dec 2026 22:08:00 -0500</pubDate>
+      <dc:date>2026-12-17T22:08:00-05:00</dc:date>
+      <atom:updated>2026-12-17T22:08:00-05:00</atom:updated>
+      <dc:creator>The Rubber Duck</dc:creator>
+      <category>news</category>
+      <description>a leaked memo from Britain's ambassador in Washington suggests President Trump's friendship with Vladimir Putin is "blocking progress" toward ending the war in Ukraine, and Drudge has run it since before 4:27 AM ET as "Trump blocking peace." on the record at Doral on Tuesday, the president said "I believe that Putin wants to make a deal." here are this morning's three discernment flags, side by side, plus how the front pages changed between 4:27 and 7:28 AM ET.</description>
+      <enclosure url="https://therubberduck.net/images/newsroom/og/angry-bird-memo-vs-the-doral-record.jpg" type="image/jpeg" length="131841"/>
+    </item>
+    <item>
       <title>"complete" or conditional? trump's christmas ceasefire, putin's legitimacy line, and the moscow headline that says dec 24-25</title>
       <link>https://therubberduck.net/newsroom/complete-or-conditional-christmas-ceasefire/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/complete-or-conditional-christmas-ceasefire/</guid>
@@ -139,18 +163,6 @@
       <category>news</category>
       <description>overnight, the headlines said President Trump "blocks release" of more Epstein files. his veto message says "we have already released every permissible Epstein document" and that the bill "would not result in additional public transparency." here are both claims side by side, the "special attention" line most front pages left out, the override vote set for this morning, and how the front pages changed between 4:25 and 7:26 AM ET.</description>
       <enclosure url="https://therubberduck.net/images/newsroom/og/epstein-veto-blocked-or-already-released.jpg" type="image/jpeg" length="136526"/>
-    </item>
-    <item>
-      <title>"angry bird" or deal-maker? a leaked UK memo, Trump's words at Doral, and two scoreboards for one G20</title>
-      <link>https://therubberduck.net/newsroom/angry-bird-memo-vs-the-doral-record/</link>
-      <guid isPermaLink="true">https://therubberduck.net/newsroom/angry-bird-memo-vs-the-doral-record/</guid>
-      <pubDate>Thu, 17 Dec 2026 22:08:00 -0500</pubDate>
-      <dc:date>2026-12-17T22:08:00-05:00</dc:date>
-      <atom:updated>2026-12-17T22:08:00-05:00</atom:updated>
-      <dc:creator>The Rubber Duck</dc:creator>
-      <category>news</category>
-      <description>a leaked memo from Britain's ambassador in Washington suggests President Trump's friendship with Vladimir Putin is "blocking progress" toward ending the war in Ukraine, and Drudge has run it since before 4:27 AM ET as "Trump blocking peace." on the record at Doral on Tuesday, the president said "I believe that Putin wants to make a deal." here are this morning's three discernment flags, side by side, plus how the front pages changed between 4:27 and 7:28 AM ET.</description>
-      <enclosure url="https://therubberduck.net/images/newsroom/og/angry-bird-memo-vs-the-doral-record.jpg" type="image/jpeg" length="131841"/>
     </item>
     <item>
       <title>two morning headlines, two on-record answers: the Hormuz mines claim and the G20 "windfall"</title>
@@ -201,18 +213,6 @@
       <enclosure url="https://therubberduck.net/images/newsroom/og/nasas-project-blue-beam.jpg" type="image/jpeg" length="71020"/>
     </item>
     <item>
-      <title>DONALD TRUMP SPOTLIGHT STRIKES AGAIN</title>
-      <link>https://therubberduck.net/newsroom/donald-trump-spotlight-strikes-again/</link>
-      <guid isPermaLink="true">https://therubberduck.net/newsroom/donald-trump-spotlight-strikes-again/</guid>
-      <pubDate>Tue, 10 Nov 2026 00:00:00 -0500</pubDate>
-      <dc:date>2026-11-10T00:00:00-05:00</dc:date>
-      <atom:updated>2026-11-10T00:00:00-05:00</atom:updated>
-      <dc:creator>The Rubber Duck</dc:creator>
-      <category>news</category>
-      <description>‼️DONALD TRUMP SPOTLIGHT STRIKES AGAIN‼️ while lobbying Trump for Nvidia chip sales to China - Jensen Huang got rolled up in a BEIJING BANG BANG HONEY🍯TRAP!</description>
-      <enclosure url="https://therubberduck.net/images/newsroom/og/donald-trump-spotlight-strikes-again.jpg" type="image/jpeg" length="194738"/>
-    </item>
-    <item>
       <title>🇮🇱NEW ISRAELI LEADERSHIP🇮🇱WILL INVESTIGATE Failures That Allowed October 7 Hamas Attack!</title>
       <link>https://therubberduck.net/newsroom/new-israeli-leadership-will-investigate-failures-that-allowed-october-7-hamas-attack/</link>
       <guid isPermaLink="true">https://therubberduck.net/newsroom/new-israeli-leadership-will-investigate-failures-that-allowed-october-7-hamas-attack/</guid>
@@ -223,6 +223,18 @@
       <category>news</category>
       <description>👉🏼 Eisenkot's Yashar party, under authority of the new parliament sworn in on today, also said it will MASS REPEAL Netanyahu's overhaul of the judiciary they tried to investigate him for crimes against humanity.</description>
       <enclosure url="https://therubberduck.net/images/newsroom/og/new-israeli-leadership-will-investigate-failures-that-allowed-october-7-hamas-attack.jpg" type="image/jpeg" length="120037"/>
+    </item>
+    <item>
+      <title>DONALD TRUMP SPOTLIGHT STRIKES AGAIN</title>
+      <link>https://therubberduck.net/newsroom/donald-trump-spotlight-strikes-again/</link>
+      <guid isPermaLink="true">https://therubberduck.net/newsroom/donald-trump-spotlight-strikes-again/</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 -0500</pubDate>
+      <dc:date>2026-11-10T00:00:00-05:00</dc:date>
+      <atom:updated>2026-11-10T00:00:00-05:00</atom:updated>
+      <dc:creator>The Rubber Duck</dc:creator>
+      <category>news</category>
+      <description>‼️DONALD TRUMP SPOTLIGHT STRIKES AGAIN‼️ while lobbying Trump for Nvidia chip sales to China - Jensen Huang got rolled up in a BEIJING BANG BANG HONEY🍯TRAP!</description>
+      <enclosure url="https://therubberduck.net/images/newsroom/og/donald-trump-spotlight-strikes-again.jpg" type="image/jpeg" length="194738"/>
     </item>
     <item>
       <title>BREAK THE TV SPELL</title>
