@@ -1,23 +1,6 @@
 {
   "items": [
     {
-      "slug": "signal-desk-throwaway-test",
-      "kind": "new",
-      "canonical": "https://therubberduck.net/newsroom/signal-desk-throwaway-test/",
-      "headline": "THROWAWAY TEST keep THIS Headline",
-      "status": "watch",
-      "summary": "a throwaway desk test for the live site.",
-      "body": [
-        "this is a throwaway paragraph for the editor publish test.",
-        "a heading",
-        "a quoted line"
-      ],
-      "citations": [],
-      "article_published": "2026-12-29T18:48:56-05:00",
-      "editor": true,
-      "updated": "2026-12-29T18:49:42-05:00"
-    },
-    {
       "slug": "cuba-drones-90-miles-from-florida",
       "kind": "new",
       "canonical": "https://therubberduck.net/newsroom/cuba-drones-90-miles-from-florida/",
