@@ -220,6 +220,7 @@ function allowedEmbedUrl(url) {
 function sanitizeDoc(doc) {
   const clean = emptyDoc(doc || {});
   clean.slug = safeSlug(clean.slug || slugify(clean.headline) || "draft");
+  delete clean.id;
   clean.headline = String(clean.headline || "");
   clean.dek = String(clean.dek || "");
   if (clean.hero && clean.hero.src && !/^(\/api\/media\/[0-9a-f-]{36}|(?:cite\/)?[A-Za-z0-9._-]+)$/i.test(String(clean.hero.src))) {
