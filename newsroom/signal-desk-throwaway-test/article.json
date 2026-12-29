@@ -1,0 +1,28 @@
+{
+  "slug": "signal-desk-throwaway-test",
+  "headline": "THROWAWAY TEST keep THIS Headline",
+  "dek": "a throwaway desk test for the live site.",
+  "status": "watch",
+  "blocks": [
+    {
+      "type": "p",
+      "html": "this is a throwaway paragraph for the editor publish test."
+    },
+    {
+      "type": "h2",
+      "html": "a heading"
+    },
+    {
+      "type": "quote",
+      "html": "a quoted line"
+    }
+  ],
+  "citations": [],
+  "hero": {
+    "src": "hero.png",
+    "alt": "throwaway test hero",
+    "caption": "THE SIGNAL throwaway test."
+  },
+  "updated": "2026-12-29T18:49:42-05:00",
+  "hero_v": "ed2"
+}
