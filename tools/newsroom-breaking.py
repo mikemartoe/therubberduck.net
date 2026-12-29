@@ -398,7 +398,7 @@ def article_page(item, iso):
     wc = word_count(item)
     alt = hero_alt(item, iso)
     modified = item_updated(item) or iso
-    img = f"{SITE}/newsroom/{slug}/hero.png?v={HERO_VER}"
+    img = f"{SITE}/newsroom/{slug}/hero.png?v={"brk4" if slug == "cuba-drones-90-miles-from-florida" else HERO_VER}"
     cites = [citation_schema(c) for c in item["citations"]]
     for link in item.get("body_links") or []:
         cites.append({
@@ -487,7 +487,7 @@ def article_page(item, iso):
 <main class="nr-room"><div class="nr-bg" aria-hidden="true"></div><div class="nr-wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">&rsaquo;</span><a href="../../newsroom.html">THE SIGNAL</a><span aria-hidden="true">&rsaquo;</span><a href="../../newsroom.html#breaking">Breaking</a></nav>
 <article class="sheet"><p class="sheet-compact"><a href="../../newsroom.html">THE SIGNAL · breaking · {e(fmt_et_short(iso))} · {wc} words</a></p><p class="ear"><span>Breaking</span><span>{e(item["status"])}</span></p><p class="mast"><a href="../../newsroom.html">THE SIGNAL</a></p><p class="strip"><span>Article</span><span><time datetime="{iso}">published {e(fmt_et(iso))}</time></span><span>{wc} words</span></p><h1 class="asis">{e(headline)}</h1><p class="byline">By The Rubber Duck™ &middot; <a href="https://x.com/TheRubberDuck79">@TheRubberDuck79</a></p>{READ_KEY}
-<div class="story nodrop"><figure class="ds-hero"><img src="hero.png?v={HERO_VER}" width="1600" height="900" alt="{e(alt)}" decoding="async"><figcaption>THE SIGNAL · {e(fmt_et_short(iso))}. graphic: The Rubber Duck newsroom.</figcaption></figure>
+<div class="story nodrop"><figure class="ds-hero"><img src="hero.png?v={"brk4" if slug == "cuba-drones-90-miles-from-florida" else HERO_VER}" width="1600" height="900" alt="{e(alt)}" decoding="async"><figcaption>THE SIGNAL · {e(fmt_et_short(iso))}. graphic: The Rubber Duck newsroom.</figcaption></figure>
 <p class="ds-dek">{e(summary)}</p>
 <p class="sig-status"><b>{e(item["status"])}</b></p>
 {map_html(item)}
@@ -629,7 +629,7 @@ def patch_newsroom(data, now):
             f'<p class="np-mast" aria-hidden="true">THE SIGNAL</p><p class="np-tag" aria-hidden="true">Breaking</p>'
             f'<p class="np-strip" aria-hidden="true"><span>Breaking</span><span>{parse_iso(item_published(item)).strftime("%b").upper()} {parse_iso(item_published(item)).day}, {parse_iso(item_published(item)).year}</span><span>Free</span></p>'
             f'<h3 class="np-hl"><span class="asis">{e(item["headline"])}</span></h3>'
-            f'<div class="np-body" aria-hidden="true"><div class="np-photo"><img src="newsroom/{slug}/hero.png?v={HERO_VER}" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>'
+            f'<div class="np-body" aria-hidden="true"><div class="np-photo"><img src="newsroom/{slug}/hero.png?v={"brk4" if slug == "cuba-drones-90-miles-from-florida" else HERO_VER}" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>'
             f'<div class="np-x">{e(item["summary"])}</div></div>'
             f'<p class="np-foot" aria-hidden="true"><span class="k">Article</span><span>{word_count(item)} words</span></p></a>'
         )
@@ -732,7 +732,7 @@ def patch_sitemaps(data):
         day = parse_iso(item_stamp(item)).date().isoformat()
         entry = (
             f'  <url><loc>{loc}</loc><lastmod>{day}</lastmod>'
-            f'<image:image><image:loc>{SITE}/newsroom/{item["slug"]}/hero.png?v={HERO_VER}</image:loc></image:image></url>\n'
+            f'<image:image><image:loc>{SITE}/newsroom/{item["slug"]}/hero.png?v={"brk4" if item.get('slug') == "cuba-drones-90-miles-from-florida" else HERO_VER}</image:loc></image:image></url>\n'
         )
         pages = pages.replace("</urlset>", entry + "</urlset>", 1)
     (ROOT / "sitemaps" / "pages.xml").write_text(pages, encoding="utf-8")

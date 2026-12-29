@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://therubberduck.net/newsroom/faa-south-florida-reroutes-special-operations/</loc>
+    <loc>https://therubberduck.net/newsroom/cuba-drones-90-miles-from-florida/</loc>
     <news:news>
       <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
-      <news:publication_date>2026-12-27T18:33:37-05:00</news:publication_date>
-      <news:title>FAA reroutes flights into South Florida airports through 9 PM ET and cites only "special operations"</news:title>
+      <news:publication_date>2026-12-29T15:46:00-05:00</news:publication_date>
+      <news:title>reports say Cuba has more than 300 Iranian Shahed-136 Drone Missiles 90 miles from Florida</news:title>
     </news:news>
   </url>
   <url>
@@ -26,11 +26,11 @@
     </news:news>
   </url>
   <url>
-    <loc>https://therubberduck.net/newsroom/cuba-warship-florida-tankers-and-a-decision-weeks-away/</loc>
+    <loc>https://therubberduck.net/newsroom/faa-south-florida-reroutes-special-operations/</loc>
     <news:news>
       <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
-      <news:publication_date>2026-12-27T08:20:00-05:00</news:publication_date>
-      <news:title>a U.S. warship off Cuba led one front page all morning. most others did not lead with it</news:title>
+      <news:publication_date>2026-12-27T18:33:37-05:00</news:publication_date>
+      <news:title>FAA reroutes flights into South Florida airports through 9 PM ET and cites only "special operations"</news:title>
     </news:news>
   </url>
 </urlset>
