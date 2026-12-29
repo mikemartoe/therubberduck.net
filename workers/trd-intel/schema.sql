@@ -90,3 +90,15 @@ CREATE TABLE IF NOT EXISTS cron_meta (
   value TEXT,
   updated_at INTEGER NOT NULL
 );
+
+-- Low-read ingestion rate counters.
+CREATE TABLE IF NOT EXISTS ingest_hourly_counts (
+  hour_bucket INTEGER PRIMARY KEY,
+  event_count INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS ingest_counter_state (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  initialized_at INTEGER NOT NULL
+);
+-- The worker backfills these counters once and creates trg_events_ingest_hourly_counts
+-- automatically in one transaction on the first ingested event.

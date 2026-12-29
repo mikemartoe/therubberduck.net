@@ -227,6 +227,46 @@ function rangeToSinceHourIso(range) {
   return d.toISOString().slice(0, 13) + ':00:00Z';
 }
 
+// --- Low-read ingestion rate counters ---
+// Including the whole oldest overlapping hour makes the rolling 24-hour cap
+// conservative. The database trigger also counts events written by trd-exit.
+const COUNTER_HOUR_MS = 3600 * 1000;
+const INGEST_COUNTER_TRIGGER = `CREATE TRIGGER IF NOT EXISTS trg_events_ingest_hourly_counts
+AFTER INSERT ON events
+BEGIN
+  INSERT INTO ingest_hourly_counts (hour_bucket, event_count)
+  VALUES (CAST(NEW.ts / 3600000 AS INTEGER), 1)
+  ON CONFLICT(hour_bucket) DO UPDATE SET event_count = event_count + 1;
+END`;
+
+async function initializeIngestCounters(db, now) {
+  const startBucket = Math.floor((now - 86400 * 1000) / COUNTER_HOUR_MS);
+  // D1 batches are transactional, so backfill and trigger creation cannot miss
+  // or double-count concurrent inserts. The state row makes repeated runs safe.
+  await db.batch([
+    db.prepare('CREATE TABLE IF NOT EXISTS ingest_hourly_counts (hour_bucket INTEGER PRIMARY KEY, event_count INTEGER NOT NULL DEFAULT 0)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS ingest_counter_state (id INTEGER PRIMARY KEY CHECK (id = 1), initialized_at INTEGER NOT NULL)'),
+    db.prepare('INSERT INTO ingest_hourly_counts (hour_bucket, event_count) SELECT CAST(ts / 3600000 AS INTEGER), COUNT(*) FROM events WHERE ts >= ? AND NOT EXISTS (SELECT 1 FROM ingest_counter_state WHERE id = 1) GROUP BY CAST(ts / 3600000 AS INTEGER)').bind(startBucket * COUNTER_HOUR_MS),
+    db.prepare('INSERT OR IGNORE INTO ingest_counter_state (id, initialized_at) VALUES (1, ?)').bind(now),
+    db.prepare(INGEST_COUNTER_TRIGGER),
+  ]);
+}
+
+async function readIngestLimitCounts(db, ipHash, now) {
+  const firstBucket = Math.floor((now - 86400 * 1000) / COUNTER_HOUR_MS);
+  return db.prepare(`
+    SELECT
+      (SELECT COUNT(*) FROM (
+        SELECT 1 FROM events
+        WHERE ip_hash = ? AND ts >= ?
+        LIMIT ?
+      )) AS ip_count,
+      (SELECT COALESCE(SUM(event_count), 0) FROM ingest_hourly_counts
+        WHERE hour_bucket >= ?) AS day_count,
+      EXISTS (SELECT 1 FROM ingest_counter_state WHERE id = 1) AS ready
+  `).bind(ipHash, now - COUNTER_HOUR_MS, MAX_EVENTS_PER_IP_HOUR, firstBucket).first();
+}
+
 // --- Ingest handler: POST /api/intel ---
 async function handleIngest(request, env) {
   const origin = request.headers.get('Origin') || '';
@@ -269,20 +309,24 @@ async function handleIngest(request, env) {
 
   // Free-tier D1 write-budget guards
   try {
-    const hourAgo = now - 3600 * 1000;
-    const ipRow = await env.DB.prepare(
-      'SELECT COUNT(*) AS c FROM events WHERE ip_hash = ? AND ts >= ?'
-    ).bind(ipHash, hourAgo).first();
-    if (ipRow && Number(ipRow.c) >= MAX_EVENTS_PER_IP_HOUR) {
-      return new Response(null, { status: 204, headers: { 'Access-Control-Allow-Origin': origin } });
+    let counts;
+    try {
+      counts = await readIngestLimitCounts(env.DB, ipHash, now);
+    } catch (err) {
+      if (!/no such table: (main\.)?ingest_(hourly_counts|counter_state)/i.test(String(err && err.message || err))) {
+        throw err;
+      }
+      counts = null;
     }
-
-    // Global daily guard (cheap indexed count on recent 24h)
-    const dayAgo = now - 86400 * 1000;
-    const dayRow = await env.DB.prepare(
-      'SELECT COUNT(*) AS c FROM events WHERE ts >= ?'
-    ).bind(dayAgo).first();
-    if (dayRow && Number(dayRow.c) >= MAX_GLOBAL_EVENTS_DAY) {
+    if (!counts || !Number(counts.ready)) {
+      await initializeIngestCounters(env.DB, now);
+      counts = await readIngestLimitCounts(env.DB, ipHash, now);
+    }
+    if (
+      counts &&
+      (Number(counts.ip_count) >= MAX_EVENTS_PER_IP_HOUR ||
+        Number(counts.day_count) >= MAX_GLOBAL_EVENTS_DAY)
+    ) {
       return new Response(null, { status: 204, headers: { 'Access-Control-Allow-Origin': origin } });
     }
   } catch {
