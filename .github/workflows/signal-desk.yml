@@ -1,0 +1,42 @@
+name: THE SIGNAL desk publish
+
+# Rebuilds listings after an editor publish commit. The desk itself writes
+# the article HTML with tools/newsroom-editor.py; this Action is the
+# safety net that refreshes feeds, search and the service worker cache.
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: Article slug
+        required: false
+      action:
+        description: publish or unpublish
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Rebuild listings
+        run: |
+          python3 tools/newsroom-feeds.py
+          python3 tools/site-search-build.py
+          python3 tools/search-index-pointer.py
+      - name: Commit as The Rubber Duck
+        run: |
+          set -e
+          if git diff --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git config user.name "The Rubber Duck"
+          git config user.email "noreply@therubberduck.net"
+          git add newsroom newsroom.html sitemaps llms.txt llms-full.txt sitemap.xml assets/search/site-index.json assets/search/site-index.v.json sw.js
+          git commit -m "THE SIGNAL: refresh listings after desk publish"
+          git push origin HEAD:main

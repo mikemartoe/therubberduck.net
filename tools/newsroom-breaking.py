@@ -808,6 +808,9 @@ def main():
         if item.get("kind") == "new":
             dest = ROOT / "newsroom" / item["slug"]
             dest.mkdir(parents=True, exist_ok=True)
+            # Editor-managed articles keep the HTML written by tools/newsroom-editor.py.
+            if (dest / "article.json").exists():
+                continue
             pub = item_published(item)
             render_hero(item, dest, pub)
             (dest / "index.html").write_text(article_page(item, pub), encoding="utf-8")
