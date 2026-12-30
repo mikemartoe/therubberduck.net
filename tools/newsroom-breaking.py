@@ -369,7 +369,7 @@ FOOT = '''<footer class="site-foot">
 </footer>
 <script src="../../assets/trd/share.js?v=7861f370e4"></script>
 <script src="../../assets/seo/newsroom-share.js?v=signal1"></script>
-<script src="../../assets/trd/site-chrome.js?v=20261226n" defer data-trd-keep></script>'''
+<script src="../../assets/trd/site-chrome.js?v=20261230fb" defer data-trd-keep></script>'''
 
 READ_KEY = '''<aside class="sig-read" aria-label="how to read this dispatch"><p class="sig-read-h">how to read this dispatch</p><ul class="sig-read-cues"><li><b>reported claim</b><span>what was said</span></li><li><b>what changed</b><span>wording or placement</span></li><li><b>verified</b><span>the record supports it</span></li><li><b>watch</b><span>still unconfirmed</span></li></ul></aside>'''
 

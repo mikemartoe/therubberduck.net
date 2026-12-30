@@ -4,7 +4,7 @@
      offline page is shown instead. Drop pages are never cached here.
    - Everything else goes straight to the network (normal HTTP caching).
    - Handles push alerts (new drops, daily Deltas digest). */
-var VERSION = 'trd-shell-20261230ptes419b';
+var VERSION = 'trd-shell-20261230fb';
 var SHELL = [
   '/offline.html',
   '/assets/trd/pwa.css?v=20261230a',
@@ -21,7 +21,7 @@ function fetchRetry(req, n) {
 }
 
 var LAUNCH_TAG = '<script src="/assets/trd/app-launch.js?v=20261227b" defer data-trd-keep></script>';
-var CHROME_TAG = '<script src="/assets/trd/site-chrome.js?v=20261226n" defer data-trd-keep></script>';
+var CHROME_TAG = '<script src="/assets/trd/site-chrome.js?v=20261230fb" defer data-trd-keep></script>';
 /* separate installed apps and private areas that must not count main-app launches:
    the closed-beta Swap Shop & Exchange (/swap-shop/barter/, its own manifest) and /intel/ */
 function noLaunch(u) {
