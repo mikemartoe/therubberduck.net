@@ -583,11 +583,25 @@ function inside(t){
       res.total=res.docs.length;res.totalPages=res.docs.reduce(function(a,d){return a+d.pages.length;},0);
       hres=res;hshown=0;hitsL.innerHTML="";
       if(!res.total){hitsH.textContent=res.terms.length?"Nothing inside the files for that":"Type a longer word to search inside the files";
-        hitsEl.hidden=!res.terms.length&&!res.ignored.length;hitsMore.hidden=true;return;}
+        hitsEl.hidden=!res.terms.length&&!res.ignored.length;hitsMore.hidden=true;
+        if(res.terms.length||res.ignored.length){
+          var elsewhere=document.createElement("li"),link=document.createElement("a");
+          link.className="hit-t";link.href="/search.html?q="+encodeURIComponent(q.value.trim());
+          link.textContent="Search the rest of the archive for \u201c"+q.value.trim()+"\u201d";
+          elsewhere.appendChild(link);hitsL.appendChild(elsewhere);
+        }
+        return;}
       /* Files matched inside their text, so don't also say that no files match. */
       if(!grid.children.length||$("empty").style.display!=="none") $("empty").style.display="none";
       hitsH.textContent=res.phrases.length?"Files where your exact phrase appears":res.total+(res.total===1?" file contains ":" files contain ")+"your search \u2014 "+res.totalPages.toLocaleString("en-US")+(res.totalPages===1?" page":" pages");
       showMore(my);
+      /* Keep all SCI[F] results and offer wider archive search for multiword queries. */
+      if(q.value.trim().split(/\s+/).length>1){
+        var wider=document.createElement("li"),widerLink=document.createElement("a");
+        widerLink.className="hit-t";widerLink.href="/search.html?q="+encodeURIComponent(q.value.trim());
+        widerLink.textContent="Search the rest of the archive for \u201c"+q.value.trim()+"\u201d";
+        wider.id="scif-wider";wider.appendChild(widerLink);hitsL.appendChild(wider);
+      }
     }).catch(function(){if(my===hseq){hitsEl.hidden=true;}});
   },220);
 }
@@ -608,7 +622,7 @@ function showMore(my){
     }).catch(function(){var b=li.querySelector(".hit-wait");if(b)b.remove();});
   });
 }
-hitsMore.addEventListener("click",function(){showMore(hseq);});
+hitsMore.addEventListener("click",function(){showMore(hseq);var w=document.getElementById("scif-wider");if(w)hitsL.appendChild(w);});
 hitsEl.addEventListener("click",function(e){
   var a=e.target.closest("a[data-id]");if(!a)return;e.preventDefault();
   var d=DOCS.filter(function(x){return x.id===a.getAttribute("data-id");})[0];if(!d)return;

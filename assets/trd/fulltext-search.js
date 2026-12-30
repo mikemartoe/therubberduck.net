@@ -160,6 +160,62 @@
     out.sort(function (a, b) { return a - b; });
     return Int32Array.from(out);
   }
+  /* Common compounds that are written both as one word and as two. */
+  var COMPOUNDS = Object.assign(Object.create(null), {"clockwork":"clock work","deepstate":"deep state","whistleblower":"whistle blower","whistleblowing":"whistle blowing","blackmail":"black mail","offline":"off line","website":"web site","timeline":"time line","timestamp":"time stamp","brainwash":"brain wash","brainwashing":"brain washing","newsletter":"news letter","newspaper":"news paper","headquarters":"head quarters","homeland":"home land","underground":"under ground","oversight":"over sight","falseflag":"false flag","checkpoint":"check point","checklist":"check list","airforce":"air force","aircraft":"air craft","airport":"air port","battlefield":"battle field","battleship":"battle ship","lifetime":"life time","lifestyle":"life style","workforce":"work force","worldwide":"world wide","worldview":"world view","mindcontrol":"mind control","mindwar":"mind war","database":"data base","datacenter":"data center","password":"pass word","passcode":"pass code","feedback":"feed back","background":"back ground","backdoor":"back door","frontline":"front line","frontpage":"front page","nonprofit":"non profit","counterintelligence":"counter intelligence","counterinsurgency":"counter insurgency","geopolitical":"geo political","bioweapon":"bio weapon","bioweapons":"bio weapons","biowarfare":"bio warfare","eyewitness":"eye witness","eyewitnesses":"eye witnesses","fundraising":"fund raising","fundraiser":"fund raiser","lawenforcement":"law enforcement","lawmaker":"law maker","lawmakers":"law makers","policymaker":"policy maker","policymakers":"policy makers","taxpayer":"tax payer","taxpayers":"tax payers","teamwork":"team work","network":"net work","networks":"net works","earthquake":"earth quake","massmedia":"mass media","mainstream":"main stream","southwest":"south west","southeast":"south east","northwest":"north west","northeast":"north east","mideast":"mid east","midnight":"mid night","midday":"mid day","weekend":"week end","weekday":"week day","yearbook":"year book","handbook":"hand book","notebook":"note book","bookstore":"book store","stopwatch":"stop watch","watchdog":"watch dog","watchdogs":"watch dogs","warroom":"war room","wartime":"war time","peacetime":"peace time","powerpoint":"power point","powerplant":"power plant","powerplants":"power plants","safeguard":"safe guard","safeguards":"safe guards","slideshow":"slide show","screenshot":"screen shot","screenshots":"screen shots","download":"down load","microphone":"micro phone","television":"tele vision","telephone":"tele phone","internet":"inter net","cybersecurity":"cyber security","cyberattack":"cyber attack","cyberattacks":"cyber attacks","cyberwar":"cyber war","superpower":"super power","superpowers":"super powers","supernatural":"super natural","superhero":"super hero","overtime":"over time","overthrow":"over throw","undercover":"under cover","underwater":"under water","overhead":"over head","overlook":"over look","outlaw":"out law","halfway":"half way","highway":"high way","railroad":"rail road","railway":"rail way","roadmap":"road map","roadblock":"road block","seaport":"sea port","spacecraft":"space craft","spaceship":"space ship","starship":"star ship","sunlight":"sun light","moonlight":"moon light","daylight":"day light","sunrise":"sun rise","sunset":"sun set","anywhere":"any where","everywhere":"every where","somewhere":"some where","goodbye":"good bye","healthcare":"health care","childcare":"child care","childhood":"child hood","adulthood":"adult hood","brotherhood":"brother hood","neighborhood":"neighbor hood","fatherhood":"father hood","motherhood":"mother hood","kingdom":"king dom","freedom":"free dom","blackout":"black out","shutdown":"shut down","lockdown":"lock down","lockdowns":"lock downs","lockstep":"lock step","breakthrough":"break through","breakdown":"break down","breakout":"break out","fallout":"fall out","standoff":"stand off","standpoint":"stand point","building":"build ing","takeover":"take over","takedown":"take down","turnover":"turn over","turnout":"turn out","pullout":"pull out","pushback":"push back","backlash":"back lash","backbone":"back bone","blueprint":"blue print","hashtag":"hash tag","hashtags":"hash tags","newcomer":"new comer","newcomers":"new comers","gatekeeper":"gate keeper","gatekeepers":"gate keepers","gatekeeping":"gate keeping","dealmaker":"deal maker","peacekeeper":"peace keeper","peacekeepers":"peace keepers","peacekeeping":"peace keeping","warmonger":"war monger","warmongers":"war mongers","warlords":"war lords","warlord":"war lord","gunman":"gun man","gunmen":"gun men","gunpowder":"gun powder","firearms":"fire arms","firearm":"fire arm","firewall":"fire wall","fireworks":"fire works","firefighter":"fire fighter","homepage":"home page","household":"house hold","workplace":"work place","workshop":"work shop","workload":"work load","sometimes":"some times","anytime":"any time","nightmare":"night mare","nightmares":"night mares","overnight":"over night","overseas":"over seas","underline":"under line","understand":"under stand","highlight":"high light","highlights":"high lights","lighthouse":"light house","lightweight":"light weight","heavyweight":"heavy weight","longtime":"long time","handshake":"hand shake","footprint":"foot print","footprints":"foot prints","fingerprint":"finger print","fingerprints":"finger prints","bloodline":"blood line","bloodlines":"blood lines","bloodshed":"blood shed","deathbed":"death bed","birthday":"birth day","birthplace":"birth place","grandfather":"grand father","grandmother":"grand mother","grandparents":"grand parents","boyfriend":"boy friend","girlfriend":"girl friend","girlfriends":"girl friends","boyfriends":"boy friends","classroom":"class room","courtroom":"court room","courthouse":"court house","bedroom":"bed room","bathroom":"bath room","baseball":"base ball","football":"foot ball","basketball":"basket ball","mastermind":"master mind","masterminds":"master minds","masterpiece":"master piece","masterpieces":"master pieces","playbook":"play book","playground":"play ground","playlist":"play list","personality":"person ality","drugstore":"drug store","stockmarket":"stock market","shareholder":"share holder","shareholders":"share holders","stockholder":"stock holder","stockholders":"stock holders","stakeholder":"stake holder","stakeholders":"stake holders","businessman":"business man","businessmen":"business men","congressman":"congress man","congressmen":"congress men","congresswoman":"congress woman","spokesman":"spokes man","spokesperson":"spokes person","chairman":"chair man","headline":"head line","headlines":"head lines","factcheck":"fact check","factchecking":"fact checking","crowdfund":"crowd fund","crowdfunding":"crowd funding","crosscheck":"cross check","crossroad":"cross road","crossroads":"cross roads","crosstalk":"cross talk","typewriter":"type writer","newscast":"news cast","broadcast":"broad cast","broadcasting":"broad casting","podcast":"pod cast","podcasts":"pod casts","webcast":"web cast","livestream":"live stream","livestreaming":"live streaming","moviemaker":"movie maker","filmmaker":"film maker","filmmakers":"film makers","autopilot":"auto pilot","autograph":"auto graph","photoshop":"photo shop","photograph":"photo graph","printout":"print out","printouts":"print outs","dropout":"drop out","dropouts":"drop outs","runaway":"run away","runoff":"run off","runway":"run way","walkway":"walk way","sidewalk":"side walk","sideeffect":"side effect","airline":"air line","airlines":"air lines","airplane":"air plane","airplanes":"air planes","airspace":"air space","seashore":"sea shore","coastline":"coast line","shoreline":"shore line","landmark":"land mark","landmarks":"land marks","landowner":"land owner","landowners":"land owners","homeowner":"home owner","homeowners":"home owners","landlord":"land lord","bookmark":"book mark","bookmarks":"book marks","wordlist":"word list","keyboard":"key board","keyword":"key word","keywords":"key words","keynote":"key note","keystone":"key stone","passport":"pass port","passports":"pass ports","passphrase":"pass phrase","username":"user name","usernames":"user names","nickname":"nick name","nicknames":"nick names","surname":"sur name","codename":"code name","codenames":"code names","codeword":"code word","codewords":"code words","hotline":"hot line","hotspot":"hot spot","hotspots":"hot spots","deadline":"dead line","deadlines":"dead lines","lifeline":"life line","skyline":"sky line","skyscraper":"sky scraper","groundzero":"ground zero","outbreak":"out break","outbreaks":"out breaks","outcome":"out come","outcomes":"out comes","output":"out put","outlet":"out let","downstream":"down stream","downtown":"down town","downfall":"down fall","downturn":"down turn","override":"over ride","overdue":"over due","overview":"over view","overall":"over all","underlying":"under lying","innermost":"inner most","otherwise":"other wise","nevertheless":"never theless","nonetheless":"none theless","meanwhile":"mean while","meantime":"mean time","therefore":"there fore","thereafter":"there after","hereafter":"here after","without":"with out","altogether":"alto gether","allready":"all ready","someday":"some day","anyday":"any day","oneway":"one way","twoway":"two way","threeway":"three way","firstclass":"first class","highclass":"high class","middleclass":"middle class","workingclass":"working class","upperclass":"upper class","lowerclass":"lower class","wholesale":"whole sale","wholesome":"whole some","wholehearted":"whole hearted"});
+  /* Plain searches also match compounds written as separate, hyphenated or joined words.
+     Quoted phrases, exclusions, OR queries and search intents keep their original behavior. */
+  function plainQuery(q, opt) {
+    if (opt.any || (opt.not && opt.not.length) || (opt.phrases && opt.phrases.length)) return false;
+    if (W.trdSyntax && W.trdSyntax.parse(q).power) return false;
+    return !/["\u201c\u201d|]/.test(String(q || ''));
+  }
+  function queryWords(q) {
+    return flatText(q).trim().split(' ').filter(Boolean);
+  }
+  function optional(p) {
+    return p.catch(function () { return new Int32Array(0); });
+  }
+  function compoundVariants(q, reverse, allowStop) {
+    var ws = queryWords(q), variants = [], seen = {};
+    if (!ws.length || ws.length > 8) return Promise.resolve([]);
+    function add(parts) {
+      if (parts.length !== ws.length && parts.join(' ') === ws.join(' ')) return;
+      var joined = parts.join(' ');
+      if (seen[joined]) return;
+      seen[joined] = 1;
+      variants.push(parts);
+    }
+    if (ws.length > 1) {
+      for (var i = 0; i < ws.length - 1; i++) {
+        for (var n = 2; n <= 3 && i + n <= ws.length; n++) {
+          var part = ws.slice(i, i + n), joined = part.join('');
+          if (!part.every(function (w) { return /^[a-z0-9]+$/.test(w); })) continue;
+          if (!/^[a-z]/.test(joined) || joined.length < 5 || joined.length > 30) continue;
+          if (part.some(function (w) { return stopSet[w]; }) && !allowStop) continue;
+          add(ws.slice(0, i).concat([joined], ws.slice(i + n)));
+        }
+      }
+    } else if (reverse && /^[a-z]{6,24}$/.test(ws[0])) {
+      var word = ws[0];
+      if (COMPOUNDS[word]) add(COMPOUNDS[word].split(' '));
+      else for (var cut = 3; cut <= word.length - 3; cut++) {
+        var a = word.slice(0, cut), b = word.slice(cut);
+        if (!stopSet[a] && !stopSet[b]) add([a, b]);
+      }
+    }
+    return Promise.all(variants.map(function (v) {
+      var ts = rawTokens(v.join(' ')).filter(function (t) { return !stopSet[t]; });
+      if (!ts.length) return null;
+      return Promise.all(ts.map(function (t) { return optional(postings(t)); })).then(function (lists) {
+        lists.sort(function (a, b) { return a.length - b.length; });
+        var ids = lists[0];
+        for (var j = 1; j < lists.length && ids.length; j++) ids = intersect(ids, lists[j]);
+        if (!ids.length) return null;
+        return { words: v, terms: ts, ids: ids, verify: ws.length === 1 };
+      });
+    })).then(function (list) { return list.filter(Boolean); });
+  }
+
   /* opt.any (search intents): an array of searches; a passage matching any one of them counts. opt.rooms limits the rooms. */
   function search(q, opt) {
     opt = opt || {};
@@ -172,7 +228,14 @@
       var terms = [];
       groups.forEach(function (g) { g.forEach(function (t) { if (terms.indexOf(t) < 0) terms.push(t); }); });
       var empty = { q: q, terms: terms, total: 0, rooms: [], fetches: 0, bytes: 0 };
+      var plain = plainQuery(q, opt);
       if (!terms.length) {
+        if (plain && queryWords(q).length > 1) {
+          return compoundVariants(q, false, true).then(function (vs) {
+            if (!vs.length) return empty;
+            return search(vs[0].words.join(' '), { sample: sample, show: show, only: only, rooms: opt.rooms });
+          });
+        }
         empty.fetches = net.fetches - before.fetches;
         empty.bytes = net.bytes - before.bytes;
         return empty;
@@ -181,51 +244,204 @@
       var notG = (opt.not || []).map(function (s) { return rawTokens(s).filter(function (t) { return !stopSet[t]; }); }).filter(function (g) { return g.length; });
       var phr = (opt.phrases || []).map(flatText).filter(Boolean);
       if (phr.length) sample = Math.max(sample * 4, 12);
-      return Promise.all([Promise.all(groups.map(idsFor)), Promise.all(notG.map(idsFor))]).then(function (two) {
+      var originalIds = new Int32Array(0), variantIds = {}, extraTerms = [];
+      var qw = queryWords(q), phrase = plain && qw.length > 1 && qw.filter(function (w) { return !stopSet[w]; }).length > 0 ? ' ' + qw.join(' ') + ' ' : '';
+      var baseGroups = Promise.all(groups.map(idsFor));
+      var variantPromise = !plain ? Promise.resolve([]) : qw.length > 1 ? baseGroups.then(function (base) {
+        var none = !base.some(function (b) { return b.length; });
+        return compoundVariants(q, false, none);
+      }) :
+        baseGroups.then(function (base) {
+          /* Joined -> separate: if the joined spelling has no passages, try the separate words. */
+          if (base.some(function (b) { return b.length; }) && !COMPOUNDS[qw[0]]) return [];
+          return compoundVariants(q, true).then(function (vs) {
+            if (base.some(function (b) { return b.length; })) return vs.filter(function (v) { return v.words.join(' ') === COMPOUNDS[qw[0]]; });
+            return vs;
+          });
+        });
+      return Promise.all([baseGroups, Promise.all(notG.map(idsFor)), variantPromise]).then(function (two) {
         var ids = union(two[0]);
+        originalIds = ids;
+        if (two[2].length) {
+          var sets = [ids];
+          two[2].forEach(function (v) {
+            sets.push(v.ids);
+            v.terms.forEach(function (t) { if (terms.indexOf(t) < 0 && extraTerms.indexOf(t) < 0) extraTerms.push(t); });
+            for (var j = 0; j < v.ids.length; j++) {
+              var vid = v.ids[j];
+              if (!variantIds[vid]) variantIds[vid] = [];
+              variantIds[vid].push(v);
+            }
+          });
+          ids = union(sets);
+        }
         if (two[1].length) { var no = {}, nx = union(two[1]); for (var z = 0; z < nx.length; z++) no[nx[z]] = 1; ids = Int32Array.from(Array.prototype.filter.call(ids, function (x) { return !no[x]; })); }
-        var buckets = {}, counts = {}, order = [];
+        var buckets = {}, counts = {}, order = [], allByRoom = {};
+        var enhanced = plain && (qw.length > 1 || two[2].length > 0);
+        var original = new Set(originalIds);
         for (var k = 0; k < ids.length; k++) {
           var id = ids[k], room = roomOf(id);
           if (!room || (opt.rooms && opt.rooms.indexOf(room.id) < 0)) continue;
           counts[room.id] = (counts[room.id] || 0) + 1;
           if (only && room.id !== only) continue;
           var b = buckets[room.id];
-          if (!b) { b = buckets[room.id] = []; order.push(room); }
-          if (b.length < sample) b.push(id);
+          if (!b) { b = buckets[room.id] = []; order.push(room); if (enhanced) allByRoom[room.id] = []; }
+          if (b.length < sample && (!enhanced || original.has(id))) b.push(id);
+          if (enhanced) allByRoom[room.id].push(id);
         }
-        var files = {}, need = [];
+        var files = {}, need = [], byFile = {};
+        function want(id) {
+          var f = fileOf(id);
+          if (!files[f]) { files[f] = 1; need.push(f); }
+        }
         order.forEach(function (room) {
-          buckets[room.id].forEach(function (id) {
-            var f = fileOf(id);
-            if (!files[f]) { files[f] = 1; need.push(f); }
-          });
-        });
-        return Promise.all(need.map(function (f) { return get('r/' + f + '.json').then(function (rows) { return { f: f, rows: rows }; }); })).then(function (loaded) {
-          var byFile = {};
-          loaded.forEach(function (x) { byFile[x.f] = x.rows; });
-          function recAt(id) {
-            var f = fileOf(id);
-            var rows = byFile[f];
-            if (!rows) return null;
-            return rows[id - man.starts[f]] || null;
+          buckets[room.id].forEach(want);
+          /* Give joined-word matches their own sample, even when loose word matches occur earlier. */
+          if (enhanced) {
+            var added = 0;
+            var all = allByRoom[room.id];
+            for (var j = 0; j < all.length && added < sample; j++) {
+              if (variantIds[all[j]]) { want(all[j]); added++; }
+            }
           }
+        });
+        function loadFile(f, optionalLoad) {
+          var pr = get('r/' + f + '.json').then(function (rows) { byFile[f] = rows; });
+          return optionalLoad ? pr.catch(function () {}) : pr;
+        }
+        function recAt(id) {
+          var f = fileOf(id);
+          var rows = byFile[f];
+          if (!rows) return null;
+          return rows[id - man.starts[f]] || null;
+        }
+        var joinedWhole = qw.join('');
+        var reversePhrases = two[2].filter(function (v) { return v.verify; }).map(function (v) { return ' ' + v.words.join(' ') + ' '; });
+        function relation(rec, id) {
+          var title = flatText(rec[0]), body = flatText(rec[2]);
+          var both = title + body.slice(1);
+          var exact = false;
+          if (phrase && (title.indexOf(phrase) >= 0 || body.indexOf(phrase) >= 0)) exact = true;
+          if (qw.length > 1 && joinedWhole.length >= 5 && both.indexOf(' ' + joinedWhole + ' ') >= 0) exact = true;
+          if (qw.length === 1 && reversePhrases.some(function (r) { return title.indexOf(r) >= 0 || body.indexOf(r) >= 0; })) exact = true;
+          var vs = variantIds[id] || [], validVariant = false;
+          vs.forEach(function (v) {
+            if (!v.verify) validVariant = true;
+            else {
+              var vp = ' ' + v.words.join(' ') + ' ';
+              if (title.indexOf(vp) >= 0 || body.indexOf(vp) >= 0) validVariant = true;
+            }
+          });
+          var rank = 0;
+          if (qw.length === 1 && original.has(id)) {
+            /* The spelling the visitor typed stays ahead of its separated form. */
+            return { rank: 4, valid: true, exact: true };
+          }
+          if (exact) {
+            rank = 3;
+            if (phrase && title.indexOf(phrase) >= 0) rank = 4;
+            if (qw.length > 1 && title.indexOf(' ' + joinedWhole + ' ') >= 0) rank = 4;
+          } else if (validVariant) rank = 2;
+          return { rank: rank, valid: original.has(id) || validVariant, exact: exact };
+        }
+        return Promise.all(need.map(function (f) { return loadFile(f, false); })).then(function () {
+          if (!enhanced) return;
+          /* The first passages are not always the best ones. Look for the exact phrase in
+             additional files, preferring files that contain several of the matching passages.
+             Keep this bounded so typing in the header does not download the whole archive. */
+          var perRoom = {};
+          order.forEach(function (room) {
+            var exactCount = 0, groups = {};
+            allByRoom[room.id].forEach(function (id) {
+              var rec = recAt(id);
+              if (rec) {
+                if (relation(rec, id).exact) exactCount++;
+              } else {
+                var f = fileOf(id);
+                groups[f] = (groups[f] || 0) + 1;
+              }
+            });
+            if (exactCount >= show) return;
+            if (qw.length === 1) {
+              /* Check a bounded number of reverse-variant candidates without losing literal matches. */
+              var reverseFiles = {};
+              allByRoom[room.id].forEach(function (id) {
+                if (!original.has(id) && !recAt(id)) reverseFiles[fileOf(id)] = 1;
+              });
+              groups = {};
+              Object.keys(reverseFiles).forEach(function (f) { groups[f] = 1; });
+            }
+            var list = Object.keys(groups).map(Number).sort(function (a, b) { return groups[b] - groups[a] || a - b; });
+            perRoom[room.id] = list.slice(0, 2);
+          });
+          var extra = {}, wanted = [];
+          for (var round = 0; round < 2; round++) {
+            order.forEach(function (room) {
+              var l = perRoom[room.id] || [], f = l[round];
+              if (f !== undefined && !extra[f] && !byFile[f] && wanted.length < (show > 1 ? 12 : 8)) {
+                extra[f] = 1; wanted.push(f);
+              }
+            });
+          }
+          return Promise.all(wanted.map(function (f) { return loadFile(f, true); }));
+        }).then(function () {
           var rooms = order.map(function (room) {
-            var hits = buckets[room.id].map(function (id) {
+            var source = enhanced ? allByRoom[room.id] : buckets[room.id];
+            var highlight = terms.concat(extraTerms);
+            var hits = source.map(function (id) {
               var rec = recAt(id);
               if (!rec) return null;
               if (phr.length) { var ft = flatText(rec[0] + ' ' + rec[2]); if (!phr.every(function (p) { return ft.indexOf(p) >= 0; })) return null; }
-              return { title: rec[0], url: rec[1], excerpt: excerpt(rec[2], terms), score: score(rec, terms) };
+              if (!enhanced) return { title: rec[0], url: rec[1], excerpt: excerpt(rec[2], terms), score: score(rec, terms) };
+              var rel = relation(rec, id);
+              if (!rel.valid) return null;
+              var exTerms = highlight;
+              if (rel.exact && phrase) {
+                /* Start the excerpt at the exact phrase when the passage itself contains it. */
+                var body = fold(rec[2]);
+                if (body.indexOf(qw.join(' ')) >= 0) exTerms = [qw.join(' ')];
+                else if (body.indexOf(joinedWhole) >= 0) exTerms = [joinedWhole];
+                else if (mergedHighlight(rec)) exTerms = [mergedHighlight(rec)];
+              } else if (rel.exact && reversePhrases.length) {
+                for (var j = 0; j < reversePhrases.length; j++) {
+                  var rp = reversePhrases[j].trim();
+                  if (fold(rec[2]).indexOf(rp) >= 0) { exTerms = [rp]; break; }
+                }
+              }
+              return { title: rec[0], url: rec[1], excerpt: excerpt(rec[2], exTerms), score: score(rec, highlight) + rel.rank * 1000, exact: rel.exact };
             }).filter(Boolean).sort(function (a, b) { return b.score - a.score; }).slice(0, show);
             return { id: room.id, label: room.label, total: counts[room.id] || 0, hits: hits };
           }).filter(function (r) { return r.hits.length; });
+          function mergedHighlight(rec) {
+            var body = fold(rec[2]), vs = two[2];
+            for (var j = 0; j < vs.length; j++) {
+              if (vs[j].verify) continue;
+              for (var k = 0; k < vs[j].words.length; k++) {
+                var w = vs[j].words[k];
+                if (qw.indexOf(w) < 0 && body.indexOf(w) >= 0) return w;
+              }
+            }
+            return '';
+          }
+          var reverseUnverified = false;
+          if (enhanced && reversePhrases.length) {
+            for (var ri = 0; ri < ids.length; ri++) {
+              var rid = ids[ri];
+              if (original.has(rid)) continue;
+              var rr = roomOf(rid), rc = recAt(rid);
+              if (!rr || (opt.rooms && opt.rooms.indexOf(rr.id) < 0)) continue;
+              /* Count only reverse variants that were actually verified as adjacent words. */
+              if (!rc || !relation(rc, rid).valid) counts[rr.id]--;
+            }
+            rooms.forEach(function (rm) { rm.total = counts[rm.id] || 0; });
+          }
           var totalAll = 0;
           man.rooms.forEach(function (r) { totalAll += counts[r.id] || 0; });
           var total = only ? (counts[only] || 0) : totalAll;
           return {
             q: q,
             terms: terms,
-            approx: phr.length > 0,
+            approx: phr.length > 0 || reverseUnverified,
             total: total,
             rooms: rooms,
             fetches: net.fetches - before.fetches,
@@ -262,7 +478,15 @@
   function blockHtml(res, q) {
     if (!res || !res.total) return '';
     var h = '<div class="tn-full"><div class="tn-full-h">In the text</div>';
-    res.rooms.forEach(function (room) {
+    var rooms = res.rooms.slice();
+    var phrase = flatText(q).trim();
+    if (phrase.split(' ').length > 1 && plainQuery(q, {})) {
+      rooms.sort(function (a, b) {
+        var ah = a.hits[0], bh = b.hits[0];
+        return (bh && bh.exact ? 1 : 0) - (ah && ah.exact ? 1 : 0);
+      });
+    }
+    rooms.forEach(function (room) {
       var hit = room.hits[0];
       if (!hit) return;
       h += '<a role="option" href="' + esc(hit.url) + '"><span class="tn-k">' + esc(room.label) + '</span><span class="tn-t">' + esc(hit.title) + '</span><span class="tn-d">' + hit.excerpt + '</span></a>';
@@ -309,6 +533,103 @@
       return search(q, opt).then(function (res) { return { res: res, I: I, it: it }; });
     });
   }
+  function titleRank(title, blurb, phrase) {
+    var t = flatText(title), d = flatText(blurb), p = ' ' + phrase + ' ';
+    if (t.trim() === phrase) return 5;
+    if (t.indexOf(p) === 0) return 4;
+    if (t.indexOf(p) >= 0) return 3;
+    if (d.indexOf(p) >= 0) return 2;
+    var joined = phrase.replace(/ /g, '');
+    if (joined.length >= 5 && t.indexOf(' ' + joined + ' ') >= 0) return 3;
+    if (joined.length >= 5 && d.indexOf(' ' + joined + ' ') >= 0) return 2;
+    return 0;
+  }
+  var titleIndexP = null;
+  function titleIndex() {
+    if (!titleIndexP) {
+      titleIndexP = fetch('/assets/search/site-index.v.json', { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error('index pointer'); return r.json(); })
+        .then(function (v) {
+          if (!v || !/^[0-9a-f]{6,16}$/.test(v.h)) throw new Error('index pointer');
+          return fetch('/assets/search/site-index.json?h=' + v.h);
+        })
+        .then(function (r) { if (!r.ok) throw new Error('index'); return r.json(); })
+        .catch(function () { titleIndexP = null; return null; });
+    }
+    return titleIndexP;
+  }
+  /* Reorder the existing title rows without changing the protected navigation script.
+     Exact phrases omitted by the category limit can replace weaker displayed rows. */
+  function rankHeaderTitles(box, q, current) {
+    var phrase = flatText(q).trim();
+    if (phrase.split(' ').filter(Boolean).length < 2 || !plainQuery(q, {})) return Promise.resolve();
+    function apply(index) {
+      if (!current()) return;
+      var slot = box.querySelector('.tn-full-slot');
+      if (!slot) return;
+      var nodes = [], n = slot.nextElementSibling;
+      while (n && n.tagName === 'A' && n.querySelector('.tn-k') && n.querySelector('.tn-t') &&
+             !n.classList.contains('tn-x') && !n.classList.contains('tn-lg')) {
+        nodes.push(n); n = n.nextElementSibling;
+      }
+      var entries = nodes.map(function (a, i) {
+        var title = a.querySelector('.tn-t').textContent;
+        var d = a.querySelector('.tn-d');
+        return { node: a, i: i, rank: titleRank(title, d ? d.textContent : '', phrase), key: a.getAttribute('href') + '\n' + title };
+      });
+      if (index && index.rows) {
+        var seen = new Set(entries.map(function (e) { return e.key; }));
+        var candidates = [];
+        index.rows.forEach(function (r, i) {
+          var rank = titleRank(r[1], r[3] || '', phrase);
+          var key = String(r[2]) + '\n' + String(r[1]);
+          if (rank && !seen.has(key)) {
+            candidates.push({ r: r, i: i, rank: rank, key: key });
+            seen.add(key);
+          }
+        });
+        candidates.sort(function (a, b) { return b.rank - a.rank || a.i - b.i; });
+        /* Only bring in exact matches when weaker title rows are displayed. */
+        candidates.forEach(function (c) {
+          var full = entries.length >= 10;
+          if (!full) {
+            entries.push(makeEntry(c, entries.length));
+          } else {
+            var worst = -1;
+            entries.forEach(function (e, i) {
+              if (!e.rank && (worst < 0 || e.i > entries[worst].i)) worst = i;
+            });
+            if (worst >= 0) entries[worst] = makeEntry(c, entries[worst].i);
+          }
+        });
+      }
+      entries.sort(function (a, b) {
+        /* Keep the existing order among equally strong groups, apart from title-before-description. */
+        return b.rank - a.rank || a.i - b.i;
+      });
+      if (document.activeElement && nodes.indexOf(document.activeElement) >= 0) return;
+      var changed = entries.length !== nodes.length || entries.some(function (e, i) { return e.node !== nodes[i]; });
+      if (changed) {
+        entries.forEach(function (e) { box.insertBefore(e.node, n); });
+        nodes.forEach(function (old) {
+          if (!entries.some(function (e) { return e.node === old; }) && old.parentNode === box) old.remove();
+        });
+        var emptyTitle = box.querySelector('#tn-empty');
+        if (entries.length && emptyTitle) emptyTitle.remove();
+      }
+      function makeEntry(c, i) {
+        var a = document.createElement('a');
+        a.setAttribute('role', 'option');
+        a.setAttribute('href', c.r[2]);
+        a.innerHTML = '<span class="tn-k">' + esc(index.types[c.r[0]]) + '</span><span class="tn-t">' + esc(c.r[1]) + '</span>' +
+          (c.r[3] ? '<span class="tn-d">' + esc(c.r[3]) + '</span>' : '');
+        return { node: a, i: i, rank: c.rank, key: c.key };
+      }
+    }
+    apply(null);
+    return titleIndex().then(function (index) { if (index) apply(index); });
+  }
+
   function fill(box, q, still) {
     ensureCss();
     return intentSearch(q, { sample: 3, show: 1 }).then(function (o) {
@@ -320,6 +641,14 @@
       if (!slot) return res;
       slot.innerHTML = (o.it ? o.I.card(o.it, q) : '') + blockHtml(res, q) + (!o.it && o.I && o.I.loneQ(q) ? o.I.qHint() : '');
       if (res.total || o.it) { var empty = box.querySelector('#tn-empty'); if (empty) empty.remove(); }
+      if (!o.it) {
+        var current = function () {
+          return (!still || still()) && box.querySelector('.tn-full-slot') === slot && !!document.getElementById('tn-q') &&
+            document.getElementById('tn-q').value.trim() === String(q).trim();
+        };
+        /* Keyboard selection in the existing header is index-based; leave its rows alone once selected. */
+        if (!box.querySelector('a.on')) return rankHeaderTitles(box, q, function () { return current() && !box.querySelector('a.on'); }).then(function () { return res; });
+      }
       return res;
     }).catch(function () { return null; });
   }
