@@ -114,7 +114,7 @@ assert(!/cash\.app|zelle|paypal business/i.test(accountJs.replace('No Cash App, 
 
 const landing = fs.readFileSync(path.join(__dirname, '../swap-shop/barter/index.html'), 'utf8');
 assert(landing.includes('/assets/trd/onair.js'), 'landing includes ON AIR');
-assert(landing.includes('noindex, nofollow'), 'barter landing is noindex, nofollow');
+assert(landing.includes('content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"'), 'barter landing is index, follow');
 assert(landing.includes('Rubber Duck Swap Shop &amp; Exchange'), 'app renamed');
 assert(landing.includes('TRADE NOT COMMERCE'), 'tagline present');
 assert(landing.includes('rx-tagline'), 'header tagline is prominent');
@@ -133,7 +133,13 @@ for (const name of barterPages) {
   const html = fs.readFileSync(path.join(__dirname, '../swap-shop/barter', name), 'utf8');
   assert(html.includes(notice), name + ' shows the proprietary concept notice');
   assert(!/patent pending/i.test(html), name + ' has no patent claim');
-  assert(html.includes('noindex, nofollow'), name + ' stays noindex, nofollow');
+  const publicPages = ['index.html', path.join('wanted', 'index.html')];
+  if (publicPages.includes(String(name))) {
+    assert(html.includes('content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"'), name + ' is index, follow');
+    assert(!html.includes('noindex'), name + ' has no noindex');
+  } else {
+    assert(html.includes('noindex, nofollow'), name + ' stays noindex, nofollow');
+  }
 }
 assert(!/patent pending/i.test(fs.readFileSync(path.join(__dirname, '../assets/swap-shop/barter/exchange.css'), 'utf8')), 'Exchange CSS has no patent claim');
 assert(fs.readFileSync(path.join(__dirname, '../assets/swap-shop/barter/exchange.css'), 'utf8').includes('.rx-legal'), 'Exchange CSS styles the proprietary notice');

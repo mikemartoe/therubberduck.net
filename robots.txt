@@ -4,7 +4,6 @@ Disallow: /tools/
 Disallow: /workers/
 Disallow: /archive/
 Disallow: /desk/
-Disallow: /swap-shop/barter/
 
 User-agent: OAI-SearchBot
 Allow: /
