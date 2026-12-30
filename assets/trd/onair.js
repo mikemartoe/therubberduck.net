@@ -14,7 +14,10 @@
    Added Dec 21, 2026 (Duck approved): while mode is "live", the bottom-left pop-up becomes a LIVE NOW card
    (liveTitle, Watch in Video Room -> /watch/, Rumble Live Chat & Rants -> liveUrl), dismissed per liveUrl,
    never on /watch/. On /watch/ itself a LIVE NOW player (liveEmbedUrl, YouTube backup from youtubeUrl)
-   is placed at the top of the list while mode is "live". */
+   is placed at the top of the list while mode is "live".
+   Optional "sign": false keeps the ON AIR sign dim and suppresses the upcoming-broadcast pop-up,
+   while the LIVE NOW card and the /watch/ player still appear from liveStart until liveEnd.
+   Without this field (or with "sign": true) everything behaves as before. */
 (function () {
   'use strict';
   if (window.__trdOnAir) return; window.__trdOnAir = 1;
@@ -179,6 +182,7 @@
         : { lit: true, mode: 'live', href: data.liveUrl, external: ext, label: data.liveLabel || 'Live now',
             aria: 'On air: The Rubber Duck is live now' + (data.liveLabel ? ', ' + data.liveLabel : '') + '. Open the broadcast' };
       state.when = win.when; state.start = win.start;
+      if (data.sign === false) { state.lit = false; state.playerOnly = true; }
       // flip at the start / end time without another deploy or reload
       [win.start, win.end].forEach(function (t) { if (t && t > now() && t - now() < 864e5) timers.push(setTimeout(function () { decide(data); }, t - now() + 500)); });
     } else state = { lit: false };
@@ -205,8 +209,10 @@
     return (sameDay ? 'Live today ' : 'Live ' + (a.weekday || '') + ' ') + tm;
   }
   function popup() {
-    if (isWatchPage() && state.lit && state.mode === 'live') { dropPop(); return; }
-    if (state.lit && state.mode === 'live') return liveCard();
+    var active = state.lit || state.playerOnly === true;
+    if (state.playerOnly && state.mode !== 'live') { dropPop(); return; }
+    if (isWatchPage() && active && state.mode === 'live') { dropPop(); return; }
+    if (active && state.mode === 'live') return liveCard();
     if (pop && popKind === 'live') { pop.parentNode && pop.parentNode.removeChild(pop); pop = null; }
     popKind = 'soon';
     var on = state.lit && (state.mode === 'live' || state.mode === 'soon');
@@ -275,7 +281,7 @@
   var wl = null, wlSrc = '';
   function watchLive() {
     if (!isWatchPage()) return;
-    var on = state.lit && state.mode === 'live';
+    var on = (state.lit || state.playerOnly === true) && state.mode === 'live';
     var embed = on ? rumbleEmbed(data && data.liveEmbedUrl) : '';
     var yt = on ? ytEmbed(data && data.youtubeUrl) : '';
     if (!on || (!embed && !yt && !(data && data.liveUrl))) { if (wl) wl.hidden = true; return; }
