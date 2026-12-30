@@ -238,3 +238,27 @@ body.rx-rows-on .rx-rows-wrap{display:block}
   .rx-rows tr{padding:12px 0;border-bottom:1px solid var(--rx-line)}
   .rx-rows td{border:0;padding:3px 0}
 }
+
+/* Substack Free First Year & Founding Contributor meter (obsidian, liquid chrome, ruby — zero gold) */
+.rx-fy-card{
+  border:1px solid rgba(229,9,20,.45);
+  background:linear-gradient(160deg,rgba(229,9,20,.12) 0%,rgba(28,29,36,.96) 52%,rgba(10,10,13,.98) 100%);
+  box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(245,246,248,.12);
+}
+.rx-fy-strip{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;
+  padding:12px 14px;margin:0 0 16px;border-radius:14px;
+  border:1px solid rgba(229,9,20,.42);
+  background:linear-gradient(90deg,rgba(122,0,11,.42),rgba(28,29,36,.92));
+  color:var(--rx-white);font-size:14px;
+}
+.rx-fy-strip b{color:#fff}
+.rx-fy-strip .rx-btn{min-height:38px;padding:0 14px;text-decoration:none;display:inline-flex;align-items:center}
+.rx-meter-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 8px;font-size:14px;color:var(--rx-silver)}
+.rx-meter-head b{color:var(--rx-white)}
+.rx-meter{height:10px;border-radius:999px;background:rgba(216,220,227,.12);overflow:hidden;margin:0 0 16px;border:1px solid var(--rx-line)}
+.rx-meter-fill{height:100%;background:linear-gradient(90deg,var(--rx-crimson),var(--rx-ruby-hover));border-radius:999px;transition:width .35s ease}
+.rx-list{margin:8px 0 14px;padding-left:20px;color:var(--rx-silver);display:grid;gap:8px}
+.rx-list b{color:var(--rx-white)}
+.rx-check{display:flex!important;align-items:flex-start;gap:10px;font-size:14px;color:var(--rx-silver);cursor:pointer}
+.rx-check input{width:18px;height:18px;margin-top:2px;accent-color:var(--rx-ruby);flex:0 0 auto}

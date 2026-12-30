@@ -18,7 +18,11 @@ const CATEGORIES = [
   'Home & Garden', 'Local Services & Skills'
 ];
 const KINDS = ['have', 'sale', 'want'];
-const PLANS = ['monthly', 'annual', 'founding', 'complimentary'];
+const PLANS = ['monthly', 'annual', 'founding', 'complimentary', 'free_year'];
+const FREE_YEAR_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const FREE_YEAR_DAYS = 365;
+function freeYearOpen(env) { return String(env.FREE_YEAR_OPEN == null ? '1' : env.FREE_YEAR_OPEN) !== '0'; }
+function membershipModel(env) { return String(env.MEMBERSHIP_MODEL || 'join').trim().toLowerCase() === 'trade' ? 'trade' : 'join'; }
 const PHOTO_MAX = 400_000;
 const HANDLE_RE = /^[a-z0-9_]{3,24}$/;
 const EMAIL_RE = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
@@ -178,6 +182,7 @@ CREATE TABLE IF NOT EXISTS negotiate_rooms (id TEXT PRIMARY KEY, listing_id TEXT
 CREATE TABLE IF NOT EXISTS negotiate_messages (id TEXT PRIMARY KEY, room_id TEXT NOT NULL, from_handle TEXT NOT NULL, kind TEXT NOT NULL, alg TEXT, iv TEXT NOT NULL, ciphertext TEXT NOT NULL, sender_pub TEXT, created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS negotiate_reads (room_id TEXT NOT NULL, handle TEXT NOT NULL, last_read_at TEXT NOT NULL, PRIMARY KEY (room_id, handle));
 CREATE TABLE IF NOT EXISTS negotiate_notices (id TEXT PRIMARY KEY, handle TEXT NOT NULL, room_id TEXT NOT NULL, listing_id TEXT, kind TEXT NOT NULL, from_handle TEXT, created_at TEXT NOT NULL, seen INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS free_year_claims (id TEXT PRIMARY KEY, member_id TEXT UNIQUE NOT NULL, handle TEXT NOT NULL, substack_email TEXT UNIQUE NOT NULL, source TEXT NOT NULL DEFAULT 'substack_dec28', claimed_at TEXT NOT NULL, expires_at TEXT NOT NULL);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_negotiate_pair ON negotiate_rooms(listing_id, party_a, party_b);
 CREATE INDEX IF NOT EXISTS idx_negotiate_party_a ON negotiate_rooms(party_a, updated_at);
 CREATE INDEX IF NOT EXISTS idx_negotiate_party_b ON negotiate_rooms(party_b, updated_at);
@@ -568,7 +573,9 @@ export default {
           emailBound: !!(env.EMAIL && typeof env.EMAIL.send === 'function'),
           passkey: true,
           photos: 'd1',
-          chat: 'durable-object'
+          chat: 'durable-object',
+          freeYearOpen: freeYearOpen(env),
+          membershipModel: membershipModel(env)
         });
       }
 
@@ -595,8 +602,41 @@ export default {
         return json(request, env, {
           passkey: true,
           email: emailAuthEnabled(request, env),
-          emailBound: !!(env.EMAIL && typeof env.EMAIL.send === 'function')
+          emailBound: !!(env.EMAIL && typeof env.EMAIL.send === 'function'),
+          freeYearOpen: freeYearOpen(env),
+          membershipModel: membershipModel(env)
         });
+      }
+
+      if (request.method === 'GET' && path === '/api/swap/free-year/status') {
+        const row = await env.DB.prepare('SELECT COUNT(*) AS n FROM free_year_claims').first();
+        return json(request, env, { open: freeYearOpen(env), claimed: row ? row.n : 0 });
+      }
+
+      if (request.method === 'POST' && path === '/api/swap/membership/claim-free-year') {
+        if (!(await rateLimit(env, request, 'freeyear', authBurst(request, env, 8), 60_000))) return json(request, env, { error: 'rate limited' }, 429);
+        if (!freeYearOpen(env)) return json(request, env, { error: 'Free First Year claim window is closed' }, 403);
+        const got = await requireMember(env, request);
+        if (got.error) return got.error;
+        if (isPaid(got.member)) return json(request, env, { error: 'Your account already has active membership', member: publicMember(got.member) }, 409);
+        const body = await readJson(request);
+        const substackEmail = clip(body.substackEmail || body.email, 120).toLowerCase();
+        if (!FREE_YEAR_EMAIL_RE.test(substackEmail)) return json(request, env, { error: 'Enter the valid email you use to read The Rubber Duck on Substack' }, 400);
+        const existingMemberClaim = await env.DB.prepare('SELECT id FROM free_year_claims WHERE member_id = ?').bind(got.member.id).first();
+        if (existingMemberClaim) return json(request, env, { error: 'This account already claimed a Free First Year' }, 409);
+        const existingEmailClaim = await env.DB.prepare('SELECT id FROM free_year_claims WHERE substack_email = ?').bind(substackEmail).first();
+        if (existingEmailClaim) return json(request, env, { error: 'That Substack email has already claimed a Free First Year' }, 409);
+        const nowIso = new Date().toISOString();
+        const untilIso = new Date(Date.now() + FREE_YEAR_DAYS * 24 * 3600 * 1000).toISOString();
+        const claimId = 'fy-' + crypto.randomUUID();
+        await env.DB.prepare(
+          'INSERT INTO free_year_claims (id, member_id, handle, substack_email, source, claimed_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
+        ).bind(claimId, got.member.id, got.member.handle, substackEmail, 'substack_dec28', nowIso, untilIso).run();
+        await env.DB.prepare(
+          'UPDATE members SET paid_plan = ?, paid_until = ? WHERE id = ?'
+        ).bind('free_year', untilIso, got.member.id).run();
+        const updated = await env.DB.prepare('SELECT * FROM members WHERE id = ?').bind(got.member.id).first();
+        return json(request, env, { ok: true, member: publicMember(updated), expiresAt: untilIso });
       }
 
       if (request.method === 'POST' && path === '/api/swap/auth/start') {
@@ -674,18 +714,29 @@ export default {
         if (email && adminEmail && email === adminEmail && !member) {
           return json(request, env, { error: 'owner setup required' }, 403);
         }
+        const isFreeYearClaim = !member && clip(body.claim, 32) === 'substack-free-year';
+        let claimEmail = null;
         if (!member) {
           const handle = handleOf(body.handle);
           if (!HANDLE_RE.test(handle)) return json(request, env, { error: 'handle must be 3-24 letters, numbers, or underscore' }, 400);
           const taken = await env.DB.prepare('SELECT id FROM members WHERE handle = ?').bind(handle).first();
           if (taken) return json(request, env, { error: 'handle taken' }, 409);
-          if (!(await inviteOk(env, clip(body.invite, 64)))) return json(request, env, { error: 'invite code required' }, 403);
+          if (isFreeYearClaim) {
+            if (!freeYearOpen(env)) return json(request, env, { error: 'Free First Year claim window is closed' }, 403);
+            claimEmail = clip(body.substackEmail || body.email, 120).toLowerCase();
+            if (!FREE_YEAR_EMAIL_RE.test(claimEmail)) return json(request, env, { error: 'Enter the valid email you use to read The Rubber Duck on Substack' }, 400);
+            const used = await env.DB.prepare('SELECT id FROM free_year_claims WHERE substack_email = ?').bind(claimEmail).first();
+            if (used) return json(request, env, { error: 'That Substack email has already claimed a Free First Year' }, 409);
+          } else {
+            if (!(await inviteOk(env, clip(body.invite, 64)))) return json(request, env, { error: 'invite code required' }, 403);
+          }
         }
         const challenge = randomToken(32);
         const id = crypto.randomUUID();
+        const purpose = member && member.is_admin ? 'admin' : (isFreeYearClaim ? 'register_free_year' : 'register');
         await env.DB.prepare(
           'INSERT INTO webauthn_challenges (id, member_id, email, handle, invite, challenge, purpose, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-        ).bind(id, member ? member.id : null, null, handleOf(body.handle) || null, clip(body.invite, 64) || null, challenge, member && member.is_admin ? 'admin' : 'register', new Date(Date.now() + 5 * 60 * 1000).toISOString()).run();
+        ).bind(id, member ? member.id : null, claimEmail, handleOf(body.handle) || null, isFreeYearClaim ? 'SUBSTACK_FREE_YEAR' : (clip(body.invite, 64) || null), challenge, purpose, new Date(Date.now() + 5 * 60 * 1000).toISOString()).run();
         const userHandle = member ? member.handle : handleOf(body.handle);
         return json(request, env, {
           challengeId: id,
@@ -704,7 +755,7 @@ export default {
         if (!(await rateLimit(env, request, 'pkreg', authBurst(request, env, 10), 60_000))) return json(request, env, { error: 'rate limited' }, 429);
         const body = await readJson(request);
         const ch = await env.DB.prepare('SELECT * FROM webauthn_challenges WHERE id = ?').bind(body.challengeId).first();
-        if (!ch || (ch.purpose !== 'register' && ch.purpose !== 'recover' && ch.purpose !== 'admin') || Date.parse(ch.expires_at) < Date.now()) return json(request, env, { error: 'challenge expired' }, 400);
+        if (!ch || (ch.purpose !== 'register' && ch.purpose !== 'register_free_year' && ch.purpose !== 'recover' && ch.purpose !== 'admin') || Date.parse(ch.expires_at) < Date.now()) return json(request, env, { error: 'challenge expired' }, 400);
         const clientDataJSON = b64urlToBytes(body.response.clientDataJSON);
         await verifyClientData(clientDataJSON, 'webauthn.create', ch.challenge, originOf(request));
         const parsed = parseAttestation(b64urlToBytes(body.response.attestationObject));
@@ -719,6 +770,24 @@ export default {
           if (!sessionMember || !member || sessionMember.id !== member.id || !member.is_admin) {
             return json(request, env, { error: 'owner setup required' }, 403);
           }
+        } else if (ch.purpose === 'register_free_year' && !member) {
+          if (!freeYearOpen(env)) return json(request, env, { error: 'Free First Year claim window is closed' }, 403);
+          const handle = handleOf(ch.handle);
+          if (!HANDLE_RE.test(handle)) return json(request, env, { error: 'handle required' }, 400);
+          const claimEmail = clip(ch.email, 120).toLowerCase();
+          if (!FREE_YEAR_EMAIL_RE.test(claimEmail)) return json(request, env, { error: 'valid Substack email required' }, 400);
+          const used = await env.DB.prepare('SELECT id FROM free_year_claims WHERE substack_email = ?').bind(claimEmail).first();
+          if (used) return json(request, env, { error: 'That Substack email has already claimed a Free First Year' }, 409);
+          const id = crypto.randomUUID();
+          const nowIso = new Date().toISOString();
+          const untilIso = new Date(Date.now() + FREE_YEAR_DAYS * 24 * 3600 * 1000).toISOString();
+          await env.DB.prepare(
+            'INSERT INTO members (id, email, handle, is_admin, paid_plan, paid_until, founding, complimentary, created_at) VALUES (?, ?, ?, 0, ?, ?, 0, 0, ?)'
+          ).bind(id, null, handle, 'free_year', untilIso, nowIso).run();
+          await env.DB.prepare(
+            'INSERT INTO free_year_claims (id, member_id, handle, substack_email, source, claimed_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
+          ).bind('fy-' + crypto.randomUUID(), id, handle, claimEmail, 'substack_dec28', nowIso, untilIso).run();
+          member = await env.DB.prepare('SELECT * FROM members WHERE id = ?').bind(id).first();
         } else if (!member) {
           const handle = handleOf(ch.handle);
           if (!HANDLE_RE.test(handle)) return json(request, env, { error: 'handle required' }, 400);
@@ -925,10 +994,12 @@ export default {
       }
 
       if (request.method === 'POST' && path === '/api/swap/listings') {
-        const got = await requirePaid(env, request);
-        if (got.error) return got.error;
         const body = await readJson(request);
         const kind = KINDS.includes(body.kind) ? body.kind : 'have';
+        const got = (membershipModel(env) === 'trade' && kind === 'want')
+          ? await requireMember(env, request)
+          : await requirePaid(env, request);
+        if (got.error) return got.error;
         const listing = {
           id: 'lst-' + crypto.randomUUID(),
           kind,
@@ -1522,6 +1593,7 @@ export default {
           let until = null;
           if (plan === 'monthly') until = new Date(Date.now() + 31 * 24 * 3600 * 1000).toISOString();
           if (plan === 'annual') until = new Date(Date.now() + 366 * 24 * 3600 * 1000).toISOString();
+          if (plan === 'free_year') until = new Date(Date.now() + FREE_YEAR_DAYS * 24 * 3600 * 1000).toISOString();
           await env.DB.prepare(
             'UPDATE members SET paid_plan = ?, paid_until = ?, founding = ?, complimentary = ? WHERE id = ?'
           ).bind(plan, until, plan === 'founding' ? 1 : 0, plan === 'complimentary' ? 1 : 0, member.id).run();
@@ -1540,6 +1612,11 @@ export default {
         if (request.method === 'GET' && path === '/api/swap/admin/invites') {
           const rows = await env.DB.prepare('SELECT code, max_uses, uses, expires_at, note, created_at FROM invites ORDER BY created_at DESC').all();
           return json(request, env, { invites: rows.results || [] });
+        }
+
+        if (request.method === 'GET' && path === '/api/swap/admin/free-year') {
+          const rows = await env.DB.prepare('SELECT id, member_id, handle, substack_email, source, claimed_at, expires_at FROM free_year_claims ORDER BY claimed_at DESC').all();
+          return json(request, env, { claims: rows.results || [], open: freeYearOpen(env) });
         }
 
         if (request.method === 'POST' && path === '/api/swap/admin/recovery') {

@@ -5,7 +5,7 @@
   if (!root) return;
   var params = new URLSearchParams(location.search);
   var next = params.get('next') || '/swap-shop/barter/';
-  var config = { passkey: true, email: false };
+  var config = { passkey: true, email: false, freeYearOpen: true };
 
   function bufToB64url(buf) {
     var bytes = new Uint8Array(buf);
@@ -48,7 +48,7 @@
 
   function render(extra) {
     extra = extra || {};
-    root.innerHTML = '<section class="rx-card"><p class="rx-kicker">Closed beta</p><h1>Member sign-in</h1>' +
+    root.innerHTML = (config.freeYearOpen !== false ? '<section class="rx-card rx-fy-card"><p class="rx-kicker">Substack Reader Gift</p><h2>Claim Your Free First Year</h2><p class="rx-muted">From Duck&rsquo;s Dec 28 Substack note &mdash; no invite code or credit card needed.</p><p><a class="rx-btn primary block" href="/swap-shop/barter/free-year/">Claim Free First Year with Passkey &rarr;</a></p></section>' : '') + '<section class="rx-card"><p class="rx-kicker">Closed beta</p><h1>Member sign-in</h1>' +
       '<p>Create a passkey on this device. No Google, Facebook, or Apple login.</p>' +
       '<form class="rx-form" id="rx-join-form">' +
       '<label>Handle<input class="rx-field" name="handle" maxlength="24" required placeholder="your handle"></label>' +

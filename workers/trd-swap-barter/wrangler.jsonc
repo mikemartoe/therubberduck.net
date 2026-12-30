@@ -12,7 +12,9 @@
   "vars": {
     "SWAP_BARTER_MODE": "preview",
     "RP_ID": "therubberduck.net",
-    "PUBLIC_ORIGIN": "https://therubberduck.net"
+    "PUBLIC_ORIGIN": "https://therubberduck.net",
+    "FREE_YEAR_OPEN": "1",
+    "MEMBERSHIP_MODEL": "join"
   },
   "d1_databases": [
     {

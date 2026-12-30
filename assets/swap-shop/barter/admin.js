@@ -14,7 +14,8 @@
       '<a class="rx-btn primary" href="/swap-shop/barter/signin/?next=/swap-shop/barter/admin/">Owner sign-in</a></section>';
   }
 
-  function render(reviews, members, invites) {
+  function render(reviews, members, invites, freeYearClaims) {
+    freeYearClaims = freeYearClaims || [];
     var rows = reviews || [];
     root.innerHTML = '<section class="rx-hero"><p class="rx-kicker">Owner admin</p><h1>Admin Review Moderation Queue</h1>' +
       '<p>Every review is admin-monitored. Approve, hold, or reject abusive, fake, or retaliatory reviews.</p></section>' +
@@ -46,7 +47,7 @@
       '<section class="rx-card"><h2>Confirm paid membership</h2>' +
       '<p class="rx-muted">PayPal Personal has no reliable webhook. Record the plan after you confirm payment. Members cannot grant themselves paid status.</p>' +
       '<form class="rx-form" id="rx-plan-form"><label>Member handle<input class="rx-field" name="handle" required></label>' +
-      '<label>Plan<select class="rx-select" name="plan"><option value="monthly">Monthly $5</option><option value="annual">Annual $49</option><option value="founding">Founding Contributor $100+</option><option value="complimentary">Complimentary closed-beta access</option></select></label>' +
+      '<label>Plan<select class="rx-select" name="plan"><option value="monthly">Monthly $5</option><option value="annual">Annual $49</option><option value="founding">Founding Contributor $100+</option><option value="free_year">Free First Year (Substack)</option><option value="complimentary">Complimentary closed-beta access</option></select></label>' +
       '<button class="rx-btn primary" type="submit">Record membership</button></form>' +
       '<ul class="rx-admin-list">' + (members || []).map(function (m) {
         return '<li>@' + esc(m.handle) + ' · ' + esc(m.paid_plan || 'unpaid') + (m.founding ? ' · founding' : '') + '</li>';
@@ -55,7 +56,14 @@
       '<p class="rx-muted">Issue a one-time recovery code if a member loses a passkey. The code lasts 24 hours.</p>' +
       '<form class="rx-form" id="rx-recover-admin"><label>Member handle<input class="rx-field" name="handle" required></label>' +
       '<button class="rx-btn" type="submit">Issue recovery code</button></form>' +
-      '<p class="rx-note" id="rx-recover-code" hidden></p></section>';
+      '<p class="rx-note" id="rx-recover-code" hidden></p></section>' +
+      '<section class="rx-card"><h2>Substack Free First Year Claims (' + freeYearClaims.length + ')</h2>' +
+      (freeYearClaims.length
+        ? '<ul class="rx-admin-list">' + freeYearClaims.map(function (c) {
+            return '<li>@' + esc(c.handle) + ' · ' + esc(c.substack_email) + ' · expires ' + esc(String(c.expires_at || '').slice(0, 10)) + '</li>';
+          }).join('') + '</ul>'
+        : '<p class="rx-muted">No Substack Free First Year claims yet.</p>') +
+      '</section>';
 
     root.querySelectorAll('[data-act]').forEach(function (btn) {
       btn.onclick = function () {
@@ -104,10 +112,11 @@
       return Promise.all([
         TrdSwapApi.get('/api/swap/admin/reviews?status=' + encodeURIComponent(filter)),
         TrdSwapApi.get('/api/swap/admin/members'),
-        TrdSwapApi.get('/api/swap/admin/invites')
+        TrdSwapApi.get('/api/swap/admin/invites'),
+        TrdSwapApi.get('/api/swap/admin/free-year').catch(function () { return { claims: [] }; })
       ]).then(function (rows) {
         if (!rows[0]._ok) { denied(); return; }
-        render(rows[0].reviews, rows[1].members, rows[2].invites);
+        render(rows[0].reviews, rows[1].members, rows[2].invites, (rows[3] && rows[3].claims) || []);
       });
     });
   }

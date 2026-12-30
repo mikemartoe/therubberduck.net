@@ -244,3 +244,16 @@ CREATE INDEX IF NOT EXISTS idx_negotiate_party_b ON negotiate_rooms(party_b, upd
 CREATE INDEX IF NOT EXISTS idx_negotiate_listing ON negotiate_rooms(listing_id, updated_at);
 CREATE INDEX IF NOT EXISTS idx_negotiate_messages_room ON negotiate_messages(room_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_negotiate_notices_handle ON negotiate_notices(handle, seen, created_at);
+
+-- Additive migration: Substack Free First Year claim tracking.
+CREATE TABLE IF NOT EXISTS free_year_claims (
+  id TEXT PRIMARY KEY,
+  member_id TEXT UNIQUE NOT NULL,
+  handle TEXT NOT NULL,
+  substack_email TEXT UNIQUE NOT NULL,
+  source TEXT NOT NULL DEFAULT 'substack_dec28',
+  claimed_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_free_year_claims_at ON free_year_claims(claimed_at);
