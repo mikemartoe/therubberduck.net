@@ -348,9 +348,11 @@ async function handleApi(request, env, url) {
     if (!env.BOSS_BOT_WEBHOOK_URL) {
       return json({ ok: false, error: 'Boss Bot webhook is not configured', payload }, 503);
     }
+    const headers = { 'content-type': 'application/json' };
+    if (env.BOSS_BOT_WEBHOOK_SECRET) headers.authorization = 'Bearer ' + env.BOSS_BOT_WEBHOOK_SECRET;
     const res = await fetch(env.BOSS_BOT_WEBHOOK_URL, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers,
       body: JSON.stringify(payload),
     });
     if (!res.ok) return json({ ok: false, error: 'Boss Bot did not accept the message' }, 502);

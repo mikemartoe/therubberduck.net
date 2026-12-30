@@ -62,6 +62,8 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf('/api/') === 0) return;
+  /* The private owner studio (/studio/) is never handled by the service worker. */
+  if (/^\/studio(\/|$)/.test(url.pathname)) return;
   if (req.mode === 'navigate') {
     /* Never show the offline page for a hiccup: retry the page twice, and only
        fall back to offline.html when the device itself reports no connection.
