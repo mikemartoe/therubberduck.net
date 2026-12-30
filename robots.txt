@@ -5,6 +5,8 @@ Disallow: /workers/
 Disallow: /archive/
 Disallow: /desk/
 Disallow: /swap-shop/barter/
+Disallow: /studio/
+Disallow: /api/studio/
 
 User-agent: OAI-SearchBot
 Allow: /
