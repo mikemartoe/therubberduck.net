@@ -321,8 +321,26 @@ window.__trdLoadCss=function(url){var s=document.createElement('script');s.src=u
 
 <script src="/assets/trd/onair.js?v=20261230ns" defer data-trd-keep></script>
 
-<script type="application/json" id="stk-i18n">{"resetLabel":"Restaurar a ordem original das fitas","resetText":"restaurar ordem","tabLabel":"Organize suas fitas. Mostrar botões para mover cada fita para cima ou para baixo","tabShort":"organize suas fitas","tabLong":"organize suas fitas. arraste-as para a ordem que preferir.","moveUp":"Mover {name} para cima. Agora é a fita {i} de {n}","moveDown":"Mover {name} para baixo. Agora é a fita {i} de {n}","moved":"{name} movida para a posição {pos} de {len}","buttonsOn":"Botões de movimento ativados. Use para cima e para baixo em cada fita.","buttonsOff":"Botões de movimento desativados.","resetSay":"As fitas voltaram à ordem original.","album":"the red pill album","tracks":"22 faixas","playing":"tocando","paused":"pausado","loading":"♪ carregando as letras…","idle":"as letras aparecem aqui enquanto a música toca. cada verso é um Q drop.","qDrop":"Q drop #{d}","searchDrops":"pesquisar os drops","lyricAriaDrop":"Letra: {line}. Abrir Q drop {d}.","lyricAriaSearch":"Letra: {line}. Pesquisar este verso nos drops.","enterHint":"toque de novo para entrar na Red Pill Room","enterDismiss":"Fechar esta dica"}</script>
+<script type="application/json" id="stk-i18n">{"resetLabel":"Restaurar a ordem original das fitas","resetText":"restaurar ordem","tabLabel":"Organize suas fitas. Mostrar botões para mover cada fita para cima ou para baixo","tabShort":"organize suas fitas","tabLong":"organize suas fitas. arraste para ordenar.","moveUp":"Mover {name} para cima. Agora é a fita {i} de {n}","moveDown":"Mover {name} para baixo. Agora é a fita {i} de {n}","moved":"{name} movida para a posição {pos} de {len}","buttonsOn":"Botões de movimento ativados. Use para cima e para baixo em cada fita.","buttonsOff":"Botões de movimento desativados.","resetSay":"As fitas voltaram à ordem original.","album":"the red pill album","tracks":"22 faixas","playing":"tocando","paused":"pausado","loading":"♪ carregando as letras…","idle":"as letras aparecem aqui enquanto a música toca. cada verso é um Q drop.","qDrop":"Q drop #{d}","searchDrops":"pesquisar os drops","lyricAriaDrop":"Letra: {line}. Abrir Q drop {d}.","lyricAriaSearch":"Letra: {line}. Pesquisar este verso nos drops.","enterHint":"toque de novo para entrar na Red Pill Room","enterDismiss":"Fechar esta dica"}</script>
 <script src="/assets/trd/stk-cassettes.js?v=20261129a"></script>
 <script>if(matchMedia("(min-width:900px)").matches)document.write("\u003cscript src=\"/assets/trd/site-chrome.js?v=20261226n\" defer data-trd-keep>\u003c/script>");</script>
+<script id="locale-dynamic-text">(function(){
+var c={"idle": "Lado A · 22 faixas", "aria": "The Red Pill Album, 22 faixas. Aperte play para iniciar o álbum. Abrir player", "playing": "Tocando", "paused": "Pausado", "pause": "Pausado", "open": ". Abrir The Red Pill Album", "share": "Compartilhar", "shareAria": "Compartilhar esta página"},queued=false;
+function setText(e,t){if(e&&e.textContent!==t)e.textContent=t;}
+function setAttr(e,a,t){if(e&&e.getAttribute(a)!==t)e.setAttribute(a,t);}
+function run(){queued=false;
+document.querySelectorAll('.cas-meta').forEach(function(e){var t=e.textContent;
+if(t==='Side A · 22 tracks')setText(e,c.idle);
+else setText(e,t.replace(/^Now playing(?= · )/,c.playing).replace(/^Paused(?= · )/,c.paused));});
+document.querySelectorAll('.deck,[data-trd-pod-door]').forEach(function(e){var t=e.getAttribute('aria-label')||'';
+if(t==='The Red Pill Album, 22 tracks. Press play to start the album')setAttr(e,'aria-label',c.aria);
+else if(/^(Now playing|Paused): /.test(t))setAttr(e,'aria-label',t.replace(/^Now playing: /,c.playing+': ').replace(/^Paused: /,c.paused+': ').replace(/\. Open The Red Pill Album$/,c.open));});
+document.querySelectorAll('.trd-sharebtn').forEach(function(e){e.querySelectorAll('span').forEach(function(x){if(x.textContent==='Share')setText(x,c.share);});
+if(e.getAttribute('aria-label')==='Share this page')setAttr(e,'aria-label',c.shareAria);});
+}
+function schedule(){if(!queued){queued=true;requestAnimationFrame(run);}}
+function start(){run();new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label']});}
+if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+})();</script>
 </body>
 </html>
