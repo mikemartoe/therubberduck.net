@@ -133,7 +133,7 @@ if __name__ == '__main__':
         open(os.path.join(ROOT, 'sitemaps', 'news.xml'), 'w', encoding='utf-8').write(sm)
         sync_news_index(n, now)
     print(f'feed: {min(len(items),50)} items | news sitemap: {n} urls in the 48h window ending {now.isoformat()}')
-    # Keep the article-end "support the mission" block in place on every story.
+    # Keep the article-end "support the site, keep it free" block in place on every story.
     import importlib.util
     support = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'newsroom-support.py')
     spec = importlib.util.spec_from_file_location('newsroom_support', support)
