@@ -4,7 +4,7 @@
      offline page is shown instead. Drop pages are never cached here.
    - Everything else goes straight to the network (normal HTTP caching).
    - Handles push alerts (new drops, daily Deltas digest). */
-var VERSION = 'trd-shell-20261230nq';
+var VERSION = 'trd-shell-20261230lc';
 var SHELL = [
   '/offline.html',
   '/assets/trd/pwa.css?v=20261230a',
