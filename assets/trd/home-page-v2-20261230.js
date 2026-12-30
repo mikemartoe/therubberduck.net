@@ -1018,7 +1018,7 @@
  }else imgs.forEach(loadImg);
 
  var desktop=matchMedia('(min-width:900px)').matches;
- var list=[{"src":"/assets/trd/suggest.js?v=ctxfix1"},{"src":"/assets/trd/bookbanner.js?v=20261226d"},{"src":"/assets/trd/pwa.js?v=20261121a"},{"src":"/assets/trd/analytics.js?v=20261221sb"},{"src":"/assets/trd/support-strip.js?v=20261226qdl","skipDesktop":true},{"src":"/assets/xrp/xrp-buttons.js?v=1","skipDesktop":true},{"src":"/assets/trd/site-chrome.js?v=20261226n","skipDesktop":true}],done=false,fontsDone=desktop;
+ var list=[{"src":"/assets/trd/suggest.js?v=ctxfix1"},{"src":"/assets/trd/bookbanner.js?v=20261226d"},{"src":"/assets/trd/pwa.js?v=20261121a"},{"src":"/assets/trd/analytics.js?v=20261221sb"},{"src":"/assets/trd/support-strip.js?v=20261226qdl","skipDesktop":true},{"src":"/assets/xrp/xrp-buttons.js?v=1","skipDesktop":true},{"src":"/assets/trd/site-chrome.js?v=20261230fb","skipDesktop":true}],done=false,fontsDone=desktop;
  function loadFonts(){
    if(fontsDone)return;fontsDone=true;
    window.__trdLoadCss("/assets/trd/home-fonts-v2-20261230.js");
