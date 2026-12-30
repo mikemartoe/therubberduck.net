@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Studio | The Rubber Duck</title>
+  <link rel="stylesheet" href="/studio/studio.css">
+</head>
+<body>
+  <div id="login" class="login" hidden>
+    <div class="login-card">
+      <p class="eyebrow">Private studio</p>
+      <h1>The Rubber Duck</h1>
+      <p class="lede">Sign in with your passkey to edit the site. There is no public signup.</p>
+      <button id="loginBtn" type="button">Sign in with a passkey</button>
+      <details id="setupBox">
+        <summary>First-time owner setup</summary>
+        <label>Setup secret <input id="setupSecret" type="password" autocomplete="off"></label>
+        <button id="setupBtn" type="button">Create owner passkey</button>
+      </details>
+      <p id="loginMsg" class="msg" role="status"></p>
+    </div>
+  </div>
+
+  <div id="app" class="app" hidden>
+    <header class="top">
+      <div class="brand">Studio</div>
+      <label class="pagepick">Page
+        <input id="pageSearch" type="search" placeholder="Search pages" autocomplete="off">
+      </label>
+      <button id="openMovies" type="button" class="gold">Movies</button>
+      <button id="previewBtn" type="button">Preview</button>
+      <button id="publishBtn" type="button" class="gold">Publish</button>
+      <button id="undoBtn" type="button">Undo</button>
+      <button id="bossBtn" type="button">Ask Boss Bot</button>
+    </header>
+    <div id="pageResults" class="results" hidden></div>
+    <p id="status" class="status" role="status">Open a page to start editing.</p>
+    <iframe id="stage" title="Page preview"></iframe>
+    <nav class="dock" aria-label="Editor">
+      <button id="openMoviesDock" type="button">Movies</button>
+      <button id="previewDock" type="button">Preview</button>
+      <button id="publishDock" type="button" class="gold">Publish</button>
+      <button id="bossDock" type="button">Boss Bot</button>
+    </nav>
+  </div>
+
+  <aside id="movieSheet" class="sheet" hidden>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <strong id="movieCount">Movie</strong>
+        <span class="sheet-head-actions">
+          <button id="moviePrevTop" type="button">Prev</button>
+          <button id="movieNextTop" type="button">Next</button>
+          <button id="movieClose" type="button">Close</button>
+        </span>
+      </div>
+      <img id="movieThumb" alt="">
+      <label>Title <input id="movieTitle" type="text"></label>
+      <label>Description <textarea id="movieDesc" rows="7"></textarea></label>
+      <label class="filebtn">Replace poster <input id="moviePoster" type="file" accept="image/*"></label>
+      <div class="sheet-nav">
+        <button id="moviePrev" type="button">Previous</button>
+        <button id="movieNext" type="button" class="gold">Next</button>
+      </div>
+      <button id="moviePreview" type="button" class="gold">Preview and publish</button>
+    </div>
+  </aside>
+
+  <aside id="diffSheet" class="sheet" hidden>
+    <div class="sheet-card wide">
+      <div class="sheet-head">
+        <strong>Preview changes</strong>
+        <button id="diffClose" type="button">Close</button>
+      </div>
+      <pre id="diffBox"></pre>
+      <p id="guardBox" class="msg"></p>
+      <button id="confirmPublish" type="button" class="gold">Publish now</button>
+    </div>
+  </aside>
+
+  <aside id="bossSheet" class="sheet" hidden>
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <strong>Ask Boss Bot</strong>
+        <button id="bossClose" type="button">Close</button>
+      </div>
+      <p class="lede">Sends the page and the selected words to Boss Bot. The answer comes back in your chat app.</p>
+      <textarea id="bossQ" rows="4" placeholder="What should we change?"></textarea>
+      <button id="bossSend" type="button" class="gold">Send to Boss Bot</button>
+      <button id="bossCopy" type="button">Copy for Boss Bot</button>
+      <p id="bossMsg" class="msg" role="status"></p>
+    </div>
+  </aside>
+
+  <script src="/studio/login.js"></script>
+  <script src="/studio/studio.js"></script>
+</body>
+</html>

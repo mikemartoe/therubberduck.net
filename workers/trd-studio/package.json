@@ -1,0 +1,13 @@
+{
+  "name": "trd-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "local": "node local-server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.54.0"
+  }
+}

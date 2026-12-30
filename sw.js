@@ -4,7 +4,7 @@
      offline page is shown instead. Drop pages are never cached here.
    - Everything else goes straight to the network (normal HTTP caching).
    - Handles push alerts (new drops, daily Deltas digest). */
-var VERSION = 'trd-shell-20261230sw';
+var VERSION = 'trd-shell-20261230sx';
 var SHELL = [
   '/offline.html',
   '/assets/trd/pwa.css?v=20261230a',
@@ -25,12 +25,13 @@ var CHROME_TAG = '<script src="/assets/trd/site-chrome.js?v=20261226n" defer dat
 /* separate installed apps and private areas that must not count main-app launches:
    the closed-beta Swap Shop & Exchange (/swap-shop/barter/, its own manifest) and /intel/ */
 function noLaunch(u) {
-  try { var p = new URL(u).pathname; return /^\/swap-shop\/barter(\/|$)/.test(p) || /^\/intel(\/|$)/.test(p); } catch (e) { return false; }
+  try { var p = new URL(u).pathname; return /^\/swap-shop\/barter(\/|$)/.test(p) || /^\/intel(\/|$)/.test(p) || /^\/studio(\/|$)/.test(p) || /^\/api\/studio(\/|$)/.test(p); } catch (e) { return false; }
 }
 function injectChrome(res, pageUrl) {
   try {
     var ct = (res.headers.get('content-type') || '');
     if (!res.ok || ct.indexOf('text/html') === -1) return res;
+    if (noLaunch(pageUrl || res.url)) return res;
     return res.text().then(function (html) {
       var lower = html.toLowerCase();
       var i = lower.lastIndexOf('</body>');
@@ -61,6 +62,8 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf('/api/') === 0) return;
+  /* The private owner studio (/studio/) is never handled by the service worker. */
+  if (/^\/studio(\/|$)/.test(url.pathname)) return;
   if (req.mode === 'navigate') {
     /* Never show the offline page for a hiccup: retry the page twice, and only
        fall back to offline.html when the device itself reports no connection.
