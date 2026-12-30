@@ -72,7 +72,7 @@
       }
       return ['click/out/stripe/' + slug(seg[0] || host), 'Stripe: ' + (txt(a) || u.href).slice(0, 80)];
     }
-    if (host === 'buymeacoffee.com') return ['click/support-bmc', 'Support the Duck (Buy Me a Coffee)'];
+    if (host === 'buymeacoffee.com') return ['click/support-bmc', 'Support the site, keep it free (Buy Me a Coffee)'];
 
     if (a.closest('.banner .meta')) {
       if (host === 'x.com' || host === 'twitter.com') return ['click/header/x', 'Header: @' + (seg[0] || 'X') + ' on X'];
