@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- DRAFT for Duck's sign-off. Not published, not submitted. Launch lineup: 5 X Spaces hosted by The Rubber Duck. -->
+<!-- The Rubber Duck podcast feed. Apple Podcasts lists this feed (show id 6846779307) with the 5 X Spaces episodes below. The Jan 1, 2027 live-broadcast episodes are added only after each episode's audio file is hosted; see tools/templates/broadcast-episode-README.md. -->
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>The Rubber Duck™</title>
