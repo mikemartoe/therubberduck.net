@@ -1,0 +1,9 @@
+{
+  "name": "trd-signal-delivery",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test worker.test.mjs",
+    "dev": "wrangler dev --local --test-scheduled"
+  }
+}

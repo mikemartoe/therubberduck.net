@@ -1,0 +1,9 @@
+# Copy to .dev.vars for local wrangler. Never commit real secrets.
+STRIPE_SECRET_KEY=replace-with-stripe-restricted-key
+STRIPE_WEBHOOK_SECRET=replace-with-webhook-signing-secret
+ADMIN_TOKEN=replace-with-a-long-random-admin-token
+UNSUBSCRIBE_SECRET=replace-with-a-long-random-hmac-secret
+TWILIO_ACCOUNT_SID=replace-with-twilio-account-sid
+TWILIO_AUTH_TOKEN=replace-with-twilio-auth-token
+TWILIO_FROM_NUMBER=replace-with-twilio-from-number
+RESEND_API_KEY=replace-with-resend-api-key

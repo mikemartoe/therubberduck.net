@@ -1,0 +1,232 @@
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import worker, { buildPreview, runDailySend } from './src/index.js';
+import { parseFeed, newItems } from './src/feed.js';
+import { verifyStripeSignature, stripeForm } from './src/stripe.js';
+import { digestSms } from './src/digest.js';
+import { e164, validEmail } from './src/lib.js';
+import { sendEmail } from './src/mail.js';
+
+const root = dirname(fileURLToPath(import.meta.url));
+const schema = readFileSync(join(root, 'migrations/0001_init.sql'), 'utf8');
+
+function d1() {
+  const db = new DatabaseSync(':memory:');
+  db.exec(schema);
+  function wrap(sql, bound = []) {
+    return {
+      bind(...args) { return wrap(sql, args); },
+      async first() { return db.prepare(sql).get(...bound) || null; },
+      async all() { return { results: db.prepare(sql).all(...bound) }; },
+      async run() { db.prepare(sql).run(...bound); return { success: true }; }
+    };
+  }
+  return { prepare: (sql) => wrap(sql) };
+}
+
+const SAMPLE_FEED = `<?xml version="1.0"?><rss><channel>
+<item><title>first story</title><link>https://therubberduck.net/newsroom/first-story/</link><guid>https://therubberduck.net/newsroom/first-story/</guid><pubDate>Tue, 29 Dec 2026 15:46:00 -0500</pubDate><description>one line about the first story.</description></item>
+<item><title>second story</title><link>https://therubberduck.net/newsroom/second-story/</link><guid>https://therubberduck.net/newsroom/second-story/</guid><pubDate>Sun, 27 Dec 2026 18:33:37 -0500</pubDate><description>one line about the second story.</description></item>
+</channel></rss>`;
+
+function env(extra = {}) {
+  return {
+    DB: extra.DB || d1(),
+    SITE: 'https://therubberduck.net',
+    FEED_URL: 'https://therubberduck.net/newsroom/feed.xml',
+    FROM_EMAIL: 'signal@therubberduck.net',
+    FROM_NAME: 'THE SIGNAL',
+    EMAIL_PROVIDER: 'cloudflare',
+    SEND_ENABLED: extra.SEND_ENABLED || 'false',
+    SMS_ENABLED: extra.SMS_ENABLED || 'false',
+    MAILING_ADDRESS: extra.MAILING_ADDRESS == null ? '' : extra.MAILING_ADDRESS,
+    STRIPE_PRICE_WEEKLY: extra.STRIPE_PRICE_WEEKLY || '',
+    STRIPE_PRICE_YEARLY: extra.STRIPE_PRICE_YEARLY || '',
+    STRIPE_SECRET_KEY: extra.STRIPE_SECRET_KEY || '',
+    STRIPE_WEBHOOK_SECRET: extra.STRIPE_WEBHOOK_SECRET || 'whsec_test',
+    ADMIN_TOKEN: extra.ADMIN_TOKEN || 'admin-test-token',
+    UNSUBSCRIBE_SECRET: extra.UNSUBSCRIBE_SECRET || 'unsub-test-secret',
+    ALLOWED_ORIGINS: 'https://therubberduck.net',
+    EMAIL: extra.EMAIL,
+    ...extra
+  };
+}
+
+function req(path, { method = 'GET', body, token, headers = {}, raw } = {}) {
+  const h = { Origin: 'https://therubberduck.net', ...headers };
+  if (token) h.Authorization = 'Bearer ' + token;
+  if (body != null && !raw) h['Content-Type'] = 'application/json';
+  return new Request('https://therubberduck.net' + path, {
+    method,
+    headers: h,
+    body: raw != null ? raw : body != null ? JSON.stringify(body) : undefined
+  });
+}
+
+async function signStripe(payload, secret) {
+  const t = Math.floor(Date.now() / 1000);
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(t + '.' + payload));
+  const hex = [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  return 't=' + t + ',v1=' + hex;
+}
+
+const originalFetch = globalThis.fetch;
+
+function mockFeed() {
+  globalThis.fetch = async (url) => {
+    if (String(url).includes('feed.xml')) return new Response(SAMPLE_FEED, { status: 200 });
+    return originalFetch(url);
+  };
+}
+
+function restoreFetch() {
+  globalThis.fetch = originalFetch;
+}
+
+{
+  const items = parseFeed(SAMPLE_FEED);
+  assert.equal(items.length, 2);
+  assert.equal(items[0].title, 'first story');
+  assert.equal(newItems(items, new Set([items[0].guid])).length, 1);
+  assert.equal(validEmail('Reader@Example.com'), 'reader@example.com');
+  assert.equal(e164('(555) 010-0199'), '+15550100199');
+  assert.match(digestSms(items), /reply STOP to stop/);
+  const form = stripeForm({ mode: 'subscription', line_items: [{ price: 'price_x', quantity: 1 }] });
+  assert.equal(form.get('mode'), 'subscription');
+  assert.equal(form.get('line_items[0][price]'), 'price_x');
+}
+
+{
+  const payload = '{"id":"evt_1"}';
+  const secret = 'whsec_test';
+  const header = await signStripe(payload, secret);
+  assert.equal(await verifyStripeSignature(payload, header, secret), true);
+  assert.equal(await verifyStripeSignature(payload, header, 'wrong'), false);
+}
+
+{
+  const e = env();
+  const health = await worker.fetch(req('/api/signal-delivery/health'), e);
+  const body = await health.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.smsEnabled, false);
+  assert.equal(body.sendEnabled, false);
+}
+
+{
+  const e = env();
+  const res = await worker.fetch(req('/api/signal-delivery/checkout', {
+    method: 'POST',
+    body: { plan: 'weekly', email: 'reader@example.com', sms_consent: false }
+  }), e);
+  const body = await res.json();
+  assert.equal(res.status, 503);
+  assert.match(body.error, /preview/);
+}
+
+{
+  const e = env();
+  const res = await worker.fetch(req('/api/signal-delivery/checkout', {
+    method: 'POST',
+    body: { plan: 'weekly', email: 'reader@example.com', phone: '5550100199', sms_consent: false }
+  }), e);
+  assert.equal(res.status, 400);
+}
+
+{
+  const e = env();
+  const payload = JSON.stringify({
+    id: 'evt_checkout_1',
+    type: 'checkout.session.completed',
+    data: { object: { customer_email: 'reader@example.com', customer: 'cus_1', subscription: 'sub_1', metadata: { plan: 'weekly', email: 'reader@example.com', sms_consent: '0' } } }
+  });
+  const bad = await worker.fetch(req('/api/signal-delivery/webhook', {
+    method: 'POST',
+    raw: payload,
+    headers: { 'Stripe-Signature': 't=1,v1=nope', 'Content-Type': 'application/json' }
+  }), e);
+  assert.equal(bad.status, 400);
+  const header = await signStripe(payload, e.STRIPE_WEBHOOK_SECRET);
+  const ok = await worker.fetch(req('/api/signal-delivery/webhook', {
+    method: 'POST',
+    raw: payload,
+    headers: { 'Stripe-Signature': header, 'Content-Type': 'application/json' }
+  }), e);
+  assert.equal(ok.status, 200);
+  const row = await e.DB.prepare('SELECT * FROM subscribers WHERE email = ?').bind('reader@example.com').first();
+  assert.equal(row.status, 'active');
+  const dup = await worker.fetch(req('/api/signal-delivery/webhook', {
+    method: 'POST',
+    raw: payload,
+    headers: { 'Stripe-Signature': header, 'Content-Type': 'application/json' }
+  }), e);
+  assert.equal((await dup.json()).duplicate, true);
+}
+
+{
+  const e = env();
+  const denied = await worker.fetch(req('/api/signal-delivery/admin/preview'), e);
+  assert.equal(denied.status, 401);
+}
+
+{
+  mockFeed();
+  try {
+    const e = env({ MAILING_ADDRESS: '' });
+    const preview = await worker.fetch(req('/api/signal-delivery/admin/preview', { token: e.ADMIN_TOKEN }), e);
+    const body = await preview.json();
+    assert.equal(preview.status, 200);
+    assert.equal(body.newCount, 2);
+    const first = await runDailySend(e, { force: true });
+    assert.equal(first.reason, 'baseline');
+    const second = await runDailySend(e, { force: true });
+    assert.equal(second.reason, 'nothing_new');
+  } finally {
+    restoreFetch();
+  }
+}
+
+{
+  mockFeed();
+  try {
+    const e = env({ MAILING_ADDRESS: '' });
+    await runDailySend(e, { force: true });
+    globalThis.fetch = async (url) => {
+      if (String(url).includes('feed.xml')) {
+        return new Response(SAMPLE_FEED.replace('</channel>', `<item><title>third story</title><link>https://therubberduck.net/newsroom/third-story/</link><guid>https://therubberduck.net/newsroom/third-story/</guid><pubDate>Wed, 30 Dec 2026 12:00:00 -0500</pubDate><description>new today.</description></item></channel>`), { status: 200 });
+      }
+      return originalFetch(url);
+    };
+    const blocked = await runDailySend(e, { force: true });
+    assert.equal(blocked.reason, 'mailing_address_required');
+  } finally {
+    restoreFetch();
+  }
+}
+
+{
+  await assert.rejects(() => sendEmail(env({ MAILING_ADDRESS: '' }), { to: 'a@b.c', subject: 'x', text: 'x', html: 'x' }), /mailing_address_required/);
+}
+
+{
+  const e = env({ SMS_SKIP_SIGNATURE: 'true' });
+  await e.DB.prepare(
+    `INSERT INTO subscribers (id, email, phone, sms_consent, plan, status, email_optout, sms_optout, welcome_sms_sent, created_at, updated_at)
+     VALUES ('s1', 'reader@example.com', '+15550100199', 1, 'weekly', 'active', 0, 0, 0, '2026-12-30T00:00:00Z', '2026-12-30T00:00:00Z')`
+  ).run();
+  const form = new URLSearchParams({ From: '+15550100199', Body: 'STOP' });
+  const stop = await worker.fetch(new Request('https://therubberduck.net/api/signal-delivery/sms/inbound', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: form.toString()
+  }), e);
+  assert.equal(stop.status, 200);
+  const row = await e.DB.prepare('SELECT sms_optout FROM subscribers WHERE id = ?').bind('s1').first();
+  assert.equal(row.sms_optout, 1);
+}
+
+console.log('trd-signal-delivery tests passed');
