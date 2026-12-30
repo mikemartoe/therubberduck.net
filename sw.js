@@ -4,11 +4,11 @@
      offline page is shown instead. Drop pages are never cached here.
    - Everything else goes straight to the network (normal HTTP caching).
    - Handles push alerts (new drops, daily Deltas digest). */
-var VERSION = 'trd-shell-20261229td';
+var VERSION = 'trd-shell-20261230a';
 var SHELL = [
   '/offline.html',
-  '/assets/trd/pwa.css?v=20261030a',
-  '/assets/trd/pwa.js?v=20261112b',
+  '/assets/trd/pwa.css?v=20261230a',
+  '/assets/trd/pwa.js?v=20261230a',
   '/images/app/app-icon-192.png?v=20261213a',
   '/images/app/app-icon-maskable-192.png?v=20261213a',
   '/images/app/duck-white.svg'
@@ -71,6 +71,14 @@ self.addEventListener('fetch', function (e) {
         return caches.match('/offline.html').then(function (r) { return r || Response.error(); });
       }
       return fetch(req, { cache: 'reload' }).then(function (res) { return injectChrome(res, req.url); });
+    }));
+    return;
+  }
+  /* Other pages may use older pwa.js/pwa.css query strings; serve the refreshed install banner. */
+  if (req.method === 'GET' && (url.pathname === '/assets/trd/pwa.js' || url.pathname === '/assets/trd/pwa.css')) {
+    var pwaUrl = SHELL.filter(function (u) { return u.split('?')[0] === url.pathname; })[0];
+    e.respondWith(caches.open(VERSION).then(function (c) { return c.match(pwaUrl); }).then(function (r) {
+      return r || fetch(pwaUrl);
     }));
     return;
   }

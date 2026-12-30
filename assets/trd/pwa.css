@@ -23,3 +23,21 @@
 .trd-alerts .ta-mail{margin:12px 0 0;font-size:15px;color:#B4C6B7}.trd-alerts .ta-mail a{color:#00ED39}
 form.signup-form .ta-ml{display:flex;gap:8px;align-items:center;font-size:14px;flex-basis:100%}
 @media (prefers-reduced-motion:no-preference){.trd-pwa-bar{animation:trdPwaIn .25s ease-out}@keyframes trdPwaIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}}
+
+/* App branding (Dec 30, 2026): install banner, separate mobile and desktop styles. */
+@media (max-width:767px){
+  .trd-pwa-bar{background:rgba(21,27,51,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(208,175,108,.55);border-radius:22px;color:#fff;font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif;letter-spacing:-.01em}
+  .trd-pwa-bar .trd-pwa-txt b{color:#E4C98A;font-size:16px;line-height:1.2;letter-spacing:-.015em;margin-bottom:4px;text-wrap:balance}
+  .trd-pwa-bar .trd-pwa-txt span{color:#D5D8E4}
+  .trd-pwa-bar .trd-pwa-acts>*{border-radius:999px;font:600 15px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif}
+  .trd-pwa-bar .trd-pwa-go{background:linear-gradient(180deg,#E4C98A,#D0AF6C);color:#0C1020}
+  .trd-pwa-bar .trd-pwa-x{background:#1C2444;border:1px solid rgba(208,175,108,.55);color:#E4C98A}
+}
+@media (min-width:768px){
+  .trd-pwa-bar{background:rgba(21,27,51,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(208,175,108,.55);border-radius:22px;color:#fff;font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif;letter-spacing:-.01em}
+  .trd-pwa-bar .trd-pwa-txt b{color:#E4C98A;font-size:16px;line-height:1.2;letter-spacing:-.015em;margin-bottom:4px;text-wrap:balance}
+  .trd-pwa-bar .trd-pwa-txt span{color:#D5D8E4}
+  .trd-pwa-bar .trd-pwa-acts>*{border-radius:999px;font:600 15px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif}
+  .trd-pwa-bar .trd-pwa-go{background:linear-gradient(180deg,#E4C98A,#D0AF6C);color:#0C1020}
+  .trd-pwa-bar .trd-pwa-x{background:#1C2444;border:1px solid rgba(208,175,108,.55);color:#E4C98A}
+}

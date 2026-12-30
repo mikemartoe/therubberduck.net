@@ -47,11 +47,11 @@
     var iosSafari = isIOS && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
     if (!bip && !iosSafari) return;
     banner = el('aside', 'trd-pwa-bar');
-    banner.setAttribute('aria-label', 'Install The Rubber Duck app');
-    var text = bip ? 'Install The Rubber Duck on your home screen for one-tap access and alerts.'
-                   : 'Add The Rubber Duck to your Home Screen: tap Share, then Add to Home Screen.';
+    banner.setAttribute('aria-label', 'Install Rubber Duck Research & Sourcing App');
+    var text = bip ? 'The everything else app. Install on your home screen for one-tap access and alerts.'
+                   : 'The everything else app. Tap Share, then Add to Home Screen.';
     banner.innerHTML = '<img class="trd-pwa-ico" src="/images/app/app-icon-192.png" alt="" width="44" height="44">' +
-      '<p class="trd-pwa-txt"><b>THE RUBBER DUCK APP</b><span>' + text + '</span></p>' +
+      '<p class="trd-pwa-txt"><b>Rubber Duck Research &amp; Sourcing App</b><span>' + text + '</span></p>' +
       '<div class="trd-pwa-acts">' + (bip ? '<button type="button" class="trd-pwa-go">Install</button>' : '<a class="trd-pwa-go" href="/alerts/#inst-h">How to add</a>') +
       '<button type="button" class="trd-pwa-x">Not now</button></div>';
     document.body.appendChild(banner);

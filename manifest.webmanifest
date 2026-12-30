@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "The Rubber Duck",
+  "name": "Rubber Duck Research & Sourcing App",
   "short_name": "The Rubber Duck",
-  "description": "Every Q drop, today's Deltas, the EO Library, Q Proofs, videos, recordings, documents and the X archive.",
+  "description": "The everything else app. Every Q drop, today's Deltas, the EO Library, Q Proofs, videos, recordings, documents and the X archive.",
   "start_url": "/app/?source=pwa",
   "scope": "/",
   "display": "standalone",
