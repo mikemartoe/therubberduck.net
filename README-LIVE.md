@@ -11,7 +11,7 @@ Listening Room, SCI[F] + OSS room, Q-drop Ledger, Meme Dump, Twitter/X Archive, 
 header bar. Phones: inside the header bar, right of the logo.
 
 - Script: `/assets/trd/onair.js` (CSS is inside it). Include on a page with
-  `<script src="/assets/trd/onair.js?v=20261221l" defer data-trd-keep></script>`.
+  `<script src="/assets/trd/onair.js?v=20261230ns" defer data-trd-keep></script>`.
 - Data: `/live.json`, fetched on load and every 2 minutes while the tab is open.
 
 ```json
@@ -90,6 +90,35 @@ Optional fields for this (keep them when editing `live.json` by hand):
   page `v7kaxy4` embeds as `v7i4l0m`). Only `https://rumble.com/embed/...` is accepted. Without it, `/watch/` shows the
   YouTube backup if `youtubeUrl` is set, otherwise just the title and buttons.
 - `youtubeUrl`: YouTube watch/live URL of the backup stream; played from `youtube-nocookie.com`. Leave out if there is none.
-- Note: `tools/update-live-json.py` rewrites `live.json` with only the original fields, so running it drops these three.
-  Re-add them afterwards if the broadcast is still live.
-- After changing `onair.js`, bump its `?v=` on the pages that load it (JS is cached for a year).
+- Set these with `--title`, `--embed` and `--youtube`, together with `--live` or on their own to update the
+  current broadcast. Running `tools/update-live-json.py` with no live options (as after a THE SIGNAL publish) keeps them.
+  Starting a new broadcast clears the previous broadcast's title and embed links, as does `--off`.
+  Updating the same active `liveUrl` keeps them unless new values are given.
+
+## Live player and LIVE NOW card with the ON AIR sign off
+Add `"sign": false` to `/live.json`, or pass `--no-sign`. The ON AIR sign then stays dim the whole time,
+exactly as when nothing is live. Only The Rubber Duck can decide to light the sign.
+
+- Before `liveStart`: sign dim; no **LIVE TODAY ...**, no **Set reminder** pop-up, no LIVE NOW card and no player.
+- From `liveStart` until `liveEnd`: sign still dim; the `/watch/` player and the site-wide dismissible **LIVE NOW** card appear.
+  The card still does not appear on `/watch/`.
+- From `liveEnd` onward, or with `live: false`: the player and card disappear; the sign stays dim.
+
+If `sign` is absent or `true`, behavior is exactly the same as before: the sign, pop-ups and player all follow `live`.
+
+Example for the Friday, Jan 1, 2027 premiere (1:00 PM to 2:15 PM ET). Use the actual title and links from Broadcast:
+```
+python3 tools/update-live-json.py --live "RUMBLE_PAGE_URL" --label "Live on Rumble" \
+  --title "BROADCAST_TITLE" --embed "https://rumble.com/embed/EMBED_ID/" \
+  --start 2027-01-01T13:00:00-05:00 --end 2027-01-01T14:15:00-05:00 --no-sign
+```
+Add `--youtube "YOUTUBE_URL"` if there is a YouTube backup. This can be set up before the premiere; the player and card
+start and stop by themselves at the given times. Deploy the updated `onair.js` before publishing a `live.json` that uses
+`"sign": false`, because the older script ignores this field and would light the sign.
+
+`tools/update-live-json.py` keeps `"sign": false` on every later run, including newsroom updates, `--off` and starting another
+broadcast. Run `python3 tools/update-live-json.py --no-sign` to turn off only the sign during a current broadcast.
+To light the sign, **only when The Rubber Duck says so**, run `python3 tools/update-live-json.py --with-sign`
+(or add `--with-sign` to a new `--live` command). This removes the field and restores the default behavior.
+
+After changing `onair.js`, bump its `?v=` on the pages that load it (JS is cached for a year).
