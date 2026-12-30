@@ -357,7 +357,7 @@ function run(){
    ['aria-label','title'].forEach(function(a){
     if(!e.hasAttribute(a))return;
     var v=e.getAttribute(a),n=tr(v);
-    if(n===v&&a==='aria-label'){
+    if(n===v&&a==='aria-label'&&Object.keys(map).map(function(k){return map[k];}).indexOf(v)<0){
      if(e.classList.contains('tp-mini-btn')&&/^Play /.test(v))n=(pt?'Tocar ':'Reproducir ')+v.slice(5);
      else {
       var m=v.match(/^The Duck Pod: (.+) player$/);
@@ -409,9 +409,9 @@ function run(){
  });
 }
 var queued=false;
-function schedule(){if(!queued){queued=true;requestAnimationFrame(function(){queued=false;run();});}}
+function schedule(){if(!queued){queued=true;setTimeout(function(){queued=false;run();},250);}}
 function start(){run();new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','title']});}
-if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+function later(){setTimeout(start,0);}if(document.readyState==='complete')later();else window.addEventListener('load',later,{once:true});
 })();</script>
 </body>
 </html>
