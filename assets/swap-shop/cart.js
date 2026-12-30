@@ -134,7 +134,7 @@ var q=new URLSearchParams(location.search);
 var state=q.get('checkout');
 if(state==='success'){
   try{ localStorage.removeItem(KEY); }catch(e){}
-  showStatus('Thank you for supporting the mission! Your order is confirmed, and a receipt is on its way to your email.','ok');
+  showStatus('Thank you! Supporting the site keeps it free. Your order is confirmed, and a receipt is on its way to your email.','ok');
 }
 if(state==='cancel'){
   showStatus('Checkout was cancelled. Your cart is still here whenever you are ready.');

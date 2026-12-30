@@ -350,9 +350,9 @@ FOOT = '''<footer class="site-foot">
       <h2>The archive</h2>
       <ul><li><a href="../../videos.html">Videos</a></li><li><a href="../../listening-room.html">Recordings</a></li><li><a href="../../pdfs.html">PDFs</a></li><li><a href="../../eo-library/">EO Library</a></li><li><a href="../../ledger.html">Q Drop Ledger</a></li><li><a href="../../ledger.html?view=photos">Photo Search</a></li><li><a href="../../memes.html">Memes</a></li><li><a href="../../x/">X Archive</a></li><li><a href="../../newsroom.html">THE SIGNAL</a></li><li><a href="../../album.html">The Red Pill Album</a></li></ul>
     </nav>
-    <nav class="sf-col" aria-label="support the mission">
+    <nav class="sf-col" aria-label="Support the site, keep it free">
       <h2>Support</h2>
-      <ul><li><a href="../../sponsor.html">Rubberduck Business &amp;<br>Service Sponsors</a></li><li><a href="../../#stores">Rubber Duck Merch &amp; Exchange Mall</a></li><li><a href="https://rubberduck41.gumroad.com/l/ttmhx" target="_blank" rel="noopener">The book (Gumroad)</a></li><li><a href="https://buymeacoffee.com/re7l3hzgju/membership" target="_blank" rel="noopener">become a member</a></li><li><a href="https://buymeacoffee.com/re7l3hzgju" target="_blank" rel="noopener">support the mission</a></li></ul>
+      <ul><li><a href="../../sponsor.html">Rubberduck Business &amp;<br>Service Sponsors</a></li><li><a href="../../#stores">Rubber Duck Merch &amp; Exchange Mall</a></li><li><a href="https://rubberduck41.gumroad.com/l/ttmhx" target="_blank" rel="noopener">The book (Gumroad)</a></li><li><a href="https://buymeacoffee.com/re7l3hzgju/membership" target="_blank" rel="noopener">become a member</a></li><li><a href="https://buymeacoffee.com/re7l3hzgju" target="_blank" rel="noopener">Support the site, keep it free</a></li></ul>
     </nav>
     <div class="sf-col">
       <h2>Contact</h2>
@@ -495,13 +495,13 @@ def article_page(item, iso):
 <h2>sources</h2>
 {cites_html}
 <p>keep your eyes open, check the receipts and the timestamps before you accept a headline, and browse the full archive in the <a href="https://therubberduck.net/newsroom.html">THE SIGNAL newsroom</a>.</p>
-<p>support the mission.</p>
+<p>Support the site, keep it free.</p>
 </div>
-<aside class="ds-support" id="ds-support" aria-label="support the mission">
+<aside class="ds-support" id="ds-support" aria-label="Support the site, keep it free">
   <img class="ds-support-coin" src="../../assets/trd/img/mission-coin-320.webp?v=20261122a" width="56" height="56" alt="" decoding="async">
   <div class="ds-support-copy">
     <p class="ds-support-p">support keeps this site and the record standing, so the mission continues.</p>
-    <a class="ds-support-go" href="https://buymeacoffee.com/re7l3hzgju" target="_blank" rel="noopener">support the mission</a>
+    <a class="ds-support-go" href="https://buymeacoffee.com/re7l3hzgju" target="_blank" rel="noopener">Support the site, keep it free</a>
   </div>
 </aside>
 <section class="dx-share" aria-label="Share this piece"><p class="dx-share-h">Share this dispatch <small>Front page · platforms below</small></p><div class="dx-share-row" data-share-id="{e(slug)}" data-share-page="{url}" data-share-card="{img}" data-share-label="Share {e(headline)}" data-share-text="{e(headline)} · The Rubber Duck™"></div></section><p class="after"><a href="../../newsroom.html">&lsaquo; Back to THE SIGNAL</a></p></article>

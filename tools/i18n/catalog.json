@@ -323,14 +323,14 @@
     "ja": "アーカイブを支援する",
     "en-au": "Support the archive"
   },
-  "support the mission": {
-    "fr": "Soutenir la mission",
-    "fr-ca": "Soutenir la mission",
-    "de": "Die Mission unterstützen",
-    "es": "Apoya la misión",
-    "nl": "Steun de missie",
-    "ja": "ミッションを支援する",
-    "en-au": "support the mission"
+  "Support the site, keep it free": {
+    "fr": "Soutenez le site, gardez-le gratuit",
+    "fr-ca": "Soutenez le site, gardez-le gratuit",
+    "de": "Unterstützen Sie die Website, halten Sie sie kostenlos",
+    "es": "Apoya el sitio, mantenlo gratis",
+    "nl": "Steun de site, houd hem gratis",
+    "ja": "サイトを支援して、無料のまま維持しましょう",
+    "en-au": "Support the site, keep it free"
   },
   "See monthly options": {
     "es": "Ver opciones mensuales",
@@ -403,15 +403,6 @@
     "nl": "De hardcover, op Gumroad",
     "ja": "ハードカバー、Gumroadで",
     "en-au": "The hardcover, on Gumroad"
-  },
-  "Support my mission": {
-    "es": "Apoya mi misión",
-    "fr": "Soutenir ma mission",
-    "fr-ca": "Soutenir ma mission",
-    "de": "Meine Mission unterstützen",
-    "nl": "Steun mijn missie",
-    "ja": "私のミッションを支援する",
-    "en-au": "Support my mission"
   },
   "Any amount, one time": {
     "es": "Cualquier cantidad, una sola vez",
@@ -512,14 +503,14 @@
     "ja": "キャップ · Tシャツ · 本 · サイン入り",
     "en-au": "Caps · Tees · The Book · Signed Pieces"
   },
-  "every order supports the mission. Tap any card to flip it over. We ship to US addresses only. Questions about an order? Email": {
-    "fr": "chaque commande soutient la mission. Touchez une carte pour la retourner. Nous livrons uniquement aux adresses aux États-Unis. Une question sur une commande ? Écrivez à",
-    "fr-ca": "chaque commande soutient la mission. Touchez une carte pour la retourner. Nous livrons uniquement aux adresses aux États-Unis. Une question sur une commande ? Écrivez à",
-    "de": "Jede Bestellung unterstützt die Mission. Tippe auf eine Karte, um sie umzudrehen. Wir versenden nur an US-Adressen. Fragen zu einer Bestellung? Schreib an",
-    "es": "cada pedido apoya la misión. Toca cualquier tarjeta para darle la vuelta. Enviamos solo a direcciones de EE. UU. ¿Dudas sobre un pedido? Escribe a",
-    "nl": "elke bestelling steunt de missie. Tik op een kaart om hem om te draaien. We verzenden alleen naar adressen in de VS. Vragen over een bestelling? Mail",
-    "ja": "すべてのご注文がミッションを支援します。カードをタップすると裏返ります。発送は米国内の住所のみです。ご注文の質問はメールで",
-    "en-au": "every order supports the mission. Tap any card to flip it over. Prices are in US dollars (USD). This shop lists US shipping only; delivery to Australia is not offered on these pages. Questions about an order? Email"
+  "Supporting the site keeps it free — every order helps. Tap any card to flip it over. We ship to US addresses only. Questions about an order? Email": {
+    "fr": "Soutenir le site permet de le maintenir gratuit : chaque commande aide. Touchez une carte pour la retourner. Nous livrons uniquement aux adresses aux États-Unis. Une question sur une commande ? Écrivez à",
+    "fr-ca": "Soutenir le site permet de le maintenir gratuit : chaque commande aide. Touchez une carte pour la retourner. Nous livrons uniquement aux adresses aux États-Unis. Une question sur une commande ? Écrivez à",
+    "de": "Das Unterstützen der Website hält sie kostenlos — jede Bestellung hilft. Tippe auf eine Karte, um sie umzudrehen. Wir versenden nur an US-Adressen. Fragen zu einer Bestellung? Schreib an",
+    "es": "Apoyar el sitio lo mantiene gratis: cada pedido ayuda. Toca cualquier tarjeta para darle la vuelta. Enviamos solo a direcciones de EE. UU. ¿Dudas sobre un pedido? Escribe a",
+    "nl": "Door de site te steunen blijft deze gratis — elke bestelling helpt. Tik op een kaart om hem om te draaien. We verzenden alleen naar adressen in de VS. Vragen over een bestelling? Mail",
+    "ja": "サイトを支援することで、サイトを無料に保てます。すべてのご注文が力になります。カードをタップすると裏返ります。発送は米国内の住所のみです。ご注文の質問はメールで",
+    "en-au": "Supporting the site keeps it free — every order helps. Tap any card to flip it over. Prices are in US dollars (USD). This shop lists US shipping only; delivery to Australia is not offered on these pages. Questions about an order? Email"
   },
   "Made to order": {
     "es": "Hecho por encargo",
