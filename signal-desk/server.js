@@ -1,0 +1,651 @@
+import { createServer } from "node:http";
+import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { spawn } from "node:child_process";
+import { randomBytes, randomUUID, timingSafeEqual, createHmac } from "node:crypto";
+import { sql } from "./lib/db.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const LOCAL_ROOT = path.resolve(__dirname, "..");
+const PUBLIC = path.join(__dirname, "public");
+const PORT = Number(process.env.PORT || 8788);
+const SITE_REPO = "https://github.com/mikemartoe/therubberduck.net.git";
+const CHECKOUT = process.env.SIGNAL_SITE_CHECKOUT || "/tmp/therubberduck-site";
+
+const MIME = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".gif": "image/gif",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".svg": "image/svg+xml",
+  ".ico": "image/x-icon",
+  ".woff2": "font/woff2",
+};
+
+function send(res, status, body, headers = {}) {
+  const payload = Buffer.isBuffer(body) ? body : Buffer.from(body ?? "");
+  res.writeHead(status, {
+    "X-Robots-Tag": "noindex, nofollow, noarchive",
+    "Cache-Control": "no-store",
+    "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff",
+    ...headers,
+  });
+  res.end(payload);
+}
+
+function json(res, status, obj) {
+  send(res, status, JSON.stringify(obj), { "content-type": "application/json; charset=utf-8" });
+}
+
+async function readBody(req, limit = 80 * 1024 * 1024) {
+  const chunks = [];
+  let n = 0;
+  for await (const chunk of req) {
+    n += chunk.length;
+    if (n > limit) throw Object.assign(new Error("too large"), { status: 413 });
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks);
+}
+
+function safeEqual(a, b) {
+  const aa = Buffer.from(String(a || ""));
+  const bb = Buffer.from(String(b || ""));
+  if (aa.length !== bb.length) {
+    timingSafeEqual(Buffer.alloc(32), Buffer.alloc(32));
+    return false;
+  }
+  return timingSafeEqual(aa, bb);
+}
+
+async function getSecret(name) {
+  const envName = name;
+  if (process.env[envName]) return process.env[envName];
+  const rows = await sql("select value from app_secrets where name = $1", [name]);
+  if (rows[0]?.value) return rows[0].value;
+  const value = randomBytes(32).toString("hex");
+  await sql("insert into app_secrets (name, value) values ($1, $2) on conflict (name) do nothing", [name, value]);
+  const again = await sql("select value from app_secrets where name = $1", [name]);
+  return again[0].value;
+}
+
+async function identityOf(req) {
+  try {
+    const mod = await import("./cursor/identity.js");
+    return mod.getIdentity(req);
+  } catch {
+    return { verified: false, reason: "identity_unavailable" };
+  }
+}
+
+async function authorized(req) {
+  const ident = await identityOf(req);
+  if (ident.verified) return { ok: true, via: "identity", ident };
+  const draftToken = await getSecret("SIGNAL_DRAFT_TOKEN");
+  const auth = req.headers.authorization || "";
+  if (auth.startsWith("Bearer ") && safeEqual(auth.slice(7), draftToken)) {
+    return { ok: true, via: "draft-token" };
+  }
+  const cookie = String(req.headers.cookie || "");
+  const m = cookie.match(/(?:^|; )trd_signal_desk=([^;]*)/);
+  if (m) {
+    const session = await getSecret("SIGNAL_SESSION_SECRET");
+    const expect = createHmac("sha256", session).update("duck-editor-v1").digest("hex");
+    if (safeEqual(decodeURIComponent(m[1]), expect)) return { ok: true, via: "session" };
+  }
+  // Local desk on this machine: the published private gate is not in front.
+  if (!process.env.CURSOR_APP_ID && process.env.SIGNAL_DESK_LOCAL === "1") {
+    return { ok: true, via: "local" };
+  }
+  return { ok: false };
+}
+
+function slugify(text) {
+  return String(text || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80) || "article";
+}
+
+function safeSlug(slug) {
+  const s = String(slug || "").trim();
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s) || s.length > 80) {
+    const err = new Error("bad slug");
+    err.status = 400;
+    throw err;
+  }
+  return s;
+}
+
+const ALLOWED_UPLOADS = new Map([
+  ["image/jpeg", "jpg"],
+  ["image/png", "png"],
+  ["image/webp", "webp"],
+  ["image/gif", "gif"],
+  ["video/mp4", "mp4"],
+  ["video/webm", "webm"],
+  ["video/quicktime", "mov"],
+]);
+
+function sniffUpload(buf, declared) {
+  const type = String(declared || "").split(";")[0].trim().toLowerCase();
+  if (!ALLOWED_UPLOADS.has(type)) return "";
+  if (type === "image/jpeg" && buf[0] === 0xff && buf[1] === 0xd8) return type;
+  if (type === "image/png" && buf.slice(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return type;
+  if (type === "image/gif" && buf.slice(0, 3).toString() === "GIF") return type;
+  if (type === "image/webp" && buf.slice(0, 4).toString() === "RIFF" && buf.slice(8, 12).toString() === "WEBP") return type;
+  if ((type === "video/mp4" || type === "video/quicktime") && buf.slice(4, 8).toString() === "ftyp") return type;
+  if (type === "video/webm" && buf[0] === 0x1a && buf[1] === 0x45) return type;
+  return "";
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function scrubHtml(value) {
+  const allowed = new Set(["p", "br", "strong", "b", "em", "i", "a", "ul", "ol", "li"]);
+  const src = String(value || "");
+  let out = "";
+  const re = /<\/?([a-zA-Z][a-zA-Z0-9]*)\b([^>]*)>|([^<]+)|</g;
+  let m;
+  while ((m = re.exec(src))) {
+    if (m[3] != null) {
+      out += escapeHtml(m[3]);
+      continue;
+    }
+    if (!m[1]) {
+      out += "&lt;";
+      continue;
+    }
+    const tag = m[1].toLowerCase();
+    const closing = m[0].startsWith("</");
+    if (!allowed.has(tag)) continue;
+    if (tag === "br") {
+      out += "<br>";
+      continue;
+    }
+    if (closing) {
+      out += `</${tag}>`;
+      continue;
+    }
+    if (tag === "a") {
+      const hrefMatch = m[2].match(/\bhref\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/i);
+      const href = hrefMatch ? (hrefMatch[2] || hrefMatch[3] || hrefMatch[4] || "") : "";
+      if (/^(https:\/\/|\/|#)/i.test(href) && !/javascript:/i.test(href)) {
+        out += `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">`;
+      } else {
+        out += "<a>";
+      }
+      continue;
+    }
+    out += `<${tag}>`;
+  }
+  return out;
+}
+
+function safeDraftId(id) {
+  const s = String(id || "");
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(s)) {
+    const err = new Error("bad draft");
+    err.status = 400;
+    throw err;
+  }
+  return s;
+}
+
+function allowedEmbedUrl(url) {
+  try {
+    const u = new URL(String(url || ""));
+    if (u.protocol !== "https:") return "";
+    const host = u.hostname.replace(/^www\./, "");
+    const ok = new Set(["x.com", "twitter.com", "truthsocial.com", "youtube.com", "youtu.be", "youtube-nocookie.com", "rumble.com"]);
+    return ok.has(host) ? u.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
+function sanitizeDoc(doc) {
+  const clean = emptyDoc(doc || {});
+  clean.slug = safeSlug(clean.slug || slugify(clean.headline) || "draft");
+  delete clean.id;
+  clean.headline = String(clean.headline || "");
+  clean.dek = String(clean.dek || "");
+  if (clean.hero && clean.hero.src && !/^(\/api\/media\/[0-9a-f-]{36}|(?:cite\/)?[A-Za-z0-9._-]+)$/i.test(String(clean.hero.src))) {
+    clean.hero.src = "";
+  }
+  clean.blocks = (clean.blocks || []).map((block) => {
+    const next = { ...block };
+    if (next.html) next.html = scrubHtml(next.html);
+    if (next.caption_html) next.caption_html = scrubHtml(next.caption_html);
+    if (next.type === "embed") next.url = allowedEmbedUrl(next.url);
+    else if (next.url) next.url = allowedEmbedUrl(next.url);
+    if (next.href && !/^https:\/\//i.test(next.href)) next.href = "";
+    if (next.src && !/^(\/api\/media\/[0-9a-f-]{36}|(?:cite\/)?[A-Za-z0-9._-]+)$/i.test(String(next.src))) next.src = "";
+    if (Array.isArray(next.items)) next.items = next.items.map((item) => scrubHtml(typeof item === "string" ? item : item?.html || ""));
+    return next;
+  });
+  return clean;
+}
+
+function emptyDoc(partial = {}) {
+  const headline = partial.headline || "";
+  return {
+    slug: partial.slug || slugify(headline) || "draft",
+    headline,
+    dek: partial.dek || "",
+    status: partial.status || "reported claim",
+    article_published: partial.article_published || "",
+    updated: "",
+    hero_v: partial.hero_v || "ed1",
+    hero: partial.hero || { src: "", alt: "", caption: "" },
+    blocks: partial.blocks || [{ type: "p", html: "" }],
+    citations: partial.citations || [],
+    kind: "breaking",
+    ...partial,
+  };
+}
+
+async function listPublished() {
+  const root = await siteRoot();
+  const dir = path.join(root, "newsroom");
+  const { readdir } = await import("node:fs/promises");
+  const names = await readdir(dir, { withFileTypes: true });
+  const out = [];
+  for (const ent of names) {
+    if (!ent.isDirectory()) continue;
+    const index = path.join(dir, ent.name, "index.html");
+    if (!existsSync(index)) continue;
+    const html = await readFile(index, "utf8");
+    const h1 = html.match(/<h1 class="asis">(.*?)<\/h1>/s);
+    const published = html.match(/article:published_time" content="([^"]+)"/);
+    const rawTitle = h1 ? h1[1].replace(/<[^>]+>/g, "") : ent.name;
+    out.push({
+      slug: ent.name,
+      headline: rawTitle
+        .replace(/&quot;/g, '"')
+        .replace(/&#x27;/g, "'")
+        .replace(/&#39;/g, "'")
+        .replace(/&amp;/g, "&")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">"),
+      published: published ? published[1] : "",
+      editable: existsSync(path.join(dir, ent.name, "article.json")),
+      live: true,
+    });
+  }
+  out.sort((a, b) => String(b.published).localeCompare(String(a.published)));
+  return out;
+}
+
+async function loadPublishedDoc(slug) {
+  slug = safeSlug(slug);
+  const root = await siteRoot();
+  const articleJson = path.join(root, "newsroom", slug, "article.json");
+  if (existsSync(articleJson)) {
+    return JSON.parse(await readFile(articleJson, "utf8"));
+  }
+  const extracted = await runPython(["tools/newsroom-editor.py", "extract", slug, "--out", `/tmp/extract-${slug}.json`], {}, root);
+  return JSON.parse(await readFile(`/tmp/extract-${slug}.json`, "utf8"));
+}
+
+function githubToken() {
+  return (process.env.GITHUB_TOKEN || "").trim();
+}
+
+function gitAuthEnv() {
+  const token = githubToken();
+  if (!token) return process.env;
+  return {
+    ...process.env,
+    GIT_TERMINAL_PROMPT: "0",
+    GIT_CONFIG_COUNT: "1",
+    GIT_CONFIG_KEY_0: "http.https://github.com/.extraheader",
+    GIT_CONFIG_VALUE_0: "AUTHORIZATION: bearer " + token,
+  };
+}
+
+async function ensurePillow() {
+  try {
+    await runCmd("python3", ["-c", "from PIL import Image"]);
+  } catch {
+    await runCmd("python3", ["-m", "pip", "install", "--quiet", "pillow"]);
+  }
+}
+
+async function overlayBuilders(root) {
+  const dest = path.join(root, "tools");
+  await mkdir(dest, { recursive: true });
+  for (const name of ["newsroom-editor.py", "newsroom-breaking.py"]) {
+    const src = path.join(__dirname, "builder", name);
+    if (existsSync(src)) await writeFile(path.join(dest, name), await readFile(src));
+  }
+}
+
+let checkoutReadyAt = 0;
+
+async function siteRoot() {
+  if (existsSync(path.join(LOCAL_ROOT, "newsroom", "breaking.json")) && !process.env.CURSOR_APP_ID) {
+    return LOCAL_ROOT;
+  }
+  await syncCheckout(false);
+  return CHECKOUT;
+}
+
+async function syncCheckout(force = false) {
+  const fresh = existsSync(path.join(CHECKOUT, ".git")) && Date.now() - checkoutReadyAt < 60000;
+  if (!force && fresh) {
+    await overlayBuilders(CHECKOUT);
+    return CHECKOUT;
+  }
+  const env = gitAuthEnv();
+  if (!existsSync(path.join(CHECKOUT, ".git"))) {
+    await rm(CHECKOUT, { recursive: true, force: true });
+    await runCmd("git", ["clone", "--depth", "1", "--branch", "main", SITE_REPO, CHECKOUT], { env });
+  } else {
+    await runCmd("git", ["fetch", "origin", "main"], { cwd: CHECKOUT, env });
+    await runCmd("git", ["checkout", "-B", "main", "origin/main"], { cwd: CHECKOUT, env });
+    await runCmd("git", ["reset", "--hard", "origin/main"], { cwd: CHECKOUT, env });
+  }
+  await overlayBuilders(CHECKOUT);
+  checkoutReadyAt = Date.now();
+  return CHECKOUT;
+}
+
+function runCmd(cmd, args, opts = {}) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(cmd, args, { cwd: opts.cwd || LOCAL_ROOT, env: opts.env || process.env });
+    let out = "";
+    let err = "";
+    child.stdout.on("data", (d) => { out += d; });
+    child.stderr.on("data", (d) => { err += d; });
+    child.on("close", (code) => {
+      if (code === 0) resolve(out);
+      else reject(new Error((err || out || `${cmd} exited ${code}`).replace(/bearer [A-Za-z0-9._-]+/gi, "bearer [redacted]")));
+    });
+  });
+}
+
+function runPython(args, extraEnv = {}, cwd = LOCAL_ROOT) {
+  return new Promise((resolve, reject) => {
+    const child = spawn("python3", args, { cwd, env: { ...process.env, ...extraEnv } });
+    let out = "";
+    let err = "";
+    child.stdout.on("data", (d) => { out += d; });
+    child.stderr.on("data", (d) => { err += d; });
+    child.on("close", (code) => {
+      if (code === 0) resolve(out);
+      else reject(new Error(err || out || `python exited ${code}`));
+    });
+  });
+}
+
+async function materializeMedia(doc, draftId) {
+  const mediaDir = path.join("/tmp", "signal-media", draftId);
+  await mkdir(mediaDir, { recursive: true });
+  const rows = await sql("select id, filename, content_type, bytes from media where draft_id = $1", [draftId]);
+  for (const row of rows) {
+    const buf = Buffer.isBuffer(row.bytes) ? row.bytes : Buffer.from(row.bytes);
+    await writeFile(path.join(mediaDir, row.filename), buf);
+  }
+  const rewrite = (src) => {
+    if (!src) return src;
+    const m = String(src).match(/\/api\/media\/([^/?#]+)/);
+    if (!m) return src;
+    const hit = rows.find((r) => r.id === m[1]);
+    return hit ? hit.filename : src;
+  };
+  if (doc.hero?.src) doc.hero.src = rewrite(doc.hero.src);
+  for (const block of doc.blocks || []) {
+    if (block.src) block.src = rewrite(block.src);
+    if (block.screenshot) block.screenshot = rewrite(block.screenshot);
+  }
+  return mediaDir;
+}
+
+async function publishDraft(draft, action) {
+  const jobId = randomUUID();
+  await sql(
+    "insert into publish_jobs (id, draft_id, action, state) values ($1, $2, $3, 'running')",
+    [jobId, draft.id, action],
+  );
+  try {
+    if (process.env.CURSOR_APP_ID) await syncCheckout(true);
+    const root = await siteRoot();
+    await ensurePillow();
+    if (action === "unpublish") {
+      const slug = safeSlug(draft.slug);
+      await runPython(["tools/newsroom-editor.py", "unpublish", slug], {}, root);
+      await sql("update drafts set status = 'draft', updated_at = now() where id = $1", [draft.id]);
+      const pushed = await gitCommit(root, `Unpublish THE SIGNAL article ${draft.slug}`);
+      await sql("update publish_jobs set state = 'done', detail = $2, updated_at = now() where id = $1", [jobId, JSON.stringify(pushed)]);
+      return { slug: draft.slug, unpublished: true, ...pushed };
+    }
+    const doc = sanitizeDoc(typeof draft.doc === "string" ? JSON.parse(draft.doc) : draft.doc);
+    const mediaDir = await materializeMedia(doc, draft.id);
+    const tmp = `/tmp/signal-publish-${draft.id}.json`;
+    await writeFile(tmp, JSON.stringify(doc, null, 2));
+    const out = await runPython(["tools/newsroom-editor.py", "publish", tmp, "--media", mediaDir], {}, root);
+    const line = out.trim().split("\n").filter(Boolean).pop();
+    await sql("update drafts set status = 'published', slug = $2, doc = $3::jsonb, updated_at = now() where id = $1", [
+      draft.id,
+      doc.slug,
+      JSON.stringify(doc),
+    ]);
+    const pushed = await gitCommit(root, `Publish THE SIGNAL article ${doc.slug}`);
+    await sql("update publish_jobs set state = 'done', detail = $2, updated_at = now() where id = $1", [jobId, out.trim()]);
+    return { ...JSON.parse(line), ...pushed };
+  } catch (error) {
+    await sql("update publish_jobs set state = 'error', detail = $2, updated_at = now() where id = $1", [
+      jobId,
+      String(error.message || error),
+    ]);
+    throw error;
+  }
+}
+
+async function gitCommit(root, message) {
+  const live = Boolean(process.env.CURSOR_APP_ID) || process.env.SIGNAL_GIT_PUBLISH === "1";
+  if (!live) return { pushed: false, reason: "local publish only" };
+  if (!githubToken()) throw new Error("GITHUB_TOKEN is required to publish to main");
+  const env = gitAuthEnv();
+  await runCmd("git", ["config", "user.name", "The Rubber Duck"], { cwd: root, env });
+  await runCmd("git", ["config", "user.email", "noreply@therubberduck.net"], { cwd: root, env });
+  await runCmd("git", ["add", "-A", "newsroom", "newsroom.html", "sitemaps", "llms.txt", "llms-full.txt", "sitemap.xml", "assets/search/site-index.json", "assets/search/site-index.v.json", "sw.js", "tools/newsroom-editor.py", "tools/newsroom-breaking.py"], { cwd: root, env });
+  const status = await runCmd("git", ["status", "--porcelain"], { cwd: root, env });
+  if (!status.trim()) return { pushed: false, reason: "nothing to commit" };
+  await runCmd("git", ["commit", "-m", message], { cwd: root, env });
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    try {
+      await runCmd("git", ["push", "origin", "HEAD:main"], { cwd: root, env });
+      const sha = (await runCmd("git", ["rev-parse", "HEAD"], { cwd: root, env })).trim();
+      return { pushed: true, sha };
+    } catch (error) {
+      if (attempt === 5) throw error;
+      await runCmd("git", ["fetch", "origin", "main"], { cwd: root, env });
+      await runCmd("git", ["pull", "--rebase", "origin", "main"], { cwd: root, env });
+    }
+  }
+}
+
+async function serveStatic(req, res, url) {
+  let rel = url.pathname === "/" ? "/index.html" : url.pathname;
+  if (rel === "/edit" || rel.startsWith("/edit/")) rel = "/index.html";
+  const file = path.normalize(path.join(PUBLIC, rel));
+  if (!file.startsWith(PUBLIC)) return send(res, 403, "forbidden");
+  if (existsSync(file) && path.extname(file)) {
+    const ext = path.extname(file);
+    return send(res, 200, await readFile(file), { "content-type": MIME[ext] || "application/octet-stream" });
+  }
+  // Site assets for the live template preview.
+  const root = await siteRoot();
+  const siteFile = path.normalize(path.join(root, url.pathname));
+  if (siteFile.startsWith(root) && existsSync(siteFile) && !siteFile.includes("signal-desk")) {
+    const ext = path.extname(siteFile);
+    return send(res, 200, await readFile(siteFile), { "content-type": MIME[ext] || "application/octet-stream" });
+  }
+  send(res, 404, "not found");
+}
+
+async function handleApi(req, res, url) {
+  const auth = await authorized(req);
+  if (url.pathname === "/api/health") return json(res, 200, { ok: true, github: Boolean(githubToken()) });
+  if (url.pathname === "/api/session" && req.method === "GET") {
+    return json(res, 200, { signedIn: auth.ok, via: auth.via || null });
+  }
+  if (!auth.ok) return json(res, 401, { error: "sign in required" });
+
+  if (url.pathname === "/api/drafts" && req.method === "GET") {
+    const drafts = await sql("select id, slug, status, doc, created_at, updated_at from drafts order by updated_at desc");
+    const published = await listPublished();
+    return json(res, 200, {
+      drafts: drafts.map((d) => {
+        const doc = typeof d.doc === "string" ? JSON.parse(d.doc) : d.doc;
+        return { id: d.id, slug: d.slug, status: d.status, headline: doc.headline || d.slug, updated_at: d.updated_at };
+      }),
+      published,
+    });
+  }
+
+  if (url.pathname === "/api/drafts" && req.method === "POST") {
+    const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+    const count = await sql("select count(*)::int as n from drafts");
+    if ((count[0]?.n || 0) >= 100) return json(res, 413, { error: "too many drafts" });
+    const id = randomUUID();
+    const doc = sanitizeDoc(body.doc || body);
+    const slug = doc.slug;
+    await sql(
+      `insert into drafts (id, slug, status, doc) values ($1, $2, 'draft', $3::jsonb)`,
+      [id, slug, JSON.stringify(doc)],
+    );
+    return json(res, 200, { id, slug, editor: `/edit/${id}`, doc });
+  }
+
+  const draftMatch = url.pathname.match(/^\/api\/drafts\/([^/]+)$/);
+  if (draftMatch && req.method === "GET") {
+    const draftId = safeDraftId(draftMatch[1]);
+    const rows = await sql("select * from drafts where id = $1", [draftId]);
+    if (!rows[0]) return json(res, 404, { error: "not found" });
+    const doc = sanitizeDoc(typeof rows[0].doc === "string" ? JSON.parse(rows[0].doc) : rows[0].doc);
+    return json(res, 200, { id: rows[0].id, slug: rows[0].slug, status: rows[0].status, doc });
+  }
+  if (draftMatch && req.method === "PUT") {
+    const draftId = safeDraftId(draftMatch[1]);
+    const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+    const doc = sanitizeDoc(body.doc || body);
+    await sql("update drafts set slug = $2, doc = $3::jsonb, status = 'draft', updated_at = now() where id = $1", [
+      draftId,
+      doc.slug,
+      JSON.stringify(doc),
+    ]);
+    return json(res, 200, { ok: true, id: draftMatch[1], saved: true });
+  }
+
+  const openPub = url.pathname.match(/^\/api\/published\/([^/]+)$/);
+  if (openPub && req.method === "GET") {
+    const slug = safeSlug(decodeURIComponent(openPub[1]));
+    const doc = sanitizeDoc(await loadPublishedDoc(slug));
+    const existing = await sql("select id from drafts where slug = $1 order by updated_at desc limit 1", [slug]);
+    const id = existing[0]?.id || randomUUID();
+    await sql(
+      `insert into drafts (id, slug, status, doc) values ($1, $2, 'published', $3::jsonb)
+       on conflict (id) do update set doc = excluded.doc, status = 'published', updated_at = now()`,
+      [id, slug, JSON.stringify(doc)],
+    );
+    return json(res, 200, { id, slug, status: "published", doc, editor: `/edit/${id}` });
+  }
+
+  if (url.pathname === "/api/upload" && req.method === "POST") {
+    const draftId = safeDraftId(url.searchParams.get("draft") || "");
+    const bytes = await readBody(req, 40 * 1024 * 1024);
+    const contentType = sniffUpload(bytes, req.headers["content-type"]);
+    if (!contentType) return json(res, 415, { error: "only photos and videos can be uploaded" });
+    const count = await sql("select count(*)::int as n from media where draft_id = $1", [draftId]);
+    if ((count[0]?.n || 0) >= 40) return json(res, 413, { error: "too many files on this draft" });
+    const ext = ALLOWED_UPLOADS.get(contentType);
+    const filename = `upload-${randomUUID()}.${ext}`;
+    const id = randomUUID();
+    await sql(
+      "insert into media (id, draft_id, filename, content_type, bytes) values ($1, $2, $3, $4, $5)",
+      [id, draftId, filename, contentType, bytes],
+    );
+    return json(res, 200, { id, url: `/api/media/${id}`, filename });
+  }
+
+  const mediaMatch = url.pathname.match(/^\/api\/media\/([^/]+)$/);
+  if (mediaMatch && req.method === "GET") {
+    const rows = await sql("select content_type, bytes from media where id = $1", [safeDraftId(mediaMatch[1])]);
+    if (!rows[0]) return send(res, 404, "missing");
+    const buf = Buffer.isBuffer(rows[0].bytes) ? rows[0].bytes : Buffer.from(rows[0].bytes);
+    const type = ALLOWED_UPLOADS.has(rows[0].content_type) ? rows[0].content_type : "application/octet-stream";
+    return send(res, 200, buf, {
+      "content-type": type,
+      "X-Content-Type-Options": "nosniff",
+      "Content-Disposition": "inline",
+      "Cache-Control": "private, max-age=60",
+    });
+  }
+
+  const pubMatch = url.pathname.match(/^\/api\/drafts\/([^/]+)\/publish$/);
+  if (pubMatch && req.method === "POST") {
+    const rows = await sql("select * from drafts where id = $1", [safeDraftId(pubMatch[1])]);
+    if (!rows[0]) return json(res, 404, { error: "not found" });
+    const result = await publishDraft(rows[0], "publish");
+    return json(res, 200, result);
+  }
+  const unpubMatch = url.pathname.match(/^\/api\/drafts\/([^/]+)\/unpublish$/);
+  if (unpubMatch && req.method === "POST") {
+    const rows = await sql("select * from drafts where id = $1", [safeDraftId(unpubMatch[1])]);
+    if (!rows[0]) return json(res, 404, { error: "not found" });
+    const result = await publishDraft(rows[0], "unpublish");
+    return json(res, 200, result);
+  }
+
+  if (url.pathname === "/api/preview" && req.method === "POST") {
+    const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+    const tmp = `/tmp/signal-preview-${randomUUID()}.json`;
+    await writeFile(tmp, JSON.stringify(sanitizeDoc(body.doc || body)));
+    const html = await runPython(["tools/newsroom-editor.py", "render", tmp, "--preview"], {}, await siteRoot());
+    return send(res, 200, html, { "content-type": "text/html; charset=utf-8" });
+  }
+
+  json(res, 404, { error: "not found" });
+}
+
+const server = createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
+    if (url.pathname.startsWith("/api/")) return await handleApi(req, res, url);
+    if (url.pathname.startsWith("/assets/") || url.pathname === "/favicon.ico" || url.pathname.startsWith("/favicon")) {
+      return await serveStatic(req, res, url);
+    }
+    if (url.pathname.startsWith("/newsroom/")) {
+      const auth = await authorized(req);
+      if (!auth.ok) return send(res, 401, "sign in required", { "content-type": "text/plain; charset=utf-8" });
+      return await serveStatic(req, res, url);
+    }
+    const auth = await authorized(req);
+    if (!auth.ok && url.pathname !== "/health") {
+      return send(res, 401, "sign in required", { "content-type": "text/plain; charset=utf-8" });
+    }
+    return await serveStatic(req, res, url);
+  } catch (error) {
+    json(res, error.status || 500, { error: String(error.message || error) });
+  }
+});
+
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`THE SIGNAL desk on http://127.0.0.1:${PORT}`);
+});
