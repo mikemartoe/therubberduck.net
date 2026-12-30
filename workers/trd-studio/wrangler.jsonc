@@ -1,0 +1,33 @@
+{
+  "name": "trd-studio",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-30",
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  },
+  "routes": [
+    { "pattern": "therubberduck.net/studio*", "zone_name": "therubberduck.net" },
+    { "pattern": "therubberduck.net/api/studio*", "zone_name": "therubberduck.net" },
+    { "pattern": "www.therubberduck.net/studio*", "zone_name": "therubberduck.net" },
+    { "pattern": "www.therubberduck.net/api/studio*", "zone_name": "therubberduck.net" }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "vars": {
+    "RP_ID": "therubberduck.net",
+    "WEBAUTHN_ORIGIN": "https://therubberduck.net",
+    "PREVIEW_ASSET_BASE": "https://therubberduck.net",
+    "GITHUB_REPO": "mikemartoe/therubberduck.net"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "trd-studio",
+      "database_id": "00000000-0000-4000-8000-00000000stud"
+    }
+  ]
+}
