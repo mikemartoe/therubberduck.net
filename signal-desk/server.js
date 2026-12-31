@@ -205,6 +205,39 @@ function safeHeroV(value) {
   return /^[A-Za-z0-9._-]{1,24}$/.test(s) ? s : "ed1";
 }
 
+function safeMediaRef(src) {
+  const s = String(src || "");
+  return /^(\/api\/media\/[0-9a-f-]{36}|(?:cite\/)?[A-Za-z0-9._-]+)$/i.test(s) ? s : "";
+}
+
+function plainField(value, max = 500) {
+  return String(value || "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").slice(0, max);
+}
+
+function safeHttpsUrl(url) {
+  try {
+    const u = new URL(String(url || ""));
+    return u.protocol === "https:" ? u.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
+function sanitizeCite(cite) {
+  const next = { ...(cite || {}) };
+  next.outlet = plainField(next.outlet, 200);
+  next.title = plainField(next.title, 400);
+  next.published = plainField(next.published, 80);
+  next.excerpt = plainField(next.excerpt || next.text || "", 2000);
+  next.alt = plainField(next.alt, 300);
+  next.url = safeHttpsUrl(next.url);
+  if (next.screenshot) next.screenshot = safeMediaRef(next.screenshot);
+  if (next.src) next.src = safeMediaRef(next.src);
+  delete next.file;
+  delete next.text;
+  return next;
+}
+
 function safeDraftId(id) {
   const s = String(id || "");
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(s)) {
@@ -236,17 +269,28 @@ function sanitizeDoc(doc) {
   clean.article_published = safeIso(clean.article_published);
   clean.updated = safeIso(clean.updated);
   clean.hero_v = safeHeroV(clean.hero_v);
-  if (clean.hero && clean.hero.src && !/^(\/api\/media\/[0-9a-f-]{36}|(?:cite\/)?[A-Za-z0-9._-]+)$/i.test(String(clean.hero.src))) {
-    clean.hero.src = "";
-  }
+  clean.hero = { ...(clean.hero || {}) };
+  clean.hero.src = safeMediaRef(clean.hero.src);
+  clean.hero.preview_src = safeMediaRef(clean.hero.preview_src);
+  clean.hero.alt = plainField(clean.hero.alt, 300);
+  clean.hero.caption = plainField(clean.hero.caption, 500);
+  delete clean.hero.file;
+  clean.citations = (clean.citations || []).map(sanitizeCite);
   clean.blocks = (clean.blocks || []).map((block) => {
     const next = { ...block };
     if (next.html) next.html = scrubHtml(next.html);
     if (next.caption_html) next.caption_html = scrubHtml(next.caption_html);
     if (next.type === "embed") next.url = allowedEmbedUrl(next.url);
-    else if (next.url) next.url = allowedEmbedUrl(next.url);
+    else if (next.url) next.url = next.type === "citation" || next.type === "source" ? safeHttpsUrl(next.url) : allowedEmbedUrl(next.url);
     if (next.href && !/^https:\/\//i.test(next.href)) next.href = "";
-    if (next.src && !/^(\/api\/media\/[0-9a-f-]{36}|(?:cite\/)?[A-Za-z0-9._-]+)$/i.test(String(next.src))) next.src = "";
+    if (next.src) next.src = safeMediaRef(next.src);
+    if (next.preview_src) next.preview_src = safeMediaRef(next.preview_src);
+    if (next.screenshot) next.screenshot = safeMediaRef(next.screenshot);
+    if (next.outlet) next.outlet = plainField(next.outlet, 200);
+    if (next.title) next.title = plainField(next.title, 400);
+    if (next.published) next.published = plainField(next.published, 80);
+    if (next.alt) next.alt = plainField(next.alt, 300);
+    delete next.file;
     if (Array.isArray(next.items)) next.items = next.items.map((item) => scrubHtml(typeof item === "string" ? item : item?.html || ""));
     return next;
   });
@@ -522,7 +566,7 @@ async function serveStatic(req, res, url) {
   let rel = url.pathname === "/" ? "/index.html" : url.pathname;
   if (rel === "/edit" || rel.startsWith("/edit/")) rel = "/index.html";
   const file = path.normalize(path.join(PUBLIC, rel));
-  if (!file.startsWith(PUBLIC)) return send(res, 403, "forbidden");
+  if (file !== PUBLIC && !file.startsWith(PUBLIC + path.sep)) return send(res, 403, "forbidden");
   if (existsSync(file) && path.extname(file)) {
     const ext = path.extname(file);
     return send(res, 200, await readFile(file), { "content-type": MIME[ext] || "application/octet-stream" });
@@ -530,7 +574,7 @@ async function serveStatic(req, res, url) {
   // Site assets for the live template preview.
   const root = await siteRoot();
   const siteFile = path.normalize(path.join(root, url.pathname));
-  if (siteFile.startsWith(root) && existsSync(siteFile) && !siteFile.includes("signal-desk")) {
+  if ((siteFile === root || siteFile.startsWith(root + path.sep)) && existsSync(siteFile) && !siteFile.includes("signal-desk")) {
     const ext = path.extname(siteFile);
     return send(res, 200, await readFile(siteFile), { "content-type": MIME[ext] || "application/octet-stream" });
   }
@@ -563,7 +607,7 @@ async function handleApi(req, res, url) {
   }
 
   if (url.pathname === "/api/drafts" && req.method === "POST") {
-    const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+    const body = JSON.parse((await readBody(req, 2 * 1024 * 1024)).toString("utf8") || "{}");
     const count = await sql("select count(*)::int as n from drafts");
     if ((count[0]?.n || 0) >= 100) return json(res, 413, { error: "too many drafts" });
     const id = randomUUID();
@@ -586,7 +630,7 @@ async function handleApi(req, res, url) {
   }
   if (draftMatch && req.method === "PUT") {
     const draftId = safeDraftId(draftMatch[1]);
-    const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+    const body = JSON.parse((await readBody(req, 2 * 1024 * 1024)).toString("utf8") || "{}");
     const doc = sanitizeDoc(body.doc || body);
     await sql("update drafts set slug = $2, doc = $3::jsonb, status = 'draft', updated_at = now() where id = $1", [
       draftId,
@@ -597,10 +641,13 @@ async function handleApi(req, res, url) {
   }
 
   const openPub = url.pathname.match(/^\/api\/published\/([^/]+)$/);
-  if (openPub && req.method === "GET") {
+  if (openPub && (req.method === "GET" || req.method === "POST")) {
     const slug = safeSlug(decodeURIComponent(openPub[1]));
     const doc = sanitizeDoc(await loadPublishedDoc(slug));
     const existing = await sql("select id from drafts where slug = $1 order by updated_at desc limit 1", [slug]);
+    if (req.method === "GET") {
+      return json(res, 200, { id: existing[0]?.id || null, slug, status: "published", doc });
+    }
     const id = existing[0]?.id || randomUUID();
     await sql(
       `insert into drafts (id, slug, status, doc) values ($1, $2, 'published', $3::jsonb)
@@ -612,11 +659,23 @@ async function handleApi(req, res, url) {
 
   if (url.pathname === "/api/upload" && req.method === "POST") {
     const draftId = safeDraftId(url.searchParams.get("draft") || "");
-    const bytes = await readBody(req, 40 * 1024 * 1024);
+    const draft = await sql("select id from drafts where id = $1", [draftId]);
+    if (!draft[0]) return json(res, 404, { error: "not found" });
+    const bytes = await readBody(req, 12 * 1024 * 1024);
     const contentType = sniffUpload(bytes, req.headers["content-type"]);
     if (!contentType) return json(res, 415, { error: "only photos and videos can be uploaded" });
-    const count = await sql("select count(*)::int as n from media where draft_id = $1", [draftId]);
-    if ((count[0]?.n || 0) >= 40) return json(res, 413, { error: "too many files on this draft" });
+    const usage = await sql(
+      "select count(*)::int as n, coalesce(sum(octet_length(bytes)), 0)::bigint as bytes from media where draft_id = $1",
+      [draftId],
+    );
+    if ((usage[0]?.n || 0) >= 40) return json(res, 413, { error: "too many files on this draft" });
+    if (Number(usage[0]?.bytes || 0) + bytes.length > 60 * 1024 * 1024) {
+      return json(res, 413, { error: "this draft already holds as many uploads as it can" });
+    }
+    const total = await sql("select coalesce(sum(octet_length(bytes)), 0)::bigint as bytes from media");
+    if (Number(total[0]?.bytes || 0) + bytes.length > 200 * 1024 * 1024) {
+      return json(res, 413, { error: "the desk is holding as many uploads as it can" });
+    }
     const ext = ALLOWED_UPLOADS.get(contentType);
     const filename = `upload-${randomUUID()}.${ext}`;
     const id = randomUUID();
@@ -657,7 +716,7 @@ async function handleApi(req, res, url) {
   }
 
   if (url.pathname === "/api/preview" && req.method === "POST") {
-    const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+    const body = JSON.parse((await readBody(req, 2 * 1024 * 1024)).toString("utf8") || "{}");
     const tmp = `/tmp/signal-preview-${randomUUID()}.json`;
     await writeFile(tmp, JSON.stringify(sanitizeDoc(body.doc || body)));
     const html = await runPython(["tools/newsroom-editor.py", "render", tmp, "--preview"], {}, await siteRoot());

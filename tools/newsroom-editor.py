@@ -201,11 +201,28 @@ def hero_alt(doc, iso):
     return f"THE SIGNAL breaking: {doc['headline']}. {BRK.fmt_et_short(iso)}."
 
 
+def safe_media_src(shot):
+    raw = str(shot or "").replace("\\", "/")
+    if re.fullmatch(r"/api/media/[0-9a-fA-F-]{36}", raw):
+        return raw
+    if re.fullmatch(r"(?:cite/)?[A-Za-z0-9._-]+", raw):
+        return raw
+    return ""
+
+
+def safe_dim(value, fallback):
+    try:
+        n = int(value)
+    except (TypeError, ValueError):
+        return fallback
+    return n if 1 <= n <= 8000 else fallback
+
+
 def media_src(block, preview=False):
     src = block.get("src") or ""
     if preview and block.get("preview_src"):
-        return block["preview_src"]
-    return src
+        return safe_media_src(block["preview_src"]) or safe_media_src(src)
+    return safe_media_src(src)
 
 
 def figure_html(block, preview=False):
@@ -320,8 +337,12 @@ def citation_block_html(cite):
     if excerpt:
         bits.append(f'<blockquote cite="{e(url)}">{e(excerpt)}</blockquote>')
     if shot:
-        name = Path(shot).name
-        src = shot if "/" in shot else f"cite/{name}"
+        src = safe_media_src(shot)
+        if src and "/" not in src and not src.startswith("/api/"):
+            src = "cite/" + src
+        if not src:
+            shot = ""
+    if shot:
         w, h = cite.get("screenshot_size") or [cite.get("width") or 1200, cite.get("height") or 1500]
         alt = cite.get("alt") or ""
         cap_bits = []
@@ -329,7 +350,7 @@ def citation_block_html(cite):
         title = cite.get("title") or ""
         published = cite.get("published") or ""
         if outlet or title or published:
-            cap_bits.append(f"{outlet}: {title}, {published}.".replace(": ,", ":").strip())
+            cap_bits.append(f"{e(outlet)}: {e(title)}, {e(published)}.".replace(": ,", ":").strip())
         if cite.get("archive_copy"):
             cap_bits.append("the image is an archive copy.")
         if url:
@@ -337,7 +358,7 @@ def citation_block_html(cite):
                 f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(url)}</a>'
             )
         img = (
-            f'<img src="{e(src)}" width="{int(w)}" height="{int(h)}" alt="{e(alt)}" loading="lazy" decoding="async">'
+            f'<img src="{e(src)}" width="{safe_dim(w, 1200)}" height="{safe_dim(h, 1500)}" alt="{e(alt)}" loading="lazy" decoding="async">'
         )
         if url:
             img = f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">{img}</a>'
@@ -490,8 +511,10 @@ def render_article(doc, preview=False, asset_prefix="../../"):
     }
     robots = "noindex,nofollow,noarchive" if preview else "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
     hero_src = (doc.get("hero") or {}).get("preview_src") if preview else f"hero.png?v={ver}"
-    if not hero_src:
-        hero_src = (doc.get("hero") or {}).get("src") or f"hero.png?v={ver}"
+    if preview:
+        hero_src = safe_media_src(hero_src) or safe_media_src((doc.get("hero") or {}).get("src") or "")
+    elif not hero_src:
+        hero_src = f"hero.png?v={ver}"
     hero_cap = (doc.get("hero") or {}).get("caption") or f"THE SIGNAL · {BRK.fmt_et_short(iso)}. graphic: The Rubber Duck newsroom."
     extra_scripts = ""
     if any((b.get("type") == "embed" and (b.get("provider") or detect_provider(b.get("url") or "")) in ("x", "twitter")) for b in (doc.get("blocks") or [])):
@@ -828,14 +851,14 @@ def extract_slug(slug):
 def write_hero(doc, dest: Path):
     dest.mkdir(parents=True, exist_ok=True)
     hero = doc.get("hero") or {}
-    src = hero.get("file") or hero.get("src") or ""
+    src = hero.get("src") or ""
     custom = None
-    if src and not src.startswith("http") and Path(src).name != "hero.png":
-        cand = Path(src)
-        if not cand.is_absolute():
-            cand = dest / src
-        if cand.exists():
-            custom = cand
+    if src and not str(src).startswith("http") and Path(str(src)).name != "hero.png":
+        name = Path(str(src).replace("\\", "/")).name
+        if re.fullmatch(r"[A-Za-z0-9._-]+", name or ""):
+            cand = (dest / name).resolve()
+            if inside(dest, cand) and cand.is_file():
+                custom = cand
     uploaded = dest / "hero-upload.png"
     if (dest / "hero-custom.png").exists():
         custom = dest / "hero-custom.png"

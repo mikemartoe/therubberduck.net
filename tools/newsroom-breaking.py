@@ -186,7 +186,7 @@ def cite_html(cite, rel_prefix=""):
     name = shot_name(cite)
     w, h = cite.get("screenshot_size") or [1200, 1500]
     src = f"{rel_prefix}cite/{name}"
-    cap_bits = [f"{cite['outlet']}: {cite['title']}, {cite['published']}."]
+    cap_bits = [f"{e(cite['outlet'])}: {e(cite['title'])}, {e(cite['published'])}."]
     if cite.get("archive_copy"):
         cap_bits.append("the image is an archive copy.")
     cap_bits.append(f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(url)}</a>')

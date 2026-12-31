@@ -264,7 +264,7 @@ app.addEventListener("click", async (ev) => {
     }
     if (btn.dataset.open) return openDraft(btn.dataset.open);
     if (btn.dataset.live) {
-      const opened = await api(`/api/published/${btn.dataset.live}`);
+      const opened = await api(`/api/published/${btn.dataset.live}`, { method: "POST" });
       return openDraft(opened.id);
     }
     if (btn.dataset.act === "save") return save();
@@ -387,7 +387,7 @@ async function boot() {
   if (m) return openDraft(m[1]);
   const live = new URLSearchParams(location.search).get("article");
   if (live) {
-    const opened = await api(`/api/published/${live}`);
+    const opened = await api(`/api/published/${live}`, { method: "POST" });
     return openDraft(opened.id);
   }
   return showList();
