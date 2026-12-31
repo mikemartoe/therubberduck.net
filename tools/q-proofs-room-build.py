@@ -364,7 +364,7 @@ def room_html():
         cards.append('<li class="qpx-c"><a class="qpx-a" href="/q-proofs/%s/#dots"><span class="qpx-img">%s</span>'
                      '<span class="qpx-b"><span class="qpx-t">%s</span><span class="qpx-d">Q drop %s &middot; %s</span>'
                      '<span class="qpx-g">Drop posted <b>%s</b> %s</span><span class="qpx-n">%s</span></span></a>'
-                     '<span class="qpx-l"><a href="/ledger.html#drop-%d">Ledger</a><a href="%s">Book, p.&nbsp;%d</a></span></li>'
+                     '<span class="qpx-l"><a href="/ledger.html#drop-%d">Q Drop Ledger</a><a href="%s">Book, p.&nbsp;%d</a></span></li>'
                      % (p['slug'], thumb, E(p['title']), drop_list(p['drops']), when, gtxt, what,
                         ' &middot; '.join(bits), p['drops'][0], bookp(first_page(p)), first_page(p)))
     return ('<!-- qp-room:begin --><section class="qpx" id="room" aria-labelledby="qpx-h">'
@@ -455,4 +455,7 @@ if __name__ == '__main__':
         else:
             os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w', encoding='utf-8').write(new_page(i, p, shell)); made += 1
     patch_index(); write_drop_proofs(); nd = patch_drop_pages(); sitemaps()
+    import importlib.util, sys
+    spec = importlib.util.spec_from_file_location('q_proofs_share_build', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'q-proofs-share-build.py'))
+    share_build = importlib.util.module_from_spec(spec); spec.loader.exec_module(share_build); share_build.run()
     print('proof pages patched: %d, new: %d, room cards: %d, drop pages linked: %d' % (patched, made, len(PROOFS), nd))

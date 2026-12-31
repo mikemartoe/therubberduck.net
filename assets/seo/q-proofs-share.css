@@ -1,0 +1,25 @@
+/* Q Proofs sharing and navigation anchors, navy and gold. */
+.qps-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:12px 0 18px}
+.qps-card{margin:auto 0 0;padding:0 12px 12px;justify-content:space-between}
+.qps-btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:100px;padding:8px 18px;border:1.5px solid #E4C98A;border-radius:999px;background:#E4C98A;color:#0C1020;font:700 15px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.qps-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.qps-btn:hover{background:#F3E0AE}
+main .qps-link{display:inline-flex;align-items:center;min-height:44px;color:#E4C98A;font-size:14px;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.qps-btn:focus-visible,.qps-dialog :focus-visible,main .qps-link:focus-visible{outline:3px solid #fff3cf;outline-offset:3px}
+dialog.qps-dialog{box-sizing:border-box;width:calc(100% - 32px);max-width:420px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:18px;border:1px solid #E4C98A;border-radius:14px;background:#0C1020;color:#F4E6C3;box-shadow:0 16px 48px rgba(0,0,0,.65);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:2147483646}
+dialog.qps-dialog::backdrop{background:rgba(0,0,0,.72)}
+.qps-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+dialog.qps-dialog .qps-title{margin:4px 0 0;padding:0;color:#E4C98A;font:700 19px/1.3 Georgia,"Times New Roman",serif;overflow-wrap:anywhere;min-width:0}
+.qps-close{flex:none;width:44px;height:44px;border:1px solid #2A3358;border-radius:50%;background:#1C2444;color:#E4C98A;font-size:26px;line-height:1;cursor:pointer}
+.qps-url{margin:8px 0 14px;color:#D8DCEB;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.qps-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog.qps-dialog .qps-option{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 8px;border:1px solid #E4C98A;border-radius:10px;background:#1C2444;color:#F4E6C3;font:700 16px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;text-decoration:none;cursor:pointer;touch-action:manipulation}
+dialog.qps-dialog .qps-option:hover{background:#2A3358}
+.qps-manual{box-sizing:border-box;width:100%;margin-top:12px;padding:10px;border:1px solid #E4C98A;border-radius:8px;background:#151B33;color:#fff;font-size:16px}
+dialog.qps-dialog .qps-status{margin:0;color:#E4C98A;font-size:14px;line-height:1.4}
+dialog.qps-dialog .qps-status:not(:empty){margin-top:12px}
+.qpx-c:target{outline:3px solid #E4C98A;outline-offset:2px;scroll-margin-top:16px}
+@media(max-width:480px){
+ dialog.qps-dialog{position:fixed;inset:auto 0 0 0;width:100%;max-width:none;margin:0;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:340px){.qps-options{grid-template-columns:1fr}}
