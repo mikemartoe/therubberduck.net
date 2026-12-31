@@ -163,6 +163,8 @@ html[data-theme="dark"] .chip[aria-pressed="true"]{color:#1A1710}
 .arc-row .ln{display:inline}
 .arc-row .gt{color:#86B96B}
 .arc-row .qref{color:#79C7D4;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.arc-row a.qref{cursor:pointer;transition:color .15s var(--ease)}
+.arc-row a.qref:hover,.arc-row a.qref:focus-visible{color:var(--accent);text-decoration-style:solid}
 /* Embedded referenced/quoted posts (data/drop-refs.js, qalerts.net style in Q Drop Ledger theme) */
 .arc-row .qref-list{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
 .arc-row .qref-card{border:1px solid color-mix(in srgb,var(--accent) 26%,var(--border));border-radius:6px;background:color-mix(in srgb,var(--surface-2) 78%,#020604);overflow:hidden}
@@ -171,7 +173,8 @@ html[data-theme="dark"] .chip[aria-pressed="true"]{color:#1A1710}
 .arc-row .qref-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:13px;line-height:1.3}
 .arc-row .qref-author{font-weight:700;color:var(--text)}
 .arc-row .qref-author.is-q{color:var(--accent)}
-.arc-row .qref-trip{font:400 11.5px/1.2 var(--font-display,monospace);color:var(--muted)}
+.arc-row .qref-trip,.arc-row .qref-hid{font:400 11.5px/1.2 var(--font-display,monospace);color:var(--muted)}
+.arc-row .qref-hid{padding:1px 5px;border:1px solid color-mix(in srgb,var(--border) 85%,transparent);border-radius:3px;background:rgba(255,255,255,.03)}
 .arc-row .qref-qnum{display:inline-flex;align-items:center;padding:1px 6px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--border));border-radius:3px;background:rgba(0,255,65,.09);color:var(--accent);font:600 11px/1.3 var(--font-display,monospace);text-decoration:none}
 .arc-row .qref-qnum:hover{background:rgba(0,255,65,.18);border-color:var(--accent)}
 .arc-row .qref-id{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font:500 11.5px/1.2 var(--font-display,monospace);color:#79C7D4;text-decoration:none}
@@ -193,6 +196,11 @@ html[data-theme="dark"] .chip[aria-pressed="true"]{color:#1A1710}
 .arc-row .qref-more[open]>summary::before{content:"▾ "}
 .arc-row .qref-more>summary:hover{color:var(--accent)}
 .arc-row .qref-more-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.arc-row .qref-card[data-href]{cursor:pointer;transition:border-color .18s var(--ease)}
+.arc-row .qref-card[data-href]:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--border))}
+.arc-row .qref-card.qref-na{border-style:dashed;border-color:color-mix(in srgb,var(--muted) 38%,var(--border));background:color-mix(in srgb,var(--surface-2) 45%,transparent)}
+.arc-row .qref-na-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;padding:7px 11px;font-size:12.5px;color:var(--muted)}
+.arc-row .qref-na-note{font-style:italic}
 @media (max-width:640px){
   .arc-row .qref-hdr{padding:7px 10px}
   .arc-row .qref-body{padding:9px 10px}
@@ -585,7 +593,7 @@ mark.lx-hl{background:rgba(255,200,40,.3);color:inherit;font-weight:inherit;font
 .arc-row .src-thread:hover .src-arrow{color:var(--accent)}
 .arc-row .src-thread .src-host{color:var(--muted)!important}
 .arc-row .gt{color:#86B96B!important}
-.arc-row .qref{color:#79C7D4!important}
+.arc-row .qref{color:#79C7D4!important}.arc-row a.qref:hover,.arc-row a.qref:focus-visible{color:var(--accent)!important}
 .arc-count{font-family:var(--font-display);color:var(--muted)}
 .pg{border-radius:3px!important;background:var(--surface-1)!important;border-color:var(--border)!important;font-family:var(--font-display);font-size:11.5px;letter-spacing:.04em}
 .pg:hover:not(:disabled){border-color:var(--accent)!important;color:var(--accent)!important;background:rgba(0,255,65,.06)!important}
@@ -1622,15 +1630,21 @@ function __trdLedgerMain(){
   /* The drop as originally posted: every line break kept, no rewording, no trimming, no flattening.
      Presentation only — greentext lines and >>cross-references get a class, never a character change. */
   function escapeHTML(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function fmtLine(line){
+  function fmtLine(line, drop, knownById){
     var h=escapeHTML(line.replace(/\r$/,''));
     if(!h) return '';
     var isGT = /^&gt;/.test(h);
-    h = h.replace(/&gt;&gt;(\d+)/g,'<span class="qref">&gt;&gt;$1</span>');
+    h = h.replace(/&gt;&gt;(\d+)/g,function(_, pid){
+      var u = drop ? refPostUrl(drop, pid, knownById && knownById[pid]) : '';
+      if(u){
+        return '<a class="qref" href="'+escapeHTML(u)+'" target="_blank" rel="noopener noreferrer" title="Open archived post #'+pid+'">&gt;&gt;'+pid+'</a>';
+      }
+      return '<span class="qref">&gt;&gt;'+pid+'</span>';
+    });
     return isGT ? '<span class="ln gt">'+h+'</span>' : '<span class="ln">'+h+'</span>';
   }
-  function fmtBlock(text){
-    return String(text||'').split('\n').map(fmtLine).join('\n');
+  function fmtBlock(text, drop, knownById){
+    return String(text||'').split('\n').map(function(ln){ return fmtLine(ln, drop, knownById); }).join('\n');
   }
   function hostOf(u){ try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return ''; } }
   /* Every original-drop link button reads the same, per Duck (Dec 3, 2026). */
@@ -1969,8 +1983,84 @@ function __trdLedgerMain(){
     if(!n || /(?:^|\.)8ch\.net$/i.test((trdSourceLink.host(n) || ''))) return '';
     return n;
   }
-  /* Embedded quoted/referenced posts (data/drop-refs.js) — qalerts.net style */
+  /* Embedded quoted/referenced posts (data/drop-refs.js + lazy-loaded data/drop-ref-context.json) */
   var QREFS = window.TRD_DROP_REFS || null;
+  var REF_CTX = null, REF_CTX_PROMISE = null;
+  function loadRefContext(){
+    if(REF_CTX || REF_CTX_PROMISE) return REF_CTX_PROMISE;
+    if(typeof fetch !== 'function') return null;
+    REF_CTX_PROMISE = fetch('data/drop-ref-context.json?v=20261231a')
+      .then(function(resp){ return resp.ok ? resp.json() : null; })
+      .then(function(data){
+        if(data && data.posts){
+          REF_CTX = data.posts;
+          hydrateVisibleRefs();
+        }
+      })
+      .catch(function(){});
+    return REF_CTX_PROMISE;
+  }
+  function hydrateVisibleRefs(){
+    if(!list || !REF_CTX) return;
+    var rows = list.querySelectorAll('li.arc-row[data-has-refs="1"]');
+    if(!rows.length) return;
+    var caps = (state.res && state.res.caps) || {};
+    var changed = [];
+    rows.forEach(function(li){
+      var n = +li.id.replace('drop-','');
+      var r = BYN[n];
+      if(!r) return;
+      var tmp = document.createElement('ul');
+      tmp.innerHTML = rowHTML(r, caps);
+      var fresh = tmp.firstElementChild;
+      if(fresh){
+        li.parentNode.replaceChild(fresh, li);
+        changed.push(fresh);
+      }
+    });
+    if(changed.length){
+      highlightRows(changed, state.res);
+      if(window.TRDShare && window.TRDShare.scan) window.TRDShare.scan(list);
+    }
+  }
+  function refCtxKey(drop, pid){
+    return (drop.b || '') + '|' + (drop.bd || '') + '|' + pid;
+  }
+  function refPostUrl(drop, pid, knownRef){
+    var u = knownRef && knownRef.u ? (openOf(knownRef.u) || knownRef.u) : '';
+    if(u) return u;
+    if(REF_CTX){
+      var c = REF_CTX[refCtxKey(drop, pid)];
+      if(c && c.u) return openOf(c.u) || c.u;
+    }
+    var verified = origOf(drop);
+    var base = verified || (drop.l ? openOf(drop.l) : '') || drop.l || '';
+    if(!base) return '';
+    var clean = base.split('#')[0];
+    var h = hostOf(clean);
+    if(/\.?4plebs\.org$/i.test(h)){
+      return clean.replace(/\/?$/, '/') + '#' + pid;
+    }
+    if(/\/(?:res)\/\d+/.test(clean)){
+      return openOf(clean + '#' + pid) || (clean + '#' + pid);
+    }
+    return base;
+  }
+  function extractRefIds(text){
+    var out = [], seen = {}, re = />>(\d+)/g, m;
+    while((m = re.exec(String(text || '')))){
+      if(!seen[m[1]]){ seen[m[1]] = 1; out.push(m[1]); }
+    }
+    return out;
+  }
+  function collectKnownRefMap(arr, map){
+    if(!arr) return;
+    for(var i=0; i<arr.length; i++){
+      var r = arr[i];
+      if(r && r.id) map[String(r.id)] = r;
+      if(r && r.r) collectKnownRefMap(r.r, map);
+    }
+  }
   function nthSunUTC(y, m, nth){
     var dow = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
     return 1 + ((7 - dow) % 7) + 7 * (nth - 1);
@@ -1986,7 +2076,15 @@ function __trdLedgerMain(){
     return MON[d.getUTCMonth()] + ' ' + pad2(d.getUTCDate()) + ', ' + d.getUTCFullYear() +
       ' ' + h12 + ':' + pad2(d.getUTCMinutes()) + ':' + pad2(d.getUTCSeconds()) + ' ' + ap + (isDST ? ' EDT' : ' EST');
   }
-  function refCardHTML(ref, depth){
+  function refCardHTML(ref, depth, drop, knownById){
+    var postUrl = ref.u ? (openOf(ref.u) || ref.u) : (drop && ref.id ? refPostUrl(drop, ref.id, ref) : '');
+    if(ref.na){
+      var naLink = postUrl
+        ? '<a class="qref-id" href="' + esc(postUrl) + '" target="_blank" rel="noopener noreferrer" title="Open archive thread">No. ' + esc(ref.id) + ' <span aria-hidden="true">↗</span></a>'
+        : '<span class="qref-id">No. ' + esc(ref.id) + '</span>';
+      return '<div class="qref-card qref-na' + (depth > 1 ? ' qref-nested' : '') + '"' + (postUrl ? ' data-href="' + esc(postUrl) + '"' : '') + '>' +
+        '<div class="qref-na-row"><span class="qref-na-note">Archived post not available</span>' + naLink + '</div></div>';
+    }
     var author = ref.a || 'Anonymous';
     var isQ = author === 'Q' || !!ref.q;
     var hdr = '<div class="qref-hdr">';
@@ -1994,59 +2092,104 @@ function __trdLedgerMain(){
     hdr += '<div class="qref-meta">' +
       '<strong class="qref-author' + (isQ ? ' is-q' : '') + '">' + esc(author) + '</strong>';
     if(ref.tr) hdr += '<span class="qref-trip">' + esc(ref.tr) + '</span>';
+    if(ref.hid) hdr += '<span class="qref-hid">ID: ' + esc(ref.hid) + '</span>';
     if(ref.q) hdr += '<a class="qref-qnum" href="#drop-' + ref.q + '">Q Drop #' + ref.q + '</a>';
-    if(ref.u){
-      hdr += '<a class="qref-id" href="' + esc(ref.u) + '" target="_blank" rel="noopener noreferrer" title="Original referenced post">No. ' + esc(ref.id) + ' <span aria-hidden="true">↗</span></a>';
+    if(postUrl){
+      hdr += '<a class="qref-id" href="' + esc(postUrl) + '" target="_blank" rel="noopener noreferrer" title="Open full archived post">No. ' + esc(ref.id) + ' <span aria-hidden="true">↗</span></a>';
     } else if(ref.id){
       hdr += '<span class="qref-id">No. ' + esc(ref.id) + '</span>';
     }
     hdr += '</div></div>';
 
     var inner = '';
-    if(ref.r && ref.r.length){
+    var nestedList = (ref.r && ref.r.length) ? ref.r.slice() : [];
+    if(depth === 1 && drop && REF_CTX && ref.x){
+      var nestedSeen = {};
+      for(var si=0; si<nestedList.length; si++) if(nestedList[si].id) nestedSeen[String(nestedList[si].id)] = 1;
+      var cited = extractRefIds(ref.x);
+      for(var ci=0; ci<cited.length; ci++){
+        var cpid = cited[ci];
+        if(nestedSeen[cpid] || cpid === String(ref.id)) continue;
+        var extra = REF_CTX[refCtxKey(drop, cpid)];
+        if(extra){
+          nestedSeen[cpid] = 1;
+          nestedList.push(extra);
+        }
+      }
+    }
+    if(nestedList.length){
       if(depth < 2){
-        for(var ni=0; ni<ref.r.length; ni++) inner += refCardHTML(ref.r[ni], depth + 1);
+        for(var ni=0; ni<nestedList.length; ni++) inner += refCardHTML(nestedList[ni], depth + 1, drop, knownById);
       } else {
-        inner += '<details class="qref-more"><summary>Earlier quoted post (' + ref.r.map(function(x){ return '&gt;&gt;'+esc(x.id); }).join(', ') + ')</summary><div class="qref-more-list">';
-        for(var ni=0; ni<ref.r.length; ni++) inner += refCardHTML(ref.r[ni], depth + 1);
+        inner += '<details class="qref-more"><summary>Earlier quoted post (' + nestedList.map(function(x){ return '&gt;&gt;'+esc(x.id); }).join(', ') + ')</summary><div class="qref-more-list">';
+        for(var ni=0; ni<nestedList.length; ni++) inner += refCardHTML(nestedList[ni], depth + 1, drop, knownById);
         inner += '</div></details>';
       }
+    }
+    if(ref.img){
+      var iHref = postUrl || ref.img;
+      inner += '<div class="qref-media-wrap">' +
+        '<a class="qref-media" href="' + esc(iHref) + '" target="_blank" rel="noopener noreferrer" title="Open full archived post">' +
+        '<img src="' + esc(ref.img) + '" alt="' + esc(ref.imgName || ('Archived post ' + ref.id + ' image')) + '" loading="lazy" decoding="async" onerror="this.hidden=true">' +
+        '<span>' + esc(ref.imgName || 'Open archived post') + '</span></a></div>';
     }
     if(ref.m && ref.m.length){
       inner += '<div class="qref-media-wrap">';
       for(var mi=0; mi<ref.m.length; mi++){
         var fn = ref.m[mi][0], mf = ref.m[mi][1];
         var murl = 'https://qalerts.net/media/' + encodeURIComponent(mf);
-        inner += '<a class="qref-media" href="' + murl + '" target="_blank" rel="noopener noreferrer">' +
+        inner += '<a class="qref-media" href="' + esc(postUrl || murl) + '" target="_blank" rel="noopener noreferrer" title="Open full archived post">' +
           '<img src="' + murl + '" alt="' + esc(fn) + '" loading="lazy" decoding="async" onerror="this.hidden=true">' +
           '<span>' + esc(fn) + '</span></a>';
       }
       inner += '</div>';
     }
     if(ref.x){
-      inner += '<div class="qref-txt fmt">' + fmtBlock(ref.x) + '</div>';
+      inner += '<div class="qref-txt fmt">' + fmtBlock(ref.x, drop, knownById) + '</div>';
     }
-    return '<div class="qref-card' + (depth > 1 ? ' qref-nested' : '') + '">' +
+    return '<div class="qref-card' + (depth > 1 ? ' qref-nested' : '') + '"' + (postUrl ? ' data-href="' + esc(postUrl) + '"' : '') + '>' +
       hdr + (inner ? '<div class="qref-body">' + inner + '</div>' : '') + '</div>';
   }
-  function refsHTML(n){
-    if(!QREFS || !QREFS[n] || !QREFS[n].length) return '';
-    var arr = QREFS[n], out = '<div class="qref-list" aria-label="Quoted posts">';
+  function refsHTML(drop, knownById){
+    var arr = (QREFS && QREFS[drop.n] && QREFS[drop.n].length) ? QREFS[drop.n].slice() : [];
+    var seen = {};
+    for(var i=0; i<arr.length; i++) if(arr[i].id) seen[String(arr[i].id)] = 1;
+    var bodyIds = extractRefIds(drop.e);
+    if(REF_CTX && bodyIds.length){
+      for(var bi=0; bi<bodyIds.length; bi++){
+        var pid = bodyIds[bi];
+        if(seen[pid]) continue;
+        var extra = REF_CTX[refCtxKey(drop, pid)];
+        if(extra){
+          seen[pid] = 1;
+          arr.push(extra);
+        } else {
+          seen[pid] = 1;
+          arr.push({ id: pid, u: refPostUrl(drop, pid, null), na: 1 });
+        }
+      }
+    }
+    if(!arr.length) return '';
+    var out = '<div class="qref-list" aria-label="Quoted posts">';
     if(arr.length <= 3){
-      for(var i=0; i<arr.length; i++) out += refCardHTML(arr[i], 1);
+      for(var i=0; i<arr.length; i++) out += refCardHTML(arr[i], 1, drop, knownById);
     } else {
-      for(var i=0; i<2; i++) out += refCardHTML(arr[i], 1);
+      for(var i=0; i<2; i++) out += refCardHTML(arr[i], 1, drop, knownById);
       out += '<details class="qref-more"><summary>Show ' + (arr.length - 2) + ' more quoted posts</summary><div class="qref-more-list">';
-      for(var i=2; i<arr.length; i++) out += refCardHTML(arr[i], 1);
+      for(var i=2; i<arr.length; i++) out += refCardHTML(arr[i], 1, drop, knownById);
       out += '</div></details>';
     }
     return out + '</div>';
   }
   function rowHTML(r, caps){
     var pics = imgsHTML(r.n, state.res);
-    var refs = refsHTML(r.n);
+    var knownById = {};
+    if(QREFS && QREFS[r.n]) collectKnownRefMap(QREFS[r.n], knownById);
+    var hasRefs = !!(extractRefIds(r.e).length || (QREFS && QREFS[r.n] && QREFS[r.n].length));
+    if(hasRefs && !REF_CTX) loadRefContext();
+    var refs = refsHTML(r, knownById);
     var body = refs + (r.e
-      ? '<div class="ex fmt">'+fmtBlock(r.e)+'</div>'+pics
+      ? '<div class="ex fmt">'+fmtBlock(r.e, r, knownById)+'</div>'+pics
       : (pics || '<span class="nobody">No body text in the capture — an image-only post.</span>'));
     var src = '<span class="srcrow">';
     var verified = origOf(r);
@@ -2067,7 +2210,7 @@ function __trdLedgerMain(){
     }
     src += '</span>';
     var cap = caps[r.n] ? '<p class="lx-cap">'+esc(caps[r.n])+'</p>' : '';
-    return '<li class="arc-row" id="drop-'+r.n+'">'+
+    return '<li class="arc-row" id="drop-'+r.n+'"'+(hasRefs?' data-has-refs="1"':'')+'>'+
       '<span class="n"><a href="#drop-'+r.n+'" aria-label="Permalink to drop '+r.n+'"><span>#</span>'+r.n+'</a></span>'+
       '<span class="d" title="'+esc(r.time)+' (US Eastern)">'+fmtDate(r.d)+'</span>'+
             '<span class="e'+(!r.e&&pics&&!cap?' e-pic':'')+'">'+cap+body+src+'</span></li>';
@@ -2162,7 +2305,15 @@ function __trdLedgerMain(){
     moreIO.unobserve(moreEl);
     if(on) moreIO.observe(moreEl);   /* (re)observing fires again at once if the end is still in view */
   }
-  if(endlessBtn) endlessBtn.addEventListener('click',function(){
+  if(list) list.addEventListener('click',function(ev){
+    if(ev.target.closest('a,button,summary,details > summary')) return;
+    if(window.getSelection && String(window.getSelection()).trim()) return;
+    var card = ev.target.closest('.qref-card[data-href]');
+    if(!card) return;
+    var href = card.getAttribute('data-href');
+    if(href) window.open(href, '_blank', 'noopener,noreferrer');
+  });
+    if(endlessBtn) endlessBtn.addEventListener('click',function(){
     state.endless=!state.endless;
     try{ localStorage.setItem(EKEY, state.endless?'1':'0'); }catch(e){}
     try{ if(window.trdTrack) trdTrack('event/ledger/endless-'+(state.endless?'on':'off'),'Ledger endless scroll '+(state.endless?'on':'off'),0); }catch(e){}
@@ -2998,262 +3149,3 @@ html.lrail #lrail{grid-column:1!important}
   transition:transform .42s cubic-bezier(.16,1,.3,1),opacity .42s ease;
 }
 .arc-ph-line.is-out{transform:translateY(-1.32em);opacity:0}
-.arc-ph-line.is-in{transform:translateY(1.32em);opacity:0}
-.arc-ph-line.is-in.is-up{transform:translateY(0);opacity:1}
-@media (prefers-reduced-motion:reduce){
-  .arc-ph{display:none!important}
-}
-
-/* ---- site-wide search fallback, under Ledger results ---- */
-.lx-site-more{
-  margin:12px 0 16px;padding:14px 16px 12px;
-  border:1px solid var(--border);border-radius:6px;
-  background:var(--surface-1,#0b120d);
-}
-.lx-site-more[hidden]{display:none!important}
-.lx-sm-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px}
-.lx-sm-h h3{margin:0;font-family:var(--font-display);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
-.lx-sm-all{font-family:var(--font-display);font-size:12.5px;color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
-.lx-sm-all:hover{color:var(--text);border-bottom-color:var(--accent)}
-.lx-sm-list{display:flex;flex-direction:column;gap:2px}
-.lx-sm-list a{
-  display:block;padding:8px 8px;border-radius:4px;color:var(--text);text-decoration:none;
-}
-.lx-sm-list a:hover,.lx-sm-list a:focus-visible{background:rgba(0,255,65,.06)}
-.lx-sm-k{display:inline-block;margin-right:8px;padding:1px 6px;border-radius:3px;background:rgba(0,255,65,.12);color:var(--accent);font-family:var(--font-display);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
-.lx-sm-t{font-weight:600}
-.lx-sm-d{display:block;margin:2px 0 0 0;color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lx-sm-msg{padding:6px 8px;color:var(--muted);font-size:13px}
-.lx-sm-x{margin-top:6px}
-.lx-note{display:block;margin:0 0 6px;color:var(--accent);font-family:var(--font-display);font-size:13px;font-weight:600}
-.lx-sm-back{
-  display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:7px 12px;
-  border:1px solid var(--accent);border-radius:6px;background:transparent;
-  color:var(--accent);font-family:var(--font-display);font-size:12.5px;letter-spacing:.04em;
-  cursor:pointer;
-}
-.lx-sm-back:hover,.lx-sm-back:focus-visible{background:rgba(0,255,65,.1);color:var(--text)}
-#lxJumpSearch{
-  position:fixed;right:16px;bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:80;
-  padding:10px 16px;border:2px solid #F5FF00;border-radius:999px;background:#020403;color:#F5FF00;
-  font-family:var(--font-display);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;
-  cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.55);
-}
-#lxJumpSearch:hover,#lxJumpSearch:focus-visible{background:#14180a;color:#fff}
-#lxJumpSearch[hidden]{display:none!important}
-@media (max-width:480px){
-  #lxJumpSearch{right:8px;bottom:calc(96px + env(safe-area-inset-bottom,0px));padding:9px 14px;font-size:12px}
-}
-</style>
-<script>
-/* Move the existing search dock above the Ledger tabs, and on the wide
-   desktop layout park it at the top of the right-hand tools rail. */
-(function(){
-  var d=document, dock=d.getElementById('ldock'), nav=d.querySelector('.e3-nav-pill');
-  if(!dock) return;
-  var home=d.createComment('ldock-home');
-  if(nav && nav.parentNode){
-    nav.parentNode.insertBefore(home, nav);
-    nav.parentNode.insertBefore(dock, nav);
-  } else {
-    dock.parentNode.insertBefore(home, dock);
-  }
-  function place(){
-    var rail=d.getElementById('lrail');
-    var desk=d.documentElement.classList.contains('lrail');
-    var photos=d.documentElement.classList.contains('lx-photos');
-    if(desk && rail && !photos){
-      if(dock.parentNode!==rail) rail.insertBefore(dock, rail.firstChild);
-      return;
-    }
-    if(home.parentNode && dock.previousSibling!==home){
-      home.parentNode.insertBefore(dock, home.nextSibling);
-    }
-  }
-  place();
-  if(window.MutationObserver){
-    new MutationObserver(place).observe(d.documentElement,{attributes:true,attributeFilter:['class']});
-    var root=d.getElementById('archive')||d.body;
-    new MutationObserver(place).observe(root,{childList:true,subtree:true});
-  }
-  addEventListener('resize',function(){ setTimeout(place,160); },{passive:true});
-})();
-</script>
-<script src="/assets/trd/sitenav.js?v=20261227ds1" data-trd-keep></script>
-<script src="/assets/trd/search-ticker.js?v=20261226p" data-trd-keep></script>
-<script>
-/* Rolling typable prompts (shared TRDSearchTicker), then a site-wide fallback
-   that reuses the existing header-search engine (trdNav.hits). */
-(function(){
-  var d=document, input=d.getElementById('arcQuery'), wrap=d.getElementById('arcSearchWrap');
-  if(!input || !wrap) return;
-  if(window.TRDSearchTicker) TRDSearchTicker.mount({
-    input:input, wrap:wrap, tickId:'arcPhTick', label:'Search the Q Drop Ledger',
-    photos:function(){ return d.documentElement.classList.contains('lx-photos') || (d.getElementById('main')&&d.getElementById('main').classList.contains('lx-photos')); }
-  });
-
-  /* ---- More from across the site (existing trdNav engine) ---- */
-  var more=d.getElementById('lxSiteMore'), list=d.getElementById('lxSiteMoreList'), link=d.getElementById('lxSiteMoreLink');
-  var QSTART=/^\s*(what|who|when|where|why|how|did|is)\b/i;
-  function isQuestion(q){ return /\?\s*$/.test(q) || QSTART.test(q); }
-  function dropCount(){
-    var photos=d.documentElement.classList.contains('lx-photos');
-    if(photos && window.TRDLedgerPhotos && TRDLedgerPhotos.state) return (TRDLedgerPhotos.state.filtered||[]).length;
-    if(window.TRDLedgerUI && TRDLedgerUI.state) return (TRDLedgerUI.state.filtered||[]).length;
-    return 0;
-  }
-  function dropKind(){
-    if(d.documentElement.classList.contains('lx-photos')) return 'photos';
-    var st=window.TRDLedgerUI && TRDLedgerUI.state;
-    return (st && st.res && st.res.kind) || '';
-  }
-  function shouldShow(q, n, kind){
-    if(!q || q.trim().length<2) return false;
-    if(isQuestion(q)) return true;
-    if(kind==='number') return n===0;          /* a found drop number is a precise hit */
-    if(kind==='date'||kind==='month'||kind==='year'||kind==='delta'||kind==='range'||kind==='md') return n===0;
-    return n<=3;
-  }
-  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  var STOPQ={what:1,who:1,when:1,where:1,why:1,how:1,did:1,do:1,does:1,is:1,are:1,was:1,were:1,can:1,could:1,would:1,should:1,the:1,a:1,an:1,of:1,and:1,to:1,in:1,on:1,for:1,at:1,by:1,about:1,say:1,said:1,mention:1,tell:1,me:1,please:1,i:1,you:1,we:1,they:1,it:1};
-  function cleanQuery(q){
-    var s=String(q||'').replace(/[?!.,;:]+/g,' ').replace(/\s+/g,' ').trim();
-    var words=s.split(/\s+/).filter(function(w){ return w && w.length>1 && !STOPQ[w.toLowerCase()]; });
-    return words.join(' ');
-  }
-  function paint(res, note){
-    if(!more||!list||!link) return;
-    var q=res.q, html='';
-    if(note) html+='<div class="lx-sm-msg">Showing matches for \u201c'+esc(note)+'\u201d.</div>';
-    (res.items||[]).forEach(function(r){
-      html+='<a href="'+esc(r.href)+'"><span class="lx-sm-k">'+esc(r.type)+'</span><span class="lx-sm-t">'+esc(r.title)+'</span>'+(r.blurb?'<span class="lx-sm-d">'+esc(r.blurb)+'</span>':'')+'</a>';
-    });
-    if(!(res.items||[]).length) html+='<div class="lx-sm-msg">Nothing else across the rooms, PDFs, videos or memes for \u201c'+esc(q)+'\u201d.</div>';
-    else if(res.total>res.items.length) html+='<div class="lx-sm-msg">'+(res.total>=4000?'4,000+':res.total.toLocaleString('en-US'))+' matches across the site.</div>';
-    html+='<a class="lx-sm-all lx-sm-x" href="'+esc(res.xHref)+'">Search '+(res.xPosts?res.xPosts.toLocaleString('en-US')+' ':'')+'X posts for \u201c'+esc(q)+'\u201d \u203a</a>';
-    list.innerHTML=html;
-    var typed=(input.value||'').trim();
-    link.href='/?q='+encodeURIComponent(q)+'&from=ledger'+(typed && typed!==q ? '&lq='+encodeURIComponent(typed) : '');
-    more.hidden=false;
-  }
-  function resolveHits(q){
-    var res=window.trdNav.hits(q), note=null;
-    function better(next, label){
-      if(!next || !next.items || !next.items.length) return false;
-      res=next; note=label; return true;
-    }
-    if((!res.items || !res.items.length) && isQuestion(q)){
-      var stripped=String(q||'').replace(/[?!.,;:]+$/g,'').replace(/\s+/g,' ').trim();
-      if(stripped && stripped.toLowerCase()!==q.toLowerCase()) better(window.trdNav.hits(stripped), null);
-      if((!res.items || !res.items.length)){
-        var cq=cleanQuery(q);
-        if(cq && cq.length>=2 && cq.toLowerCase()!==q.toLowerCase()) better(window.trdNav.hits(cq), cq);
-      }
-    }
-    return {res:res, note:note};
-  }
-  function hide(){ if(more) more.hidden=true; }
-  function refresh(){
-    var q=(input.value||'').trim();
-    var n=dropCount(), kind=dropKind();
-    if(!shouldShow(q,n,kind)){ hide(); return; }
-    if(!window.trdNav){ hide(); return; }
-    var go=function(){
-      var pack=resolveHits(q), res=pack.res;
-      if(!res || !res.ready){
-        if(more&&list){ list.innerHTML='<div class="lx-sm-msg">Searching the rest of the site\u2026</div>'; more.hidden=false; }
-        return;
-      }
-      paint(res, pack.note);
-    };
-    var p=window.trdNav.load && window.trdNav.load();
-    if(p && p.then) p.then(go).catch(function(){ if(list){ list.innerHTML='<div class="lx-sm-msg">The site-wide search could not load. Try again in a moment.</div>'; if(more) more.hidden=false; } });
-    else go();
-  }
-  /* Speed pass 2026-12-21: the site-wide index loads only when refresh() needs the site-wide fallback (trdNav.load() above). */
-  /* Ledger's apply() is a local function; wrapping TRDLedgerUI.apply does not catch
-     typed searches. Watch the query box and the result chrome instead. */
-  var tRefresh=null;
-  function queueRefresh(){ clearTimeout(tRefresh); tRefresh=setTimeout(refresh,60); }
-  input.addEventListener('input', queueRefresh);
-  input.addEventListener('change', queueRefresh);
-  d.addEventListener('click', function(e){
-    var t=e.target && e.target.closest && e.target.closest('#viewDrops, #viewPhotos, .ldock-more, .lx-delta, .lx-act, #arcClear, #arcSort');
-    if(t) queueRefresh();
-  });
-  if(window.MutationObserver){
-    ['arcInfo','arcEmpty','arcCountTop','phGrid'].forEach(function(id){
-      var el=d.getElementById(id); if(el) new MutationObserver(queueRefresh).observe(el,{childList:true,subtree:true,attributes:true});
-    });
-  }
-
-  function flushLedgerURL(){
-    try{
-      var u=new URL(location.href), typed=(input.value||'').trim();
-      u.searchParams.delete('q'); u.searchParams.delete('delta');
-      if(/^(today|yesterday|tomorrow)$/i.test(typed)) u.searchParams.set('delta',typed.toLowerCase());
-      else if(typed) u.searchParams.set('q',typed);
-      if(u.href!==location.href) history.replaceState(history.state,'',u.href);
-    }catch(e){}
-  }
-  function backToSearch(){
-    var box=d.getElementById('arcSearchWrap')||d.getElementById('ldock')||input;
-    var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(box && box.scrollIntoView) box.scrollIntoView({behavior:reduce?'auto':'smooth', block:'start'});
-    flushLedgerURL();
-    setTimeout(function(){
-      if(!input) return;
-      try{ input.focus({preventScroll:true}); }catch(e){ try{ input.focus(); }catch(e2){} }
-      try{ input.scrollLeft=0; }catch(e){}
-    }, reduce?0:220);
-  }
-  var backBtn=d.getElementById('lxSiteMoreBack');
-  if(backBtn) backBtn.addEventListener('click', backToSearch);
-  if(link) link.addEventListener('click', flushLedgerURL);
-
-  var jump=d.getElementById('lxJumpSearch');
-  function searchBoxOnScreen(){
-    var el=d.getElementById('arcSearchWrap')||input;
-    if(!el) return true;
-    var r=el.getBoundingClientRect(), vh=window.innerHeight||800;
-    return r.bottom>8 && r.top<vh-8;
-  }
-  function syncJump(){
-    if(!jump) return;
-    jump.hidden=searchBoxOnScreen();
-  }
-  if(jump){
-    jump.addEventListener('click', backToSearch);
-    addEventListener('scroll', syncJump, {passive:true});
-    addEventListener('resize', syncJump, {passive:true});
-    if(window.MutationObserver) new MutationObserver(syncJump).observe(d.documentElement,{attributes:true,attributeFilter:['class']});
-    setTimeout(syncJump, 400);
-  }
-  /* Catch searches that land with ?q= already in the URL (including the installed app form). */
-  queueRefresh();
-  setTimeout(queueRefresh, 400);
-  setTimeout(queueRefresh, 1600);
-})();
-</script>
-<button type="button" id="lxJumpSearch" class="lx-jump-search" hidden>Search</button>
-<script src="/assets/trd/app-nav.js?v=20261226f" defer data-trd-keep></script>
-<script src="/assets/trd/site-chrome.js?v=a6df4de124" defer data-trd-keep></script>
-<style id="ledger-share-results-style">
-#arcInfo:has(#lxSearchShare){box-sizing:border-box;padding:12px 14px;border:1px solid rgba(228,201,138,.45);border-radius:10px;background:#0C142B;color:#E8ECF5}
-#arcInfo:has(#lxSearchShare) .lx-lbl{color:#F4F1E8}
-#arcInfo:has(#lxSearchShare) .lx-note{grid-column:1/-1}
-#arcInfo:has(#lxSearchShare) .lx-total,#arcInfo:has(#lxSearchShare) .lx-total b{color:#E4C98A;text-shadow:none}
-#arcInfo #lxSearchShare{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid #E4C98A;border-radius:999px;background:#E4C98A;color:#0C142B;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;font-weight:700;line-height:1.2;letter-spacing:0;text-transform:none;white-space:nowrap;box-shadow:none;cursor:pointer}
-#arcInfo #lxSearchShare svg{width:17px;height:17px}
-#arcInfo #lxSearchShare:hover{background:#F3E0AE;filter:none;box-shadow:none;outline:none}
-#arcInfo #lxSearchShare:focus-visible,#arcInfo #lxSearchShare[aria-expanded="true"]{outline:2px solid #FFF3CF;outline-offset:3px;box-shadow:none;filter:none}
-@media(max-width:760px){
- #arcInfo:has(#lxSearchShare){display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px}
- #arcInfo:has(#lxSearchShare) .lx-lbl{flex:1 1 100%;min-width:0}
- #arcInfo:has(#lxSearchShare) .lx-tools{display:flex;flex:1 1 100%;justify-content:space-between;gap:8px}
- #arcInfo:has(#lxSearchShare) .lx-acts{flex:1 1 100%}
-}
-#arcInfo:has(#lxSearchShare) .lx-act{color:#E4C98A;border-color:rgba(228,201,138,.55);background:#1C2444}
-</style>
-</body>
-</html>
