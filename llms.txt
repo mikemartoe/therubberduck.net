@@ -53,6 +53,7 @@ The site presents source material and leaves interpretation to the reader. Q dro
 - [Videos and livestreams](https://therubberduck.net/watch/): 84 features, each with a summary and a link to Rumble
 - [X Spaces and shows](https://therubberduck.net/listen/): 81 Listening Room volumes, each with a written summary
 - [The Rubber Duck™ Podcast (RSS feed)](https://therubberduck.net/podcast.xml): X Spaces hosted by The Rubber Duck as a podcast feed with 5 episodes, in his own words; show notes, minutes and topics for each are linked from the Listening Room hub at /listen/
+  - [Rubber Duck Live — December 30, 2026](https://therubberduck.net/listen/1evrvBvQAXBpVl/): Dec 30, 2026, 3:01:40
   - [Military vs Civilian](https://therubberduck.net/listen/1XyedygoPKjPMm/): Dec 5, 2026, 2:06:48
   - [Day 10. Zero Delta.](https://therubberduck.net/listen/1yNGabwNNLjJj/): Oct 10, 2025, 2:47:41
   - [Duck Space](https://therubberduck.net/listen/1vOxwrYBVbVJB/): Oct 21, 2024, 4:15:58
