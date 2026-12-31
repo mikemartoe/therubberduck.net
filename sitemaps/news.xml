@@ -2,6 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://therubberduck.net/newsroom/cuba-intelligence-questions-trump-reasons-dec-31-2026/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-31T08:20:23-05:00</news:publication_date>
+      <news:title>Trump says Israeli intelligence warned him Cuban drones could target Mar-a-Lago</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://therubberduck.net/newsroom/trump-signs-ban-on-chinese-cars-for-15-years/</loc>
     <news:news>
       <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>

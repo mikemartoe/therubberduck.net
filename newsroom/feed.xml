@@ -6,8 +6,20 @@
     <atom:link href="https://therubberduck.net/newsroom/feed.xml" rel="self" type="application/rss+xml"/>
     <description>breaking news and a narrative tracker by the rubber duck. stories tracked as they break, with original news, commentary and dispatches.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 31 Dec 2026 11:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 15:00:00 -0500</lastBuildDate>
     <image><url>https://therubberduck.net/favicon-192.png</url><title>THE SIGNAL | breaking news, a narrative tracker by The Rubber Duck</title><link>https://therubberduck.net/newsroom.html</link></image>
+    <item>
+      <title>Trump says Israeli intelligence warned him Cuban drones could target Mar-a-Lago</title>
+      <link>https://therubberduck.net/newsroom/cuba-intelligence-questions-trump-reasons-dec-31-2026/</link>
+      <guid isPermaLink="true">https://therubberduck.net/newsroom/cuba-intelligence-questions-trump-reasons-dec-31-2026/</guid>
+      <pubDate>Thu, 31 Dec 2026 08:20:23 -0500</pubDate>
+      <dc:date>2026-12-31T08:20:23-05:00</dc:date>
+      <atom:updated>2026-12-31T15:00:00-05:00</atom:updated>
+      <dc:creator>The Rubber Duck</dc:creator>
+      <category>news</category>
+      <description>President Trump told NBC News on Dec 31 that he was briefed on Israeli intelligence about Cuban drones, and said the situation is not dangerous because the United States knows about it. here are his statements beside news reports on U.S. intelligence before the Dec 28 strike.</description>
+      <enclosure url="https://therubberduck.net/newsroom/cuba-intelligence-questions-trump-reasons-dec-31-2026/hero.png?v=brk2" type="image/png" length="132366"/>
+    </item>
     <item>
       <title>Trump signs law banning Chinese cars from the U.S. for 15 years</title>
       <link>https://therubberduck.net/newsroom/trump-signs-ban-on-chinese-cars-for-15-years/</link>
