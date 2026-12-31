@@ -13,6 +13,7 @@ Day-1 trades are peer-to-peer. This Worker does not open, fund, hold, or release
 - Durable Object `NegotiateRoom`: live Negotiating Room fanout for the two parties
 - Durable Object `MemberInbox`: live notice when a negotiation starts or a new room message arrives
 - Listing photos live in D1 for the closed beta so R2 does not need to be enabled
+- World History Map entries, sources, reports, and handle suspensions. Sample entries are marked Sample. R2 is not required for World text.
 
 ## Negotiating Room
 
@@ -29,6 +30,8 @@ npx wrangler d1 execute trd-swap-barter --remote --file=migrations/0002_negotiat
 ```
 
 The Worker also runs `CREATE TABLE IF NOT EXISTS` for these tables on request, so a missed remote execute still creates empty tables without touching existing data. Prefer the explicit migration so production schema is in place before traffic arrives.
+
+World History Map uses additive migration `migrations/0004_world_history.sql`. Apply it only after owner review, with the Worker deploy. Do not deploy from this branch without an explicit owner request.
 
 Durable Object classes `NegotiateRoom` and `MemberInbox` are added by Wrangler migration tag `v2`. That migration runs with the Worker deploy. Do not deploy from this branch without an explicit owner request.
 

@@ -172,7 +172,7 @@ body.rx-rows-on .rx-grid{display:none}
 body.rx-rows-on .rx-rows-wrap{display:block}
 .rx-tabbar{
   position:fixed;left:0;right:0;bottom:0;z-index:45;
-  display:grid;grid-template-columns:repeat(5,1fr);
+  display:grid;grid-template-columns:repeat(6,1fr);
   min-height:var(--rx-tab);
   padding:6px 4px calc(6px + env(safe-area-inset-bottom));
   background:rgba(10,10,13,.78);

@@ -1,0 +1,39 @@
+/* World History Map inside The Exchange. Black, chrome, ruby. */
+.wh-toolbar{display:grid;gap:10px;margin:0 0 12px}
+.wh-search,.wh-lang{display:grid;gap:6px;color:var(--rx-silver);font-size:13px;font-weight:650}
+.wh-search input,.wh-lang select{
+  width:100%;min-height:44px;border-radius:12px;border:1px solid var(--rx-line);
+  background:rgba(28,29,36,.9);color:var(--rx-white);font:16px var(--rx-font);padding:10px 12px;
+}
+.wh-map-wrap{
+  overflow:auto;border:1px solid var(--rx-line);border-radius:18px;
+  background:#07080c;margin:0 0 14px;
+}
+.wh-map{display:block;width:100%;height:auto;min-height:220px}
+.wh-map a.wh-country{cursor:pointer}
+.wh-map a.wh-country path{transition:fill .15s ease}
+.wh-map a.wh-country:hover path,.wh-map a.wh-country:focus path{fill:#E50914}
+.wh-plain{pointer-events:none}
+.wh-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.wh-suggest{display:grid;gap:6px;margin:0 0 12px}
+.wh-suggest a,.wh-country-list a{
+  display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;
+  border:1px solid var(--rx-line);background:var(--rx-card);color:var(--rx-white);text-decoration:none;
+}
+.wh-country-list{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0 20px}
+.wh-crumbs{color:var(--rx-mute);font-size:13px;margin:0 0 12px}
+.wh-crumbs a{color:var(--rx-silver)}
+.wh-entry{margin:0 0 12px}
+.wh-entry h2,.wh-entry h3{margin:6px 0}
+.wh-meta{color:var(--rx-mute);font-size:13px;margin:0 0 8px}
+.wh-sample{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border-radius:999px;border:1px solid var(--rx-silver);color:var(--rx-white);font-size:11px;font-weight:700;letter-spacing:.08em;margin-right:6px}
+.wh-sources{margin:10px 0 0;padding-left:18px;color:var(--rx-silver)}
+.wh-disagree{margin:12px 0 0;padding:12px;border-radius:14px;border:1px solid rgba(229,9,20,.45);background:rgba(229,9,20,.12)}
+.wh-disagree h3{margin:0 0 8px;font-size:16px}
+.wh-report{margin-top:12px}
+.wh-story p{color:var(--rx-silver);white-space:pre-wrap}
+.rx-tabbar-world{grid-template-columns:repeat(5,1fr)}
+@media (min-width:900px){
+  .wh-toolbar{grid-template-columns:1fr 180px;align-items:end}
+  .wh-country-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

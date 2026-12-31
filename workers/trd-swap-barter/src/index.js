@@ -7,6 +7,7 @@
 import { previewRates } from './preview-rates.js';
 import { CommunityRoom } from './chat-room.js';
 import { MemberInbox, NegotiateRoom } from './negotiate-room.js';
+import { WORLD_SCHEMA_SQL, handleWorld, seedWorldSamples } from './world.js';
 import {
   b64url, b64urlToBytes, parseAttestation, verifyAssertion, verifyClientData, verifyRpId
 } from './webauthn.js';
@@ -150,7 +151,9 @@ async function ensureSchema(env) {
   if (schemaReady) return;
   const sql = await SCHEMA_SQL;
   await env.DB.exec(sql);
+  await env.DB.exec(WORLD_SCHEMA_SQL);
   try { await env.DB.exec('ALTER TABLE listing_photos ADD COLUMN photo_b64 TEXT'); } catch (err) { /* already present */ }
+  await seedWorldSamples(env);
   schemaReady = true;
 }
 
@@ -1476,6 +1479,13 @@ export default {
       if (request.method === 'GET' && path === '/api/swap/founding') {
         const row = await env.DB.prepare('SELECT COUNT(*) AS n FROM members WHERE founding = 1').first();
         return json(request, env, { count: row ? row.n : 0, cap: 50 });
+      }
+
+      if (path.startsWith('/api/swap/world/')) {
+        const worldRes = await handleWorld(request, env, url, path, {
+          json, clip, rateLimit, requireMember, requireAdmin, memberFromRequest, containsPii, randomToken, readJson
+        });
+        if (worldRes) return worldRes;
       }
 
       if (path.startsWith('/api/swap/admin/')) {

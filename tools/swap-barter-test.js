@@ -128,7 +128,7 @@ assert(!/Tier 2/.test(landing), 'no Tier 2 escrow flow on landing');
 const notice = 'Proprietary concept of The Rubber Duck™';
 const barterPages = fs.readdirSync(path.join(__dirname, '../swap-shop/barter'), { recursive: true })
   .filter(name => String(name).endsWith('.html'));
-assert(barterPages.length === 14, 'fourteen Exchange beta pages');
+assert(barterPages.length >= 14, 'Exchange beta pages are present');
 for (const name of barterPages) {
   const html = fs.readFileSync(path.join(__dirname, '../swap-shop/barter', name), 'utf8');
   assert(html.includes(notice), name + ' shows the proprietary concept notice');

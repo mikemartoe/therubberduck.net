@@ -17,7 +17,8 @@
   function render(reviews, members, invites) {
     var rows = reviews || [];
     root.innerHTML = '<section class="rx-hero"><p class="rx-kicker">Owner admin</p><h1>Admin Review Moderation Queue</h1>' +
-      '<p>Every review is admin-monitored. Approve, hold, or reject abusive, fake, or retaliatory reviews.</p></section>' +
+      '<p>Every review is admin-monitored. Approve, hold, or reject abusive, fake, or retaliatory reviews.</p>' +
+      '<p><a href="/swap-shop/barter/world/moderate/">World history moderation</a></p></section>' +
       '<div class="rx-pills">' + ['pending', 'approved', 'flagged', 'rejected', 'all'].map(function (s) {
         return '<a class="rx-pill" href="/swap-shop/barter/admin/?status=' + s + '" aria-pressed="' + (filter === s) + '">' + s + '</a>';
       }).join('') + '</div>' +
