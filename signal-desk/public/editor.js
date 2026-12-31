@@ -31,7 +31,7 @@ function bar(extra = "") {
     <strong>THE SIGNAL DESK</strong>
     <button type="button" data-act="list">Articles</button>
     ${extra}
-    <div class="status">${state.message || ""}</div>
+    <div class="status">${escapeHtml(state.message || "")}</div>
   </div>`;
 }
 

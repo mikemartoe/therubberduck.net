@@ -183,7 +183,15 @@ def word_count_doc(doc):
 
 
 def hero_ver(doc):
-    return str(doc.get("hero_v") or "ed1")
+    ver = str(doc.get("hero_v") or "ed1")
+    return ver if re.fullmatch(r"[A-Za-z0-9._-]{1,24}", ver) else "ed1"
+
+
+def safe_stamp(value, fallback=""):
+    text = str(value or "")
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?)?", text):
+        return text
+    return fallback
 
 
 def hero_alt(doc, iso):
@@ -434,8 +442,8 @@ def render_article(doc, preview=False, asset_prefix="../../"):
     headline = doc.get("headline") or ""
     summary = doc.get("dek") or doc.get("summary") or ""
     status = doc.get("status") or "reported claim"
-    iso = doc.get("article_published") or now_et()
-    modified = doc.get("updated") or iso
+    iso = safe_stamp(doc.get("article_published"), now_et())
+    modified = safe_stamp(doc.get("updated"), iso)
     wc = word_count_doc(doc)
     ver = hero_ver(doc)
     img = f"{SITE}/newsroom/{slug}/hero.png?v={ver}"
@@ -503,7 +511,7 @@ def render_article(doc, preview=False, asset_prefix="../../"):
 <title>{e(headline)} | THE SIGNAL | The Rubber Duck™</title>
 <meta name="description" content="{e(summary)}">
 <meta name="robots" content="{robots}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{e(url)}">
 <link rel="alternate" type="application/rss+xml" title="THE SIGNAL" href="{SITE}/newsroom/feed.xml">
 <meta name="author" content="The Rubber Duck">
 <meta property="og:type" content="article">
@@ -511,18 +519,18 @@ def render_article(doc, preview=False, asset_prefix="../../"):
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="{e(headline)}">
 <meta property="og:description" content="{e(summary)}">
-<meta property="og:url" content="{url}">
-<meta property="og:image" content="{img}">
+<meta property="og:url" content="{e(url)}">
+<meta property="og:image" content="{e(img)}">
 <meta property="og:image:width" content="1600"><meta property="og:image:height" content="900"><meta property="og:image:alt" content="{e(alt)}">
-<meta property="article:published_time" content="{iso}">
-<meta property="article:modified_time" content="{modified}">
+<meta property="article:published_time" content="{e(iso)}">
+<meta property="article:modified_time" content="{e(modified)}">
 <meta property="article:section" content="news">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@TheRubberDuck79">
 <meta name="twitter:creator" content="@TheRubberDuck79">
 <meta name="twitter:title" content="{e(headline)}">
 <meta name="twitter:description" content="{e(summary)}">
-<meta name="twitter:image" content="{img}">
+<meta name="twitter:image" content="{e(img)}">
 <meta name="twitter:image:alt" content="{e(alt)}">
 <meta name="theme-color" content="#0C1020">
 {head_assets}
@@ -533,7 +541,7 @@ def render_article(doc, preview=False, asset_prefix="../../"):
 {nav}
 <main class="nr-room"><div class="nr-bg" aria-hidden="true"></div><div class="nr-wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="{asset_prefix}">Home</a><span aria-hidden="true">&rsaquo;</span><a href="{asset_prefix}newsroom.html">THE SIGNAL</a><span aria-hidden="true">&rsaquo;</span><a href="{asset_prefix}newsroom.html#breaking">Breaking</a></nav>
-<article class="sheet"><p class="sheet-compact"><a href="{asset_prefix}newsroom.html">THE SIGNAL · breaking · {e(BRK.fmt_et_short(iso))} · {wc} words</a></p><p class="ear"><span>Breaking</span><span>{e(status)}</span></p><p class="mast"><a href="{asset_prefix}newsroom.html">THE SIGNAL</a></p><p class="strip"><span>Article</span><span><time datetime="{iso}">published {e(BRK.fmt_et(iso))}</time></span><span>{wc} words</span></p><h1 class="asis">{e(headline)}</h1><p class="byline">By The Rubber Duck™ &middot; <a href="https://x.com/TheRubberDuck79">@TheRubberDuck79</a></p>{BRK.READ_KEY}
+<article class="sheet"><p class="sheet-compact"><a href="{asset_prefix}newsroom.html">THE SIGNAL · breaking · {e(BRK.fmt_et_short(iso))} · {wc} words</a></p><p class="ear"><span>Breaking</span><span>{e(status)}</span></p><p class="mast"><a href="{asset_prefix}newsroom.html">THE SIGNAL</a></p><p class="strip"><span>Article</span><span><time datetime="{e(iso)}">published {e(BRK.fmt_et(iso))}</time></span><span>{wc} words</span></p><h1 class="asis">{e(headline)}</h1><p class="byline">By The Rubber Duck™ &middot; <a href="https://x.com/TheRubberDuck79">@TheRubberDuck79</a></p>{BRK.READ_KEY}
 <div class="story nodrop"><figure class="ds-hero"><img src="{e(hero_src)}" width="1600" height="900" alt="{e(alt)}" decoding="async"><figcaption>{e(hero_cap)}</figcaption></figure>
 <p class="ds-dek">{e(summary)}</p>
 <p class="sig-status"><b>{e(status)}</b></p>
@@ -546,7 +554,7 @@ def render_article(doc, preview=False, asset_prefix="../../"):
     <a class="ds-support-go" href="https://buymeacoffee.com/re7l3hzgju" target="_blank" rel="noopener">support the mission</a>
   </div>
 </aside>
-<section class="dx-share" aria-label="Share this piece"><p class="dx-share-h">Share this dispatch <small>Front page · platforms below</small></p><div class="dx-share-row" data-share-id="{e(slug)}" data-share-page="{url}" data-share-card="{img}" data-share-label="Share {e(headline)}" data-share-text="{e(headline)} · The Rubber Duck™"></div></section><p class="after"><a href="{asset_prefix}newsroom.html">&lsaquo; Back to THE SIGNAL</a></p></article>
+<section class="dx-share" aria-label="Share this piece"><p class="dx-share-h">Share this dispatch <small>Front page · platforms below</small></p><div class="dx-share-row" data-share-id="{e(slug)}" data-share-page="{e(url)}" data-share-card="{e(img)}" data-share-label="Share {e(headline)}" data-share-text="{e(headline)} · The Rubber Duck™"></div></section><p class="after"><a href="{asset_prefix}newsroom.html">&lsaquo; Back to THE SIGNAL</a></p></article>
 </div></main>
 {foot}{extra_scripts}
 </body>
@@ -890,7 +898,7 @@ def upsert_breaking_item(doc):
         "summary": doc.get("dek") or "",
         "body": body or [doc.get("dek") or doc.get("headline") or ""],
         "citations": doc.get("citations") or [],
-        "article_published": doc.get("article_published") or now_et(),
+        "article_published": safe_stamp(doc.get("article_published"), now_et()),
         "editor": True,
     }
     if doc.get("updated"):
@@ -1037,6 +1045,9 @@ def publish(doc, media_root=None, rebuild=True):
     doc["slug"] = slug
     doc["headline"] = str(doc.get("headline") or "")
     doc["dek"] = str(doc.get("dek") or doc.get("summary") or "")
+    doc["article_published"] = safe_stamp(doc.get("article_published"), now_et())
+    doc["updated"] = safe_stamp(doc.get("updated"), "")
+    doc["hero_v"] = hero_ver(doc)
     for block in doc.get("blocks") or []:
         if block.get("html"):
             block["html"] = sanitize_html(block.get("html"))

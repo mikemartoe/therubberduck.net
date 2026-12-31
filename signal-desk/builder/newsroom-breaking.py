@@ -480,7 +480,7 @@ def article_page(item, iso):
 <meta name="theme-color" content="#0C1020">
 {HEAD_ASSETS}
 <style>.sheet h1.asis{{font-size:46px;line-height:1.06;margin:14px 0 12px}}@media(max-width:700px){{.sheet h1.asis{{font-size:30px;margin:12px 0 10px}}}}.story figure.ds-hero img,.story figure.ds-fig img{{width:100%;height:auto;display:block;border:1px solid rgba(208,175,108,.55)}}.story a{{color:#8FB8FF;text-decoration:underline}}</style>
-<script type="application/ld+json">{json.dumps(graph, ensure_ascii=False, separators=(",", ":"))}</script>
+<script type="application/ld+json">{json.dumps(graph, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")}</script>
 </head>
 <body>
 {NAV}
@@ -593,7 +593,11 @@ def patch_newsroom(data, now):
         if item.get("kind") == "new":
             extras.append(
                 '{"@type": "NewsArticle", "headline": %s, "url": %s, "datePublished": "%s"}'
-                % (json.dumps(item["headline"], ensure_ascii=False), json.dumps(item["canonical"]), item_published(item))
+                % (
+                    json.dumps(item["headline"], ensure_ascii=False).replace("<", "\\u003c"),
+                    json.dumps(item["canonical"], ensure_ascii=False).replace("<", "\\u003c"),
+                    item_published(item).replace('"', "").replace("<", ""),
+                )
             )
     missing = [x for x in extras if json.loads(x)["url"] + '", "datePublished"' not in text and json.loads(x)["url"] not in text.split('"hasPart"', 1)[-1][:2500]]
     # add any new breaking article that is not already in CollectionPage hasPart

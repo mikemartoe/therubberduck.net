@@ -195,6 +195,16 @@ function scrubHtml(value) {
   return out;
 }
 
+function safeIso(value) {
+  const s = String(value || "");
+  return /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?)?$/.test(s) ? s : "";
+}
+
+function safeHeroV(value) {
+  const s = String(value || "ed1");
+  return /^[A-Za-z0-9._-]{1,24}$/.test(s) ? s : "ed1";
+}
+
 function safeDraftId(id) {
   const s = String(id || "");
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(s)) {
@@ -223,6 +233,9 @@ function sanitizeDoc(doc) {
   delete clean.id;
   clean.headline = String(clean.headline || "");
   clean.dek = String(clean.dek || "");
+  clean.article_published = safeIso(clean.article_published);
+  clean.updated = safeIso(clean.updated);
+  clean.hero_v = safeHeroV(clean.hero_v);
   if (clean.hero && clean.hero.src && !/^(\/api\/media\/[0-9a-f-]{36}|(?:cite\/)?[A-Za-z0-9._-]+)$/i.test(String(clean.hero.src))) {
     clean.hero.src = "";
   }
@@ -672,7 +685,9 @@ const server = createServer(async (req, res) => {
     }
     return await serveStatic(req, res, url);
   } catch (error) {
-    json(res, error.status || 500, { error: String(error.message || error) });
+    const status = error.status || 500;
+    const message = status >= 500 ? "request failed" : String(error.message || "request failed");
+    json(res, status, { error: message });
   }
 });
 
