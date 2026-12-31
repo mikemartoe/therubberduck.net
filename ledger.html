@@ -910,7 +910,7 @@ html.lrail #lrail #ldock .lx-media .chip{padding:0 4px;font-size:10px;letter-spa
 <script src="data/drop-image-text.js?v=20261218a" defer></script>
 <script src="data/drop-image-files.js?v=20261109p1" defer></script>
 <script src="data/drop-media-keywords.js?v=20261218a" defer></script>
-<script src="assets/trd/ledger-search.js?v=20261227sf2" defer></script>
+<script src="assets/trd/ledger-search.js?v=68a56f7500" defer></script>
 <script src="assets/trd/ledger-starter.js?v=20261221s" defer></script>
 <script src="assets/trd/ledger-path.js?v=20261221s" defer></script>
 <script type="application/json" class="data">{"brand":{"label":"The Q-drop Ledger","logo":"images/brand/wordmark.svg","href":"#main"},"links":[{"label":"The record","href":"#archive"},{"label":"Photo Search","href":"/ledger.html?view=photos"},{"label":"Calendar","href":"#calendar"},{"label":"Method","href":"#method"},{"label":"Album","href":"album.html"},{"label":"Process","href":"process.html"}],"cta":{"label":"New? Start here","href":"#start-here"}}</script>
@@ -1860,92 +1860,94 @@ function __trdLedgerMain(){
     return '<span class="lx-total" title="'+nf(n)+' matching '+word+'"><b>'+nf(n)+'</b> '+word+'</span>';
   }
   function searchShareURL(){
-    var q=(state.q||'').trim(), parts=[];
-    if(window.TRDLedgerPhotos && window.TRDLedgerPhotos.state.view==='photos'){
-      parts.push('view=photos');
-      var typ=window.TRDLedgerPhotos.state.type; if(typ) parts.push('type='+encodeURIComponent(typ));
+    var q=(state.q||'').trim();
+    var u=new URL(location.href);
+    ['app','q','delta','view','type','media','board','img','utm_source','utm_medium','utm_campaign'].forEach(function(k){ u.searchParams.delete(k); });
+    if(u.searchParams.get('source')==='pwa') u.searchParams.delete('source');
+    u.hash='';
+    var photos=window.TRDLedgerPhotos && window.TRDLedgerPhotos.state;
+    if(photos && photos.view==='photos'){
+      u.searchParams.set('view','photos');
+      if(photos.type) u.searchParams.set('type',photos.type);
+    } else if(state.media && state.media!=='all'){
+      u.searchParams.set('media',state.media);
     }
-    if(state.media && state.media!=='all') parts.push('media='+encodeURIComponent(state.media));
-    if(/^(today|yesterday|tomorrow)$/i.test(q)) parts.push('delta='+encodeURIComponent(q.toLowerCase()));
-    else if(q) parts.push('q='+encodeURIComponent(q));
-    return 'https://www.therubberduck.net/ledger.html'+(parts.length?('?'+parts.join('&')):'');
+    if(state.board && state.board!=='all') u.searchParams.set('board',state.board);
+    if(/^(today|yesterday|tomorrow)$/i.test(q)) u.searchParams.set('delta',q.toLowerCase());
+    else if(q) u.searchParams.set('q',q);
+    return u.href;
   }
   function searchShareText(res, n){
-    var q=(state.q||'').trim(), word=n===1?'Q drop':'Q drops', num=nf(n);
-    if(/^(today|yesterday|tomorrow)$/i.test(q)) return num+' '+word+' for '+q.toLowerCase();
-    if(res && res.kind==='number' && n===1){
-      var id=(res.jump!=null?res.jump:String(q).replace(/^#/,'')).toString();
-      return 'Q drop #'+id;
+    var q=(state.q||'').trim();
+    if(!res) res=LX.search(q,{noSyn:state.noSyn});
+    var title='filtered results';
+    if(res && res.kind==='numbers' && res.list && res.list.length){
+      var one=res.list.length===1 && res.list[0].a===res.list[0].b;
+      title=(one?'drop ':'drops ')+res.list.map(function(x){
+        return '#'+x.a.toLocaleString('en-US')+(x.a===x.b?'':'\u2013#'+x.b.toLocaleString('en-US'));
+      }).join(', ');
+    } else if(res && res.kind==='number'){
+      title=res.jump!=null?'drop #'+res.jump:'\u201c'+q+'\u201d';
+    } else if(/^(today|yesterday|tomorrow)$/i.test(q)){
+      title=q.toLowerCase()+'\u2019s Deltas';
+    } else if(res && (res.kind==='date' || res.kind==='delta' || res.kind==='month' || res.kind==='range' || res.kind==='year')){
+      title=q;
+    } else if(q){
+      title='\u201c'+q+'\u201d';
+    } else if(window.TRDLedgerPhotos && window.TRDLedgerPhotos.state.view==='photos'){
+      title='filtered photos';
+    } else if(state.media==='images'){
+      title='drops with images';
+    } else if(state.media==='image-only'){
+      title='image-only drops';
     }
-    if(res && (res.kind==='numbers' || res.kind==='refine') && res.label) return num+' '+word+': '+res.label.replace(/\.$/,'');
-    return num+' '+word+' containing \u201c'+q+'\u201d';
+    if(title.length>100) title=title.slice(0,99)+'\u2026';
+    return 'Q Drop Ledger: '+title;
   }
-  function searchShareId(q){
-    var s=String(q||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-    return (s||'search').slice(0,60);
+  var searchShareIco='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  function searchShareHTML(){
+    return '<button type="button" class="lx-share" id="lxSearchShare" aria-haspopup="dialog" aria-expanded="false">'+searchShareIco+'Share these results</button>';
   }
   function closeSearchShare(){
-    if(!info) return;
-    var btn=info.querySelector('#lxSearchShare'), panel=info.querySelector('#lxSearchSharePanel');
-    if(btn) btn.setAttribute('aria-expanded','false');
-    if(panel) panel.hidden=true;
+    if(window.trdShareResults) window.trdShareResults.close();
   }
-  function openSearchShare(res, shown){
-    var btn=info.querySelector('#lxSearchShare'), panel=info.querySelector('#lxSearchSharePanel');
-    if(!btn||!panel||!window.trdShare) return;
-    var page=searchShareURL(), text=searchShareText(res, shown), only=['x','fb','sms','email','link'];
-    panel.innerHTML='';
-    panel.classList.remove('lx-share-has-native');
-    var row=trdShare.build({
-      kind:'ledger-search', id:searchShareId(state.q), page:page, text:text,
-      only:only, noPic:true, groupLabel:'Share this search'
-    });
-    var btns=row.querySelector('.shr-btns');
-    if(btns){
-      var map={};
-      Array.prototype.forEach.call(btns.querySelectorAll('[data-p]'), function(b){ map[b.getAttribute('data-p')]=b; });
-      only.forEach(function(k){ if(map[k]) btns.appendChild(map[k]); });
-      if(navigator.share){
-        var b=document.createElement('button');
-        b.type='button'; b.className='shr-b shr-native';
-        b.setAttribute('aria-label','Share');
-        b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Share</span>';
-        b.addEventListener('click', function(){
-          navigator.share({ title:text, text:text, url:page }).catch(function(){});
-        });
-        btns.insertBefore(b, btns.firstChild);
-        panel.classList.add('lx-share-has-native');
-      }
-    }
-    panel.appendChild(row);
-    panel.hidden=false;
-    btn.setAttribute('aria-expanded','true');
-  }
-  function bindSearchShare(res, shown){
+  function bindSearchShare(){
     var btn=info.querySelector('#lxSearchShare'); if(!btn) return;
-    btn.addEventListener('click', function(e){
+    btn.addEventListener('click',function(e){
       e.preventDefault(); e.stopPropagation();
-      if(btn.getAttribute('aria-expanded')==='true') closeSearchShare();
-      else openSearchShare(res, shown);
+      if(!window.trdShareResults) return;
+      /* Flush a pending typed search so the link always matches what is in the box. */
+      if(query.value!==state.q){
+        setQuery(query.value);
+        var current=info.querySelector('#lxSearchShare');
+        if(current) current.click();
+        return;
+      }
+      window.trdShareResults.open(btn,searchShareURL(),searchShareText(null));
     });
   }
-  if(!window._trdSearchShareDoc){
-    window._trdSearchShareDoc=true;
-    document.addEventListener('click', function(e){
-      if(!info || info.hidden) return;
-      if(e.target.closest && e.target.closest('#lxSearchShare, #lxSearchSharePanel')) return;
-      closeSearchShare();
-    });
-    document.addEventListener('keydown', function(e){
-      if(e.key==='Escape') closeSearchShare();
-    });
+  function renderPhotosShare(p){
+    p=p || (window.TRDLedgerPhotos && window.TRDLedgerPhotos.state);
+    if(!info || !p) return;
+    if(!(state.q||'').trim() && !p.type) return;
+    var total=info.querySelector('.lx-total'), tools=document.createElement('span');
+    tools.className='lx-tools';
+    if(total){ total.parentNode.insertBefore(tools,total); tools.appendChild(total); }
+    else info.appendChild(tools);
+    tools.insertAdjacentHTML('beforeend',searchShareHTML());
+    bindSearchShare();
   }
+
   function renderInfo(res, shown){
-    if(!res || !res.q){ closeSearchShare(); info.hidden=true; info.innerHTML=''; return; }
-    var shareIco='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10M8 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
-    var h=(res.note?'<span class="lx-note">'+esc(res.note)+'</span> ':'')+'<span class="lx-lbl">'+esc(res.label||'')+'</span>';
-    h+='<span class="lx-tools">'+dropTotalHTML(shown)+'<button type="button" class="lx-share" id="lxSearchShare" aria-haspopup="true" aria-expanded="false" aria-controls="lxSearchSharePanel">'+shareIco+'Share</button></span>';
-    h+='<div class="lx-share-panel" id="lxSearchSharePanel" hidden></div>';
+    closeSearchShare();
+    var media=state.media && state.media!=='all', board=state.board && state.board!=='all';
+    if(!res || (!(state.q||'').trim() && !media && !board)){ info.hidden=true; info.innerHTML=''; return; }
+    var label=res.label||'';
+    if(!(state.q||'').trim()){
+      label=state.media==='images'?'Drops with Images.':state.media==='image-only'?'Image-only drops.':'Filtered drops.';
+    }
+    var h=(res.note?'<span class="lx-note">'+esc(res.note)+'</span> ':'')+'<span class="lx-lbl">'+esc(label)+'</span>';
+    h+='<span class="lx-tools">'+dropTotalHTML(shown)+searchShareHTML()+'</span>';
     var acts='';
     if(res.alt) acts+=btn(res.alt.label, res.alt.q);
     if(res.kind==='delta' && res.rows.length && res.numberDeltas && res.numberDeltas.length){
@@ -1957,7 +1959,7 @@ function __trdLedgerMain(){
     if(res.rows && res.rows.length>1) acts+='<button type="button" class="lx-act lx-refine" data-lx-refine="1" title="Add another search that narrows these drops">Search within these results</button>';
     info.innerHTML=h+(acts?'<span class="lx-acts">'+acts+'</span>':'');
     info.hidden=false;
-    bindSearchShare(res, shown);
+    bindSearchShare();
   }
   /* 8ch.net deep links now open that site's homepage. Open the same thread and
      post on 8kun or on a Wayback capture of the dchan archive instead. */
@@ -2469,7 +2471,7 @@ function __trdLedgerMain(){
   [].slice.call(document.querySelectorAll('[data-arc-query]')).forEach(function(el){
     if(el.tagName==='INPUT'){ el.addEventListener('input',function(){ var v=el.value; clearTimeout(typeT); typeT=setTimeout(function(){ setQuery(v); },150); }); }
   });
-  window.TRDLedgerUI={setQuery:setQuery, state:state, apply:apply, syncURL:syncURL, phoneFold:phoneFold, phoneResults:phoneResults,
+  window.TRDLedgerUI={renderPhotosShare:renderPhotosShare, closeSearchShare:closeSearchShare, setQuery:setQuery, state:state, apply:apply, syncURL:syncURL, phoneFold:phoneFold, phoneResults:phoneResults,
     openLightbox:function(n,i,from){ lightbox().open(n,i,from); },
     showLightbox:function(n,i){ lightbox().show(n,i); },
     closeLightbox:function(){ if(LB) LB.close(); }};
@@ -2782,7 +2784,7 @@ html.lrail.lx-photos .arc-wrap,html.lx-photos.lrail .arc-wrap{grid-template-colu
   .dlb{padding:60px 8px 150px}
 }
 </style>
-<script src="assets/trd/ledger-photos.js?v=20261227sf2" defer></script>
+<script src="assets/trd/ledger-photos.js?v=092b734155" defer></script>
 <script src="/assets/trd/onair.js?v=20261230ns" defer data-trd-keep></script>
 <style id="ledger-search-top">
 /* Ledger-only layout pass, 2026-11-20: slim the masthead into the ON AIR row,
@@ -3235,6 +3237,23 @@ html.lrail #lrail{grid-column:1!important}
 </script>
 <button type="button" id="lxJumpSearch" class="lx-jump-search" hidden>Search</button>
 <script src="/assets/trd/app-nav.js?v=20261226f" defer data-trd-keep></script>
-<script src="/assets/trd/site-chrome.js?v=20261230fbmenu" defer data-trd-keep></script>
+<script src="/assets/trd/site-chrome.js?v=a6df4de124" defer data-trd-keep></script>
+<style id="ledger-share-results-style">
+#arcInfo:has(#lxSearchShare){box-sizing:border-box;padding:12px 14px;border:1px solid rgba(228,201,138,.45);border-radius:10px;background:#0C142B;color:#E8ECF5}
+#arcInfo:has(#lxSearchShare) .lx-lbl{color:#F4F1E8}
+#arcInfo:has(#lxSearchShare) .lx-note{grid-column:1/-1}
+#arcInfo:has(#lxSearchShare) .lx-total,#arcInfo:has(#lxSearchShare) .lx-total b{color:#E4C98A;text-shadow:none}
+#arcInfo #lxSearchShare{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid #E4C98A;border-radius:999px;background:#E4C98A;color:#0C142B;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;font-weight:700;line-height:1.2;letter-spacing:0;text-transform:none;white-space:nowrap;box-shadow:none;cursor:pointer}
+#arcInfo #lxSearchShare svg{width:17px;height:17px}
+#arcInfo #lxSearchShare:hover{background:#F3E0AE;filter:none;box-shadow:none;outline:none}
+#arcInfo #lxSearchShare:focus-visible,#arcInfo #lxSearchShare[aria-expanded="true"]{outline:2px solid #FFF3CF;outline-offset:3px;box-shadow:none;filter:none}
+@media(max-width:760px){
+ #arcInfo:has(#lxSearchShare){display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px}
+ #arcInfo:has(#lxSearchShare) .lx-lbl{flex:1 1 100%;min-width:0}
+ #arcInfo:has(#lxSearchShare) .lx-tools{display:flex;flex:1 1 100%;justify-content:space-between;gap:8px}
+ #arcInfo:has(#lxSearchShare) .lx-acts{flex:1 1 100%}
+}
+#arcInfo:has(#lxSearchShare) .lx-act{color:#E4C98A;border-color:rgba(228,201,138,.55);background:#1C2444}
+</style>
 </body>
 </html>

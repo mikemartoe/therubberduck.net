@@ -114,6 +114,7 @@
     'html.trd-swap .trd-sharepop p{color:#F4F6F8}' +
     'html.trd-swap .trd-sharepop button,html.trd-swap .trd-sharepop a{border-color:#D8DCE3;background:#1C1D24;color:#F4F6F8}' +
     '.trd-sharepop{width:320px;max-height:calc(100vh - 16px);overflow:auto}' +
+    '.trd-sharepop-results p{overflow-wrap:anywhere;text-transform:none;letter-spacing:.02em;line-height:1.45}' +
     '.trd-sharepop-acts{display:flex;flex-direction:column;gap:8px}' +
     '.trd-sharepop .trd-sharepop-acts>button,.trd-sharepop .trd-sharepop-acts>a{width:100%;justify-content:flex-start;min-height:44px;padding:0 14px;text-align:start}' +
     'html.trd-swap .trd-sharepop .trd-sharepop-url{color:#D8DCE3}';
@@ -188,7 +189,7 @@
     if (activeBtn) activeBtn.setAttribute('aria-expanded', 'false');
     activeBtn = null;
   }
-  function showPop(btn, url, title, fbUrl) {
+  function showPop(btn, url, title, fbUrl, results) {
     closePop();
     activeBtn = btn;
     btn.setAttribute('aria-haspopup', 'dialog');
@@ -217,6 +218,20 @@
       ev.preventDefault();
       W.open(fb.href, '_blank', 'noopener,width=680,height=640');
     });
+    if (results) {
+      pop.classList.add('trd-sharepop-results');
+      pop.setAttribute('aria-label', title);
+      var heading = pop.querySelector('p');
+      heading.textContent = title;
+      /* Keep the results title as plain text; the page otherwise turns drop numbers into links. */
+      if (W.MutationObserver) {
+        var keepTitle = new MutationObserver(function () {
+          if (heading.querySelector('.dv-num')) heading.textContent = heading.textContent;
+          if (!pop.parentNode) keepTitle.disconnect();
+        });
+        keepTitle.observe(heading, { childList: true, subtree: true });
+      }
+    }
     D.body.appendChild(pop);
     var r = btn.getBoundingClientRect();
     var top = Math.min(W.innerHeight - pop.offsetHeight - 8, r.bottom + 8);
@@ -257,6 +272,18 @@
     if (activeBtn === btn && D.querySelector('.trd-sharepop')) { closePop(); return; }
     showPop(btn, cleanUrl(), D.title || 'The Rubber Duck', canonicalUrl());
   }
+
+  /* Q Drop Ledger search results reuse this same sitewide share menu. */
+  W.trdShareResults = {
+    open: function (btn, url, title) {
+      if (activeBtn === btn && D.querySelector('.trd-sharepop')) { closePop(); return; }
+      addCss();
+      showPop(btn, url, title, url, true);
+    },
+    close: function () {
+      if (activeBtn && activeBtn.id === 'lxSearchShare') closePop();
+    }
+  };
 
   /* Executive Order and JFK library Share buttons open the same menu. */
   D.addEventListener('click', function (ev) {

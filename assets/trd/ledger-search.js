@@ -193,6 +193,29 @@
     if(!out.length || (out.length===1 && out[0].a===out[0].b)) return null;
     return out;
   }
+  /* Plain-word drop ranges: "posts 135 through 138", "q 135 to 138", "#135 through #138".
+     Only whole queries match. Dates and bare year ranges keep their existing meaning. */
+  function plainRange(q){
+    var s=norm(q).trim().replace(/[.?!]+$/,'').trim();
+    if(!s) return null;
+    var body=s, explicit=false;
+    var pm=s.match(/^(?:((?:q\s*)?(?:posts?|drops?)(?:\s+(?:numbers?|no\.?))?(?:\s+from)?\s*)|(q\s*)|(#{1,2}\s*)|(from\s+))/);
+    if(pm){
+      body=s.slice(pm[0].length);
+      explicit=!pm[4];
+    }
+    var m=body.match(/^(#\s*)?(\d{1,3}(?:,\d{3})+|\d{1,5})\s*(through|thru|until|to|-)\s*(?:#\s*)?(\d{1,3}(?:,\d{3})+|\d{1,5})$/);
+    if(!m) return null;
+    if(m[1]) explicit=true;
+    if(!explicit && (m[3]==='-' || parseDateQuery(s))) return null;
+    var a=m[2].replace(/,/g,''), b=m[4].replace(/,/g,'');
+    if(a.length>5 || b.length>5) return null;
+    var x=+a, y=+b;
+    if(x<1 || y<1 || x===y) return null;
+    /* Leave previously unsupported bare combinations alone. */
+    if(!explicit && (((a.length<=2 && b.length===4) || (a.length===4 && b.length<=2)) || a.length>4 || b.length>4)) return null;
+    return '#'+Math.min(x,y)+'-'+Math.max(x,y);
+  }
   function fmtList(L){ return L.map(function(x){ return x.a===x.b?'#'+x.a.toLocaleString('en-US'):'#'+x.a.toLocaleString('en-US')+'\u2013'+x.b.toLocaleString('en-US'); }).join(', '); }
 
   /* ---------- words ---------- */
@@ -555,6 +578,8 @@
       return info;
     }
     /* Drop-number lists and ranges */
+    var plain=opts.asText ? null : plainRange(raw);
+    if(plain) raw=plain;
     var NL=opts.asText ? null : parseNumberList(raw);
     if(NL){
       var want={}, total=0, rowsN=[], missing=0;
@@ -812,7 +837,7 @@
     return info;
   }
 
-  var API={build:build, search:search, etParts:etParts, etStats:etStats, parseDateQuery:parseDateQuery, parseNumber:parseNumber, parseNumberList:parseNumberList,
+  var API={build:build, search:search, etParts:etParts, etStats:etStats, parseDateQuery:parseDateQuery, parseNumber:parseNumber, parseNumberList:parseNumberList, plainRange:plainRange,
            nearestMD:nearestMD, numberDeltas:numberDeltas, fmtDay:fmtDay, fmtMD:fmtMD, today:today, addDays:addDays,
            looksLikeQuestion:looksLikeQuestion, cleanQuestionQuery:cleanQuestionQuery,
            START:START, SYN:SYN, records:function(){ return R; }, byN:function(n){ return BYN[n]; }, MON:MON, MONF:MONF};

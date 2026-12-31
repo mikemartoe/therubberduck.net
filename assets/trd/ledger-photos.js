@@ -217,7 +217,7 @@
       } else if(num!==null){
         rows=rows.filter(function(it){ return it.n===num; });
         label=rows.length?('Photos from Q drop #'+num+'.'):('No photos in drop #'+num+'.');
-      } else if(date){
+      } else if(date || (LX.plainRange && LX.plainRange(raw))){
         var recs=LX.search(raw,{noSyn:true});
         var allow={};
         (recs.rows||[]).forEach(function(r){ allow[r.n]=1; });
@@ -327,11 +327,14 @@
       grid.hidden=false;
       paintMore();
     }
+    UI=root.TRDLedgerUI || UI;
+    if(UI && UI.closeSearchShare) UI.closeSearchShare();
     if(info){
       var n=res.rows.length, word=n===1?'photo':'photos';
       var total='<span class="lx-total" title="'+nf(n)+' matching '+word+'"><b>'+nf(n)+'</b> '+word+'</span>';
       info.hidden=false;
       info.innerHTML='<span class="lx-lbl">'+esc(res.label||'')+'</span>'+total;
+      if(UI && UI.renderPhotosShare) UI.renderPhotosShare(state);
     }
   }
 
