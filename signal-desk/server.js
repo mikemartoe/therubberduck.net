@@ -155,7 +155,7 @@ function escapeHtml(s) {
 }
 
 function scrubHtml(value) {
-  const allowed = new Set(["p", "br", "strong", "b", "em", "i", "a", "ul", "ol", "li"]);
+  const allowed = new Set(["p", "br", "strong", "b", "em", "i", "a", "ul", "ol", "li", "table", "thead", "tbody", "tr", "th", "td"]);
   const src = String(value || "");
   let out = "";
   const re = /<\/?([a-zA-Z][a-zA-Z0-9]*)\b([^>]*)>|([^<]+)|</g;
@@ -259,6 +259,7 @@ function emptyDoc(partial = {}) {
 }
 
 async function listPublished() {
+  if (process.env.CURSOR_APP_ID) return listPublishedFromSite();
   const root = await siteRoot();
   const dir = path.join(root, "newsroom");
   const { readdir } = await import("node:fs/promises");
@@ -287,6 +288,25 @@ async function listPublished() {
     });
   }
   out.sort((a, b) => String(b.published).localeCompare(String(a.published)));
+  return out;
+}
+
+async function listPublishedFromSite() {
+  const res = await fetch("https://therubberduck.net/newsroom.html", { headers: { "user-agent": "trd-signal-desk" } });
+  if (!res.ok) return [];
+  const html = await res.text();
+  const out = [];
+  const re = /<a class="np[^"]*" href="newsroom\/([^"/]+)\/" aria-label="([^"]*)"/g;
+  let m;
+  while ((m = re.exec(html))) {
+    out.push({
+      slug: m[1],
+      headline: m[2].replace(/, [A-Z][a-z]+ \d{1,2}, \d{4}$/, ""),
+      published: "",
+      editable: true,
+      live: true,
+    });
+  }
   return out;
 }
 
@@ -369,9 +389,14 @@ function runCmd(cmd, args, opts = {}) {
     const child = spawn(cmd, args, { cwd: opts.cwd || LOCAL_ROOT, env: opts.env || process.env });
     let out = "";
     let err = "";
+    const timer = setTimeout(() => {
+      child.kill("SIGKILL");
+      reject(new Error(`${cmd} timed out`));
+    }, opts.timeoutMs || 45000);
     child.stdout.on("data", (d) => { out += d; });
     child.stderr.on("data", (d) => { err += d; });
     child.on("close", (code) => {
+      clearTimeout(timer);
       if (code === 0) resolve(out);
       else reject(new Error((err || out || `${cmd} exited ${code}`).replace(/bearer [A-Za-z0-9._-]+/gi, "bearer [redacted]")));
     });
@@ -509,7 +534,12 @@ async function handleApi(req, res, url) {
 
   if (url.pathname === "/api/drafts" && req.method === "GET") {
     const drafts = await sql("select id, slug, status, doc, created_at, updated_at from drafts order by updated_at desc");
-    const published = await listPublished();
+    let published = [];
+    try {
+      published = await listPublished();
+    } catch {
+      published = [];
+    }
     return json(res, 200, {
       drafts: drafts.map((d) => {
         const doc = typeof d.doc === "string" ? JSON.parse(d.doc) : d.doc;

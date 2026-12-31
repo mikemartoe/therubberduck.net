@@ -66,7 +66,7 @@ function mediaUrl(src) {
 }
 
 function sanitizeHtml(raw) {
-  const allowed = new Set(["p", "br", "strong", "b", "em", "i", "a", "ul", "ol", "li"]);
+  const allowed = new Set(["p", "br", "strong", "b", "em", "i", "a", "ul", "ol", "li", "table", "thead", "tbody", "tr", "th", "td"]);
   const src = String(raw || "");
   let out = "";
   const re = /<\/?([a-zA-Z][a-zA-Z0-9]*)\b([^>]*)>|([^<]+)|</g;
@@ -133,6 +133,9 @@ function blockInner(block) {
     return `<figure class="ds-fig sig-embed"><blockquote>${escapeHtml(block.caption || block.url || "embed")}</blockquote>
       <figcaption class="editable" contenteditable="true" data-field="caption">${escapeHtml(block.caption || "")}</figcaption></figure>
       <div class="meta-row"><label>link</label><input data-field="url" value="${escapeHtml(block.url || "")}"></div>`;
+  }
+  if (t === "table" || /^\s*<table[\s>]/i.test(block.html || "")) {
+    return `<div class="ds-table-wrap editable" contenteditable="true" data-field="html">${sanitizeHtml(block.html || "")}</div>`;
   }
   return `<p class="editable" contenteditable="true" data-field="html">${sanitizeHtml(block.html || "")}</p>`;
 }

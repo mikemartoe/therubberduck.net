@@ -43,6 +43,14 @@ html, body { margin: 0; background: var(--navy); color: var(--cream); }
 }
 .hero-edit img, .block img, .block video { max-width: 100%; height: auto; display: block; }
 .hint { color: #C4C8D6; font-size: 15px; }
+.story table, .ds-table-wrap table { width: 100%; border-collapse: collapse; margin: 0 0 1em; }
+.story th, .story td, .ds-table-wrap th, .ds-table-wrap td {
+  border: 1px solid rgba(208,175,108,.38); padding: .55em .7em; vertical-align: top; text-align: left;
+}
+.story th, .ds-table-wrap th {
+  font: 700 12px/1.3 'Courier Prime', ui-monospace, monospace; letter-spacing: .06em;
+  text-transform: uppercase; color: #D0AF6C; background: #1C2444;
+}
 .insert-panel {
   position: sticky; bottom: 0; z-index: 30;
   padding: 6px 8px calc(8px + env(safe-area-inset-bottom));

@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://therubberduck.net"
 ET = ZoneInfo("America/New_York")
 STATUSES = ("reported claim", "what was said", "what changed", "verified", "watch")
-ALLOWED_TAGS = {"p", "br", "strong", "b", "em", "i", "a", "ul", "ol", "li"}
+ALLOWED_TAGS = {"p", "br", "strong", "b", "em", "i", "a", "ul", "ol", "li", "table", "thead", "tbody", "tr", "th", "td"}
 VOID_TAGS = {"br"}
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SAFE_MEDIA_RE = re.compile(r"^(?:cite/)?[A-Za-z0-9._-]+$")
@@ -344,7 +344,10 @@ def citation_block_html(cite):
 def block_html(block, preview=False):
     kind = (block.get("type") or "p").lower()
     if kind in ("p", "paragraph"):
-        return f"<p>{sanitize_html(block.get('html') or block.get('text') or '')}</p>"
+        html = sanitize_html(block.get("html") or block.get("text") or "")
+        if html.lstrip().startswith("<table"):
+            return f'<div class="ds-table-wrap">{html}</div>'
+        return f"<p>{html}</p>"
     if kind in ("h2", "heading"):
         return f"<h2>{sanitize_html(block.get('html') or block.get('text') or '')}</h2>"
     if kind in ("h3",):
@@ -353,6 +356,8 @@ def block_html(block, preview=False):
         cite = block.get("cite") or ""
         cite_attr = f' cite="{e(cite)}"' if cite else ""
         return f"<blockquote{cite_attr}>{sanitize_html(block.get('html') or block.get('text') or '')}</blockquote>"
+    if kind == "table":
+        return f'<div class="ds-table-wrap">{sanitize_html(block.get("html") or "")}</div>'
     if kind in ("ul", "ol", "list"):
         tag = "ol" if block.get("ordered") or kind == "ol" else "ul"
         items = []
@@ -615,7 +620,7 @@ class StoryParser(HTMLParser):
                 self._fig["embed"] = True
                 self._fig["url"] = ad.get("src")
             return
-        if tag in ("p", "h2", "h3", "blockquote", "ul", "ol"):
+        if tag in ("p", "h2", "h3", "blockquote", "ul", "ol", "table"):
             self._capture = tag
             self._buf = []
             self._attrs = ad
