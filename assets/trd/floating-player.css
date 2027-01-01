@@ -1,0 +1,40 @@
+/* Floating mini player (preview, Jan 1, 2027). Navy and gold; Swap Shop pages use obsidian, chrome and ruby. */
+#trd-float{position:fixed;z-index:2147483000;right:10px;bottom:12px;width:min(320px,calc(100vw - 20px));
+  background:#0b1e3a;color:#f4efe2;border:1px solid #d0af6c;border-radius:12px;overflow:hidden;
+  box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 0 1px rgba(208,175,108,.25);font:600 13px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  transition:box-shadow .2s ease}
+#trd-float[hidden]{display:none!important}
+#trd-float[popover]{margin:0;padding:0;inset:auto;overflow:hidden}
+#trd-float[popover]:not(.tf-big){right:10px;bottom:12px}
+#trd-float[popover]:not(:popover-open){display:none}
+#trd-float.tf-dragging{box-shadow:0 18px 44px rgba(0,0,0,.7);opacity:.96}
+#trd-float .tf-bar{display:flex;align-items:center;gap:2px;padding:2px 4px 2px 2px;background:linear-gradient(#10274a,#0b1e3a);
+  border-bottom:1px solid rgba(208,175,108,.55);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#trd-float .tf-title{flex:1;min-width:0;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f1d99a;letter-spacing:.01em}
+#trd-float .tf-btn{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;color:#f1d99a;cursor:pointer;padding:0}
+#trd-float .tf-btn:hover,#trd-float .tf-btn:focus-visible{background:rgba(208,175,108,.18);outline:none}
+#trd-float .tf-btn:focus-visible{box-shadow:0 0 0 2px #d0af6c inset}
+#trd-float .tf-btn svg{width:22px;height:22px;display:block}
+#trd-float .tf-btn[hidden]{display:none}
+#trd-float .tf-stage{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+#trd-float .tf-stage iframe,#trd-float .tf-stage video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#trd-float .tf-note{margin:0;padding:6px 10px;font-size:12px;font-weight:500;color:#e8dcb8;background:#081730;border-top:1px solid rgba(208,175,108,.35)}
+#trd-float.tf-big{left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%);
+  width:min(960px,calc(100vw - 16px))}
+#trd-float.tf-big .tf-bar{cursor:default}
+@media (max-width:759px){
+  #trd-float{width:min(236px,calc(100vw - 20px));border-radius:10px}
+  #trd-float .tf-title{font-size:12px}
+  #trd-float.tf-big{width:calc(100vw - 12px)}
+}
+/* Swap Shop & Exchange: obsidian black, liquid chrome, ruby. Zero gold. */
+#trd-float.tf-swap{background:#07070a;border-color:#b9bec9;color:#f2f3f6;box-shadow:0 12px 34px rgba(0,0,0,.7),0 0 0 1px rgba(200,205,215,.25)}
+#trd-float.tf-swap .tf-bar{background:linear-gradient(#1b1c22,#07070a);border-bottom-color:rgba(200,205,215,.45)}
+#trd-float.tf-swap .tf-title{color:#e6e8ee}
+#trd-float.tf-swap .tf-btn{color:#e6e8ee}
+#trd-float.tf-swap .tf-btn:hover,#trd-float.tf-swap .tf-btn:focus-visible{background:rgba(190,20,50,.28)}
+#trd-float.tf-swap .tf-btn:focus-visible{box-shadow:0 0 0 2px #c8102e inset}
+#trd-float.tf-swap .tf-note{background:#0c0c10;color:#e6e8ee;border-top-color:rgba(200,205,215,.35)}
+.tf-keep{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;margin:6px 0 0 8px;border-radius:999px;border:1px solid #d0af6c;
+  background:#0b1e3a;color:#f1d99a;font:700 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+#trd-float .tf-note a{color:#f1d99a;text-decoration:underline}
