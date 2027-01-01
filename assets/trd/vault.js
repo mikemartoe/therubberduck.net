@@ -322,7 +322,7 @@
             '<ul class="trd-wlc-perks">' +
               '<li>Personal password-protected Vault for Q Drop Ledger drops, memes, videos &amp; Executive Orders</li>' +
               '<li>Full Exchange access (buy, sell &amp; private messages) plus custom Navy &amp; Gold skins</li>' +
-              '<li><b>SI-Powered Stored Search</b> remembers your history &mdash; Day 25 reminder before Day 30 billing</li>' +
+              '<li><span><b>SI-Powered Stored Search</b> remembers your history &mdash; Day 25 reminder before Day 30 billing</span></li>' +
             '</ul>' +
             '<div class="trd-wlc-actions">' +
               '<a class="trd-wlc-btn trd-wlc-btn-primary" href="/plans/" data-wlc="trial">' +
