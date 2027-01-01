@@ -444,13 +444,31 @@
     if (sign.classList.contains('no-nav')) sign.style.setProperty('transform', 'none', 'important');
   }
 
+  /* Floating mini player (preview, Jan 1, 2027): loaded sitewide from here. */
+  function loadFloat() {
+    if (W.trdFloat || D.querySelector('script[data-trd-float-js]')) return;
+    if (/^\/(studio|intel)(\/|$)/.test(location.pathname)) return;
+    if (!D.querySelector('link[data-trd-float-css]')) {
+      var l = D.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/trd/floating-player.css?v=20270101fp1';
+      l.setAttribute('data-trd-float-css', ''); l.setAttribute('data-trd-keep', '');
+      (D.head || D.documentElement).appendChild(l);
+    }
+    var s = D.createElement('script'); s.src = '/assets/trd/floating-player.js?v=20270101fp1'; s.defer = true;
+    s.setAttribute('data-trd-float-js', ''); s.setAttribute('data-trd-keep', '');
+    (D.head || D.documentElement).appendChild(s);
+  }
   function boot() {
     if (!D.body) return;
     addCss();
     bindMasthead();
     placeShare();
     nudgeOnAir();
+    loadFloat();
   }
+  /* After the floating player swaps in another page, put the Share button back on it. */
+  D.addEventListener('trdfloat:page', function () {
+    try { swap = /^\/swap-shop(\/|$)/.test(location.pathname); placeShare(); nudgeOnAir(); } catch (e) {}
+  });
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot); else boot();
   W.addEventListener('load', function () {
     nudgeOnAir();
