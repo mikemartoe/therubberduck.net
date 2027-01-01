@@ -399,7 +399,7 @@ async function loadPublishedDoc(slug) {
   if (existsSync(articleJson)) {
     return JSON.parse(await readFile(articleJson, "utf8"));
   }
-  const extracted = await runPython(["tools/newsroom-editor.py", "extract", slug, "--out", `/tmp/extract-${slug}.json`], {}, root);
+  const extracted = await runPython([builderScript(), "extract", slug, "--out", `/tmp/extract-${slug}.json`], { SIGNAL_SITE_ROOT: root }, root);
   return JSON.parse(await readFile(`/tmp/extract-${slug}.json`, "utf8"));
 }
 
@@ -427,13 +427,8 @@ async function ensurePillow() {
   }
 }
 
-async function overlayBuilders(root) {
-  const dest = path.join(root, "tools");
-  await mkdir(dest, { recursive: true });
-  for (const name of ["newsroom-editor.py", "newsroom-breaking.py"]) {
-    const src = path.join(__dirname, "builder", name);
-    if (existsSync(src)) await writeFile(path.join(dest, name), await readFile(src));
-  }
+function builderScript() {
+  return path.join(__dirname, "builder", "newsroom-editor.py");
 }
 
 let checkoutReadyAt = 0;
@@ -449,7 +444,6 @@ async function siteRoot() {
 async function syncCheckout(force = false) {
   const fresh = existsSync(path.join(CHECKOUT, ".git")) && Date.now() - checkoutReadyAt < 60000;
   if (!force && fresh) {
-    await overlayBuilders(CHECKOUT);
     return CHECKOUT;
   }
   const env = gitAuthEnv();
@@ -461,7 +455,6 @@ async function syncCheckout(force = false) {
     await runCmd("git", ["checkout", "-B", "main", "origin/main"], { cwd: CHECKOUT, env });
     await runCmd("git", ["reset", "--hard", "origin/main"], { cwd: CHECKOUT, env });
   }
-  await overlayBuilders(CHECKOUT);
   checkoutReadyAt = Date.now();
   return CHECKOUT;
 }
@@ -534,7 +527,7 @@ async function publishDraft(draft, action) {
     await ensurePillow();
     if (action === "unpublish") {
       const slug = safeSlug(draft.slug);
-      await runPython(["tools/newsroom-editor.py", "unpublish", slug], {}, root);
+      await runPython([builderScript(), "unpublish", slug], { SIGNAL_SITE_ROOT: root }, root);
       await sql("update drafts set status = 'draft', updated_at = now() where id = $1", [draft.id]);
       const pushed = await gitCommit(root, `Unpublish THE SIGNAL article ${draft.slug}`);
       await sql("update publish_jobs set state = 'done', detail = $2, updated_at = now() where id = $1", [jobId, JSON.stringify(pushed)]);
@@ -544,7 +537,7 @@ async function publishDraft(draft, action) {
     const mediaDir = await materializeMedia(doc, draft.id);
     const tmp = `/tmp/signal-publish-${draft.id}.json`;
     await writeFile(tmp, JSON.stringify(doc, null, 2));
-    const out = await runPython(["tools/newsroom-editor.py", "publish", tmp, "--media", mediaDir], {}, root);
+    const out = await runPython([builderScript(), "publish", tmp, "--media", mediaDir], { SIGNAL_SITE_ROOT: root }, root);
     const line = out.trim().split("\n").filter(Boolean).pop();
     await sql("update drafts set status = 'published', slug = $2, doc = $3::jsonb, updated_at = now() where id = $1", [
       draft.id,
@@ -570,7 +563,7 @@ async function gitCommit(root, message) {
   const env = gitAuthEnv();
   await runCmd("git", ["config", "user.name", "The Rubber Duck"], { cwd: root, env });
   await runCmd("git", ["config", "user.email", "noreply@therubberduck.net"], { cwd: root, env });
-  await runCmd("git", ["add", "-A", "newsroom", "newsroom.html", "sitemaps", "llms.txt", "llms-full.txt", "sitemap.xml", "assets/search/site-index.json", "assets/search/site-index.v.json", "sw.js", "tools/newsroom-editor.py", "tools/newsroom-breaking.py"], { cwd: root, env });
+  await runCmd("git", ["add", "-A", "newsroom", "newsroom.html", "sitemaps", "llms.txt", "llms-full.txt", "sitemap.xml", "assets/search/site-index.json", "assets/search/site-index.v.json", "sw.js"], { cwd: root, env });
   const status = await runCmd("git", ["status", "--porcelain"], { cwd: root, env });
   if (!status.trim()) return { pushed: false, reason: "nothing to commit" };
   await runCmd("git", ["commit", "-m", message], { cwd: root, env });
@@ -652,11 +645,7 @@ async function handleApi(req, res, url) {
     if (!rows[0]) return json(res, 404, { error: "not found" });
     const stored = typeof rows[0].doc === "string" ? JSON.parse(rows[0].doc) : rows[0].doc;
     const doc = sanitizeDoc(stored);
-    const raw = JSON.stringify(stored);
-    if (draftId === "f23779d2-816c-4b10-b06a-b288e539b4be" && stored.status !== "what the records show" && /&(?:amp|#0*39|quot);/i.test(raw)) {
-      doc.status = "what the records show";
-    }
-    if (raw !== JSON.stringify(doc)) {
+    if (JSON.stringify(stored) !== JSON.stringify(doc)) {
       await sql("update drafts set slug = $2, doc = $3::jsonb, updated_at = now() where id = $1", [draftId, doc.slug, JSON.stringify(doc)]);
     }
     return json(res, 200, { id: rows[0].id, slug: rows[0].slug, status: rows[0].status, doc });
@@ -783,23 +772,6 @@ const server = createServer(async (req, res) => {
   }
 });
 
-async function repairNamedDraft() {
-  const draftId = "f23779d2-816c-4b10-b06a-b288e539b4be";
-  const rows = await sql("select id, doc from drafts where id = $1", [draftId]);
-  if (!rows[0]) return;
-  const stored = typeof rows[0].doc === "string" ? JSON.parse(rows[0].doc) : rows[0].doc;
-  const doc = sanitizeDoc(stored);
-  if (stored.status !== "what the records show" && /&(?:amp|#0*39|quot);/i.test(JSON.stringify(stored))) {
-    doc.status = "what the records show";
-  } else if (stored.status !== "what the records show") {
-    doc.status = "what the records show";
-  }
-  if (JSON.stringify(stored) !== JSON.stringify(doc)) {
-    await sql("update drafts set slug = $2, doc = $3::jsonb, updated_at = now() where id = $1", [draftId, doc.slug, JSON.stringify(doc)]);
-  }
-}
-
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`THE SIGNAL desk on http://127.0.0.1:${PORT}`);
-  repairNamedDraft().catch((error) => console.error("draft repair failed", error.message || error));
 });

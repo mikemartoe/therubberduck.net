@@ -31,7 +31,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
+ROOT = Path(os.environ["SIGNAL_SITE_ROOT"]).resolve() if os.environ.get("SIGNAL_SITE_ROOT") else HERE.parent
 SITE = "https://therubberduck.net"
 ET = ZoneInfo("America/New_York")
 STATUSES = ("reported claim", "what was said", "what changed", "verified", "watch", "what the records show")

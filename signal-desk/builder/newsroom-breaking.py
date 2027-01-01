@@ -66,7 +66,7 @@ import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ["SIGNAL_SITE_ROOT"]).resolve() if os.environ.get("SIGNAL_SITE_ROOT") else Path(__file__).resolve().parents[1]
 SITE = "https://therubberduck.net"
 DATA = ROOT / "newsroom" / "breaking.json"
 CSS_VER = "20261227brk2"
