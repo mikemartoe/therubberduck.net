@@ -915,7 +915,7 @@ def draw_rich_letter(im: Image.Image, x: float, y: float, w: float, h: float):
 
 
 def render_duck_sauce_icon(root: Path, size=512) -> Image.Image:
-    """Weekly letter icon: navy field, sealed envelope, duck, WEEKLY DUCK SAUCE."""
+    """Weekly letter icon: navy field, sealed envelope, red duck seal. No lettering."""
     del root
     im = _navy_field(size, size)
     d = ImageDraw.Draw(im)
@@ -932,15 +932,8 @@ def render_duck_sauce_icon(root: Path, size=512) -> Image.Image:
         outline=NAVY3,
         width=max(2, size // 90),
     )
-    lw, lh = size * 0.68, size * 0.42
-    draw_rich_letter(im, (size - lw) / 2, size * 0.115, lw, lh)
-    d = ImageDraw.Draw(im)
-    weekly = "WEEKLY"
-    sauce = "DUCK SAUCE"
-    weekly_font = _fit_cinzel(d, weekly, size * 0.82, max(22, int(size * 0.092)))
-    sauce_font = _fit_cinzel(d, sauce, size * 0.88, max(24, int(size * 0.118)))
-    center(d, weekly, weekly_font, int(size * 0.60), GOLD2, size)
-    center(d, sauce, sauce_font, int(size * 0.705), CREAM, size)
+    lw, lh = size * 0.82, size * 0.62
+    draw_rich_letter(im, (size - lw) / 2, (size - lh) / 2, lw, lh)
     return im
 
 
