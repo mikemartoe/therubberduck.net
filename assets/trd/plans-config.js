@@ -45,7 +45,7 @@
         annualSavings: 'Save $40.88/yr',
         badge: 'Most Popular · Best Value',
         featured: true,
-        image: '/eo-library/padfolio-desk.webp',
+        image: '/images/brand/room-pdfs-20261219.jpg',
         imageAlt: 'Executive Order Library and full research vault desk',
         siUnlimited: true,
         featuredListings: true,

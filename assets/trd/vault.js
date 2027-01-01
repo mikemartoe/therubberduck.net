@@ -312,7 +312,7 @@
               '<img src="/images/brand/room-q-drop-ledger-20261219.jpg" alt="">' +
               '<img src="/images/brand/room-memes-20261219.jpg" alt="">' +
               '<img src="/assets/trd/img/share-videos.jpg" alt="">' +
-              '<img src="/eo-library/padfolio-desk.webp" alt="">' +
+              '<img src="/images/brand/room-pdfs-20261219.jpg" alt="">' +
             '</div>' +
           '</div>' +
           '<div class="trd-wlc-body">' +
@@ -335,7 +335,7 @@
               '</button>' +
             '</div>' +
             '<div class="trd-wlc-foot">' +
-              '<span>We remember your choice and won't nag you again.</span>' +
+              '<span>We remember your choice and won\'t nag you again.</span>' +
               '<a href="/plans/" data-wlc="plans">See plans ($9.99 &middot; $19.99/mo or save yearly)</a>' +
             '</div>' +
           '</div>' +
@@ -499,7 +499,7 @@
 
     if (cleanQ.length >= 2 && total === 0) {
       html += '<div class="trd-srch-learn">' +
-        '<span>SI couldn't find "' + esc(cleanQ) + '" &mdash; queued to learn what to add next.</span>' +
+        '<span>SI couldn\'t find "' + esc(cleanQ) + '" &mdash; queued to learn what to add next.</span>' +
         '<button type="button" class="trd-srch-mem-btn" data-trd-learn-q>Flag for SI</button>' +
       '</div>';
     }
