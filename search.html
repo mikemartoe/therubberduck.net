@@ -107,7 +107,7 @@
 (function(){
   function wire(){
     if(!window.trdVault) return;
-    var inp = document.querySelector('input[type="search"], input[name="q"], #q, .ft-form input');
+    var inp = document.querySelector('#ft-q, .ft-form input, main input[type="search"], input[name="q"], #q');
     var main = document.querySelector('.ft-main, main');
     if(!inp || !main) return;
     var host = document.createElement('div');
@@ -116,7 +116,8 @@
     host.style.overflow = 'hidden';
     host.style.border = '1px solid rgba(227,168,43,.45)';
     var form = inp.closest('form');
-    if(form && form.parentNode) form.parentNode.insertBefore(host, form.nextSibling);
+    if(main.contains(document.getElementById('ft-out'))) main.insertBefore(host, document.getElementById('ft-out'));
+    else if(form && form.parentNode) form.parentNode.insertBefore(host, form.nextSibling);
     else main.insertBefore(host, main.firstChild);
     function paint(q, total){
       window.trdVault.renderSearchMemory(host, q, total, function(picked){
@@ -125,7 +126,7 @@
         else inp.dispatchEvent(new Event('input', {bubbles:true}));
       });
     }
-    paint(inp.value || '', null);
+    paint(inp.value || new URLSearchParams(location.search).get('q') || '', null);
     if(form){
       form.addEventListener('submit', function(){
         var q = inp.value.trim();
@@ -142,6 +143,6 @@
 })();
 </script>
 <script src="/assets/trd/plans-config.js?v=20270101v2" defer data-trd-keep></script>
-<script src="/assets/trd/vault.js?v=20270101tapes" defer data-trd-keep></script>
+<script src="/assets/trd/vault.js?v=20270101quiet" defer data-trd-keep></script>
 </body>
 </html>

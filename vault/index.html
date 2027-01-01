@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0C1020">
 <link rel="icon" href="/favicon-duck-white.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-duck-white-32.png">
-<link rel="stylesheet" href="/assets/trd/vault.css?v=20270101v2">
+<link rel="stylesheet" href="/assets/trd/vault.css?v=20270101quiet">
 <style>
   .pl-bar{background:#0B1022;border-bottom:1px solid rgba(227,168,43,.28)}
   .pl-in{max-width:1140px;margin:0 auto;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
@@ -83,7 +83,7 @@
 </main>
 
 <script src="/assets/trd/plans-config.js?v=20270101v2"></script>
-<script src="/assets/trd/vault.js?v=20270101tapes"></script>
+<script src="/assets/trd/vault.js?v=20270101quiet"></script>
 <script src="/assets/trd/site-chrome.js?v=20270101fp3" defer data-trd-keep></script>
 <script>
 (function () {
@@ -250,6 +250,7 @@
             '<button type="submit" class="vl-btn vl-btn-gold">Search</button>' +
           '</form>' +
           '<div class="vl-items">' +
+            (acc ? '' +
             (st.savedSearches.length ? st.savedSearches.map(function (s) {
               return '<div class="vl-item" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center">' +
                 '<a class="vl-item-title" style="font-size:14.5px" href="/search.html?q=' + encodeURIComponent(s.q) + '">&#9733; ' + esc(s.q) + '</a>' +
@@ -261,7 +262,7 @@
                 '<a class="vl-item-title" style="font-size:14px" href="/search.html?q=' + encodeURIComponent(h.q) + '">&#8634; ' + esc(h.q) + '</a>' +
                 '<button type="button" class="vl-btn" data-pin="' + esc(h.q) + '" style="padding:4px 9px;font-size:12px">' + (V.isPinnedSearch(h.q) ? 'Stored' : '+ Store') + '</button>' +
               '</div>';
-            }).join('') : '') +
+            }).join('') : '') : '<div class="trd-inline-lock trd-search-lock">' + V.lockHtml('search') + '</div>') +
           '</div>' +
         '</section>' +
         '<section class="vl-panel">' +

@@ -13,6 +13,16 @@
   if (W.trdSignupPop) return;
   W.trdSignupPop = true;
 
+  function sharedGuard() { return W.trdPopupGuard || null; }
+  (function loadGuard() {
+    if (W.trdPopupGuard || D.querySelector('script[data-trd-popup-guard]')) return;
+    var g = D.createElement('script');
+    g.src = '/assets/trd/popup-guard.js?v=20270101quiet';
+    g.setAttribute('data-trd-popup-guard', '');
+    g.setAttribute('data-trd-keep', '');
+    (D.head || D.documentElement).appendChild(g);
+  })();
+
   var LS = 'trd-signup-pop';
   var HOLD = 14 * 864e5;
   var DELAY = 20000;
@@ -20,6 +30,7 @@
   var SUB = 'https://therubberduck78.substack.com/subscribe';
   var IMG = '/assets/trd/img/signup-duck.webp';
 
+  var submitted = false, autoClosed = false, dismissalCounted = false, due = false, retry;
   var dlg, form, email, err, ok, shown = false, shownOnce = false, timer, exitArmed = false, deferredForFloat = false;
 
   function forced() {
@@ -30,6 +41,10 @@
     return !!(m && (m.open || m.hasAttribute('open')));
   }
   function remembered() {
+    var g = sharedGuard();
+    return !g || !g.newsletterAllowed() || g.used();
+  }
+  function oldRemembered() {
     try {
       var v = parseInt(localStorage.getItem(LS), 10);
       return !!(v && (Date.now() - v) < HOLD);
@@ -80,8 +95,14 @@
     ok = dlg.querySelector('.trd-signup-ok');
     dlg.querySelector('.trd-signup-x').addEventListener('click', function (e) { e.preventDefault(); close(); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
-    dlg.addEventListener('close', function () { shown = false; if (!W.trdSignupSkipRemember) remember(); });
-    dlg.addEventListener('cancel', function () { remember(); });
+    dlg.addEventListener('close', function () {
+      shown = false;
+      var g = sharedGuard();
+      if (g && !autoClosed && !submitted && !W.trdSignupSkipRemember && !dismissalCounted && !g.subscriber()) {
+        dismissalCounted = true;
+        g.dismissNewsletter();
+      }
+    });
     form.addEventListener('submit', onSubmit);
     return dlg;
   }
@@ -106,7 +127,7 @@
 
   /* Handed off, not subscribed: say so plainly and keep a link in case the tab was blocked. */
   function handedOff(addr, opened) {
-    remember();
+    submitted = true;
     if (form) form.hidden = true;
     var fine = dlg && dlg.querySelector('.trd-signup-fine');
     if (fine) fine.hidden = true;
@@ -130,19 +151,24 @@
       if (email) email.focus();
       return;
     }
-    /* window.open inside the submit handler counts as the reader's own click, so it is not blocked. */
-    var win = null;
-    try { win = W.open(subUrl(addr), '_blank'); if (win) win.opener = null; } catch (x) { win = null; }
-    track('event/form/substack-handoff', 'Form: Substack signup handed off (' + location.pathname + ')');
-    handedOff(addr, !!win);
+    var g = sharedGuard();
+    if (!g) return;
+    var result = g.signup(addr);
+    submitted = true;
+    handedOff(addr, result.opened);
   }
 
   function floatOpen() {
     try { return !!(W.trdFloat && W.trdFloat.active && W.trdFloat.active()); } catch (e) { return false; }
   }
   function open() {
-    if ((W.trdTapeAccess && W.trdTapeAccess.promptOpen()) || shown || missionOpen() || floatOpen() || (W.trdVault && W.trdVault.isWelcomeOpen && W.trdVault.isWelcomeOpen()) || W.trdWelcomeShownThisVisit) return;
+    var g = sharedGuard();
+    if (shown || shownOnce || !g || missionOpen() || floatOpen()) return;
+    if (!g.claim('newsletter')) return;
     build();
+    submitted = false;
+    autoClosed = false;
+    dismissalCounted = false;
     if (typeof dlg.showModal === 'function') dlg.showModal();
     else dlg.setAttribute('open', '');
     shown = true;
@@ -164,7 +190,10 @@
 
   function tryOpen() {
     if (shownOnce || shown) return;
-    if (!forced() && remembered()) return;
+    due = true;
+    if (floatOpen()) deferredForFloat = true;
+    var g = sharedGuard();
+    if (!g || remembered()) return;
     if (missionOpen()) return;
     if (floatOpen()) { deferredForFloat = true; return; }
     open();
@@ -173,17 +202,10 @@
   function schedule() {
     if (forced()) {
       tryOpen();
+      retry = setInterval(function () { if (due) tryOpen(); }, 750);
       return;
     }
-    if (remembered()) return;
-    timer = setTimeout(function () {
-      if (missionOpen()) {
-        var m = D.getElementById('mission-dlg');
-        if (m) m.addEventListener('close', tryOpen, { once: true });
-        return;
-      }
-      tryOpen();
-    }, DELAY);
+    timer = setTimeout(tryOpen, DELAY);
 
     function armExit() { exitArmed = true; }
     setTimeout(armExit, EXIT_GRACE);
@@ -194,6 +216,7 @@
       if (W.matchMedia && !W.matchMedia('(pointer:fine) and (min-width:900px)').matches) return;
       tryOpen();
     });
+    retry = setInterval(function () { if (due && !shownOnce) tryOpen(); }, 750);
   }
 
   function hasInlineForm() {
@@ -201,15 +224,30 @@
   }
 
   function start() {
-    if (hasInlineForm() && !forced()) return;   /* the page already offers a signup: never stack a pop-up on it */
-    build();
+    if (hasInlineForm() && !forced()) return;
     schedule();
   }
+
+  function autoClose() {
+    if (!dlg || !dlg.open) return;
+    autoClosed = true;
+    close();
+  }
+  D.addEventListener('trdfloat:open', autoClose);
   D.addEventListener('trdfloat:close', function () {
     if (!deferredForFloat) return;
     deferredForFloat = false;
     setTimeout(tryOpen, 600);
   });
+  function checkAudience() {
+    var g = sharedGuard();
+    if (!g || !dlg || !dlg.open) return;
+    if (g.subscriber()) autoClose();
+
+  }
+  D.addEventListener('trd:vault-change', checkAudience);
+  D.addEventListener('trd:newsletter-change', checkAudience);
+  W.addEventListener('storage', checkAudience);
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start);
   else start();
 })();

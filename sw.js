@@ -4,7 +4,7 @@
      offline page is shown instead. Drop pages are never cached here.
    - Everything else goes straight to the network (normal HTTP caching).
    - Handles push alerts (new drops, daily Deltas digest). */
-var VERSION = 'trd-shell-20270101subscriber-tapes';
+var VERSION = 'trd-shell-20270101subscriber-quiet';
 var SHELL = [
   '/offline.html',
   '/assets/trd/pwa.css?v=20261230a',
@@ -61,6 +61,12 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
 
+  if (url.origin === self.location.origin &&
+      /^\/assets\/trd\/(vault\.(?:js|css)|signup-pop\.js|sitenav\.js|popup-guard\.js)$/.test(url.pathname) &&
+      url.search !== '?v=20270101quiet') {
+    e.respondWith(fetch(url.pathname + '?v=20270101quiet'));
+    return;
+  }
   /* Older page copies, including untouched proof pages, get the corrected share menu too. */
   /* Versioned files are cached for a long time. Older pages also get the scripts
      that include the floating mini player. */
@@ -71,7 +77,7 @@ self.addEventListener('fetch', function (e) {
     return;
   }
   if (url.origin === self.location.origin &&
-      /^\/assets\/trd\/(home-page-v2-20261230|stk-cassettes|vault|signup-pop)\.js$/.test(url.pathname) &&
+      /^\/assets\/trd\/(home-page-v2-20261230|stk-cassettes)\.js$/.test(url.pathname) &&
       url.search !== '?v=20270101tapes') {
     e.respondWith(fetch(url.pathname + '?v=20270101tapes'));
     return;

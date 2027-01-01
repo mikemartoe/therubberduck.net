@@ -423,3 +423,87 @@ body.trd-float-on .trd-vdrawer { bottom: auto; top: 102px; }
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
   pointer-events: none;
 }
+
+
+/* ---- Optional newsletter signup inside the welcome pop-up ---- */
+#trd-welcome-dlg { max-height: calc(100dvh - 20px); overflow-y: auto; overflow-x: hidden; border-radius: 18px; }
+.trd-wlc-mail { margin-top: -2px; padding: 10px 12px; border: 1px solid rgba(227,168,43,.38); border-radius: 12px; background: rgba(7,12,30,.65); }
+.trd-wlc-mail label { display: block; margin: 0 0 7px; color: #FFF9EB; font-size: 13px; font-weight: 700; line-height: 1.3; }
+.trd-wlc-mail label small { color: #D5D8E6; font-size: 12px; font-weight: 400; }
+.trd-wlc-mail-row { display: flex; gap: 7px; }
+.trd-wlc-mail input { box-sizing: border-box; flex: 1; min-width: 0; width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(227,168,43,.55); background: #111A36; color: #FFF9EB; font: 14px system-ui, sans-serif; }
+.trd-wlc-mail button { flex: 0 0 auto; padding: 8px 11px; border-radius: 8px; border: 1px solid #E3A82B; background: #1B2850; color: #FFD97D; font: 700 12px system-ui, sans-serif; cursor: pointer; }
+.trd-wlc-mail-err { margin: 6px 0 0; color: #FFD1C8; font-size: 12px; }
+.trd-wlc-mail [hidden] { display: none !important; }
+.trd-wlc-mail-ok { color: #FFF9EB; font-size: 13px; line-height: 1.4; }
+.trd-wlc-mail-ok a { color: #FFD97D; text-decoration: underline; }
+
+/* ---- Inline subscriber invitations ---- */
+#trd-support-bar *, .trd-inline-lock { box-sizing: border-box; }
+.trd-inline-lock { display: inline-block; max-width: 100%; margin: 5px 6px; padding: 6px 10px; border: 1px solid rgba(227,168,43,.5); border-radius: 8px; background: #101A38; color: #FFF9EB; font: 500 12.5px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; text-align: left; vertical-align: middle; white-space: normal; overflow-wrap: anywhere; letter-spacing: normal; }
+.trd-inline-lock a { color: #FFD97D; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.trd-search-lock { display: block; margin: 7px 0 0; }
+.trd-vdrawer .trd-inline-lock { display: block; margin: 0; }
+
+/* ---- Slim support bar ---- */
+#trd-support-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9400; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 38px; padding: 4px 14px; padding-bottom: max(4px, env(safe-area-inset-bottom)); background: #0B1430; border-top: 1px solid #E3A82B; color: #FFF9EB; box-shadow: 0 -4px 18px rgba(0,0,0,.25); font: 500 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif; }
+#trd-support-bar[hidden], .trd-support-spacer[hidden] { display: none !important; }
+#trd-support-bar p { margin: 0; padding: 0; color: #FFF9EB; font: inherit; text-align: center; }
+#trd-support-bar a { color: #FFD97D; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+#trd-support-bar button { flex: 0 0 auto; width: 30px; height: 30px; padding: 0; border: 1px solid rgba(227,168,43,.55); border-radius: 50%; background: transparent; color: #FFD97D; font-size: 21px; line-height: 1; cursor: pointer; }
+#trd-support-bar button:focus-visible, #trd-support-bar a:focus-visible { outline: 2px solid #FFE49B; outline-offset: 2px; }
+.trd-support-spacer { height: var(--trd-support-height, 42px); width: 100%; flex: 0 0 auto; pointer-events: none; }
+body.trd-support-visible .trd-vault-pill { bottom: calc(var(--trd-support-height, 42px) + 10px); }
+body.trd-support-visible .trd-vault-toast { bottom: calc(var(--trd-support-height, 42px) + 12px); }
+
+@media (min-width: 681px) {
+  #trd-welcome-dlg .trd-wlc-body { padding: 20px 26px 18px; }
+  #trd-welcome-dlg .trd-wlc-lead { margin-bottom: 10px; }
+  #trd-welcome-dlg .trd-wlc-perks { margin-bottom: 12px; gap: 5px; }
+  #trd-welcome-dlg .trd-wlc-actions { gap: 8px; }
+  #trd-welcome-dlg .trd-wlc-btn { padding: 9px 14px; }
+}
+@media (max-width: 680px) {
+  #trd-welcome-dlg .trd-wlc-visual { padding: 6px 44px 6px 14px; }
+  #trd-welcome-dlg .trd-wlc-duck { width: 42px; height: 42px; object-fit: cover; border-radius: 8px; margin: 0; }
+  #trd-welcome-dlg .trd-wlc-thumbs { grid-template-columns: repeat(4,1fr); gap: 5px; }
+  #trd-welcome-dlg .trd-wlc-thumbs img { width: 100%; height: 36px; }
+  #trd-welcome-dlg .trd-wlc-x { top: 10px; right: 8px; width: 30px; height: 30px; }
+  #trd-welcome-dlg .trd-wlc-body { padding: 12px 14px 12px; }
+  #trd-welcome-dlg .trd-wlc-title { margin: 6px 0 5px; font-size: 21px; }
+  #trd-welcome-dlg .trd-wlc-lead { margin-bottom: 8px; font-size: 12.5px; line-height: 1.35; }
+  #trd-welcome-dlg .trd-wlc-perks { margin-bottom: 10px; gap: 4px; font-size: 12px; line-height: 1.3; }
+  #trd-welcome-dlg .trd-wlc-actions { gap: 7px; }
+  #trd-welcome-dlg .trd-wlc-btn { padding: 8px 12px; }
+  #trd-welcome-dlg .trd-wlc-mail { margin-top: 0; padding: 8px 10px; }
+  #trd-welcome-dlg .trd-wlc-mail input { font-size: 16px; padding: 6px 8px; }
+  #trd-welcome-dlg .trd-wlc-foot { margin-top: 8px; gap: 4px; font-size: 11px; }
+  #trd-support-bar { padding: 4px 8px 4px 10px; padding-bottom: max(4px,env(safe-area-inset-bottom)); gap: 6px; font-size: 11.5px; line-height: 1.3; }
+  #trd-support-bar p { flex: 1; min-width: 0; text-align: left; }
+}
+
+/* Keep existing bottom controls and the new support bar from covering each other. */
+body.trd-support-visible #trdSup,
+body.trd-support-visible .tp-dock:not(.tp-placed) {
+  translate: 0 calc(-1 * var(--trd-support-height, 42px));
+}
+body.trd-support-visible #trd-suggest-fx .trs-tab {
+  bottom: calc(var(--trs-b,20px) + env(safe-area-inset-bottom,0px) + var(--trs-lift,0px) + var(--trd-support-height,42px));
+}
+body.trd-support-visible:has(#trdSup:not([hidden])) .trd-vault-pill {
+  right: 14px;
+  left: auto;
+  bottom: calc(var(--trd-support-height,42px) + 112px);
+}
+@media (min-width:681px) {
+  body.trd-support-visible:has(#trdSup:not([hidden])) .trd-vault-pill {
+    left: auto;
+    right: 14px;
+    bottom: calc(var(--trd-support-height,42px) + 112px);
+  }
+}
+
+@media (max-width:680px) {
+  #trd-support-bar p span { display:block; }
+  #trd-support-bar p a { display:block; }
+}

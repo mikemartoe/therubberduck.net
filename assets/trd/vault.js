@@ -10,7 +10,7 @@
   var isSwap = /^\/swap-shop(\/|$)/.test(path);
   var LS_STATE = 'trd-vault-v1';
   var LS_WELCOME = 'trd-welcome-choice';
-  var CSS_HREF = '/assets/trd/vault.css?v=20270101v2';
+  var CSS_HREF = '/assets/trd/vault.css?v=20270101quiet';
 
   if (!isSwap && !D.querySelector('link[href*="/assets/trd/vault.css"]')) {
     var lk = D.createElement('link');
@@ -145,7 +145,32 @@
     return state.items.some(function (it) { return it.key === key; });
   }
 
+  function subscribed() {
+    if (W.trdPopupGuard) return W.trdPopupGuard.subscriber();
+    try {
+      var current = JSON.parse(localStorage.getItem(LS_STATE) || 'null');
+      return !!(state.account || (current && current.account));
+    } catch (e) { return !!state.account; }
+  }
+  function lockHtml(kind) {
+    return '<span aria-hidden="true">🔒 </span>' + (kind === 'search' ? 'Search history is for subscribers.' : 'Vault is for subscribers.') +
+      ' <a href="/plans/">Start your free 30 days.</a>';
+  }
+  function inlineLock(button) {
+    var next = button.nextElementSibling;
+    if (!next || !next.classList.contains('trd-inline-lock')) {
+      var note = D.createElement('span');
+      note.className = 'trd-inline-lock trd-save-lock';
+      note.setAttribute('role', 'status');
+      note.innerHTML = lockHtml('vault');
+      note.addEventListener('click', function (e) { e.stopPropagation(); });
+      button.insertAdjacentElement('afterend', note);
+    }
+    button.setAttribute('aria-expanded', 'true');
+  }
+
   function saveItem(opts) {
+    if (!subscribed()) return false;
     var kind = opts.kind || 'page';
     var url = opts.url || opts.page || location.href;
     var id = opts.id || url;
@@ -196,6 +221,7 @@
   }
 
   function recordSearch(q, total) {
+    if (!subscribed()) return;
     var clean = String(q || '').trim();
     if (clean.length < 2) return;
     var now = Date.now();
@@ -210,6 +236,7 @@
   }
 
   function togglePinSearch(q) {
+    if (!subscribed()) return false;
     var clean = String(q || '').trim();
     if (!clean) return false;
     var idx = -1;
@@ -229,6 +256,7 @@
   }
 
   function flagLearning(q, reason, silent) {
+    if (!subscribed()) return;
     var clean = String(q || '').trim();
     if (!clean) return;
     var exists = state.learningQueue.some(function (x) { return x.q.toLowerCase() === clean.toLowerCase(); });
@@ -263,6 +291,7 @@
     paint();
     b.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
+      if (!subscribed()) { inlineLock(b); return; }
       if (hasItem(key)) removeItem(key);
       else saveItem(opts);
       paint();
@@ -284,6 +313,16 @@
   }
 
   /* ---- Welcome Pop-up (first-time visitors, never stacks with newsletter or DC Watch float) ---- */
+  function sharedGuard() { return W.trdPopupGuard || null; }
+  (function loadGuard() {
+    if (W.trdPopupGuard || D.querySelector('script[data-trd-popup-guard]')) return;
+    var g = D.createElement('script');
+    g.src = '/assets/trd/popup-guard.js?v=20270101quiet';
+    g.setAttribute('data-trd-popup-guard', '');
+    g.setAttribute('data-trd-keep', '');
+    (D.head || D.documentElement).appendChild(g);
+  })();
+
   var welcomeDlg = null;
   var welcomeOpen = false;
 
@@ -345,6 +384,7 @@
                 '<span>Browse free</span>' +
                 '<small>Jump straight in &mdash; Support the site, keep it free</small>' +
               '</button>' +
+              "<div class=\"trd-wlc-mail\"><form id=\"trd-welcome-email-form\" novalidate><label for=\"trd-welcome-email\">Get THE SIGNAL free by email. <small>(optional)</small></label><div class=\"trd-wlc-mail-row\"><input id=\"trd-welcome-email\" type=\"email\" name=\"email\" autocomplete=\"email\" inputmode=\"email\" placeholder=\"Your email address\" required><button type=\"submit\">Send me emails</button></div><p class=\"trd-wlc-mail-err\" role=\"status\" hidden></p></form><div class=\"trd-wlc-mail-ok\" role=\"status\" hidden></div></div>" +
             '</div>' +
             '<div class="trd-wlc-foot">' +
               '<span>We remember your choice and won\'t nag you again.</span>' +
@@ -364,19 +404,53 @@
     welcomeDlg.querySelector('[data-wlc="trial"]').addEventListener('click', function () { rememberWelcome('trial'); });
     welcomeDlg.querySelector('[data-wlc="plans"]').addEventListener('click', function () { rememberWelcome('plans'); });
     welcomeDlg.addEventListener('click', function (e) { if (e.target === welcomeDlg) { rememberWelcome('free'); closeWelcome(); } });
-    welcomeDlg.addEventListener('close', function () { welcomeOpen = false; });
+    var mail = welcomeDlg.querySelector('#trd-welcome-email-form');
+    mail.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = mail.querySelector('#trd-welcome-email');
+      var err = mail.querySelector('.trd-wlc-mail-err');
+      var g = sharedGuard();
+      if (!g) {
+        err.textContent = 'Email signup is still loading. Please try again.';
+        err.hidden = false;
+        return;
+      }
+      var result = g.signup(input.value);
+      if (!result.valid) {
+        err.textContent = 'That email doesn\'t look right. Check it and try again.';
+        err.hidden = false;
+        input.focus();
+        return;
+      }
+      err.hidden = true;
+      mail.hidden = true;
+      rememberWelcome('free');
+      var ok = welcomeDlg.querySelector('.trd-wlc-mail-ok');
+      ok.innerHTML = '<strong>Almost there.</strong> Press Subscribe ' +
+        (result.opened ? 'on the Substack tab that just opened.' : 'on Substack.') +
+        ' <a target="_blank" rel="noopener">Finish on Substack</a>';
+      ok.querySelector('a').href = result.url;
+      ok.hidden = false;
+    });
+    welcomeDlg.addEventListener('close', function () {
+      welcomeOpen = false;
+      barReady = true;
+      refreshPromotions();
+    });
     welcomeDlg.addEventListener('cancel', function () { rememberWelcome('free'); welcomeOpen = false; });
     return welcomeDlg;
   }
 
   function openWelcome() {
-    if (isSwap || welcomeOpen || otherDlgOpen() || floatActive()) return false;
-    if (W.trdTapeAccess) W.trdTapeAccess.hide();
+    var g = sharedGuard();
+    if (isSwap || welcomeOpen || subscribed() || !g || floatActive() || otherDlgOpen()) return false;
+    if (!g.claim('welcome')) return false;
     buildWelcome();
     if (typeof welcomeDlg.showModal === 'function') welcomeDlg.showModal();
     else welcomeDlg.setAttribute('open', '');
     welcomeOpen = true;
     W.trdWelcomeShownThisVisit = true;
+    refreshPromotions();
     return true;
   }
 
@@ -438,6 +512,7 @@
         '</div>';
 
       drawerEl.querySelector('[data-vd-save-page]').addEventListener('click', function () {
+        if (!subscribed()) { inlineLock(this); return; }
         if (hasItem(pageKey)) removeItem(pageKey);
         else saveItem({ kind: 'page', id: location.pathname, title: D.title, url: location.href });
         renderDrawer();
@@ -480,6 +555,12 @@
       bar = D.createElement('div');
       bar.className = 'trd-srch-mem';
       container.insertBefore(bar, container.firstChild);
+    }
+    if (!subscribed()) {
+      bar.innerHTML = '<div class="trd-srch-mem-top">' +
+        '<span class="trd-si-badge"><span class="trd-si-dot"></span>SI-Powered Stored Search</span>' +
+        '</div><div class="trd-inline-lock trd-search-lock">' + lockHtml('search') + '</div>';
+      return;
     }
     var cleanQ = String(query || '').trim();
     var pinned = cleanQ ? isPinnedSearch(cleanQ) : false;
@@ -579,15 +660,123 @@
     });
   }
 
+  var barReady = false, supportBar = null, supportSpacer = null;
+  var BAR_KEY = 'trd-support-bar-dismissed';
+  var BAR_HOLD = 7 * 864e5;
+  var barDismissedMemory = 0;
+
+  function barDismissed() {
+    var at = barDismissedMemory;
+    try { at = Math.max(at, parseInt(localStorage.getItem(BAR_KEY), 10) || 0); } catch (e) {}
+    return !!(at && Date.now() - at < BAR_HOLD);
+  }
+
+  function refreshPromotions() {
+    if (!D.body || isSwap) return;
+    if (subscribed()) {
+      D.querySelectorAll('.trd-inline-lock').forEach(function (n) { n.remove(); });
+      D.querySelectorAll('[aria-expanded="true"].trd-save-vault-btn').forEach(function (n) { n.removeAttribute('aria-expanded'); });
+      if (welcomeDlg && welcomeDlg.open) closeWelcome();
+    }
+    var signupDlg = D.getElementById('trd-signup');
+    var show = !/^\/plans(\/|$)/.test(path) && barReady && !subscribed() && !barDismissed() && !floatActive() &&
+      !(welcomeDlg && welcomeDlg.open) && !(drawerEl && !drawerEl.hidden) && !(signupDlg && signupDlg.open);
+    if (show && !supportBar) {
+      supportBar = D.createElement('aside');
+      supportBar.id = 'trd-support-bar';
+      supportBar.setAttribute('aria-label', 'Support the site');
+      supportBar.innerHTML = '<p><span>Supporting the site keeps it free.</span> <a href="/plans/">Try the Vault free for 30 days.</a></p>' +
+        '<button type="button" aria-label="Dismiss for 7 days" title="Dismiss for 7 days">&times;</button>';
+      supportBar.querySelector('button').addEventListener('click', function () {
+        barDismissedMemory = Date.now();
+        try { localStorage.setItem(BAR_KEY, String(barDismissedMemory)); } catch (e) {}
+        refreshPromotions();
+      });
+      supportSpacer = D.createElement('div');
+      supportSpacer.className = 'trd-support-spacer';
+      supportSpacer.setAttribute('aria-hidden', 'true');
+      D.body.appendChild(supportSpacer);
+      D.body.appendChild(supportBar);
+    }
+    if (supportBar) {
+      supportBar.hidden = !show;
+      supportSpacer.hidden = !show;
+      D.body.classList.toggle('trd-support-visible', !!show);
+      if (show) {
+        var h = Math.ceil(supportBar.getBoundingClientRect().height);
+        D.body.style.setProperty('--trd-support-height', h + 'px');
+      }
+    }
+  }
+
   function boot() {
     mountPill();
     wireHeaderSearch();
+    var started = Date.now();
     var skipWelcome = isSwap || /^\/(plans|vault)(\/|$)/.test(path);
-    if (!skipWelcome && !welcomeRemembered()) {
-      setTimeout(function () {
-        if (!welcomeRemembered()) openWelcome();
-      }, 900);
+    var due = false, done = skipWelcome;
+    var initialY = W.scrollY || 0;
+
+    function attempt() {
+      if (done) return;
+      var g = sharedGuard();
+      if (!g) return;
+      if (subscribed() || g.used() || !g.welcomeAllowed()) { done = true; return; }
+      if (due && openWelcome()) done = true;
     }
+    function trigger() { due = true; attempt(); }
+    if (!skipWelcome) {
+      setTimeout(trigger, 7000);
+      W.addEventListener('scroll', function () {
+        if (!done && Math.abs((W.scrollY || 0) - initialY) >= 12) trigger();
+      }, { passive: true });
+      W.addEventListener('wheel', function (e) {
+        if (!done && Math.abs(e.deltaY) > 0) trigger();
+      }, { passive: true });
+      var touchY = null;
+      W.addEventListener('touchstart', function (e) {
+        touchY = e.touches && e.touches.length ? e.touches[0].clientY : null;
+      }, { passive: true });
+      W.addEventListener('touchmove', function (e) {
+        if (!done && touchY !== null && e.touches && e.touches.length && Math.abs(e.touches[0].clientY - touchY) > 20) trigger();
+      }, { passive: true });
+    }
+
+    function floatOpened() {
+      if (welcomeDlg && welcomeDlg.open) { closeWelcome(); welcomeOpen = false; }
+      refreshPromotions();
+    }
+    function tick() {
+      attempt();
+      var g = sharedGuard();
+      if (!g) return;
+      if (welcomeDlg && welcomeDlg.open && floatActive()) floatOpened();
+      if (!barReady) {
+        var waitingForWelcome = !skipWelcome && !subscribed() && g.welcomeAllowed() && !g.used();
+        if (!waitingForWelcome && Date.now() - started >= 1500 && !(welcomeDlg && welcomeDlg.open)) barReady = true;
+      }
+      refreshPromotions();
+    }
+    D.addEventListener('trd:popup-guard-ready', tick);
+    D.addEventListener('trd:popup-change', refreshPromotions);
+    D.addEventListener('trd:vault-change', refreshPromotions);
+    D.addEventListener('trdfloat:open', floatOpened);
+    D.addEventListener('trdfloat:close', function () { setTimeout(tick, 600); });
+    D.addEventListener('close', function (e) {
+      if (e.target && e.target.tagName === 'DIALOG') setTimeout(tick, 0);
+    }, true);
+    D.addEventListener('click', function () { setTimeout(refreshPromotions, 0); });
+    W.addEventListener('resize', refreshPromotions);
+    W.addEventListener('storage', function (e) {
+      if (e.key === LS_STATE) {
+        state.account = loadState().account;
+        D.querySelectorAll('.trd-srch-mem').forEach(function (m) {
+          if (m.parentElement) renderSearchMemory(m.parentElement, '', null, null);
+        });
+      }
+      refreshPromotions();
+    });
+    setInterval(tick, 500);
   }
 
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot);
@@ -666,10 +855,12 @@
     isPinnedSearch: isPinnedSearch,
     flagLearning: flagLearning,
     renderSearchMemory: renderSearchMemory,
-    isWelcomeOpen: function () { return !!welcomeOpen; },
+    lockHtml: lockHtml,
+    isWelcomeOpen: function () { return !!(welcomeDlg && welcomeDlg.open); },
     openWelcome: openWelcome,
     resetWelcome: function () {
-      try { localStorage.removeItem(LS_WELCOME); } catch (e) {}
+      if (sharedGuard()) sharedGuard().resetWelcome();
+      else { try { localStorage.removeItem(LS_WELCOME); } catch (e) {} }
       toast('Welcome pop-up reset — reload any room to preview it.');
     },
     toast: toast
