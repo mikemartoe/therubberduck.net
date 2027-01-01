@@ -1,0 +1,139 @@
+/* DC Watch only */
+body.dc-watch{
+  --dc-navy:#0b1d33;--dc-deep:#071525;--dc-surface:#112944;--dc-line:#36516f;
+  --dc-marble:#f7f5ee;--dc-marble-2:#ece8dc;--dc-gold:#cdb57e;--dc-gold-dark:#705820;
+  --dc-muted:#d0d8e1;
+  margin:0;background:var(--dc-navy);color:var(--dc-marble);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(180deg,#0e2744 0%,#0b1d33 480px,#09182b 100%);
+}
+body.dc-watch .dc-room,body.dc-watch .dc-room *{box-sizing:border-box}
+body.dc-watch .dc-room{display:block;position:relative;z-index:1}
+body.dc-watch .dc-room a{color:var(--dc-gold);text-decoration:none}
+body.dc-watch .dc-room a:hover{text-decoration:underline;text-underline-offset:3px}
+body.dc-watch .dc-room :focus-visible{outline:3px solid var(--dc-gold);outline-offset:3px}
+body.dc-watch .dc-wrap{width:100%;max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px}
+body.dc-watch .dc-top{background:var(--dc-deep);border-bottom:1px solid #2a4059}
+body.dc-watch .dc-top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}
+body.dc-watch .dc-brand{position:relative;display:flex;align-items:baseline;gap:14px;align-self:stretch;align-items:center;border-bottom:2px solid var(--dc-gold)}
+body.dc-watch .dc-brand b{font:700 1.1rem/1 Georgia,"Times New Roman",serif;letter-spacing:.12em;text-transform:uppercase}
+body.dc-watch .dc-brand span{font-size:.8rem;color:var(--dc-muted)}
+body.dc-watch .dc-room .dc-back{display:inline-flex;align-items:center;min-height:40px;color:var(--dc-marble);font-size:.9rem;font-weight:600}
+
+body.dc-watch .dc-hero-wrap{padding-top:26px;padding-bottom:24px}
+body.dc-watch .dc-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:32px;align-items:center;
+ background:linear-gradient(115deg,#faf8f1 0%,#f4f0e5 62%,#e9e3d4 100%);color:var(--dc-navy);
+ border:1px solid #bba777;border-top:4px solid var(--dc-gold);border-radius:4px;padding:36px 40px;
+ box-shadow:0 12px 32px -18px rgba(0,0,0,.8);position:relative;overflow:hidden}
+body.dc-watch .dc-kicker{display:inline-block;margin:0 0 12px;color:var(--dc-gold-dark);font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+body.dc-watch .dc-hero h1{margin:0;font:400 clamp(3rem,7vw,5.4rem)/1 Georgia,"Times New Roman",serif;letter-spacing:-.035em;color:var(--dc-navy)}
+body.dc-watch .dc-intro{margin:18px 0 0;font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.5;color:#20354d}
+body.dc-watch .dc-room .dc-hero :focus-visible{outline-color:var(--dc-navy)}
+body.dc-watch .dc-hero-side{display:flex;justify-content:flex-end;align-items:center;gap:28px;min-width:0}
+body.dc-watch .dc-monument{width:100%;max-width:340px;height:auto;color:#173451}
+body.dc-watch .dc-clock{background:#071525;border-top:1px solid #30465e;border-bottom:1px solid #bba777}
+body.dc-watch .dc-clock-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding-top:12px;padding-bottom:12px;font-size:.92rem;font-variant-numeric:tabular-nums}
+body.dc-watch .dc-clock-in > div{min-height:26px;display:flex;align-items:center;gap:.4em;white-space:nowrap}
+body.dc-watch .dc-clock-in > div + div{justify-content:flex-end}
+body.dc-watch .dc-clock .dc-clock-label{color:var(--dc-gold);font-weight:600}
+
+body.dc-watch .dc-bar{background:var(--dc-deep);border-bottom:1px solid #2a4059}
+body.dc-watch .dc-jump{display:flex;align-items:center;gap:10px;padding-top:12px;padding-bottom:12px}
+body.dc-watch .dc-jump-label{margin-right:8px;color:var(--dc-muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+body.dc-watch .dc-room .dc-jump a{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:7px 16px;border:1px solid var(--dc-line);border-radius:3px;color:var(--dc-marble);font-size:.9rem;font-weight:600;background:var(--dc-navy)}
+body.dc-watch .dc-room .dc-jump a:hover{border-color:var(--dc-gold);text-decoration:none;background:#173555}
+body.dc-watch .dc-jump a span{color:var(--dc-gold);font:italic .9rem Georgia,serif}
+
+body.dc-watch .dc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-top:30px;padding-bottom:32px}
+body.dc-watch .dc-cam{min-width:0;display:flex;flex-direction:column;background:var(--dc-surface);border:1px solid var(--dc-line);border-top:3px solid var(--dc-gold);border-radius:4px;overflow:hidden;scroll-margin-top:100px;box-shadow:0 10px 26px -16px rgba(0,0,0,.9)}
+body.dc-watch .dc-featured{background:var(--dc-navy)}
+body.dc-watch .dc-cam-head{padding:22px 24px 18px}
+body.dc-watch .dc-number{display:block;margin:0 0 8px;color:var(--dc-gold);font-size:.73rem;line-height:1.3;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+body.dc-watch .dc-cam h2{margin:0;color:var(--dc-marble);font:400 clamp(1.5rem,2.4vw,2rem)/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.015em;overflow-wrap:break-word}
+body.dc-watch .dc-desc{margin:10px 0 0;color:var(--dc-muted);font-size:.95rem;line-height:1.55}
+body.dc-watch .dc-media{padding:0 16px;margin-top:auto}
+body.dc-watch .dc-frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--dc-deep);border:1px solid #49617b;border-radius:2px;overflow:hidden}
+body.dc-watch .dc-frame iframe,body.dc-watch .dc-play{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;margin:0;padding:0}
+body.dc-watch .dc-play{background:var(--dc-deep);cursor:pointer;color:var(--dc-marble);font:inherit}
+body.dc-watch .dc-play img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+body.dc-watch .dc-play:hover img{transform:scale(1.015)}
+body.dc-watch .dc-play-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:72px;height:72px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(7,21,37,.92);border:2px solid var(--dc-gold);box-shadow:0 5px 24px rgba(0,0,0,.4)}
+body.dc-watch .dc-play-icon::before{content:"";display:block;margin-left:5px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent var(--dc-marble)}
+body.dc-watch .dc-play:hover .dc-play-icon{background:var(--dc-gold)}
+body.dc-watch .dc-play:hover .dc-play-icon::before{border-left-color:var(--dc-deep)}
+body.dc-watch .dc-room .dc-play:focus-visible{outline:4px solid #fff;outline-offset:-5px;box-shadow:inset 0 0 0 9px #071525}
+body.dc-watch .dc-credit{margin:0;padding:13px 24px 17px;color:var(--dc-muted);font-size:.84rem;line-height:1.5}
+body.dc-watch .dc-room .dc-credit a{color:var(--dc-gold);text-decoration:underline;text-underline-offset:3px}
+
+/* Feature the White House camera above the other cameras on desktop,
+   preserving the requested reading order for every viewport. */
+body.dc-watch .dc-cam.dc-featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.65fr);grid-template-rows:1fr 1fr;}
+body.dc-watch .dc-featured .dc-cam-head{grid-column:1;grid-row:1;align-self:end;padding:28px 28px 0}
+body.dc-watch .dc-featured .dc-media{grid-column:2;grid-row:1/3;align-self:center;padding:24px 24px 24px 0}
+body.dc-watch .dc-featured .dc-credit{grid-column:1;grid-row:2;align-self:start;padding:8px 28px 34px}
+body.dc-watch .dc-featured h2{font-size:clamp(2rem,3.5vw,3rem)}
+
+body.dc-watch .dc-capitol{background:var(--dc-marble);color:var(--dc-navy)}
+body.dc-watch .dc-capitol h2{color:var(--dc-navy)}
+body.dc-watch .dc-capitol .dc-desc{color:#30445a}
+body.dc-watch .dc-capitol .dc-number{color:var(--dc-gold-dark)}
+body.dc-watch .dc-capitol-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;background:linear-gradient(180deg,#102b49,#091c31);padding:22px;color:var(--dc-marble)}
+body.dc-watch .dc-capitol-panel svg{width:42%;max-width:220px;height:auto;max-height:48%;min-height:0;flex:1}
+body.dc-watch .dc-room .dc-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border:1px solid var(--dc-gold);border-radius:3px;background:var(--dc-gold);color:var(--dc-deep);font-weight:700;font-size:.98rem;line-height:1.3;text-align:center}
+body.dc-watch .dc-room .dc-button:hover{background:#e0cc9d;text-decoration:none}
+body.dc-watch .dc-capitol .dc-credit{color:#30445a}
+body.dc-watch .dc-capitol .dc-external{margin:0;font-size:.8rem;color:var(--dc-muted)}
+
+body.dc-watch .dc-bottom{margin-bottom:34px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;border:1px solid var(--dc-line);border-radius:4px;width:calc(100% - 48px)}
+body.dc-watch .dc-bottom p{margin:0;color:var(--dc-muted);font-size:.9rem;max-width:80ch}
+body.dc-watch .dc-room .dc-watch-link{flex:none;color:var(--dc-gold);font-weight:600;font-size:.9rem;text-decoration:underline;text-underline-offset:3px;min-height:40px;display:inline-flex;align-items:center}
+body.dc-watch footer.site{border-top:1px solid #2a4059;background:var(--dc-deep);position:relative;z-index:1}
+body.dc-watch footer.site p{max-width:1240px;margin:0 auto;padding:24px;color:var(--dc-muted);font-size:.88rem;line-height:1.8}
+body.dc-watch footer.site b{color:var(--dc-marble)}
+
+@media(min-width:761px) and (max-width:980px){
+ body.dc-watch .dc-hero{grid-template-columns:minmax(0,1.5fr) minmax(0,.65fr);padding:30px}
+ body.dc-watch .dc-cam.dc-featured{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+}
+@media(max-width:760px){
+ body.dc-watch .dc-wrap{padding-left:14px;padding-right:14px}
+ body.dc-watch .dc-top-in{min-height:50px}
+ body.dc-watch .dc-brand span{display:none}
+ body.dc-watch .dc-brand b{font-size:1rem}
+ body.dc-watch .dc-hero-wrap{padding-top:16px;padding-bottom:16px}
+ body.dc-watch .dc-hero{grid-template-columns:1fr;padding:26px 20px 24px;gap:0}
+ body.dc-watch .dc-hero-side{display:none}
+ body.dc-watch .dc-intro{margin-top:14px;font-size:1.05rem}
+ body.dc-watch .dc-clock-in{grid-template-columns:1fr;gap:2px;padding-top:10px;padding-bottom:10px;font-size:.86rem}
+ body.dc-watch .dc-clock-in > div{height:23px;min-height:23px;line-height:23px}
+ body.dc-watch .dc-clock-in > div + div{justify-content:flex-start}
+ body.dc-watch .dc-jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-top:10px;padding-bottom:10px}
+ body.dc-watch .dc-jump-label{display:none}
+ body.dc-watch .dc-room .dc-jump a{justify-content:center;text-align:center;padding:6px 4px;font-size:.82rem;line-height:1.25;min-height:44px}
+ body.dc-watch .dc-jump a span{display:none}
+ body.dc-watch .dc-grid{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:18px;padding-bottom:22px}
+ body.dc-watch .dc-cam.dc-featured{display:flex}
+ body.dc-watch .dc-cam-head,body.dc-watch .dc-featured .dc-cam-head{align-self:auto;padding:18px 14px 15px}
+ body.dc-watch .dc-media,body.dc-watch .dc-featured .dc-media{align-self:auto;padding:0 10px}
+ body.dc-watch .dc-credit,body.dc-watch .dc-featured .dc-credit{align-self:auto;padding:11px 14px 15px}
+ body.dc-watch .dc-cam h2,body.dc-watch .dc-featured h2{font-size:1.55rem}
+ body.dc-watch .dc-play-icon{width:58px;height:58px}
+ body.dc-watch .dc-capitol-panel{gap:8px;padding:12px}
+ body.dc-watch .dc-room .dc-button{padding:10px 14px;font-size:.92rem}
+ body.dc-watch .dc-bottom{width:calc(100% - 28px);padding:16px 14px;flex-direction:column;align-items:flex-start;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.dc-watch .dc-play img{transition:none}
+ body.dc-watch .dc-play:hover img{transform:none}
+}
+/* Other room pages apply border-box globally; include the site's suggestion section here. */
+body.dc-watch #trd-suggest{box-sizing:border-box}
+
+body.dc-watch .dc-play picture{display:block;width:100%;height:100%}
+/* Reserve the sitewide share bar before site-chrome.js inserts it. */
+body.dc-watch:not(:has(> .trd-sharebar)):not(:has(> .trd-appnav))::before{
+ content:"";display:block;height:calc(53px + env(safe-area-inset-top,0px));
+ box-sizing:border-box;background:#0C1020;border-bottom:1px solid #6F5A33;
+}
+body.dc-watch footer.site a{color:var(--dc-gold);text-decoration:underline;text-underline-offset:3px}
