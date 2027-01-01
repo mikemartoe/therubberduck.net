@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Staged Research Collection (Review Only) — Jan 1, 2027 | The Rubber Duck</title>
+<style>
+  :root {
+    --bg: #0e1116;
+    --panel: #161b22;
+    --panel-2: #1c232d;
+    --border: #2c3543;
+    --text: #e6edf3;
+    --muted: #9aa7b8;
+    --accent: #f0b90b;
+    --accent-dim: rgba(240, 185, 11, 0.14);
+    --link: #6cb6ff;
+    --ok: #3fb950;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .banner {
+    background: #3a2600;
+    border-bottom: 1px solid #8a5a00;
+    color: #ffd670;
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+  header h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); font-size: 15px; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin: 20px 0 24px;
+  }
+  .stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .stat .num { font-size: 26px; font-weight: 700; color: var(--accent); }
+  .stat .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 20px;
+    position: sticky;
+    top: 8px;
+    z-index: 10;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  button.pill {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  button.pill.active {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  input[type="search"] {
+    flex: 1 1 220px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 14px;
+  }
+  section.block { margin-top: 28px; }
+  section.block h2 {
+    margin: 0 0 12px;
+    font-size: 19px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  section.block h2 span { font-size: 13px; color: var(--muted); font-weight: 400; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .tag {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-weight: 600;
+    color: #c9d1d9;
+  }
+  .tag.topic { color: var(--accent); border-color: rgba(240,185,11,0.35); }
+  .tag.ok { color: var(--ok); border-color: rgba(63,185,80,0.35); }
+  .card h3 { margin: 2px 0 0; font-size: 15px; line-height: 1.35; }
+  .card h3 a { color: var(--link); text-decoration: none; }
+  .card h3 a:hover { text-decoration: underline; }
+  .card p { margin: 0; font-size: 13px; color: var(--muted); }
+  .source-line { font-size: 12px; color: #b8c4d4; }
+  .guardrails {
+    margin-top: 36px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .guardrails h3 { margin: 0 0 8px; color: var(--text); font-size: 15px; }
+  .guardrails ul { margin: 0; padding-left: 18px; }
+  footer { margin-top: 32px; font-size: 12px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<div class="banner">UNLISTED STAGING PREVIEW (NOINDEX) — FOR REVIEW ONLY. NOTHING ON THIS PAGE IS LIVE ON THERUBBERDUCK.NET.</div>
+<div class="wrap">
+  <header>
+    <h1>Background Research Collection — X Spaces Review</h1>
+    <p>Prepared for The Rubber Duck &bull; Staged January 1, 2027 (ET) &bull; Documented primary sources, official full-length videos, and creator-credited topical X visuals.</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="num">52</div><div class="lbl">Verified Documents</div></div>
+    <div class="stat"><div class="num">22</div><div class="lbl">Official Videos</div></div>
+    <div class="stat"><div class="num">23</div><div class="lbl">Screened X Visuals</div></div>
+    <div class="stat"><div class="num">97</div><div class="lbl">Total Staged Items</div></div>
+  </div>
+
+  <div class="controls">
+    <div class="btn-group" id="topic-filters">
+      <button class="pill active" data-topic="ALL">All Topics</button>
+      <button class="pill" data-topic="Israel">Israel</button>
+      <button class="pill" data-topic="Saudi Arabia">Saudi Arabia</button>
+      <button class="pill" data-topic="George Soros & OSF">George Soros &amp; OSF</button>
+      <button class="pill" data-topic="Rothschild (Documented History)">Rothschild (History)</button>
+      <button class="pill" data-topic="Related (FARA & Oversight)">Related (FARA)</button>
+    </div>
+    <div class="btn-group" id="format-filters">
+      <button class="pill active" data-format="ALL">All Formats</button>
+      <button class="pill" data-format="documents">Documents</button>
+      <button class="pill" data-format="videos">Videos</button>
+      <button class="pill" data-format="memes">X Memes / Visuals</button>
+    </div>
+    <input type="search" id="q" placeholder="Filter by keyword, source, or @handle...">
+  </div>
+
+  <div id="content"></div>
+
+  <div class="guardrails">
+    <h3>Editorial Guardrails Applied</h3>
+    <ul>
+      <li>Documented, sourced facts only — every item includes its source, date, direct link, and a neutral one-line description.</li>
+      <li>Focused strictly on the actions of governments, organizations, and named public figures — never targeting any religion or ethnic group.</li>
+      <li>Rothschild entries are limited strictly to documented banking archives, primary historical texts (1917 Balfour Declaration), and peer-reviewed/archival scholarship.</li>
+      <li>Excluded categories during screening: conspiracy / "secret world control" tropes, antisemitic/anti-Arab/anti-Muslim framing, abusive/off-topic X spam, pirated video re-uploads, and dead links (HTTP 404).</li>
+    </ul>
+  </div>
+
+  <footer>Staged review build &bull; Branch <code>research-staging-20270101</code> &bull; Prepared for The Rubber Duck</footer>
+</div>
+
+<script>
+const DATA = {"generatedAt":"2027-01-01 18:25 ET","counts":{"documents":52,"videos":22,"memes":23,"total":97},"topics":[{"topic":"Israel","docs":13,"vids":7,"memes":5},{"topic":"Saudi Arabia","docs":15,"vids":5,"memes":6},{"topic":"George Soros & OSF","docs":12,"vids":5,"memes":5},{"topic":"Rothschild (Documented History)","docs":7,"vids":5,"memes":5},{"topic":"Related (FARA & Oversight)","docs":5,"vids":0,"memes":2}],"documents":[{"id":"DOC-01","topic":"Israel","title":"U.S. Foreign Aid to Israel: Overview and Developments since October 7, 2023 (CRS RL33222, v53)","source":"Congressional Research Service (Congress.gov)","date":"2025-05-28","format":"PDF","url":"https://www.congress.gov/crs_external_products/RL/PDF/RL33222/RL33222.53.pdf","description":"CRS overview of cumulative U.S. bilateral security and missile-defense assistance to Israel, FY2019–FY2028 MOU terms, and post-October 2023 supplemental appropriations.","status":"HTTP 200"},{"id":"DOC-02","topic":"Israel","title":"Israel: Major Issues and U.S. Relations (CRS R44245, v150)","source":"Congressional Research Service (Congress.gov)","date":"2025-01-01","format":"PDF","url":"https://www.congress.gov/crs_external_products/R/PDF/R44245/R44245.150.pdf","description":"CRS report covering Israeli domestic governance, foreign policy, security cooperation, regional conflicts, and U.S.–Israel diplomatic relations.","status":"HTTP 200"},{"id":"DOC-03","topic":"Israel","title":"The Abraham Accords Declaration (Signed Final Text)","source":"U.S. Department of State","date":"2020-09-15","format":"PDF","url":"https://www.state.gov/wp-content/uploads/2020/10/Abraham-Accords-signed-FINAL-15-Sept-2020-508-1.pdf","description":"Official signed text of the Abraham Accords normalization declaration between Israel, the UAE, Bahrain, and the United States.","status":"HTTP 200"},{"id":"DOC-04","topic":"Israel","title":"Ten-Year Memorandum of Understanding Between the United States and Israel ($38 Billion Security Assistance)","source":"U.S. Department of State (Archived)","date":"2016-09-14","format":"HTML/Official Record","url":"https://2009-2017.state.gov/p/nea/rls/rm/261928.htm","description":"Official U.S. State Department text and fact sheet on the FY2019–FY2028 $38 billion bilateral security assistance MOU with Israel.","status":"HTTP 200"},{"id":"DOC-05","topic":"Israel","title":"U.S. Security Cooperation with Israel (Fact Sheet)","source":"U.S. Department of State","date":"2025-01-20","format":"HTML/Official Record","url":"https://www.state.gov/u-s-security-cooperation-with-israel","description":"State Department Bureau of Political-Military Affairs summary of Foreign Military Financing, Qualitative Military Edge (QME), and defense agreements with Israel.","status":"HTTP 200"},{"id":"DOC-06","topic":"Israel","title":"U.S. Assistance to the State of Israel (GAO ID-83-51)","source":"U.S. Government Accountability Office (GAO)","date":"1983-06-24","format":"PDF","url":"https://www.gao.gov/assets/id-83-51.pdf","description":"Declassified/public GAO audit detailing the structure, terms, and economic impact of U.S. military and economic assistance to Israel.","status":"HTTP 200 (application/pdf)"},{"id":"DOC-07","topic":"Israel","title":"Military Sales to Israel and Egypt: DOD Needs Stronger Controls Over U.S.-Financed Procurements (GAO NSIAD-93-184)","source":"U.S. Government Accountability Office (GAO)","date":"1993-07-07","format":"PDF","url":"https://www.gao.gov/assets/nsiad-93-184.pdf","description":"GAO review of Department of Defense oversight and procurement controls for U.S.-financed military sales to Israel and Egypt.","status":"HTTP 200 (application/pdf)"},{"id":"DOC-08","topic":"Israel","title":"The Arab Gulf States, the Iran Conflict, and Regional Security (CRS R48971)","source":"Congressional Research Service (Congress.gov)","date":"2025-01-01","format":"PDF","url":"https://www.congress.gov/crs_external_products/R/PDF/R48971/R48971.1.pdf","description":"CRS analysis of regional security dynamics involving Israel, Iran, Saudi Arabia, and Arab Gulf states.","status":"HTTP 200"},{"id":"DOC-09","topic":"Israel","title":"CIA FOIA Release: Rabin Discusses U.S. Role, Israeli Position in Settlement Talks","source":"CIA FOIA Electronic Reading Room (CREST)","date":"1975-09-01","format":"FOIA Record/PDF","url":"https://www.cia.gov/readingroom/document/loc-hak-158-2-2-2","description":"Declassified Kissinger-era diplomatic record documenting Prime Minister Yitzhak Rabin's discussion of the U.S. role in Middle East settlement negotiations.","status":"HTTP 200"},{"id":"DOC-10","topic":"Israel","title":"CIA FOIA Release: Recognition of Israel by Ecuador and Colombia (CIA-RDP82-00457R001900320003-7)","source":"CIA FOIA Electronic Reading Room (CREST)","date":"1949-02-01","format":"PDF","url":"https://www.cia.gov/readingroom/docs/CIA-RDP82-00457R001900320003-7.pdf","description":"Declassified 1949 CIA intelligence memorandum tracking early Latin American diplomatic recognition of the State of Israel.","status":"HTTP 200"},{"id":"DOC-11","topic":"Israel","title":"FARA Informational Materials: Reg. #7319 — Middle East Policy Materials","source":"U.S. Department of Justice FARA eFile","date":"2024-01-31","format":"PDF","url":"https://efile.fara.gov/docs/7319-Informational-Materials-20240131-6.pdf","description":"Publicly filed DOJ Foreign Agents Registration Act informational material concerning regional Middle East diplomatic proposals.","status":"HTTP 200"},{"id":"DOC-12","topic":"Israel","title":"FARA Informational Materials: Reg. #7649 — Middle East Peace Initiative Filing","source":"U.S. Department of Justice FARA eFile","date":"2025-11-04","format":"PDF","url":"https://efile.fara.gov/docs/7649-Informational-Materials-20251104-4.pdf","description":"DOJ FARA eFile informational filing documenting registered foreign-principal communications on Middle East policy.","status":"HTTP 200"},{"id":"DOC-13","topic":"Israel","title":"U.S. Foreign Aid to Israel: Overview and Developments (CRS RL33222, v52 Archive)","source":"Congressional Research Service (Congress.gov)","date":"2024-11-01","format":"PDF","url":"https://www.congress.gov/crs_external_products/RL/PDF/RL33222/RL33222.52.pdf","description":"Prior CRS edition of RL33222 useful for tracking year-over-year changes in supplemental U.S. defense funding to Israel.","status":"HTTP 200"},{"id":"DOC-14","topic":"Saudi Arabia","title":"Declassified Part Four of the 9/11 Joint Inquiry Report ('The 28 Pages')","source":"U.S. House Permanent Select Committee on Intelligence","date":"2016-07-15","format":"PDF","url":"https://intelligence.house.gov/UploadedFiles/declasspart4.pdf","description":"Declassified 28-page chapter of the 2002 Congressional Joint Inquiry examining specific sources of foreign support for some of the September 11 hijackers.","status":"HTTP 200"},{"id":"DOC-15","topic":"Saudi Arabia","title":"Assessing the Saudi Government's Role in the Killing of Jamal Khashoggi (ODNI Declassified Assessment)","source":"Office of the Director of National Intelligence (ODNI)","date":"2021-02-26","format":"PDF","url":"https://archive.dni.gov/files/ODNI/documents/assessments/Assessment-Saudi-Gov-Role-in-JK-Death-20210226v2.pdf","description":"Unclassified U.S. Intelligence Community assessment concluding that Crown Prince Mohammed bin Salman approved the 2018 operation in Istanbul.","status":"HTTP 200 (application/pdf)"},{"id":"DOC-16","topic":"Saudi Arabia","title":"FBI Vault: 9/11 Material Released in Response to Executive Order 14040 (Index)","source":"FBI Vault (FOIA Reading Room)","date":"2021-09-11","format":"FOIA Portal/PDFs","url":"https://vault.fbi.gov/9-11-attacks-investigation-and-related-materials/9-11-material-released-in-response-to-executive-order-14040","description":"Master FBI Vault collection of declassified Operation Encore and 9/11 investigation files released under Executive Order 14040.","status":"HTTP 200"},{"id":"DOC-17","topic":"Saudi Arabia","title":"FBI Vault EO 14040: Operation Encore / Omar Ahmed al-Bayoumi Supplemental Release 2 (2-b-1)","source":"FBI Vault (FOIA Reading Room)","date":"2022-03-01","format":"FOIA Record/PDF","url":"https://vault.fbi.gov/9-11-attacks-investigation-and-related-materials/9-11-material-released-in-response-to-executive-order-14040/documents-responsive-to-executive-order-14040-2-b-1-supplemental-release-2","description":"Declassified FBI investigative records concerning Omar al-Bayoumi, Mohdar Abdullah, and San Diego contacts of two 9/11 hijackers.","status":"HTTP 200"},{"id":"DOC-18","topic":"Saudi Arabia","title":"FBI Vault EO 14040: Documents Responsive to Executive Order 14040 (2-d, Part 2)","source":"FBI Vault (FOIA Reading Room)","date":"2022-03-01","format":"FOIA Record/PDF","url":"https://vault.fbi.gov/9-11-attacks-investigation-and-related-materials/9-11-material-released-in-response-to-executive-order-14040/documents-responsive-to-executive-order-14040-2-d-part-2","description":"Declassified FBI EO 14040 release containing investigative interviews and cables related to the 9/11 Saudi inquiry.","status":"HTTP 200"},{"id":"DOC-19","topic":"Saudi Arabia","title":"Saudi Arabia: Background and U.S. Relations (CRS RL33533, v88)","source":"Congressional Research Service (Congress.gov)","date":"2025-01-01","format":"PDF","url":"https://www.congress.gov/crs_external_products/RL/PDF/RL33533/RL33533.88.pdf","description":"Comprehensive CRS report covering Saudi governance, U.S. arms sales, energy policy, Vision 2030, human rights, and congressional oversight.","status":"HTTP 200"},{"id":"DOC-20","topic":"Saudi Arabia","title":"The 9/11 Commission Report: Final Report of the National Commission on Terrorist Attacks Upon the United States","source":"U.S. Government Publishing Office (GovInfo)","date":"2004-07-22","format":"PDF","url":"https://www.govinfo.gov/content/pkg/GPO-911REPORT/pdf/GPO-911REPORT.pdf","description":"Official full text of the 9/11 Commission Report, including chapters on al Qaeda financing, Saudi charities, and U.S.–Saudi counterterrorism ties.","status":"HTTP 200"},{"id":"DOC-21","topic":"Saudi Arabia","title":"Joint Inquiry into Intelligence Community Activities Before and After the Terrorist Attacks of September 11, 2001 (H. Rept. 107-792)","source":"U.S. Government Publishing Office (GovInfo)","date":"2002-12-01","format":"PDF","url":"https://www.govinfo.gov/content/pkg/GPO-CRPT-107hrpt792/pdf/GPO-CRPT-107hrpt792.pdf","description":"Full public report of the House and Senate Intelligence Committees' Joint Inquiry into the September 11 attacks.","status":"HTTP 200"},{"id":"DOC-22","topic":"Saudi Arabia","title":"In Re: Terrorist Attacks on September 11, 2001 — Kingdom of Saudi Arabia Short Form Complaint (SDNY MDL 1570)","source":"CourtListener / RECAP Archive (U.S. District Court, S.D.N.Y.)","date":"2018-06-01","format":"PDF","url":"https://storage.courtlistener.com/recap/gov.uscourts.nysd.242129/gov.uscourts.nysd.242129.4007.2.pdf","description":"Federal court complaint filed under JASTA in the 9/11 multidistrict litigation against the Kingdom of Saudi Arabia.","status":"HTTP 200"},{"id":"DOC-23","topic":"Saudi Arabia","title":"In Re: Terrorist Attacks on September 11, 2001 — Exhibit A Filing (Doc. 10199-1, SDNY)","source":"CourtListener / RECAP Archive (U.S. District Court, S.D.N.Y.)","date":"2024-08-01","format":"PDF","url":"https://storage.courtlistener.com/recap/gov.uscourts.nysd.242129/gov.uscourts.nysd.242129.10199.1.pdf","description":"Publicly docketed evidentiary exhibit in the ongoing 9/11 MDL proceedings involving the Kingdom of Saudi Arabia.","status":"HTTP 200"},{"id":"DOC-24","topic":"Saudi Arabia","title":"Federal Insurance Co. v. al Qaida (S.D.N.Y. 2015 Opinion on Sovereign Immunity)","source":"CourtListener (U.S. District Court, S.D.N.Y.)","date":"2015-09-29","format":"Court Opinion","url":"https://www.courtlistener.com/opinion/7315964/federal-insurance-v-al-qaida/","description":"Published SDNY judicial opinion addressing Foreign Sovereign Immunities Act jurisdiction over Saudi Arabia prior to the 2016 JASTA statute.","status":"HTTP 200"},{"id":"DOC-25","topic":"Saudi Arabia","title":"FARA Informational Materials: Reg. #6889 — Saudi Public Relations Filing","source":"U.S. Department of Justice FARA eFile","date":"2021-02-10","format":"PDF","url":"https://efile.fara.gov/docs/6889-Informational-Materials-20210210-2.pdf","description":"DOJ FARA informational material distributed on behalf of a registered Saudi foreign principal concerning educational curriculum reforms.","status":"HTTP 200"},{"id":"DOC-26","topic":"Saudi Arabia","title":"FARA Informational Materials: Reg. #6869 — Registered Foreign Agent Filing","source":"U.S. Department of Justice FARA eFile","date":"2021-03-03","format":"PDF","url":"https://efile.fara.gov/docs/6869-Informational-Materials-20210303-141.pdf","description":"DOJ FARA eFile disclosure of informational materials circulated to U.S. officials and media by a registered foreign agent.","status":"HTTP 200"},{"id":"DOC-27","topic":"Saudi Arabia","title":"CIA FOIA Release: The Fez Summit (CIA-RDP84B00049R000802050011-0)","source":"CIA FOIA Electronic Reading Room (CREST)","date":"1982-09-01","format":"PDF","url":"https://www.cia.gov/readingroom/docs/CIA-RDP84B00049R000802050011-0.pdf","description":"Declassified CIA analysis of the 1982 Arab League Fez Summit and Saudi Arabia's regional diplomatic initiative.","status":"HTTP 200"},{"id":"DOC-28","topic":"Saudi Arabia","title":"Export Controls: U.S. Controls on Trade With Selected Middle Eastern Countries (GAO NSIAD-91-193FS)","source":"U.S. Government Accountability Office (GAO)","date":"1991-04-01","format":"PDF","url":"https://www.gao.gov/assets/nsiad-91-193fs.pdf","description":"GAO fact sheet examining U.S. dual-use and defense export licensing controls for Middle Eastern countries including Saudi Arabia.","status":"HTTP 200 (application/pdf)"},{"id":"DOC-29","topic":"George Soros & OSF","title":"Open Society Foundations — Public Awarded Grants, Scholarships, and Fellowships Database","source":"Open Society Foundations (Official Database)","date":"2026-01-01","format":"Searchable Database","url":"https://www.opensocietyfoundations.org/grants/past","description":"Official searchable OSF repository listing awarded grants by recipient organization, dollar amount, year, and program region.","status":"HTTP 200"},{"id":"DOC-30","topic":"George Soros & OSF","title":"Open Society Foundations — Official Financial Figures & Expenditure Disclosures","source":"Open Society Foundations","date":"2026-01-01","format":"HTML/Official Record","url":"https://www.opensocietyfoundations.org/who-we-are/financials","description":"Official OSF breakdown of cumulative grantmaking, annual budgets, and regional spending categories.","status":"HTTP 200"},{"id":"DOC-31","topic":"George Soros & OSF","title":"Foundation to Promote Open Society (EIN 26-3753801) — IRS Form 990-PF Filings","source":"ProPublica Nonprofit Explorer (IRS 990)","date":"2025-11-15","format":"IRS 990 Portal/PDFs","url":"https://projects.propublica.org/nonprofits/organizations/263753801","description":"Public IRS Form 990-PF filings for the Foundation to Promote Open Society, detailing assets, officers, and itemized grants to named organizations.","status":"Verified live via ProPublica API v2 (HTTP 200; HTML WAF-protected)"},{"id":"DOC-32","topic":"George Soros & OSF","title":"Foundation to Promote Open Society — Full IRS Form 990-PF Filing (2025 Release)","source":"ProPublica Nonprofit Explorer (IRS 990)","date":"2025-11-15","format":"IRS 990 Full Filing","url":"https://projects.propublica.org/nonprofits/organizations/263753801/202533199349101193/full","description":"Complete XML/PDF-rendered IRS 990-PF tax return for the Foundation to Promote Open Society listing recipient grants and financial statements.","status":"Verified live via ProPublica API v2 (HTTP 200; HTML WAF-protected)"},{"id":"DOC-33","topic":"George Soros & OSF","title":"Open Society Institute (EIN 13-7029285) — IRS Form 990-PF Filings","source":"ProPublica Nonprofit Explorer (IRS 990)","date":"2025-11-15","format":"IRS 990 Portal/PDFs","url":"https://projects.propublica.org/nonprofits/organizations/137029285","description":"Public IRS Form 990-PF filings for the Open Society Institute documenting annual revenue, expenses, and itemized institutional grants.","status":"Verified live via ProPublica API v2 (HTTP 200; HTML WAF-protected)"},{"id":"DOC-34","topic":"George Soros & OSF","title":"Open Society Policy Center Inc. (EIN 52-2028955) — IRS Form 990 & Schedule I Filings","source":"ProPublica Nonprofit Explorer (IRS 990)","date":"2025-11-15","format":"IRS 990 Portal/PDFs","url":"https://projects.propublica.org/nonprofits/organizations/522028955","description":"Public 501(c)(4) IRS Form 990 filings for the Open Society Policy Center, OSF's U.S. advocacy and lobbying arm.","status":"Verified live via ProPublica API v2 (HTTP 200; HTML WAF-protected)"},{"id":"DOC-35","topic":"George Soros & OSF","title":"Open Society Policy Center Inc. — Form 990 Schedule I (Grants to Domestic Organizations)","source":"ProPublica Nonprofit Explorer (IRS 990)","date":"2025-11-15","format":"IRS 990 Schedule I","url":"https://projects.propublica.org/nonprofits/organizations/522028955/202523209349302257/IRS990ScheduleI","description":"Itemized Schedule I table of domestic 501(c)(3) and 501(c)(4) organizations receiving grants from Open Society Policy Center.","status":"Verified live via ProPublica API v2 (HTTP 200; HTML WAF-protected)"},{"id":"DOC-36","topic":"George Soros & OSF","title":"Soros Economic Development Fund (EIN 13-3965896) — IRS Form 990-PF Filings","source":"ProPublica Nonprofit Explorer (IRS 990)","date":"2025-11-15","format":"IRS 990 Portal/PDFs","url":"https://projects.propublica.org/nonprofits/organizations/133965896","description":"Public IRS 990-PF filings for the Soros Economic Development Fund, the impact-investment arm of the Open Society Foundations.","status":"Verified live via ProPublica API v2 (HTTP 200; HTML WAF-protected)"},{"id":"DOC-37","topic":"George Soros & OSF","title":"Open Society Foundations 2018 Budget Overview (Official PDF)","source":"Open Society Foundations","date":"2018-11-07","format":"PDF","url":"https://www.opensocietyfoundations.org/uploads/664f9d73-bbe3-4de1-a4c7-af205ab75477/open-society-foundations-2018-budget-overview-20181107.pdf","description":"Official OSF budget overview PDF detailing program allocations across geographic regions and thematic initiatives.","status":"HTTP 200"},{"id":"DOC-38","topic":"George Soros & OSF","title":"Building Open Societies: Soros Foundations Network Annual Report","source":"Open Society Foundations","date":"2004-01-01","format":"PDF","url":"https://www.opensocietyfoundations.org/uploads/7372c97f-8df5-4878-b400-19930e7ddc08/ar_2003_0.pdf","description":"Historical official annual report detailing the structure, national foundations, and grant programs of the Soros Foundations Network.","status":"HTTP 200"},{"id":"DOC-39","topic":"George Soros & OSF","title":"House Oversight Hearing: Hedge Funds and the Financial Market (Testimony of George Soros, H. Hrg. 110-169)","source":"U.S. Government Publishing Office (GovInfo)","date":"2008-11-13","format":"PDF","url":"https://www.govinfo.gov/content/pkg/CHRG-110hhrg56582/pdf/CHRG-110hhrg56582.pdf","description":"Official U.S. House Oversight Committee transcript featuring sworn testimony by George Soros on hedge fund regulation and the 2008 financial crisis.","status":"HTTP 200"},{"id":"DOC-40","topic":"George Soros & OSF","title":"Senate Commerce Hearing: Energy Market Manipulation and Federal Enforcement Regimes (Testimony of George Soros)","source":"U.S. Government Publishing Office (GovInfo)","date":"2008-06-03","format":"PDF","url":"https://www.govinfo.gov/content/pkg/CHRG-110shrg80428/pdf/CHRG-110shrg80428.pdf","description":"Official U.S. Senate hearing transcript containing George Soros's testimony on commodity futures speculation and oil price volatility.","status":"HTTP 200"},{"id":"DOC-41","topic":"Rothschild (Documented History)","title":"The Balfour Declaration (Original Letter from Arthur Balfour to Lord Walter Rothschild, Nov. 2, 1917 — Add MS 41178 A)","source":"British Library Archives and Manuscripts Catalogue","date":"1917-11-02","format":"Archival Catalogue Record","url":"https://searcharchives.bl.uk/catalog/040-002093104","description":"British Library official archival record for the original 1917 Balfour Declaration letter addressed to Lionel Walter, 2nd Baron Rothschild.","status":"HTTP 200"},{"id":"DOC-42","topic":"Rothschild (Documented History)","title":"Balfour Declaration Facsimile & Official Text (UNISPAL Archival PDF)","source":"United Nations (UNISPAL)","date":"1917-11-02","format":"PDF","url":"https://unispal.un.org/pdfs/E210CA73E38D9E1D052565FA00705C61.pdf","description":"UN archival PDF reproducing the November 2, 1917 official letter from Foreign Secretary Arthur James Balfour to Lord Rothschild.","status":"HTTP 200"},{"id":"DOC-43","topic":"Rothschild (Documented History)","title":"The Rothschild Archive — Official Research & Historical Records Portal","source":"The Rothschild Archive (London)","date":"2025-01-01","format":"Archival Portal","url":"https://www.rothschildarchive.org/","description":"Official institutional archive holding two centuries of N M Rothschild & Sons banking ledgers, correspondence, and scholarly research guides.","status":"HTTP 200"},{"id":"DOC-44","topic":"Rothschild (Documented History)","title":"UK National Archives: Anglo-Jewish Conference on the Balfour Declaration (Cabinet/Foreign Office Records)","source":"The National Archives (United Kingdom)","date":"1917-11-02","format":"Archival Catalogue Record","url":"https://discovery.nationalarchives.gov.uk/details/c/F145696","description":"UK National Archives official catalogue entry for British government records surrounding the 1917 Balfour Declaration.","status":"HTTP 200"},{"id":"DOC-45","topic":"Rothschild (Documented History)","title":"The House of Rothschild: Money's Prophets, 1798–1848 (Niall Ferguson, Vol. 1)","source":"Internet Archive (Library Borrow / Catalog)","date":"1998-01-01","format":"Book/Archive.org","url":"https://archive.org/details/houseofrothschil00ferg","description":"Historian Niall Ferguson's archival history of the five Rothschild banking houses from Frankfurt and Waterloo through 1848, based on Rothschild Archive records.","status":"HTTP 200"},{"id":"DOC-46","topic":"Rothschild (Documented History)","title":"The House of Rothschild: The World's Banker, 1849–1999 (Niall Ferguson, Vol. 2)","source":"Internet Archive (Library Borrow / Catalog)","date":"1999-01-01","format":"Book/Archive.org","url":"https://archive.org/details/houseofrothschi000ferg","description":"Volume 2 of Niall Ferguson's archival history covering European sovereign bond finance, Suez Canal financing, and 20th-century merchant banking.","status":"HTTP 200"},{"id":"DOC-47","topic":"Related (FARA & Oversight)","title":"Foreign Agents Registration Act (FARA): Background and Issues for Congress (CRS R46435)","source":"Congressional Research Service (Congress.gov)","date":"2024-06-01","format":"PDF","url":"https://www.congress.gov/crs_external_products/R/PDF/R46435/R46435.4.pdf","description":"CRS report detailing FARA's statutory scope, exemptions (including the Lobbying Disclosure Act exemption), enforcement history, and reform proposals.","status":"HTTP 200"},{"id":"DOC-48","topic":"Related (FARA & Oversight)","title":"Foreign Agents Registration Act (FARA): An Overview (CRS IF10499)","source":"Congressional Research Service (Congress.gov)","date":"2024-05-01","format":"PDF","url":"https://www.congress.gov/crs_external_products/IF/PDF/IF10499/IF10499.7.pdf","description":"Concise CRS In Focus brief explaining how foreign principals and U.S. agents register and disclose political activities under FARA.","status":"HTTP 200"},{"id":"DOC-49","topic":"Related (FARA & Oversight)","title":"Foreign Agents Registration Act (FARA): A Legal Overview (CRS IF11439)","source":"Congressional Research Service (Congress.gov)","date":"2024-03-01","format":"PDF","url":"https://www.congress.gov/crs_external_products/IF/PDF/IF11439/IF11439.4.pdf","description":"CRS legal summary of FARA registration obligations, DOJ enforcement authorities, and criminal/civil remedies.","status":"HTTP 200"},{"id":"DOC-50","topic":"Related (FARA & Oversight)","title":"DOJ National Security Division — Semi-Annual FARA Reports to Congress","source":"U.S. Department of Justice (NSD/FARA)","date":"2025-01-01","format":"Official Portal/PDFs","url":"https://www.justice.gov/nsd-fara/fara-reports-congress","description":"Official DOJ portal publishing semi-annual reports to Congress listing every registered foreign principal, agent, and reported compensation by country.","status":"HTTP 200"},{"id":"DOC-51","topic":"Related (FARA & Oversight)","title":"House Permanent Select Committee on Intelligence Activity Report (114th Congress, H. Rept. 114-881 — 28 Pages Declassification Record)","source":"U.S. Government Publishing Office (GovInfo)","date":"2016-12-23","format":"Official Congressional Report","url":"https://www.govinfo.gov/content/pkg/CRPT-114hrpt881/html/CRPT-114hrpt881.htm","description":"Official House Intelligence Committee report documenting the 2016 declassification process for Part Four of the 9/11 Joint Inquiry.","status":"HTTP 200"},{"id":"DOC-52","topic":"Rothschild (Documented History)","title":"Bank of England Quarterly Bulletin (1964 Q1): The London Gold Market","source":"Bank of England (Official Archive)","date":"1964-03-01","format":"PDF","url":"https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1964/the-london-gold-market","description":"Official Bank of England historical bulletin documenting the operation of the London Gold Market and the daily gold price fixing hosted at N M Rothschild & Sons.","status":"HTTP 200 (application/pdf)"}],"videos":[{"id":"VID-01","topic":"Israel","title":"Netanyahu at War (full documentary) | FRONTLINE","channel":"FRONTLINE PBS | Official","date":"2016-01-05","length":"1:54:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=7W-xxpXzAC0","description":"Israel: Official/public long-form video from FRONTLINE PBS | Official."},{"id":"VID-02","topic":"Israel","title":"Remaking the Middle East: Israel vs. Iran (full documentary) | FRONTLINE","channel":"FRONTLINE PBS | Official","date":"2025-03-01","length":"53:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=ZPuY5KhwRRg","description":"Israel: Official/public long-form video from FRONTLINE PBS | Official."},{"id":"VID-03","topic":"Israel","title":"Remaking the Middle East: The U.S., Israel & Iran (updated documentary) | FRONTLINE (PBS)","channel":"FRONTLINE PBS | Official","date":"2025-06-01","length":"53:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=vWaoon6lZM0","description":"Israel: Official/public long-form video from FRONTLINE PBS | Official."},{"id":"VID-04","topic":"Israel","title":"DOC MARATHON: 6 Films on The Rise of Netanyahu & The Road to War | FRONTLINE","channel":"FRONTLINE PBS | Official","date":"2025-01-01","length":"5:00:00+","embeddable":"Yes","url":"https://www.youtube.com/watch?v=0ZczhReatGw","description":"Israel: Official/public long-form video from FRONTLINE PBS | Official."},{"id":"VID-05","topic":"Israel","title":"UN Lecture on 100 Years of Balfour Declaration by Prof. Rashid Khalidi","channel":"UN Palestine Committee","date":"2017-11-02","length":"1:15:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=tGDNrl74hGA","description":"Israel: Official/public long-form video from UN Palestine Committee."},{"id":"VID-06","topic":"Israel","title":"League of Nations Mandate Centenary","channel":"UKLFI Charitable Trust","date":"2022-07-24","length":"1:00:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=L4XpcRZzpxA","description":"Israel: Official/public long-form video from UKLFI Charitable Trust."},{"id":"VID-07","topic":"Saudi Arabia","title":"The Crown Prince of Saudi Arabia (full documentary) | FRONTLINE","channel":"FRONTLINE PBS | Official","date":"2019-10-01","length":"1:54:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=5IBa88VkM6g","description":"Saudi Arabia: Official/public long-form video from FRONTLINE PBS | Official."},{"id":"VID-08","topic":"Saudi Arabia","title":"Examining U.S.-Saudi Ties | The Crown Prince & the President (full documentary) | FRONTLINE (PBS)","channel":"FRONTLINE PBS | Official","date":"2025-05-01","length":"53:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=C6gcwTz_85s","description":"Saudi Arabia: Official/public long-form video from FRONTLINE PBS | Official."},{"id":"VID-09","topic":"Saudi Arabia","title":"Bitter Rivals: Iran and Saudi Arabia, Part One (full documentary) | FRONTLINE","channel":"FRONTLINE PBS | Official","date":"2018-02-20","length":"1:53:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=VHcgnRl2xPM","description":"Saudi Arabia: Official/public long-form video from FRONTLINE PBS | Official."},{"id":"VID-10","topic":"Saudi Arabia","title":"How Mohammed bin Salman Has Wielded Saudi Arabia's Wealth | FRONTLINE (PBS)","channel":"FRONTLINE PBS | Official","date":"2025-05-01","length":"15:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=BFTaplwlfCE","description":"Saudi Arabia: Official/public long-form video from FRONTLINE PBS | Official."},{"id":"VID-11","topic":"Saudi Arabia","title":"Inside Jamal Khashoggi’s Decision to Speak Out Against MBS | FRONTLINE","channel":"FRONTLINE PBS | Official","date":"2019-10-01","length":"12:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=uVXDCPlbiK8","description":"Saudi Arabia: Official/public long-form video from FRONTLINE PBS | Official."},{"id":"VID-12","topic":"George Soros & OSF","title":"George Soros Lecture Series: Capitalism vs. Open Society","channel":"Open Society Foundations","date":"2009-10-28","length":"1:15:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=bDrTkvFB6Zk","description":"George Soros & OSF: Official/public long-form video from Open Society Foundations."},{"id":"VID-13","topic":"George Soros & OSF","title":"The Case for Open Society","channel":"Institute of Politics at Harvard Kennedy School","date":"2019-01-01","length":"30:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=fE1fU-vJT8M","description":"George Soros & OSF: Official/public long-form video from Institute of Politics at Harvard Kennedy School."},{"id":"VID-14","topic":"Rothschild (Documented History)","title":"A History of the West After Adam Smith’s Wealth of Nations With Niall Ferguson","channel":"Hoover Institution","date":"2024-01-01","length":"1:00:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=_bGpUaUh3dc","description":"Rothschild (Documented History): Official/public long-form video from Hoover Institution."},{"id":"VID-15","topic":"Rothschild (Documented History)","title":"The True Origin of the Rothschild Fortune: What Historians Get Wrong","channel":"Markets of the Past","date":"2024-01-01","length":"25:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=tfGpRRpATAA","description":"Rothschild (Documented History): Official/public long-form video from Markets of the Past."},{"id":"VID-16","topic":"Rothschild (Documented History)","title":"The Rothschilds: The Real Story Behind the World's Most Famous Bank","channel":"Throne&Treasury","date":"2024-01-01","length":"30:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=cCCQnfXjyZs","description":"Rothschild (Documented History): Official/public long-form video from Throne&Treasury."},{"id":"VID-17","topic":"Rothschild (Documented History)","title":"Niall Ferguson – The House of Rothschild: Money's Prophets, 1798–1848 | Books in Bytes Podcast","channel":"Books in Bytes","date":"2024-01-01","length":"20:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=-w9rcTGia30","description":"Rothschild (Documented History): Official/public long-form video from Books in Bytes."},{"id":"VID-18","topic":"George Soros & OSF","title":"George Soros Lecture Series: Open Society","channel":"Open Society Foundations","date":"2009-10-29","length":"1:15:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=DFyfYBcbbac","description":"Official Open Society Foundations recording of George Soros's Central European University lecture on open society theory and philanthropy."},{"id":"VID-19","topic":"George Soros & OSF","title":"George Soros Lecture Series: General Theory of Reflexivity","channel":"Open Society Foundations","date":"2009-10-26","length":"1:10:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=oCaCrWzFPYY","description":"Official Open Society Foundations recording of George Soros's CEU lecture on reflexivity in financial markets and political systems."},{"id":"VID-20","topic":"George Soros & OSF","title":"George Soros Lecture Series: Financial Markets","channel":"Open Society Foundations","date":"2009-10-27","length":"1:12:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=RHSEEJDKJho","description":"Official Open Society Foundations recording of George Soros's CEU lecture analyzing the 2008 global financial crisis and regulatory policy."},{"id":"VID-21","topic":"Rothschild (Documented History)","title":"Sykes-Picot Agreement and the Balfour Declaration | World History","channel":"Khan Academy","date":"2017-05-01","length":"10:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=eIfQ4GfSz3U","description":"Educational historical overview of the 1916 Sykes-Picot Agreement and the 1917 Balfour Declaration letter to Lord Rothschild."},{"id":"VID-22","topic":"Israel","title":"WWI Through Arab Eyes: The New Middle East (Episode Three)","channel":"Al Jazeera English","date":"2014-12-01","length":"47:00","embeddable":"Yes","url":"https://www.youtube.com/watch?v=CLOzdYAMEkU","description":"Full-length historical documentary examining World War I diplomacy, the Balfour Declaration, and post-Ottoman state formation in the Middle East."}],"memes":[{"id":"MEME-01","topic":"Israel","handle":"@JewishWarrior13","date":"2026-12-07","likes":103,"url":"https://x.com/JewishWarrior13/status/2129942913534554618","description":"Political satire and editorial cartoons reacting to shifts in Israeli government leadership."},{"id":"MEME-02","topic":"Israel","handle":"@iyizann","date":"2026-12-12","likes":2,"url":"https://x.com/iyizann/status/2131710910636953650","description":"Guardian editorial cartoon by Martin Rowson lampooning Prime Minister Benjamin Netanyahu."},{"id":"MEME-03","topic":"Israel","handle":"@novaramedia","date":"2026-12-09","likes":11,"url":"https://x.com/novaramedia/status/2130627402468319669","description":"Visual policy graphic covering proposed U.S.–Israel military industry and intelligence integration."},{"id":"MEME-04","topic":"Israel","handle":"@ZachJones1994","date":"2026-12-25","likes":26,"url":"https://x.com/ZachJones1994/status/2136295894085775392","description":"Archival screenshot graphic referencing diplomatic correspondence surrounding an AIPAC address."},{"id":"MEME-05","topic":"Israel","handle":"@pagernotes","date":"2026-12-27","likes":0,"url":"https://x.com/pagernotes/status/2137045249898012949","description":"Timeline meme contrasting recurring government statements on Iran nuclear timelines (1992–2025)."},{"id":"MEME-06","topic":"Saudi Arabia","handle":"@heynavtoor","date":"2027-01-01","likes":640,"url":"https://x.com/heynavtoor/status/2138983860507738468","description":"Visual explainer referencing the 2018 UN/forensic report on Jeff Bezos's phone and Saudi Crown Prince Mohammed bin Salman."},{"id":"MEME-07","topic":"Saudi Arabia","handle":"@MarioNawfal","date":"2026-12-13","likes":378,"url":"https://x.com/MarioNawfal/status/2132161123982127469","description":"Geopolitical graphic on Saudi diplomatic warnings to Washington regarding regional escalation with Iran."},{"id":"MEME-08","topic":"Saudi Arabia","handle":"@MykhailoRohoza","date":"2026-12-27","likes":296,"url":"https://x.com/MykhailoRohoza/status/2137327401764057308","description":"Geopolitical visual post covering reported Saudi diplomatic pressure on Moscow over Iranian missiles."},{"id":"MEME-09","topic":"Saudi Arabia","handle":"@Loveof1776","date":"2026-12-12","likes":73,"url":"https://x.com/Loveof1776/status/2131800099135045835","description":"News graphic covering Crown Prince Mohammed bin Salman canceling attendance at the Miami G20 summit."},{"id":"MEME-10","topic":"Saudi Arabia","handle":"@MSBIntel","date":"2027-01-01","likes":3,"url":"https://x.com/MSBIntel/status/2139075937337552946","description":"Economic infographic detailing Saudi Arabia's projected $67 billion sovereign borrowing plan for 2027."},{"id":"MEME-11","topic":"Saudi Arabia","handle":"@domnic_u","date":"2027-01-01","likes":5,"url":"https://x.com/domnic_u/status/2139031275792896171","description":"Visual overview of the House of Saud royal dynasty and Saudi Arabia's sovereign oil wealth."},{"id":"MEME-12","topic":"George Soros & OSF","handle":"@TheSCIF","date":"2026-12-31","likes":1859,"url":"https://x.com/TheSCIF/status/2138726224461455476","description":"Data graphic listing the top 40 named NGOs and universities receiving grants from the Open Society Foundations network."},{"id":"MEME-13","topic":"George Soros & OSF","handle":"@TheSCIF","date":"2026-12-31","likes":707,"url":"https://x.com/TheSCIF/status/2138728607455543513","description":"Infographic summarizing the Open Society Foundations' public database of 20,000+ awarded grants."},{"id":"MEME-14","topic":"George Soros & OSF","handle":"@WallStreetApes","date":"2026-12-22","likes":1568,"url":"https://x.com/WallStreetApes/status/2135344608263778552","description":"Chart graphic highlighting IRS Form 990 grant payout figures reported by the Open Society Institute."},{"id":"MEME-15","topic":"George Soros & OSF","handle":"@WallStreetApes","date":"2026-12-20","likes":2659,"url":"https://x.com/WallStreetApes/status/2134619833774076356","description":"Visual post citing Open Society Foundations grant funding to named refugee resettlement organizations."},{"id":"MEME-16","topic":"George Soros & OSF","handle":"@Unveiled_ChinaX","date":"2026-12-02","likes":53,"url":"https://x.com/Unveiled_ChinaX/status/2128101879263494466","description":"Geopolitical news graphic on Beijing criticizing a Taiwanese lawmaker over Open Society Foundations grant ties."},{"id":"MEME-17","topic":"Rothschild (Documented History)","handle":"@sxdoc","date":"2026-12-06","likes":45,"url":"https://x.com/sxdoc/status/2129650110477004908","description":"Historical map graphic comparing 1917 Balfour Declaration Mandate boundaries and subsequent territorial partitions."},{"id":"MEME-18","topic":"Rothschild (Documented History)","handle":"@RationalSettler","date":"2026-12-09","likes":12,"url":"https://x.com/RationalSettler/status/2130604078917206438","description":"Historical explainer graphic outlining the 1917 Balfour Declaration letter addressed to Lord Rothschild."},{"id":"MEME-19","topic":"Rothschild (Documented History)","handle":"@Taysirbalbisi","date":"2026-12-06","likes":10,"url":"https://x.com/Taysirbalbisi/status/2129649369192300649","description":"Historical quote graphic reproducing a 1939 John F. Kennedy letter commenting on the British Mandate."},{"id":"MEME-20","topic":"Rothschild (Documented History)","handle":"@shanakram143","date":"2026-12-03","likes":4,"url":"https://x.com/shanakram143/status/2128573101093122126","description":"Historical quote graphic presenting Arthur James Balfour's 1917 text on the British government declaration."},{"id":"MEME-21","topic":"Rothschild (Documented History)","handle":"@domainsdigital","date":"2026-12-10","likes":1,"url":"https://x.com/domainsdigital/status/2131069753087475925","description":"Historical timeline graphic summarizing the 1917 transition from Ottoman rule and the Balfour Declaration."},{"id":"MEME-22","topic":"Related (FARA & Oversight)","handle":"@icu_luci","date":"2026-12-28","likes":3,"url":"https://x.com/icu_luci/status/2137696242004279774","description":"Screenshot graphic examining a public DOJ Foreign Agents Registration Act (FARA) filing."},{"id":"MEME-23","topic":"Related (FARA & Oversight)","handle":"@evikokalari","date":"2026-12-29","likes":1,"url":"https://x.com/evikokalari/status/2137857045923541188","description":"Document graphic highlighting a retroactive DOJ FARA registration filing timeline."}]};
+let activeTopic = "ALL";
+let activeFormat = "ALL";
+let query = "";
+
+function esc(s) {
+  return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function matches(item, fields) {
+  if (activeTopic !== "ALL" && item.topic !== activeTopic) return false;
+  if (!query) return true;
+  const hay = fields.map(f => item[f] || "").join(" ").toLowerCase();
+  return hay.includes(query);
+}
+
+function render() {
+  const root = document.getElementById("content");
+  let out = "";
+
+  if (activeFormat === "ALL" || activeFormat === "documents") {
+    const docs = DATA.documents.filter(d => matches(d, ["id","topic","title","source","date","format","description"]));
+    out += '<section class="block"><h2>Primary Documents &amp; Official Records <span>' + docs.length + ' items</span></h2><div class="grid">';
+    for (const d of docs) {
+      out += '<article class="card">'
+        + '<div class="meta"><span class="tag topic">' + esc(d.topic) + '</span><span class="tag">' + esc(d.format) + '</span><span class="tag">' + esc(d.date) + '</span></div>'
+        + '<h3><a href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">' + esc(d.title) + '</a></h3>'
+        + '<div class="source-line">Source: ' + esc(d.source) + ' &bull; ' + esc(d.id) + '</div>'
+        + '<p>' + esc(d.description) + '</p>'
+        + '</article>';
+    }
+    out += '</div></section>';
+  }
+
+  if (activeFormat === "ALL" || activeFormat === "videos") {
+    const vids = DATA.videos.filter(v => matches(v, ["id","topic","title","channel","date","length","description"]));
+    out += '<section class="block"><h2>Free Full-Length Official Videos <span>' + vids.length + ' items</span></h2><div class="grid">';
+    for (const v of vids) {
+      out += '<article class="card">'
+        + '<div class="meta"><span class="tag topic">' + esc(v.topic) + '</span><span class="tag">' + esc(v.length) + '</span><span class="tag">' + esc(v.date) + '</span><span class="tag ok">Embed: ' + esc(v.embeddable) + '</span></div>'
+        + '<h3><a href="' + esc(v.url) + '" target="_blank" rel="noopener noreferrer">' + esc(v.title) + '</a></h3>'
+        + '<div class="source-line">Channel: ' + esc(v.channel) + ' &bull; ' + esc(v.id) + '</div>'
+        + '<p>' + esc(v.description) + '</p>'
+        + '</article>';
+    }
+    out += '</div></section>';
+  }
+
+  if (activeFormat === "ALL" || activeFormat === "memes") {
+    const memes = DATA.memes.filter(m => matches(m, ["id","topic","handle","date","description"]));
+    out += '<section class="block"><h2>Screened Topical X Visuals &amp; Memes (Link + Credit Only) <span>' + memes.length + ' items</span></h2><div class="grid">';
+    for (const m of memes) {
+      out += '<article class="card">'
+        + '<div class="meta"><span class="tag topic">' + esc(m.topic) + '</span><span class="tag">' + esc(m.date) + '</span><span class="tag">&hearts; ' + esc(m.likes) + '</span></div>'
+        + '<h3><a href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">Open X Post by ' + esc(m.handle) + ' &rarr;</a></h3>'
+        + '<div class="source-line">Creator Credit: ' + esc(m.handle) + ' &bull; ' + esc(m.id) + '</div>'
+        + '<p>' + esc(m.description) + '</p>'
+        + '</article>';
+    }
+    out += '</div></section>';
+  }
+
+  root.innerHTML = out;
+}
+
+document.getElementById("topic-filters").addEventListener("click", (e) => {
+  const btn = e.target.closest("button.pill");
+  if (!btn) return;
+  document.querySelectorAll("#topic-filters button.pill").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  activeTopic = btn.dataset.topic;
+  render();
+});
+
+document.getElementById("format-filters").addEventListener("click", (e) => {
+  const btn = e.target.closest("button.pill");
+  if (!btn) return;
+  document.querySelectorAll("#format-filters button.pill").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  activeFormat = btn.dataset.format;
+  render();
+});
+
+document.getElementById("q").addEventListener("input", (e) => {
+  query = e.target.value.trim().toLowerCase();
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
