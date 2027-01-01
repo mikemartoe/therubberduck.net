@@ -337,7 +337,7 @@ export async function handleVaultApi(req, env) {
     const email = String(body.email || '').trim().toLowerCase().slice(0, 160);
     const handle = String(body.handle || 'Researcher').trim().slice(0, 32) || 'Researcher';
     const password = String(body.password || '');
-    if (!/^[^@s]+@[^@s]+.[^@s]+$/.test(email)) return json({ error: 'Please enter a valid email address.' }, 400);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: 'Please enter a valid email address.' }, 400);
     if (password.length < 6 || password.length > 128) return json({ error: 'Password must be at least 6 characters.' }, 400);
     const existing = await env.DB.prepare('SELECT id FROM members WHERE email = ?').bind(email).first();
     if (existing) return json({ error: 'An account with that email already exists. Sign in instead.' }, 409);
@@ -382,7 +382,7 @@ export async function handleVaultApi(req, env) {
     const sessionMember = await getMemberFromSession(env, req);
     const email = String(body.email || (sessionMember && sessionMember.email) || '').trim().toLowerCase().slice(0, 160);
     const handle = String(body.handle || (sessionMember && sessionMember.handle) || '').trim().slice(0, 32);
-    if (!/^[^@s]+@[^@s]+.[^@s]+$/.test(email)) return json({ error: 'Enter your email so we can honor your free Exchange year when it opens.' }, 400);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: 'Enter your email so we can honor your free Exchange year when it opens.' }, 400);
     const now = Date.now();
     await env.DB.prepare(
       'INSERT OR IGNORE INTO dec28_exchange_claims (id, email, handle, claimed_at, source) VALUES (?, ?, ?, ?, ?)'
@@ -403,7 +403,7 @@ export async function handleVaultApi(req, env) {
       const email = String(body.email || '').trim().toLowerCase().slice(0, 160);
       const handle = String(body.handle || 'Researcher').trim().slice(0, 32) || 'Researcher';
       const password = String(body.password || '');
-      if (!/^[^@s]+@[^@s]+.[^@s]+$/.test(email)) return json({ error: 'Please enter a valid email address.' }, 400);
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: 'Please enter a valid email address.' }, 400);
       if (password.length < 6) return json({ error: 'Choose a password of at least 6 characters.' }, 400);
       const existing = await env.DB.prepare('SELECT * FROM members WHERE email = ?').bind(email).first();
       if (existing) {
