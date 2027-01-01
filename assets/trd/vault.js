@@ -10,7 +10,7 @@
   var isSwap = /^\/swap-shop(\/|$)/.test(path);
   var LS_STATE = 'trd-vault-v1';
   var LS_WELCOME = 'trd-welcome-choice';
-  var CSS_HREF = '/assets/trd/vault.css?v=20270101quiet';
+  var CSS_HREF = '/assets/trd/vault.css?v=20270101declutter';
 
   if (!isSwap && !D.querySelector('link[href*="/assets/trd/vault.css"]')) {
     var lk = D.createElement('link');
@@ -369,15 +369,18 @@
           '<div class="trd-wlc-body">' +
             '<span class="trd-si-badge"><span class="trd-si-dot"></span>SI-Powered Stored Search &middot; Preview</span>' +
             '<h2 class="trd-wlc-title" id="trd-wlc-h">How would you like to explore?</h2>' +
-            '<p class="trd-wlc-lead">Every room stays free to browse. Or try a subscriber account free for 30 days &mdash; no invite code needed.</p>' +
+            '<p class="trd-wlc-lead">Every room stays free to browse. Or ' +
+            (W.TRD_PLANS_CONFIG && W.TRD_PLANS_CONFIG.foundingOpen && W.TRD_PLANS_CONFIG.foundingOpen() ? 'claim 12 free months as a Founding Member' : 'try a subscriber account free for 30 days') + ' &mdash; no invite code needed.</p>' +
+            (W.TRD_PLANS_CONFIG && W.TRD_PLANS_CONFIG.foundingHtml ? W.TRD_PLANS_CONFIG.foundingHtml(true) : '') +
             '<ul class="trd-wlc-perks">' +
+            '<li class="trd-wlc-download"><span>Watermark-free downloads of every document, video and meme</span></li>' +
               '<li>Personal password-protected Vault for Q Drop Ledger drops, memes, videos &amp; Executive Orders</li>' +
               '<li>Full Exchange access (buy, sell &amp; private messages) plus custom Navy &amp; Gold skins</li>' +
-              '<li><span><b>SI-Powered Stored Search</b> remembers your history &mdash; Day 25 reminder before Day 30 billing</span></li>' +
+              '<li><span><b>SI-Powered Stored Search</b> remembers your history &mdash; reminder before your first charge</span></li>' +
             '</ul>' +
             '<div class="trd-wlc-actions">' +
               '<a class="trd-wlc-btn trd-wlc-btn-primary" href="/plans/" data-wlc="trial">' +
-                '<span>Start my free 30 days</span>' +
+                '<span>' + (W.TRD_PLANS_CONFIG && W.TRD_PLANS_CONFIG.foundingOpen && W.TRD_PLANS_CONFIG.foundingOpen() ? 'Claim my 12 free months' : 'Start my free 30 days') + '</span>' +
                 '<small>Personal Vault, Exchange access &amp; SI-Powered Stored Search</small>' +
               '</a>' +
               '<button type="button" class="trd-wlc-btn trd-wlc-btn-free" data-wlc="free">' +
@@ -399,7 +402,7 @@
     welcomeDlg.querySelector('[data-wlc="free"]').addEventListener('click', function () {
       rememberWelcome('free');
       closeWelcome();
-      toast('Browsing free — open your Vault anytime from the bottom right.');
+      toast('Browsing free.');
     });
     welcomeDlg.querySelector('[data-wlc="trial"]').addEventListener('click', function () { rememberWelcome('trial'); });
     welcomeDlg.querySelector('[data-wlc="plans"]').addEventListener('click', function () { rememberWelcome('plans'); });
@@ -460,6 +463,184 @@
     else { welcomeDlg.removeAttribute('open'); welcomeOpen = false; }
   }
 
+
+  /* ---- Watermark-free downloads: preview interface gate ---- */
+  function siteDownloadLink(el) {
+    if (!el || el.tagName !== 'A') return true;
+    var raw = el.getAttribute('href');
+    if (!raw || raw === '#') return true;
+    try {
+      var u = new URL(raw, location.href);
+      if (u.protocol === 'blob:' || u.protocol === 'data:') return true;
+      return u.host === location.host || u.hostname === 'therubberduck.net' ||
+        /\.therubberduck\.net$/i.test(u.hostname) || /\.r2\.dev$/i.test(u.hostname);
+    } catch (e) { return false; }
+  }
+
+  function isDownloadControl(el) {
+    if (!el || !siteDownloadLink(el)) return false;
+    if (el.tagName === 'A' && el.hasAttribute('download')) return true;
+    if (el.hasAttribute('data-trd-download')) return true;
+    var action = el.getAttribute('data-a');
+    if (action === 'dl' || action === 'dl2') return true;
+    var labels = [(el.textContent || ''), el.getAttribute('aria-label') || '', el.getAttribute('title') || ''];
+    for (var i = 0; i < labels.length; i++) {
+      var t = labels[i].replace(/\s+/g, ' ').trim();
+      if (!t || t.length > 120 || /^https?:/i.test(t)) continue;
+      t = t.replace(/^[^\p{L}\p{N}]+/u, '');
+      if (/^read or download\b/i.test(t)) continue;
+      if (/^(download|descargar|descargar el|télécharger|telecharger|herunterladen|downloaden|scarica|baixar|fazer download)\b/i.test(t) ||
+          /^(ダウンロード|تنزيل|تحميل)/.test(t) ||
+          /^save (the )?(image|meme|pdf|video|audio|file|document|transcript|mp3|original|to (device|phone|photos|computer))\b/i.test(t) ||
+          /^export (markdown|json|csv|transcript|text|data|pdf)\b/i.test(t) ||
+          /^free download\b/i.test(t)) return true;
+    }
+    return false;
+  }
+
+  function downloadLockHtml() {
+    return '<span aria-hidden="true">🔒 </span>Watermark-free downloads are for subscribers. <a href="/plans/">Start your free 30 days.</a>';
+  }
+
+  function showDownloadLock(el) {
+    if (!el || !el.isConnected || el === D.body || !el.getClientRects().length) {
+      var main = D.querySelector('#hxv [data-a="dl"], [data-a="dl"]');
+      if (el && el.getAttribute && el.getAttribute('data-a') === 'dl2' && main) el = main;
+    }
+    if (el && el.getAttribute && el.getAttribute('data-a') === 'dl2') {
+      var visible = D.querySelector('[data-a="dl"]');
+      if (visible && visible.getClientRects().length) {
+        el = visible;
+      }
+    }
+    if (el && el.isConnected && (el === D.body || !el.parentNode)) el = null;
+    if (!el || !el.isConnected) return;
+    var next = el.nextElementSibling;
+    if (next && next.classList.contains('trd-download-lock')) return;
+    var note = D.createElement('span');
+    note.className = 'trd-inline-lock trd-download-lock';
+    note.setAttribute('role', 'status');
+    note.innerHTML = downloadLockHtml();
+    note.addEventListener('click', function (e) { e.stopPropagation(); });
+    el.insertAdjacentElement('afterend', note);
+  }
+
+  function allowDownload(el) {
+    if (subscribed()) return true;
+    showDownloadLock(el);
+    return false;
+  }
+
+  W.addEventListener('click', guardDownload, true);
+  W.addEventListener('auxclick', function (e) {
+    if (e.button === 1) guardDownload(e);
+  }, true);
+
+  function guardDownload(e) {
+    if (subscribed()) return;
+    var events = e.composedPath ? e.composedPath() : [];
+    var el = null;
+    for (var i = 0; i < events.length; i++) {
+      var n = events[i];
+      if (n && n.nodeType === 1 && n.matches && n.matches('a,button,[role="button"],[role="menuitem"],#vl-export-btn')) {
+        el = n; break;
+      }
+    }
+    if (!el && e.target && e.target.closest) el = e.target.closest('a,button,[role="button"],[role="menuitem"]');
+    if (!el || el.closest('.trd-inline-lock') || !isDownloadControl(el)) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (!el.isConnected || el === D.body) return;
+    showDownloadLock(el);
+  }
+
+  function decorateDownloadArea(root) {
+    if (!root || !root.querySelectorAll) return;
+    var links = [];
+    if (root.matches && root.matches('a')) links.push(root);
+    root.querySelectorAll('a.btn, a.ticketbtn, p.cta a').forEach(function (a) { links.push(a); });
+    links.forEach(function (a) {
+      var t = (a.textContent || '').trim();
+      if (!/^Read or download this PDF/i.test(t) && !/^Open \/ download media file$/i.test(t)) return;
+      if (a.hasAttribute('data-trd-reading')) return;
+      a.setAttribute('data-trd-reading', '');
+      var dl = a.cloneNode(true);
+      dl.removeAttribute('data-trd-reading');
+      dl.removeAttribute('id');
+      dl.removeAttribute('aria-label');
+      dl.removeAttribute('target');
+      dl.setAttribute('data-trd-download', '');
+      var filename = 'download';
+      try { filename = decodeURIComponent(new URL(a.href, location.href).pathname.split('/').pop()) || filename; } catch (e) {}
+      dl.setAttribute('download', filename);
+      dl.textContent = /PDF/i.test(t) ? 'Download PDF' : 'Download media file';
+      if (/PDF/i.test(t)) a.textContent = t.replace(/^Read or download this PDF/i, 'Read this PDF');
+      else a.textContent = 'Open media file';
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener');
+      a.insertAdjacentText('afterend', ' ');
+      a.nextSibling.parentNode.insertBefore(dl, a.nextSibling.nextSibling);
+    });
+    var media = [];
+    if (root.matches && root.matches('audio,video')) media.push(root);
+    root.querySelectorAll('audio,video').forEach(function (m) { media.push(m); });
+    media.forEach(function (m) {
+      var list = (m.getAttribute('controlslist') || '').split(/\s+/).filter(Boolean);
+      if (!subscribed()) {
+        if (list.indexOf('nodownload') < 0) {
+          list.push('nodownload');
+          m.setAttribute('controlslist', list.join(' '));
+          m.setAttribute('data-trd-added-nodownload', '');
+        }
+      } else if (m.hasAttribute('data-trd-added-nodownload')) {
+        list = list.filter(function (x) { return x !== 'nodownload'; });
+        if (list.length) m.setAttribute('controlslist', list.join(' '));
+        else m.removeAttribute('controlslist');
+        m.removeAttribute('data-trd-added-nodownload');
+      }
+    });
+    var frames = [];
+    if (root.matches && root.matches('iframe')) frames.push(root);
+    root.querySelectorAll('iframe#vframe,iframe[src*=".pdf"]').forEach(function (f) { if (frames.indexOf(f) < 0) frames.push(f); });
+    frames.forEach(function (f) {
+      var src = f.getAttribute('src') || '';
+      if (f.id !== 'vframe' && !/\.pdf(?:[?#]|$)/i.test(src)) return;
+      if (!src || src === 'about:blank') return;
+      if (!subscribed()) {
+        var parts = src.split('#');
+        var hash = parts.slice(1).join('#');
+        if (/(^|&)toolbar=0(&|$)/.test(hash) && f.hasAttribute('data-trd-pdf-toolbar')) return;
+        if (/(^|&)toolbar=/.test(hash)) return;
+        f.setAttribute('data-trd-pdf-toolbar', '1');
+        f.setAttribute('src', parts[0] + '#' + (hash ? hash + '&' : '') + 'toolbar=0');
+      } else if (f.hasAttribute('data-trd-pdf-toolbar')) {
+        f.removeAttribute('data-trd-pdf-toolbar');
+        var restored = src.replace(/&toolbar=0$/, '').replace(/#toolbar=0$/, '');
+        if (restored !== src) f.setAttribute('src', restored);
+      }
+    });
+  }
+
+  function initDownloadGate() {
+    if (!D.body || isSwap) return;
+    decorateDownloadArea(D.body);
+    var observer = new MutationObserver(function (changes) {
+      var seen = [];
+      changes.forEach(function (ch) {
+        if (ch.type === 'attributes') {
+          if (seen.indexOf(ch.target) < 0) { seen.push(ch.target); decorateDownloadArea(ch.target); }
+        } else {
+          ch.addedNodes.forEach(function (n) {
+            if (n.nodeType === 1 && n.isConnected) decorateDownloadArea(n);
+          });
+        }
+      });
+    });
+    observer.observe(D.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', initDownloadGate);
+  else initDownloadGate();
+
   /* ---- Sitewide Vault Pill & Quick Drawer ---- */
   var pillEl = null, drawerEl = null;
 
@@ -474,6 +655,7 @@
     pillEl = D.createElement('button');
     pillEl.type = 'button';
     pillEl.className = 'trd-vault-pill';
+    pillEl.hidden = !subscribed();
     pillEl.setAttribute('aria-expanded', 'false');
     pillEl.innerHTML = VAULT_ICON + '<span>Vault</span><span class="trd-vp-count">' + state.items.length + '</span>';
 
@@ -531,6 +713,7 @@
 
     pillEl.addEventListener('click', function (e) {
       e.stopPropagation();
+      if (!subscribed()) return;
       var open = drawerEl.hidden;
       if (open) renderDrawer();
       drawerEl.hidden = !open;
@@ -678,6 +861,74 @@
       D.querySelectorAll('[aria-expanded="true"].trd-save-vault-btn').forEach(function (n) { n.removeAttribute('aria-expanded'); });
       if (welcomeDlg && welcomeDlg.open) closeWelcome();
     }
+    var isSubscriber = subscribed();
+    D.body.classList.toggle('trd-vault-subscriber', isSubscriber);
+    if (pillEl) pillEl.hidden = !isSubscriber;
+    if (!isSubscriber && drawerEl && !drawerEl.hidden) {
+      drawerEl.hidden = true;
+      if (pillEl) pillEl.setAttribute('aria-expanded', 'false');
+    }
+
+    function liftFloatingControls(visible) {
+      var barTop = visible && supportBar ? supportBar.getBoundingClientRect().top : W.innerHeight;
+      var placed = D.querySelectorAll('.tp-dock.tp-placed, .trd-oap');
+      D.querySelectorAll('[data-trd-lifted]').forEach(function (el) {
+        if (!visible || Array.prototype.indexOf.call(placed, el) < 0) {
+          el.style.removeProperty('translate');
+          el.removeAttribute('data-trd-lifted');
+        }
+      });
+      if (visible) placed.forEach(function (el) {
+        var previous = parseFloat(el.getAttribute('data-trd-lifted') || '0') || 0;
+        var r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var originalBottom = r.bottom + previous;
+        var lift = Math.max(0, Math.ceil(originalBottom - barTop + 8));
+        if (originalBottom <= barTop - 8) lift = 0;
+        if (lift) {
+          el.style.setProperty('translate', '0 -' + lift + 'px');
+          el.setAttribute('data-trd-lifted', String(lift));
+        } else if (el.hasAttribute('data-trd-lifted')) {
+          el.style.removeProperty('translate');
+          el.removeAttribute('data-trd-lifted');
+        }
+      });
+
+      /* Keep a subscriber's Vault button clear of the existing floating icons. */
+      if (pillEl && isSubscriber) {
+        var pr = pillEl.getBoundingClientRect();
+        var old = parseFloat(pillEl.getAttribute('data-trd-spacing') || '0') || 0;
+        var top = pr.top + old, height = pr.height;
+        var obstacles = [];
+        D.querySelectorAll('#trdSup .trd-sup-duck, .trs-tab, .tp-dock, .tp-hint, .trd-oap').forEach(function (el) {
+          var cs = getComputedStyle(el), r = el.getBoundingClientRect();
+          if (!r.width || !r.height || cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) return;
+          obstacles.push(r);
+        });
+        for (var pass = 0; pass < 8; pass++) {
+          var moved = false;
+          obstacles.forEach(function (r) {
+            if (pr.right + 6 <= r.left || pr.left - 6 >= r.right) return;
+            if (top + height + 6 > r.top && top - 6 < r.bottom) {
+              top = r.top - height - 10;
+              moved = true;
+            }
+          });
+          if (!moved) break;
+        }
+        var shift = Math.max(0, Math.round(pr.top + old - top));
+        if (Math.abs(shift - old) > 2 || (!shift && old)) {
+          if (shift) {
+            pillEl.style.setProperty('translate', '0 -' + shift + 'px');
+            pillEl.setAttribute('data-trd-spacing', String(shift));
+          } else {
+            pillEl.style.removeProperty('translate');
+            pillEl.removeAttribute('data-trd-spacing');
+          }
+        }
+      }
+    }
+
     var signupDlg = D.getElementById('trd-signup');
     var show = !/^\/plans(\/|$)/.test(path) && barReady && !subscribed() && !barDismissed() && !floatActive() &&
       !(welcomeDlg && welcomeDlg.open) && !(drawerEl && !drawerEl.hidden) && !(signupDlg && signupDlg.open);
@@ -707,6 +958,7 @@
         D.body.style.setProperty('--trd-support-height', h + 'px');
       }
     }
+    liftFloatingControls(show);
   }
 
   function boot() {
@@ -807,6 +1059,9 @@
     createAccount: function (opts) {
       return hashPassword(opts.password || '').then(function (passHash) {
         var now = Date.now();
+        if (opts.foundingMember && W.TRD_PLANS_CONFIG && W.TRD_PLANS_CONFIG.foundingOpen && !W.TRD_PLANS_CONFIG.foundingOpen()) {
+          throw new Error('Founding Member spots have closed.');
+        }
         state.account = {
           handle: String(opts.handle || 'Researcher').trim().slice(0, 32) || 'Researcher',
           email: String(opts.email || '').trim().slice(0, 120),
@@ -820,10 +1075,31 @@
           locked: false,
           createdAt: now
         };
+        if (opts.foundingMember) {
+          var end = new Date(now), day = end.getDate();
+          end.setDate(1);
+          end.setFullYear(end.getFullYear() + 1);
+          end.setDate(Math.min(day, new Date(end.getFullYear(), end.getMonth() + 1, 0).getDate()));
+          Object.assign(state.account, {
+            foundingMember: true,
+            offer: 'founding-12-months',
+            reminderAt: end.getTime() - 5 * 864e5,
+            firstChargeAt: end.getTime(),
+            day25ReminderAt: null,
+            day30BillingAt: null,
+            cancelAtPeriodEnd: false
+          });
+        }
         rememberWelcome('trial');
         persist();
         return state.account;
       });
+    },
+    cancelFoundingRenewal: function () {
+      if (!state.account || !state.account.foundingMember || Date.now() >= state.account.firstChargeAt) return false;
+      state.account.cancelAtPeriodEnd = true;
+      persist();
+      return true;
     },
     lock: function () { if (!state.account) return; state.account.locked = true; persist(); },
     unlock: function (password) {
@@ -855,6 +1131,7 @@
     isPinnedSearch: isPinnedSearch,
     flagLearning: flagLearning,
     renderSearchMemory: renderSearchMemory,
+    allowDownload: allowDownload,
     lockHtml: lockHtml,
     isWelcomeOpen: function () { return !!(welcomeDlg && welcomeDlg.open); },
     openWelcome: openWelcome,
@@ -866,3 +1143,4 @@
     toast: toast
   };
 })();
+

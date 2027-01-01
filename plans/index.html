@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0C1020">
 <link rel="icon" href="/favicon-duck-white.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-duck-white-32.png">
-<link rel="stylesheet" href="/assets/trd/vault.css?v=20270101quiet">
+<link rel="stylesheet" href="/assets/trd/vault.css?v=20270101declutter">
 <style>
   .pl-bar{background:#0B1022;border-bottom:1px solid rgba(227,168,43,.28)}
   .pl-in{max-width:1140px;margin:0 auto;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
@@ -76,6 +76,9 @@
   .pl-card-mock strong{color:#FFD97D;display:block;margin-bottom:4px}
   .pl-dates{padding:10px 12px;border-radius:10px;background:rgba(227,168,43,.1);border:1px solid rgba(227,168,43,.32);font-size:12.5px;color:#F4E9CF;line-height:1.5}
   @media (max-width:860px){.pl-hero,.pl-grid,.pl-steps{grid-template-columns:1fr}}
+
+.pl-list .pl-download-perk { display:block; list-style:none; margin:0 0 12px; padding:12px 14px; border:1px solid #E3A82B; border-radius:10px; background:linear-gradient(120deg,rgba(227,168,43,.24),rgba(227,168,43,.08)); color:#FFE49B; font-size:17px; font-weight:800; line-height:1.3; }
+.pl-list .pl-download-perk::before { display:none; }
 </style>
 </head>
 <body class="trd-plans-page">
@@ -117,6 +120,8 @@
     </div>
   </section>
 
+  <section id="pl-founding" aria-label="Founding Member offer" style="max-width:1100px;margin:0 auto 24px;padding:0 16px;box-sizing:border-box"></section>
+
   <div class="pl-toggle-wrap" id="tiers">
     <div class="pl-toggle" role="group" aria-label="Billing frequency">
       <button type="button" id="bill-monthly" aria-pressed="true">Monthly</button>
@@ -128,6 +133,7 @@
 
   <section class="pl-trial" aria-labelledby="trial-h">
     <h2 id="trial-h">How your free 30-day Stripe trial works</h2>
+    <p style="color:#F4E9CF;text-align:center">Founding Members follow the same steps, but nothing is charged for 12 months. Their reminder arrives 5 days before the first charge.</p>
     <div class="pl-steps">
       <div class="pl-step">
         <span class="pl-step-day">Day 1 &middot; $0 Today</span>
@@ -147,6 +153,13 @@
     </div>
   </section>
 
+  <section class="pl-free-box" id="pl-original-gift" style="display:block">
+    <h2 style="margin:0 0 8px;font-size:20px;color:#FFF9EB">The free Exchange year promised on December 28</h2>
+    <p>In <a href="https://therubberduck78.substack.com/p/therubberducknet-free-year-on-the" target="_blank" rel="noopener" style="color:#FFD97D">TheRubberDuck.net - Free Year on The Exchange Mall</a>, everyone who read the post was promised a free first year on The Exchange when it opens. That gift is still honored for every one of those readers, including after the Founding Member cutoff. It covers The Exchange only, needs no card, and will not automatically charge you. Everything published and collected on the site remains free to read, view and share.</p>
+    <button type="button" class="pl-free-link" id="pl-claim-original">Claim my free Exchange year (Preview)</button>
+    <p id="pl-original-status" role="status"></p>
+  </section>
+
   <section class="pl-free-box">
     <p><strong>Support the site, keep it free:</strong> Every broadcast, every Q Drop Ledger drop, and every room stays 100% free to browse. Subscriber tiers power your private Vault, Exchange access, and SI-Powered Stored Search.</p>
     <a class="pl-free-link" href="/">Browse free &rarr;</a>
@@ -162,12 +175,17 @@
     <h3 id="pl-m-title">Start your free 30 days</h3>
     <p class="pl-modal-sub" id="pl-m-sub"></p>
     <form class="pl-form" id="pl-m-form">
+      <fieldset class="pl-offer-choice" id="pl-offer-choice">
+        <legend>Choose your free offer</legend>
+        <label id="pl-founding-option"><input type="radio" name="pl-offer" value="founding"> <span><b>Founding Member — 12 months free</b><small>Card on file. No charge for 12 months.</small></span></label>
+        <label><input type="radio" name="pl-offer" value="standard"> <span><b>30-day free trial</b><small>Card on file. No charge for 30 days.</small></span></label>
+      </fieldset>
       <div class="pl-field">
         <label for="pl-handle">Display Name / Handle</label>
         <input id="pl-handle" required placeholder="e.g. PatriotResearcher" value="DuckResearcher">
       </div>
       <div class="pl-field">
-        <label for="pl-email">Email (for Day 25 trial reminder)</label>
+        <label for="pl-email" id="pl-email-label">Email (for Day 25 trial reminder)</label>
         <input id="pl-email" type="email" required placeholder="you@example.com">
       </div>
       <div class="pl-field">
@@ -179,13 +197,13 @@
         Test card pre-filled: <code>&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4242</code> &middot; Exp <code>12/29</code> &middot; Replaces Exchange invite code.
       </div>
       <div class="pl-dates" id="pl-m-dates"></div>
-      <button type="submit" class="pl-cta">Start Free 30-Day Trial (Preview)</button>
+      <button type="submit" class="pl-cta" id="pl-m-submit">Start Free 30-Day Trial (Preview)</button>
     </form>
   </div>
 </dialog>
 
-<script src="/assets/trd/plans-config.js?v=20270101v2"></script>
-<script src="/assets/trd/vault.js?v=20270101quiet"></script>
+<script src="/assets/trd/plans-config.js?v=20270101declutter"></script>
+<script src="/assets/trd/vault.js?v=20270101declutter"></script>
 <script src="/assets/trd/site-chrome.js?v=20270101fp3" defer data-trd-keep></script>
 <script>
 (function () {
@@ -208,6 +226,9 @@
       var sub = billing === 'annual'
         ? (t.annualSavings + ' · Free for 30 days, then ' + t.annualPrice + '/yr via Stripe')
         : ('Or ' + t.annualPrice + '/year (' + t.annualSavings + ') · Free for 30 days via Stripe');
+      if (window.TRD_PLANS_CONFIG.foundingOpen && window.TRD_PLANS_CONFIG.foundingOpen()) {
+        sub = 'Founding Members: 12 months free, then ' + price + cadence + ' via Stripe';
+      }
       return '<article class="pl-card' + (t.featured ? ' is-featured' : '') + '">' +
         '<div class="pl-card-art"><img src="' + t.image + '" alt="' + t.imageAlt + '"><span class="pl-card-badge">' + t.badge + '</span></div>' +
         '<div class="pl-card-body">' +
@@ -215,40 +236,83 @@
           '<p class="pl-card-tag">' + t.tagline + '</p>' +
           '<div class="pl-price-row"><span class="pl-price">' + price + '</span><span class="pl-cadence">' + cadence + '</span></div>' +
           '<p class="pl-subprice">' + sub + '</p>' +
-          '<ul class="pl-list">' + t.features.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
-          '<button type="button" class="pl-cta" data-start-tier="' + t.id + '">Start my free 30 days</button>' +
-          '<p class="pl-cta-note">Stripe card up front &middot; No invite code &middot; Day 25 reminder</p>' +
+          '<ul class="pl-list">' + t.features.map(function (f, i) { return i === 0 ? '<li class="pl-download-perk"><span>' + f + '</span></li>' : '<li>' + f + '</li>'; }).join('') + '</ul>' +
+          ((window.TRD_PLANS_CONFIG.foundingOpen && window.TRD_PLANS_CONFIG.foundingOpen())
+            ? '<button type="button" class="pl-cta" data-founding-tier="' + t.id + '">Claim 12 free months</button>' : '') +
+          '<button type="button" class="' + ((window.TRD_PLANS_CONFIG.foundingOpen && window.TRD_PLANS_CONFIG.foundingOpen()) ? 'pl-secondary-trial' : 'pl-cta') + '" data-start-tier="' + t.id + '">Start my free 30 days</button>' +
+          '<p class="pl-cta-note">Stripe card up front &middot; No invite code &middot; Reminder 5 days before first charge</p>' +
         '</div>' +
       '</article>';
     }).join('');
 
-    grid.querySelectorAll('[data-start-tier]').forEach(function (btn) {
+    var cfg = window.TRD_PLANS_CONFIG || {};
+    document.getElementById('pl-founding').innerHTML = cfg.foundingHtml ? cfg.foundingHtml(false) : '';
+    grid.querySelectorAll('[data-start-tier], [data-founding-tier]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var id = btn.getAttribute('data-start-tier');
+        var founding = btn.hasAttribute('data-founding-tier');
+        var id = btn.getAttribute(founding ? 'data-founding-tier' : 'data-start-tier');
         chosenTier = tiers.filter(function (x) { return x.id === id; })[0];
         if (!chosenTier) return;
-        var price = billing === 'annual' ? (chosenTier.annualPrice + '/year') : (chosenTier.monthlyPrice + '/month');
-        var now = Date.now();
-        document.getElementById('pl-m-title').textContent = 'Start ' + chosenTier.name + ' — Free 30 Days';
-        document.getElementById('pl-m-sub').textContent = '$0.00 due today via Stripe. Automatically renews at ' + price + ' on Day 30 unless canceled.';
-        document.getElementById('pl-m-dates').innerHTML =
-          '<strong>Trial Schedule:</strong><br>' +
-          '&bull; <b>Today (' + fmtDate(now) + '):</b> $0 charged &mdash; Vault, Exchange &amp; SI-Powered Stored Search unlocked<br>' +
-          '&bull; <b>Day 25 (' + fmtDate(now + 25 * 864e5) + '):</b> Automatic reminder email &mdash; cancel free before Day 30<br>' +
-          '&bull; <b>Day 30 (' + fmtDate(now + 30 * 864e5) + '):</b> Automatic Stripe charge of ' + price;
+        var available = !!(cfg.foundingOpen && cfg.foundingOpen());
+        document.getElementById('pl-founding-option').hidden = !available;
+        document.querySelector('input[name="pl-offer"][value="founding"]').disabled = !available;
+        document.querySelector('input[name="pl-offer"][value="' + (founding && available ? 'founding' : 'standard') + '"]').checked = true;
+        updateCheckout();
         if (typeof dlg.showModal === 'function') dlg.showModal();
         else dlg.setAttribute('open', '');
       });
     });
   }
 
+  function selectedOffer() {
+    var c = document.querySelector('input[name="pl-offer"]:checked');
+    return c ? c.value : 'standard';
+  }
+  function updateCheckout() {
+    if (!chosenTier) return;
+    var founding = selectedOffer() === 'founding';
+    var price = billing === 'annual' ? (chosenTier.annualPrice + '/year') : (chosenTier.monthlyPrice + '/month');
+    var now = Date.now();
+    var end = new Date(now);
+    if (founding) {
+      var day = end.getDate();
+      end.setDate(1);
+      end.setFullYear(end.getFullYear() + 1);
+      var last = new Date(end.getFullYear(), end.getMonth() + 1, 0).getDate();
+      end.setDate(Math.min(day, last));
+    } else end = new Date(now + 30 * 864e5);
+    var endMs = end.getTime();
+    document.getElementById('pl-m-title').textContent = founding ? chosenTier.name + ' — Founding Member' : 'Start ' + chosenTier.name + ' — Free 30 Days';
+    document.getElementById('pl-m-sub').textContent = '$0.00 due today via Stripe. ' +
+      (founding ? 'Your first 12 months are free. ' : '') + 'Automatically charged ' + price + ' on ' + fmtDate(endMs) + ' unless you cancel before then.';
+    document.getElementById('pl-m-dates').innerHTML =
+      '<strong>' + (founding ? 'Founding Member Schedule:' : 'Trial Schedule:') + '</strong><br>' +
+      '&bull; <b>Today (' + fmtDate(now) + '):</b> $0 charged &mdash; Vault, Exchange &amp; SI-Powered Stored Search unlocked<br>' +
+      '&bull; <b>' + (founding ? '5 days before billing' : 'Day 25') + ' (' + fmtDate(endMs - 5 * 864e5) + '):</b> Reminder email &mdash; cancel free before your first charge<br>' +
+      '&bull; <b>' + (founding ? 'After 12 months' : 'Day 30') + ' (' + fmtDate(endMs) + '):</b> Automatic Stripe charge of ' + price;
+    document.getElementById('pl-email-label').textContent = founding ? 'Email (for reminder before your first charge)' : 'Email (for Day 25 trial reminder)';
+    document.getElementById('pl-m-submit').textContent = founding ? 'Claim Founding Member Year (Preview)' : 'Start Free 30-Day Trial (Preview)';
+  }
+
+  document.querySelectorAll('input[name="pl-offer"]').forEach(function (input) { input.addEventListener('change', updateCheckout); });
   bMon.addEventListener('click', function () { billing = 'monthly'; bMon.setAttribute('aria-pressed', 'true'); bAnn.setAttribute('aria-pressed', 'false'); render(); });
   bAnn.addEventListener('click', function () { billing = 'annual'; bAnn.setAttribute('aria-pressed', 'true'); bMon.setAttribute('aria-pressed', 'false'); render(); });
   document.getElementById('pl-m-close').addEventListener('click', function () { dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
   document.getElementById('pl-m-form').addEventListener('submit', function (e) {
     e.preventDefault();
     if (!chosenTier || !window.trdVault) return;
+    var founding = selectedOffer() === 'founding';
+    if (founding && !window.TRD_PLANS_CONFIG.foundingOpen()) {
+      document.getElementById('pl-founding-option').hidden = true;
+      document.querySelector('input[name="pl-offer"][value="founding"]').disabled = true;
+      document.querySelector('input[name="pl-offer"][value="standard"]').checked = true;
+      updateCheckout();
+      window.trdVault.toast('Founding Member spots have closed. Review the 30-day trial terms before continuing.');
+      render();
+      return;
+    }
     window.trdVault.createAccount({
+      foundingMember: founding,
       handle: document.getElementById('pl-handle').value,
       email: document.getElementById('pl-email').value,
       password: document.getElementById('pl-pw').value,
@@ -260,6 +324,28 @@
     });
   });
 
+  function showOriginalGift() {
+    try {
+      var claim = JSON.parse(localStorage.getItem('trd-exchange-original-gift') || 'null');
+      document.getElementById('pl-original-status').textContent = claim
+        ? 'Preview claim saved on this device. Your free first year on The Exchange starts when The Exchange opens. No card is needed and there is no automatic charge.'
+        : '';
+    } catch (e) {}
+  }
+  document.getElementById('pl-claim-original').addEventListener('click', function () {
+    try {
+      if (!localStorage.getItem('trd-exchange-original-gift')) {
+        localStorage.setItem('trd-exchange-original-gift', JSON.stringify({
+          claimedAt: Date.now(), scope: 'exchange', months: 12, starts: 'exchange-opening', cardRequired: false, autoCharge: false,
+          source: window.TRD_PLANS_CONFIG.foundingMember.source
+        }));
+      }
+      showOriginalGift();
+    } catch (e) {
+      document.getElementById('pl-original-status').textContent = 'This browser could not save the preview claim.';
+    }
+  });
+  showOriginalGift();
   render();
 })();
 </script>

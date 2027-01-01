@@ -4,7 +4,7 @@
      offline page is shown instead. Drop pages are never cached here.
    - Everything else goes straight to the network (normal HTTP caching).
    - Handles push alerts (new drops, daily Deltas digest). */
-var VERSION = 'trd-shell-20270101subscriber-quiet';
+var VERSION = 'trd-shell-20270101subscriber-declutter';
 var SHELL = [
   '/offline.html',
   '/assets/trd/pwa.css?v=20261230a',
@@ -62,9 +62,21 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
 
   if (url.origin === self.location.origin &&
+      /^\/assets\/trd\/vault\.(?:js|css)$/.test(url.pathname) &&
+      url.search !== '?v=20270101declutter') {
+    e.respondWith(fetch(url.pathname + '?v=20270101declutter'));
+    return;
+  }
+  if (url.origin === self.location.origin &&
       /^\/assets\/trd\/(vault\.(?:js|css)|signup-pop\.js|sitenav\.js|popup-guard\.js)$/.test(url.pathname) &&
       url.search !== '?v=20270101quiet') {
     e.respondWith(fetch(url.pathname + '?v=20270101quiet'));
+    return;
+  }
+  if (url.origin === self.location.origin &&
+      /^\/assets\/trd\/(?:share|plans-config)\.js$/.test(url.pathname) &&
+      url.search !== '?v=20270101declutter') {
+    e.respondWith(fetch(url.pathname + '?v=20270101declutter'));
     return;
   }
   /* Older page copies, including untouched proof pages, get the corrected share menu too. */

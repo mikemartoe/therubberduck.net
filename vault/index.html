@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0C1020">
 <link rel="icon" href="/favicon-duck-white.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-duck-white-32.png">
-<link rel="stylesheet" href="/assets/trd/vault.css?v=20270101quiet">
+<link rel="stylesheet" href="/assets/trd/vault.css?v=20270101declutter">
 <style>
   .pl-bar{background:#0B1022;border-bottom:1px solid rgba(227,168,43,.28)}
   .pl-in{max-width:1140px;margin:0 auto;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
@@ -82,8 +82,8 @@
   <div id="vl-root"></div>
 </main>
 
-<script src="/assets/trd/plans-config.js?v=20270101v2"></script>
-<script src="/assets/trd/vault.js?v=20270101quiet"></script>
+<script src="/assets/trd/plans-config.js?v=20270101declutter"></script>
+<script src="/assets/trd/vault.js?v=20270101declutter"></script>
 <script src="/assets/trd/site-chrome.js?v=20270101fp3" defer data-trd-keep></script>
 <script>
 (function () {
@@ -129,6 +129,7 @@
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = 'rubber-duck-vault.md';
+    if (!window.trdVault || !window.trdVault.allowDownload(document.getElementById('vl-export-btn'))) return;
     a.click();
   }
 
@@ -165,6 +166,12 @@
       ? (esc(acc.handle) + ' · ' + esc(tier.name) + ' (' + esc(tier.priceLabel) + ') · 30-day free trial active (Day 25 reminder ' + fmtDate(acc.day25ReminderAt) + ')')
       : 'Preview Guest — create a password-protected account on /plans/ or below to lock your Vault.';
 
+    if (acc && acc.foundingMember) {
+      trialLine = '★ Founding Member · ' + esc(acc.handle) + ' · ' + esc(tier.name) + ' (' + esc(tier.priceLabel) + ') · 12 months free. ' +
+        (acc.cancelAtPeriodEnd
+          ? 'Renewal canceled. Your card will not be charged on ' + fmtDate(acc.firstChargeAt) + '.'
+          : 'Reminder ' + fmtDate(acc.reminderAt) + '. First charge ' + fmtDate(acc.firstChargeAt) + ' unless you cancel before then.');
+    }
     var html =
       '<section class="vl-head">' +
         '<div>' +
@@ -175,6 +182,7 @@
         '<div class="vl-head-actions">' +
           (!acc ? '<a class="vl-btn vl-btn-gold" href="/plans/">Start Free 30 Days</a>' : '<button type="button" class="vl-btn" id="vl-lock-btn">&#128274; Lock Vault</button>') +
           (st.items.length === 0 ? '<button type="button" class="vl-btn" id="vl-sample-btn">+ Load Sample Items</button>' : '') +
+          (acc && acc.foundingMember && !acc.cancelAtPeriodEnd && Date.now() < acc.firstChargeAt ? '<button type="button" class="vl-btn" id="vl-cancel-founding">Cancel before first charge</button>' : '') +
           (tier && tier.siUnlimited ? '<button type="button" class="vl-btn" id="vl-export-btn">Export Markdown</button>' : '') +
         '</div>' +
       '</section>' +
@@ -332,6 +340,10 @@
     if (lockBtn) lockBtn.addEventListener('click', function () { V.lock(); render(); });
     var sampBtn = document.getElementById('vl-sample-btn');
     if (sampBtn) sampBtn.addEventListener('click', loadSamples);
+    var cancelFounding = document.getElementById('vl-cancel-founding');
+    if (cancelFounding) cancelFounding.addEventListener('click', function () {
+      if (V.cancelFoundingRenewal()) render();
+    });
     var expBtn = document.getElementById('vl-export-btn');
     if (expBtn) expBtn.addEventListener('click', function () { exportMarkdown(st); });
 
