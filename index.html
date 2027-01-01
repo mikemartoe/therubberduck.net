@@ -155,6 +155,42 @@ window.__trdLoadCss=function(url){var s=document.createElement('script');s.src=u
 @media (prefers-reduced-motion:reduce){.spine.t7 .sp-ic::after{animation:none;box-shadow:none}}
 @media (min-width:900px){.spine.t7 .sp-n{font-size:clamp(18px,8.2cqw,24px)}}
 </style>
+<style id="homepage-even-cassettes">
+html body .mk-b .b-unit .tc-tapes {
+ display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;
+}
+html body .mk-b .b-unit .tc-tapes > .spine {
+ --off:0px!important;--rot:0deg!important;
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ height:var(--sh)!important;min-height:var(--sh)!important;max-height:var(--sh)!important;
+ flex:0 0 var(--sh)!important;margin:0!important;align-self:stretch!important;
+}
+@media (min-width:900px) {
+ html body .mk-b .b-unit {
+  grid-template-columns:1.3fr minmax(0,.8fr) minmax(0,.8fr)!important;
+ }
+ html body .mk-b .b-unit .tcase {
+  flex:0 0 auto!important;height:auto!important;
+ }
+ html body .mk-b .b-unit .b-bay3 .tcase-wrap-b {
+  flex:0 0 auto!important;margin-top:12px!important;
+ }
+ html body .mk-b .b-unit .tc-tapes {
+  flex:0 0 auto!important;gap:9px!important;
+ }
+ html body .mk-b .b-unit .tc-tapes > .spine {
+  height:70px!important;min-height:70px!important;max-height:70px!important;flex:0 0 70px!important;
+ }
+}
+@media (min-width:900px) and (max-height:850px) {
+ html body .mk-b .b-unit .tc-tapes > .spine {
+  height:var(--sh)!important;min-height:var(--sh)!important;max-height:var(--sh)!important;flex:0 0 var(--sh)!important;
+ }
+}
+@media (min-width:900px) and (max-height:979px) {
+ html body .mk-b .b-unit .b-bay3 .tcase-wrap-b {margin-top:0!important;}
+}
+</style>
 </head>
 <body class="eol-home xrp-by-coin">
 <header class="trd-nav" id="trd-nav"><div class="tn-in">
