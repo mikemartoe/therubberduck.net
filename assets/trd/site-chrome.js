@@ -449,11 +449,11 @@
     if (W.trdFloat || D.querySelector('script[data-trd-float-js]')) return;
     if (/^\/(studio|intel)(\/|$)/.test(location.pathname)) return;
     if (!D.querySelector('link[data-trd-float-css]')) {
-      var l = D.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/trd/floating-player.css?v=20270101fp1';
+      var l = D.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/trd/floating-player.css?v=20270101fp2';
       l.setAttribute('data-trd-float-css', ''); l.setAttribute('data-trd-keep', '');
       (D.head || D.documentElement).appendChild(l);
     }
-    var s = D.createElement('script'); s.src = '/assets/trd/floating-player.js?v=20270101fp1'; s.defer = true;
+    var s = D.createElement('script'); s.src = '/assets/trd/floating-player.js?v=20270101fp2'; s.defer = true;
     s.setAttribute('data-trd-float-js', ''); s.setAttribute('data-trd-keep', '');
     (D.head || D.documentElement).appendChild(s);
   }

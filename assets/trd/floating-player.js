@@ -128,6 +128,17 @@
   function raise() {
     if (!open_ || !box || !box.hasAttribute('popover')) return;
     try { if (box.matches(':popover-open')) box.hidePopover(); box.showPopover(); } catch (e) {}
+    /* A modal pop-up (the newsletter sign-up) takes the clicks, even when the player still looks on top.
+       Close that sign-up while the player is open so the player buttons work.
+       Do not count that as the visitor dismissing the sign-up. */
+    dismissBlockingSignup();
+  }
+  function dismissBlockingSignup() {
+    var d = D.getElementById('trd-signup');
+    if (!open_ || !d || !d.open) return;
+    W.trdSignupSkipRemember = true;
+    try { if (typeof d.close === 'function') d.close(); else d.removeAttribute('open'); } catch (e) {}
+    setTimeout(function () { W.trdSignupSkipRemember = false; }, 0);
   }
   if (W.MutationObserver) {
     new MutationObserver(function (list) {
@@ -187,7 +198,24 @@
     place(corner);
     saveState();
   }
+  W.addEventListener('message', function (e) {
+    if (!open_ || !media || !cur || e.source !== media.contentWindow) return;
+    var d = e.data;
+    if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
+    if (!d || d.event !== 'onError') return;
+    var note = box.querySelector('.tf-note');
+    if (cur.house || /House Floor/i.test(cur.title || '')) {
+      note.textContent = '';
+      note.appendChild(D.createTextNode('The House floor is not live right now. It only plays while the House is in session. '));
+      var fa = D.createElement('a');
+      fa.href = cur.fallback || 'https://live.house.gov/'; fa.target = '_blank'; fa.rel = 'noopener';
+      fa.textContent = 'Open live.house.gov';
+      note.appendChild(fa);
+      note.hidden = false;
+    }
+  });
   function ytCmd(func, args) {
+
     try { media && media.contentWindow && media.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), '*'); } catch (e) {}
   }
   function setMuted(v, becauseMusic) {
@@ -246,6 +274,7 @@
     place(corner);
     pauseMusic();
     if (!same) setMuted(false);
+    dismissBlockingSignup();
     var note = box.querySelector('.tf-note');
     note.textContent = '';
     if (cur.note) {
@@ -420,6 +449,8 @@
     var hadRS = Object.prototype.hasOwnProperty.call(D, 'readyState');
     try { Object.defineProperty(D, 'readyState', { configurable: true, get: function () { return 'loading'; } }); } catch (e) {}
     function realReady() { try { delete D.readyState; } catch (e) {} }
+    function track(on) { try { if (W.trdPod && W.trdPod.trackPageScripts) W.trdPod.trackPageScripts(on); } catch (e) {} }
+    track(true);
     var dw = D.write, dwl = D.writeln;
     function step(s) {
       return function () {
@@ -450,7 +481,8 @@
       realReady();
       fireReady(D, 'DOMContentLoaded');
       fireReady(W, 'load');
-    }, function (err) { D.write = dw; D.writeln = dwl; realReady(); throw err; });
+      track(false);
+    }, function (err) { D.write = dw; D.writeln = dwl; realReady(); track(false); throw err; });
   }
   var loadedAtStart = {};
   function alreadyLoaded(src) {

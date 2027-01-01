@@ -20,7 +20,7 @@
   var SUB = 'https://therubberduck78.substack.com/subscribe';
   var IMG = '/assets/trd/img/signup-duck.webp';
 
-  var dlg, form, email, err, ok, shown = false, shownOnce = false, timer, exitArmed = false;
+  var dlg, form, email, err, ok, shown = false, shownOnce = false, timer, exitArmed = false, deferredForFloat = false;
 
   function forced() {
     try { return new URLSearchParams(location.search).get('trd_signup') === '1'; } catch (e) { return false; }
@@ -80,7 +80,7 @@
     ok = dlg.querySelector('.trd-signup-ok');
     dlg.querySelector('.trd-signup-x').addEventListener('click', function (e) { e.preventDefault(); close(); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
-    dlg.addEventListener('close', function () { shown = false; remember(); });
+    dlg.addEventListener('close', function () { shown = false; if (!W.trdSignupSkipRemember) remember(); });
     dlg.addEventListener('cancel', function () { remember(); });
     form.addEventListener('submit', onSubmit);
     return dlg;
@@ -137,8 +137,11 @@
     handedOff(addr, !!win);
   }
 
+  function floatOpen() {
+    try { return !!(W.trdFloat && W.trdFloat.active && W.trdFloat.active()); } catch (e) { return false; }
+  }
   function open() {
-    if (shown || missionOpen()) return;
+    if (shown || missionOpen() || floatOpen()) return;
     build();
     if (typeof dlg.showModal === 'function') dlg.showModal();
     else dlg.setAttribute('open', '');
@@ -163,6 +166,7 @@
     if (shownOnce || shown) return;
     if (!forced() && remembered()) return;
     if (missionOpen()) return;
+    if (floatOpen()) { deferredForFloat = true; return; }
     open();
   }
 
@@ -201,6 +205,11 @@
     build();
     schedule();
   }
+  D.addEventListener('trdfloat:close', function () {
+    if (!deferredForFloat) return;
+    deferredForFloat = false;
+    setTimeout(tryOpen, 600);
+  });
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start);
   else start();
 })();
