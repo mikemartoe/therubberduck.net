@@ -511,6 +511,9 @@ PAPER = (246, 241, 228)
 PAPER2 = (252, 249, 242)
 INK = (12, 16, 32)
 GOLD_DEEP = (168, 132, 64)
+SAUCE = (138, 28, 36)
+SAUCE2 = (176, 42, 46)
+AMBER = (196, 132, 48)
 
 
 def _paper_field(w: int, h: int) -> Image.Image:
@@ -803,42 +806,141 @@ def render_signal_icon(size=512, pulse=1.0, rings=(), labeled=False):
     return im
 
 
-def _duck_sauce_source(root: Path) -> Image.Image:
-    for path in (
-        HERE / "duck-sauce-icon-source.webp",
-        root / "assets/trd/img/app-grid/icon-duck-sauce-newsletter.webp",
-    ):
-        if path.exists():
-            return Image.open(path).convert("RGB")
-    return render_newsletter_logo(512)
+def _navy_field(w: int, h: int) -> Image.Image:
+    """Deep navy field with a warm gold well. No waveform."""
+    im = Image.new("RGB", (w, h), NAVY)
+    px = im.load()
+    cx, cy = w * 0.50, h * 0.42
+    rx, ry = max(1.0, w * 0.62), max(1.0, h * 0.58)
+    for y in range(h):
+        for x in range(w):
+            dx = (x - cx) / rx
+            dy = (y - cy) / ry
+            well = max(0.0, 1.0 - (dx * dx + dy * dy))
+            lift = well * well
+            r = int(NAVY[0] + (NAVY3[0] - NAVY[0]) * 0.55 + GOLD[0] * 0.10 * lift)
+            g = int(NAVY[1] + (NAVY3[1] - NAVY[1]) * 0.55 + GOLD[1] * 0.08 * lift)
+            b = int(NAVY[2] + (NAVY3[2] - NAVY[2]) * 0.55 + GOLD[2] * 0.04 * lift)
+            px[x, y] = (min(255, r), min(255, g), min(255, b))
+    return im
+
+
+def _chrome_duck(max_side: int) -> Image.Image:
+    """Site chrome duck, scaled to fit a wax seal."""
+    path = HERE.parents[1] / "assets/trd/img/duck-banner.webp"
+    duck = Image.open(path).convert("RGBA")
+    duck.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)
+    return duck
+
+
+def _sauce_seal(radius: float) -> Image.Image:
+    """Deep-red wax seal with a gold rim and the chrome duck."""
+    scale = 4
+    r = max(10, int(radius * scale))
+    pad = int(r * 0.22)
+    side = r * 2 + pad * 2
+    im = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    cx = cy = side / 2
+    mask = Image.new("L", (side, side), 0)
+    md = ImageDraw.Draw(mask)
+    pts = []
+    steps = 96
+    for i in range(steps):
+        ang = (i / steps) * math.tau
+        wobble = 1.0 + 0.04 * math.sin(ang * 5.0) + 0.02 * math.sin(ang * 9.0 + 0.6)
+        pts.append((cx + r * wobble * math.cos(ang), cy + r * wobble * math.sin(ang)))
+    md.polygon(pts, fill=255)
+    seal = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    shadow = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).ellipse(
+        [cx - r, cy - r + scale, cx + r, cy + r + scale * 1.6],
+        fill=(0, 0, 0, 90),
+    )
+    seal = Image.alpha_composite(seal, shadow)
+    body = Image.new("RGBA", (side, side), SAUCE + (255,))
+    seal.paste(body, mask=mask)
+    sd = ImageDraw.Draw(seal)
+    sd.ellipse([cx - r * 0.82, cy - r * 0.82, cx + r * 0.82, cy + r * 0.82], fill=SAUCE2 + (255,))
+    sd.ellipse(
+        [cx - r * 0.78, cy - r * 0.78, cx + r * 0.78, cy + r * 0.78],
+        outline=GOLD2 + (255,),
+        width=max(3, int(r * 0.07)),
+    )
+    sd.ellipse(
+        [cx - r * 0.62, cy - r * 0.70, cx - r * 0.08, cy - r * 0.22],
+        fill=(228, 201, 138, 55),
+    )
+    duck = _chrome_duck(int(r * 1.18))
+    seal.alpha_composite(duck, (int(cx - duck.size[0] / 2), int(cy - duck.size[1] / 2 + r * 0.04)))
+    return seal.resize((side // scale, side // scale), Image.Resampling.LANCZOS)
+
+
+def _paste_rgba(im: Image.Image, overlay: Image.Image, xy: tuple[int, int]):
+    base = im.convert("RGBA")
+    base.alpha_composite(overlay, xy)
+    im.paste(base.convert("RGB") if im.mode == "RGB" else base)
+
+
+def draw_rich_letter(im: Image.Image, x: float, y: float, w: float, h: float):
+    """Closed cream envelope, gold edge, deep-red duck seal. Drawn onto RGB."""
+    scale = 3
+    layer = Image.new("RGBA", (im.size[0] * scale, im.size[1] * scale), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    X, Y, W, H = x * scale, y * scale, w * scale, h * scale
+    d.rounded_rectangle(
+        [X + 6 * scale, Y + 8 * scale, X + W + 6 * scale, Y + H + 8 * scale],
+        radius=7 * scale,
+        fill=(0, 0, 0, 110),
+    )
+    d.rounded_rectangle([X, Y, X + W, Y + H], radius=6 * scale, fill=(252, 246, 230, 255))
+    shade = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shade)
+    sd.rectangle([X + 3 * scale, Y + H * 0.58, X + W - 3 * scale, Y + H - 3 * scale], fill=(214, 196, 150, 70))
+    layer.alpha_composite(shade)
+    d = ImageDraw.Draw(layer)
+    d.rounded_rectangle([X, Y, X + W, Y + H], radius=6 * scale, outline=GOLD + (255,), width=max(3, int(2.2 * scale)))
+    flap_y = Y + H * 0.50
+    d.polygon(
+        [(X + 4 * scale, Y + 4 * scale), (X + W / 2, flap_y), (X + W - 4 * scale, Y + 4 * scale)],
+        fill=(236, 220, 184, 255),
+    )
+    d.line([(X + 4 * scale, Y + 4 * scale), (X + W / 2, flap_y)], fill=GOLD_DEEP + (255,), width=max(3, scale + 1))
+    d.line([(X + W / 2, flap_y), (X + W - 4 * scale, Y + 4 * scale)], fill=GOLD_DEEP + (255,), width=max(3, scale + 1))
+    small = layer.resize(im.size, Image.Resampling.LANCZOS)
+    _paste_rgba(im, small, (0, 0))
+    seal = _sauce_seal(min(w, h) * 0.26)
+    sx = int(round(x + w / 2 - seal.size[0] / 2))
+    sy = int(round(y + h * 0.50 - seal.size[1] / 2))
+    _paste_rgba(im, seal, (sx, sy))
 
 
 def render_duck_sauce_icon(root: Path, size=512) -> Image.Image:
-    """Weekly letter icon: cream envelope, duck seal, WEEKLY DUCK SAUCE."""
-    src = _duck_sauce_source(root)
-    im = _paper_field(size, size)
+    """Weekly letter icon: navy field, sealed envelope, duck, WEEKLY DUCK SAUCE."""
+    del root
+    im = _navy_field(size, size)
     d = ImageDraw.Draw(im)
-    m = int(size * 0.045)
-    d.rounded_rectangle([m, m, size - m - 1, size - m - 1], radius=int(size * 0.08), outline=NAVY, width=max(4, size // 90))
+    m = int(size * 0.055)
     d.rounded_rectangle(
-        [m + size * 0.025, m + size * 0.025, size - m - size * 0.025, size - m - size * 0.025],
-        radius=int(size * 0.06),
+        [m, m, size - m - 1, size - m - 1],
+        radius=int(size * 0.10),
         outline=GOLD,
-        width=max(3, size // 140),
+        width=max(5, size // 26),
     )
-    # Keep the existing envelope and duck, lifted so the weekly label stays readable.
-    crop = src.crop((int(src.width * 0.10), int(src.height * 0.12), int(src.width * 0.90), int(src.height * 0.78)))
-    art_w = int(size * 0.78)
-    art_h = int(art_w * crop.height / crop.width)
-    art = crop.resize((art_w, art_h), Image.Resampling.LANCZOS)
-    im.paste(art, ((size - art_w) // 2, int(size * 0.08)))
+    d.rounded_rectangle(
+        [m + size * 0.028, m + size * 0.028, size - m - size * 0.028, size - m - size * 0.028],
+        radius=int(size * 0.08),
+        outline=NAVY3,
+        width=max(2, size // 90),
+    )
+    lw, lh = size * 0.68, size * 0.42
+    draw_rich_letter(im, (size - lw) / 2, size * 0.115, lw, lh)
     d = ImageDraw.Draw(im)
     weekly = "WEEKLY"
     sauce = "DUCK SAUCE"
-    weekly_font = _fit_cinzel(d, weekly, size * 0.78, max(16, int(size * 0.072)))
-    sauce_font = _fit_cinzel(d, sauce, size * 0.82, max(18, int(size * 0.092)))
-    center(d, weekly, weekly_font, int(size * 0.70), GOLD_DEEP, size)
-    center(d, sauce, sauce_font, int(size * 0.79), INK, size)
+    weekly_font = _fit_cinzel(d, weekly, size * 0.82, max(22, int(size * 0.092)))
+    sauce_font = _fit_cinzel(d, sauce, size * 0.88, max(24, int(size * 0.118)))
+    center(d, weekly, weekly_font, int(size * 0.60), GOLD2, size)
+    center(d, sauce, sauce_font, int(size * 0.705), CREAM, size)
     return im
 
 
@@ -857,21 +959,19 @@ def render_signal_tile() -> Image.Image:
 
 
 def render_duck_sauce_tile(root: Path) -> Image.Image:
-    news = _paper_field(1400, 700)
+    del root
+    news = _navy_field(1400, 700)
     d = ImageDraw.Draw(news)
-    d.rectangle([18, 18, 1381, 681], outline=NAVY, width=4)
-    d.rectangle([32, 32, 1367, 667], outline=GOLD, width=2)
-    src = _duck_sauce_source(root)
-    crop = src.crop((int(src.width * 0.12), int(src.height * 0.16), int(src.width * 0.88), int(src.height * 0.78)))
-    crop = crop.resize((500, 360), Image.Resampling.LANCZOS)
-    news.paste(crop, (90, 170))
+    d.rectangle([18, 18, 1381, 681], outline=GOLD, width=3)
+    d.rectangle([48, 48, 1352, 652], outline=NAVY3, width=2)
+    draw_rich_letter(news, 92, 150, 500, 380)
     d = ImageDraw.Draw(news)
-    weekly_font = cinzel(36, 700)
-    title_font = _fit_cinzel(d, "WEEKLY DUCK SAUCE", 680, 64)
-    d.text((680, 230), "WEEKLY", font=weekly_font, fill=GOLD_DEEP)
-    d.text((680, 286), "DUCK SAUCE", font=title_font, fill=INK)
-    d.line([(680, 380), (1280, 380)], fill=GOLD, width=3)
-    d.text((680, 410), "a weekly letter from The Rubber Duck", font=garamond(32, 500), fill=NAVY2)
+    weekly_font = cinzel(38, 700)
+    title_font = _fit_cinzel(d, "DUCK SAUCE", 680, 78)
+    d.text((680, 214), "WEEKLY", font=weekly_font, fill=GOLD2)
+    d.text((680, 268), "DUCK SAUCE", font=title_font, fill=CREAM)
+    d.line([(680, 372), (1280, 372)], fill=GOLD, width=3)
+    d.text((680, 400), "a weekly letter from The Rubber Duck", font=garamond(32, 500), fill=GOLD2)
     return news
 
 
@@ -899,20 +999,20 @@ def render_signal_face() -> Image.Image:
 
 
 def render_duck_sauce_face(root: Path) -> Image.Image:
-    face = _paper_field(560, 872)
+    face = _navy_field(560, 872)
     d = ImageDraw.Draw(face)
-    d.rectangle([14, 14, 545, 857], outline=NAVY, width=5)
-    d.rectangle([28, 28, 531, 843], outline=GOLD, width=2)
-    d.text((40, 42), "WEEKLY", font=courier(20, True), fill=GOLD_DEEP)
-    center(d, "THE RUBBER DUCK", courier(18, True), 42, NAVY3, 560)
+    d.rectangle([14, 14, 545, 857], outline=GOLD, width=5)
+    d.rectangle([28, 28, 531, 843], outline=NAVY3, width=2)
+    d.text((40, 42), "WEEKLY", font=courier(20, True), fill=GOLD2)
+    center(d, "THE RUBBER DUCK", courier(18, True), 42, GOLD, 560)
     icon = render_duck_sauce_icon(root, 420)
     face.paste(icon, (70, 150))
     d = ImageDraw.Draw(face)
     title_font = _fit_cinzel(d, "WEEKLY DUCK SAUCE", 500, 36)
-    center(d, "WEEKLY DUCK SAUCE", title_font, 600, INK, 560)
+    center(d, "WEEKLY DUCK SAUCE", title_font, 600, CREAM, 560)
     d.line([120, 658, 440, 658], fill=GOLD, width=3)
-    center(d, "a weekly letter", garamond(28, 500), 678, NAVY2, 560)
-    d.rectangle([0, 802, 560, 872], fill=NAVY)
+    center(d, "a weekly letter", garamond(28, 500), 678, GOLD2, 560)
+    d.rectangle([0, 802, 560, 872], fill=NAVY2)
     d.rectangle([0, 802, 560, 808], fill=GOLD)
     center(d, "SUNDAY LETTER", courier(18, True), 826, GOLD2, 560)
     return face
