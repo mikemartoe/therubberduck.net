@@ -270,8 +270,26 @@
 
   function onShare(btn) {
     if (activeBtn === btn && D.querySelector('.trd-sharepop')) { closePop(); return; }
-    showPop(btn, cleanUrl(), D.title || 'The Rubber Duck', canonicalUrl());
+    var url = cleanUrl();
+    /* DC Watch: every sharing choice uses the same clean public address. */
+    if (D.body && D.body.classList.contains('dc-watch')) {
+      url = canonicalUrl();
+      if (/^#(white-house|national-mall|us-capitol|house-floor)$/.test(location.hash)) url += location.hash;
+    }
+    var facebookUrl = D.body && D.body.classList.contains('dc-watch') ? url : canonicalUrl();
+    showPop(btn, url, D.title || 'The Rubber Duck', facebookUrl);
   }
+
+  D.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    var btn = t && t.closest ? t.closest('#dcShareBtn') : null;
+    if (!btn) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    addCss();
+    onShare(btn);
+  });
 
   /* Q Drop Ledger search results reuse this same sitewide share menu. */
   W.trdShareResults = {

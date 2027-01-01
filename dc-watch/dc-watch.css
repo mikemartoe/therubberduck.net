@@ -213,3 +213,8 @@ body.dc-watch .dc-hero-duck{position:relative;display:block;width:290px;max-widt
  body.dc-watch #trd-nav .tn-logo img{width:34px;height:auto}
  body.dc-watch #trd-nav .tn-wm{font-size:19px}
 }
+
+.dc-bottom-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.dc-share{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 20px;border:1.5px solid #d0af6c;border-radius:999px;background:#d0af6c;color:#071525;font:700 15px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.03em;cursor:pointer}
+.dc-share:hover{background:#e4c78a}
+.dc-share:focus-visible{outline:3px solid #f6f1e4;outline-offset:3px}
