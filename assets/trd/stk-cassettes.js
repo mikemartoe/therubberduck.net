@@ -94,10 +94,11 @@
       });
       var custom=order().join()!==DEF.join();reset.hidden=!custom;
     }
-    function persist(){var o=order();if(o.join()===DEF.join())lsDel(KEY);else lsSet(KEY,JSON.stringify(o));}
+    function persist(){window.trdTapeAccess.save('home',order(),DEF);}
 
     /* move one tape to a new place (everything else slides, never jumps) */
     function place(a,to,animate){
+      if(!window.trdTapeAccess.canEdit()){window.trdTapeAccess.prompt();return false;}
       var L=list(),from=L.indexOf(a);if(to<0||to>=L.length||to===from)return false;
       var before=new Map();L.forEach(function(e){if(e!==a)before.set(e,e.getBoundingClientRect().top);});
       var ref=L.filter(function(e){return e!==a;})[to]||null;
@@ -138,6 +139,7 @@
       raf=requestAnimationFrame(loop);
     }
     function begin(){
+      if(!window.trdTapeAccess.canEdit()){clearTimeout(drag.timer);drag=null;window.trdTapeAccess.deny();return;}
       var d=drag,a=d.a;d.on=true;d.L=list();d.i0=d.L.indexOf(a);d.v=d.i0;
       d.tops=d.L.map(function(e){return e.offsetTop;});d.hs=d.L.map(function(e){return e.offsetHeight;});d.py0=pageY();
       try{a.setPointerCapture(d.id);}catch(e){}
@@ -152,7 +154,7 @@
       var a=d.a;try{a.releasePointerCapture(d.id);}catch(e){}
       /* the one real reorder: remember where everything is on screen, set the DOM order, then glide each tape from there */
       var vis=d.L.map(function(e){return e.getBoundingClientRect().top;});
-      var rest=d.L.filter(function(e){return e!==a;});rest.splice(d.v,0,a);
+      var rest=d.L.filter(function(e){return e!==a;});rest.splice(window.trdTapeAccess.canEdit()?d.v:d.i0,0,a);
       d.L.forEach(function(e){e.style.translate='';});
       a.style.transform='';a.style.transition='none';
       rest.forEach(function(e){nav.insertBefore(e,ctl);});
@@ -211,6 +213,7 @@
       }
     });
     tab.addEventListener('click',function(){
+      if(!window.trdTapeAccess.canEdit()){window.trdTapeAccess.prompt();return;}
       var on=!arranging();tcase.classList.toggle('stk-arr',on);tab.setAttribute('aria-pressed',on?'true':'false');
       bar.classList.remove('stk-hot');
       if(on){paintCtl();track('stack/tab-open','Stack: tab opened (move buttons on)');say(C.buttonsOn);}
@@ -218,6 +221,7 @@
       nudged=true;
     });
     reset.addEventListener('click',function(){
+      if(!window.trdTapeAccess.canEdit()){window.trdTapeAccess.prompt();return;}
       var by={};list().forEach(function(a){by[id(a)]=a;});
       var before=new Map();list().forEach(function(e){before.set(e,e.getBoundingClientRect().top);});
       DEF.forEach(function(k){if(by[k])nav.insertBefore(by[k],ctl);});
@@ -231,6 +235,7 @@
     /* first visit: the first tape nudges and settles, and the tab says what it is for */
     var nudged=false;
     function nudge(){
+      if(!window.trdTapeAccess.canEdit())return;
       if(nudged||lsGet(NUDGE))return;if(!lsSet(NUDGE,'1'))return;
       var a=list()[0];if(!a)return;
       bar.classList.add('stk-hot');track('hint/stack-shown','Hint: stack your tapes (nudge + tab)');
@@ -240,6 +245,16 @@
       setTimeout(function(){bar.classList.remove('stk-hot');},8000);
     }
     if(!lsGet(NUDGE))setTimeout(nudge,3600);
+    window.trdTapeAccess.register({
+      homeCases:true,cases:[tcase],bar:bar,tab:tab,reset:reset,parent:tcase.parentNode,before:tcase.nextElementSibling,
+      resetUi:function(){tcase.classList.remove('stk-arr');tab.setAttribute('aria-pressed','false');bar.classList.remove('stk-hot');},
+      apply:function(){
+        var want=window.trdTapeAccess.arrange(window.trdTapeAccess.get('home'),DEF),by={};
+        list().forEach(function(a){by[id(a)]=a;});
+        want.forEach(function(k){if(by[k])nav.insertBefore(by[k],ctl);});
+        paintCtl();
+      }
+    });
   })();
 
   /* ---------- 2. press-play welcome (first visit only, never autoplays) ---------- */

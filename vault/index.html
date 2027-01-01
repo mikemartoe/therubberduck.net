@@ -83,7 +83,7 @@
 </main>
 
 <script src="/assets/trd/plans-config.js?v=20270101v2"></script>
-<script src="/assets/trd/vault.js?v=20270101v2"></script>
+<script src="/assets/trd/vault.js?v=20270101tapes"></script>
 <script src="/assets/trd/site-chrome.js?v=20270101fp3" defer data-trd-keep></script>
 <script>
 (function () {
@@ -297,6 +297,21 @@
             '</button>';
           }).join('') +
         '</div>' +
+        (function () {
+          var on = st.settings.stackTapes !== false;
+          var sub = !!(st.account && (st.account.tierId === 'vault-999' || st.account.tierId === 'vault-1999'));
+          return '<div id="vl-stack" style="margin:0 0 22px;padding:14px;border:1px solid rgba(227,168,43,.4);border-radius:12px;background:#0c1124">' +
+            '<h2>Stack my tapes</h2>' +
+            (sub ?
+              '<p style="color:#C9B996;font-size:13.5px;margin:0 0 12px">Drag the cassette tapes into your own order. Your order is saved in your vault settings.</p>' +
+              '<div class="vl-controls" style="margin:0">' +
+                '<button type="button" class="vl-btn' + (on ? ' vl-btn-gold' : '') + '" id="vl-stack-toggle" role="switch" aria-checked="' + on + '">Stack my tapes: ' + (on ? 'On' : 'Off') + '</button>' +
+                (on ? '<a class="vl-btn" href="/?stack=1">Arrange homepage tapes</a><a class="vl-btn" href="/app/?stack=1">Arrange web app tapes</a>' : '') +
+                '<button type="button" class="vl-btn" id="vl-stack-reset">Reset tape order</button>' +
+              '</div>' :
+              '<p style="color:#C9B996;font-size:13.5px;margin:0">🔒 Subscribers can stack their tapes their way. <a href="/plans/" style="color:#FFD97D;font-weight:700">Start your free 30 days.</a></p>') +
+          '</div>';
+        })() +
         '<h2>Reading &amp; Preview Settings</h2>' +
         '<div class="vl-controls">' +
           '<button type="button" class="vl-pill" data-set-text="std" aria-pressed="' + (curText === 'std') + '">Standard Text</button>' +
@@ -362,10 +377,21 @@
     root.querySelectorAll('[data-set-text]').forEach(function (b) {
       b.addEventListener('click', function () { V.setSetting('textSize', b.getAttribute('data-set-text')); render(); });
     });
+    var stackToggle = document.getElementById('vl-stack-toggle');
+    if (stackToggle) stackToggle.addEventListener('click', function () {
+      if (V.saveTapeSettings({ stackTapes: st.settings.stackTapes === false })) render();
+      else V.toast('Could not save this setting. Please try again.');
+    });
+    var stackReset = document.getElementById('vl-stack-reset');
+    if (stackReset) stackReset.addEventListener('click', function () {
+      if (V.saveTapeSettings({ tapeOrder: { home: null, app: null } })) { V.toast('Tapes back in the original order.'); render(); }
+      else V.toast('Could not save this setting. Please try again.');
+    });
     var rw = document.getElementById('vl-reset-wlc');
     if (rw) rw.addEventListener('click', function () { V.resetWelcome(); });
   }
 
+  if (location.hash === '#stack-my-tapes') activeTab = 'settings';
   render();
 })();
 </script>

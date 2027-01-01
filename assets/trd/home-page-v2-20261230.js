@@ -559,7 +559,7 @@
       });
       reset.hidden=okey(order())===DEFK;
     }
-    function persist(){var o=order();if(okey(o)===DEFK){lsDel(KEY);lsDel('trd.stack.v1');}else{lsSet(KEY,JSON.stringify({v:2,s:o}));lsDel('trd.stack.v1');}}
+    function persist(){var o=[].concat.apply([],order());window.trdTapeAccess.save('home',o,[].concat.apply([],DEFS));}
 
     /* snapshot of where every tape is on screen, then glide each changed tape from there to its new place */
     function snap(){var m=new Map();all().forEach(function(e){var r=e.getBoundingClientRect();m.set(e,{l:r.left,t:r.top});});return m;}
@@ -574,6 +574,7 @@
     function swapEls(a,b){var m=document.createComment('');a.parentNode.insertBefore(m,a);b.parentNode.insertBefore(a,b);m.parentNode.insertBefore(b,m);m.parentNode.removeChild(m);}
     /* one step up or down; at the end of a stack it swaps with the neighbouring stack so both keep their size */
     function step(a,dir){
+      if(!window.trdTapeAccess.canEdit()){window.trdTapeAccess.prompt();return false;}
       var si=stackOf(a),L=list(navs[si]),i=L.indexOf(a),before=snap();
       if(dir<0){
         if(i>0)navs[si].insertBefore(a,L[i-1]);
@@ -628,6 +629,7 @@
       raf=requestAnimationFrame(loop);
     }
     function begin(){
+      if(!window.trdTapeAccess.canEdit()){clearTimeout(drag.timer);drag=null;window.trdTapeAccess.deny();return;}
       var d=drag,a=d.a;d.on=true;d.s0=stackOf(a);
       d.slots=navs.map(function(n,si){return list(n).map(function(e){var r=e.getBoundingClientRect();return {e:e,x:r.left+r.width/2,y:r.top+r.height/2+(window.scrollY||0)};});});
       d.i0=list(navs[d.s0]).indexOf(a);d.t=d.s0;d.v=d.i0;
@@ -648,7 +650,8 @@
       all().forEach(function(e){e.style.translate='';});
       a.style.transform='';a.style.transition='none';
       var s=d.s0,t=d.t,v=d.v;
-      if(t===s){
+      if(!window.trdTapeAccess.canEdit()){/* keep the displayed order */}
+      else if(t===s){
         var rest=list(navs[s]).filter(function(e){return e!==a;});rest.splice(v,0,a);
         rest.forEach(function(e){navs[s].insertBefore(e,ctls[s]);});
       }else{
@@ -707,6 +710,7 @@
       });
     });
     tab.addEventListener('click',function(){
+      if(!window.trdTapeAccess.canEdit()){window.trdTapeAccess.prompt();return;}
       var on=!arranging();cases.forEach(function(c){c.classList.toggle('stk-arr',on);});tab.setAttribute('aria-pressed',on?'true':'false');
       bar.classList.remove('stk-hot');
       if(on){paintCtl();track('stack/tab-open','Stack: tab opened (move buttons on)');say('Move buttons on. Use up and down on each tape.');}
@@ -714,6 +718,7 @@
       nudged=true;
     });
     reset.addEventListener('click',function(){
+      if(!window.trdTapeAccess.canEdit()){window.trdTapeAccess.prompt();return;}
       var by={};all().forEach(function(a){by[id(a)]=a;});
       var before=snap();
       DEFS.forEach(function(D,si){D.forEach(function(k){if(by[k])navs[si].insertBefore(by[k],ctls[si]);});});
@@ -735,6 +740,7 @@
     /* first visit: the first tape nudges and settles, and the tab says what it is for */
     var nudged=false;
     function nudge(){
+      if(!window.trdTapeAccess.canEdit())return;
       if(nudged||lsGet(NUDGE))return;if(!lsSet(NUDGE,'1'))return;
       var a=list(navs[0])[0];if(!a)return;
       bar.classList.add('stk-hot');track('hint/stack-shown','Hint: stack your tapes (nudge + tab)');
@@ -745,6 +751,17 @@
     }
     if(!lsGet(NUDGE))setTimeout(nudge,3600);
     window.__trdStk={order:order,step:step};
+    window.trdTapeAccess.register({
+      homeCases:true,cases:cases,bar:bar,tab:tab,reset:reset,parent:cases[cases.length-1].parentNode,
+      before:cases[cases.length-1].nextElementSibling,
+      resetUi:function(){cases.forEach(function(c){c.classList.remove('stk-arr');});tab.setAttribute('aria-pressed','false');bar.classList.remove('stk-hot');},
+      apply:function(){
+        var defs=[].concat.apply([],DEFS),want=window.trdTapeAccess.arrange(window.trdTapeAccess.get('home'),defs),by={};
+        all().forEach(function(a){by[id(a)]=a;});
+        want.forEach(function(k,i){var n=mq.matches?(i<DEFS[0].length?0:1):0;if(by[k])navs[n].insertBefore(by[k],ctls[n]);});
+        paintCtl();
+      }
+    });
   })();
 
   /* ---------- 1b. desktop: the store scales to the space above the 4-stack ---------- */

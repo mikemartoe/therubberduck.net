@@ -141,7 +141,7 @@
     try { return !!(W.trdFloat && W.trdFloat.active && W.trdFloat.active()); } catch (e) { return false; }
   }
   function open() {
-    if (shown || missionOpen() || floatOpen() || (W.trdVault && W.trdVault.isWelcomeOpen && W.trdVault.isWelcomeOpen()) || W.trdWelcomeShownThisVisit) return;
+    if ((W.trdTapeAccess && W.trdTapeAccess.promptOpen()) || shown || missionOpen() || floatOpen() || (W.trdVault && W.trdVault.isWelcomeOpen && W.trdVault.isWelcomeOpen()) || W.trdWelcomeShownThisVisit) return;
     build();
     if (typeof dlg.showModal === 'function') dlg.showModal();
     else dlg.setAttribute('open', '');

@@ -51,8 +51,20 @@
 
   var state = loadState();
 
+  var writingTapes = false;
   function persist() {
-    try { localStorage.setItem(LS_STATE, JSON.stringify(state)); } catch (e) {}
+    try {
+      /* Keep tape settings written by another page or before this script loaded. */
+      if (!writingTapes) {
+        var latest = JSON.parse(localStorage.getItem(LS_STATE) || 'null');
+        if (latest && latest.settings) {
+          ['tapeOrder', 'stackTapes'].forEach(function (k) {
+            if (Object.prototype.hasOwnProperty.call(latest.settings, k)) state.settings[k] = latest.settings[k];
+          });
+        }
+      }
+      localStorage.setItem(LS_STATE, JSON.stringify(state));
+    } catch (e) {}
     try { D.dispatchEvent(new CustomEvent('trd:vault-change', { detail: state })); } catch (e) {}
     syncButtons();
     updatePillCount();
@@ -281,7 +293,7 @@
   function otherDlgOpen() {
     var m = D.getElementById('mission-dlg');
     if (m && (m.open || m.hasAttribute('open'))) return true;
-    var s = D.getElementById('trd-signup-dlg');
+    var s = D.getElementById('trd-signup') || D.getElementById('trd-signup-dlg');
     if (s && (s.open || s.hasAttribute('open'))) return true;
     return false;
   }
@@ -359,6 +371,7 @@
 
   function openWelcome() {
     if (isSwap || welcomeOpen || otherDlgOpen() || floatActive()) return false;
+    if (W.trdTapeAccess) W.trdTapeAccess.hide();
     buildWelcome();
     if (typeof welcomeDlg.showModal === 'function') welcomeDlg.showModal();
     else welcomeDlg.setAttribute('open', '');
@@ -581,6 +594,24 @@
   else boot();
 
   W.trdVault = {
+    saveTapeSettings: function (patch) {
+      var a = state.account;
+      if (!a || (a.tierId !== 'vault-999' && a.tierId !== 'vault-1999')) return false;
+      var previous = {};
+      ['tapeOrder', 'stackTapes'].forEach(function (k) { previous[k] = state.settings[k]; });
+      if (patch.tapeOrder !== undefined) state.settings.tapeOrder = patch.tapeOrder;
+      if (patch.stackTapes !== undefined) state.settings.stackTapes = patch.stackTapes;
+      try {
+        localStorage.setItem(LS_STATE, JSON.stringify(state));
+      } catch (e) {
+        state.settings.tapeOrder = previous.tapeOrder;
+        state.settings.stackTapes = previous.stackTapes;
+        return false;
+      }
+      writingTapes = true;
+      try { persist(); } finally { writingTapes = false; }
+      return true;
+    },
     getState: function () { return state; },
     tierMeta: tierMeta,
     hashPassword: hashPassword,

@@ -4,7 +4,7 @@
      offline page is shown instead. Drop pages are never cached here.
    - Everything else goes straight to the network (normal HTTP caching).
    - Handles push alerts (new drops, daily Deltas digest). */
-var VERSION = 'trd-shell-20270101floatingplayer2';
+var VERSION = 'trd-shell-20270101subscriber-tapes';
 var SHELL = [
   '/offline.html',
   '/assets/trd/pwa.css?v=20261230a',
@@ -65,9 +65,15 @@ self.addEventListener('fetch', function (e) {
   /* Versioned files are cached for a long time. Older pages also get the scripts
      that include the floating mini player. */
   if (url.origin === self.location.origin &&
-      /^\/assets\/trd\/(site-chrome|duckpod|sitenav|signup-pop|home-page-v2-20261230|home-page-v2-locale-20261230)\.js$/.test(url.pathname) &&
+      /^\/assets\/trd\/(site-chrome|duckpod|sitenav|signup-pop|home-page-v2-locale-20261230)\.js$/.test(url.pathname) &&
       url.search !== '?v=20270101fp3') {
     e.respondWith(fetch(url.pathname + '?v=20270101fp3'));
+    return;
+  }
+  if (url.origin === self.location.origin &&
+      /^\/assets\/trd\/(home-page-v2-20261230|stk-cassettes|vault|signup-pop)\.js$/.test(url.pathname) &&
+      url.search !== '?v=20270101tapes') {
+    e.respondWith(fetch(url.pathname + '?v=20270101tapes'));
     return;
   }
   if (url.origin !== self.location.origin) return;
