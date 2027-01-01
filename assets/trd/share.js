@@ -127,6 +127,10 @@
       (blob ? Promise.resolve(blob) : fetchBlob(pic)).then(function (bb) { saveBlob(bb, name); }, function () { W.open(pic, '_blank', 'noopener'); });
       say(H[p]);
     });
+    
+    if (W.trdVault && W.trdVault.makeSaveBtn && o && (o.kind === 'drop' || o.kind === 'meme' || o.kind === 'video' || o.kind === 'eo')) {
+      row.appendChild(W.trdVault.makeSaveBtn({ kind: o.kind, id: o.id, title: o.label || o.text || D.title, url: o.page || location.href, thumb: o.thumb || '' }));
+    }
     return row;
   }
   W.trdShare = { build: build, hrefFor: hrefFor, tagged: tagged, HINT: HINT, PLATFORMS: P, SRC: SRC };

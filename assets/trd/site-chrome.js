@@ -27,6 +27,10 @@
   var path = location.pathname;
   var onAppHome = path === '/app/' || path === '/app' || path === '/app/index.html';
   var swap = /^\/swap-shop(\/|$)/.test(path);
+  if (!swap && !W.trdVault && !D.querySelector('script[src*="/assets/trd/vault.js"]')) {
+    var vc = D.createElement('script'); vc.src = '/assets/trd/plans-config.js?v=20270101v2'; vc.defer = true; vc.setAttribute('data-trd-keep', ''); (D.head || D.documentElement).appendChild(vc);
+    var vj = D.createElement('script'); vj.src = '/assets/trd/vault.js?v=20270101v2'; vj.defer = true; vj.setAttribute('data-trd-keep', ''); (D.head || D.documentElement).appendChild(vj);
+  }
 
   function ss(k, v) {
     try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; }

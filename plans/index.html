@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscriber Vault &amp; Exchange Plans | The Rubber Duck&trade;</title>
+<meta name="description" content="Start your free 30-day trial for a personal password-protected Research Vault, full Exchange membership, custom skins, and SI-Powered Stored Search.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0C1020">
+<link rel="icon" href="/favicon-duck-white.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-duck-white-32.png">
+<link rel="stylesheet" href="/assets/trd/sitenav.css?v=20261226ng">
+<link rel="stylesheet" href="/assets/trd/vault.css?v=20270101v2">
+<style>
+  body.trd-plans-page{margin:0;background:#0C1020;color:#FBF3E0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .pl-wrap{max-width:1100px;margin:0 auto;padding:24px 18px 72px}
+  .pl-preview-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;margin-bottom:20px;border-radius:12px;background:rgba(227,168,43,.13);border:1px solid rgba(227,168,43,.52);font-size:13px;color:#FFE7A8}
+  .pl-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;padding:28px;border-radius:20px;background:linear-gradient(155deg,#151F40 0%,#0D1329 68%,#0A0F20 100%);border:1.5px solid rgba(227,168,43,.45);box-shadow:0 20px 56px rgba(0,0,0,.55);margin-bottom:26px}
+  .pl-hero h1{margin:12px 0 10px;font-family:"Cinzel",Georgia,serif;font-size:clamp(28px,4vw,42px);line-height:1.12;color:#FFF9EB}
+  .pl-hero p{margin:0 0 16px;color:#D6C6A5;font-size:15.5px;max-width:56ch}
+  .pl-mosaic{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pl-mosaic img{width:100%;height:112px;object-fit:cover;border-radius:12px;border:1px solid rgba(227,168,43,.42);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+  .pl-toggle-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin:26px 0 24px}
+  .pl-toggle{display:inline-flex;padding:5px;border-radius:999px;background:#131A33;border:1.5px solid rgba(227,168,43,.5)}
+  .pl-toggle button{padding:10px 20px;border:0;border-radius:999px;background:transparent;color:#D6C6A5;font:700 14px/1 inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+  .pl-toggle button[aria-pressed="true"]{background:linear-gradient(180deg,#F3C24F 0%,#D99B1E 100%);color:#0B1020;box-shadow:0 4px 16px rgba(227,168,43,.35)}
+  .pl-save-pill{padding:3px 8px;border-radius:999px;background:rgba(11,16,32,.2);font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  .pl-toggle button[aria-pressed="false"] .pl-save-pill{background:rgba(227,168,43,.2);color:#FFD97D}
+  .pl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:30px}
+  .pl-card{position:relative;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:linear-gradient(175deg,#151E3D 0%,#0D1328 100%);border:1.5px solid rgba(227,168,43,.38);box-shadow:0 18px 46px rgba(0,0,0,.48)}
+  .pl-card.is-featured{border-color:#FFD97D;box-shadow:0 22px 60px rgba(0,0,0,.62),0 0 28px rgba(227,168,43,.2)}
+  .pl-card-art{position:relative;height:156px;overflow:hidden;border-bottom:1px solid rgba(227,168,43,.28)}
+  .pl-card-art img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.86)}
+  .pl-card-badge{position:absolute;top:12px;left:12px;padding:5px 11px;border-radius:999px;background:rgba(11,16,32,.88);border:1px solid #FFD97D;color:#FFE7A8;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .pl-card-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+  .pl-card h2{margin:0 0 4px;font-family:"Cinzel",Georgia,serif;font-size:25px;color:#FFF9EB}
+  .pl-card-tag{margin:0 0 16px;font-size:14px;color:#C9B996}
+  .pl-price-row{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+  .pl-price{font-size:40px;font-weight:800;color:#FFD97D;letter-spacing:-.02em;line-height:1}
+  .pl-cadence{font-size:15px;color:#C9B996;font-weight:600}
+  .pl-subprice{margin:0 0 16px;font-size:13px;color:#E8D39E}
+  .pl-list{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px;flex:1}
+  .pl-list li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#F4E9CF;line-height:1.45}
+  .pl-list li::before{content:"★";color:#E3A82B;font-size:13px;margin-top:2px;flex-shrink:0}
+  .pl-cta{display:block;width:100%;padding:14px 16px;border-radius:12px;border:1px solid #FFE296;background:linear-gradient(180deg,#F3C24F 0%,#D99B1E 100%);color:#0B1020;font:800 15.5px/1.2 inherit;cursor:pointer;text-align:center;box-shadow:0 8px 24px rgba(227,168,43,.3)}
+  .pl-cta:hover{filter:brightness(1.06)}
+  .pl-cta-note{margin:8px 0 0;text-align:center;font-size:12px;color:#C9B996}
+  .pl-trial{padding:24px;border-radius:18px;background:#121933;border:1px solid rgba(227,168,43,.35);margin-bottom:26px}
+  .pl-trial h2{margin:0 0 14px;font-family:"Cinzel",Georgia,serif;font-size:21px;color:#FFF9EB}
+  .pl-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .pl-step{padding:16px;border-radius:14px;background:rgba(12,16,32,.72);border:1px solid rgba(227,168,43,.28)}
+  .pl-step-day{display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(227,168,43,.2);color:#FFD97D;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+  .pl-step h3{margin:0 0 6px;font-size:15.5px;color:#FFF9EB}
+  .pl-step p{margin:0;font-size:13.5px;color:#C9B996;line-height:1.45}
+  .pl-free-box{padding:20px 22px;border-radius:16px;background:rgba(19,26,51,.72);border:1px solid rgba(227,168,43,.28);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+  .pl-free-box p{margin:0;color:#D6C6A5;font-size:14.5px;max-width:62ch}
+  .pl-free-link{padding:10px 16px;border-radius:10px;border:1px solid rgba(227,168,43,.5);color:#FFD97D;text-decoration:none;font-weight:700;font-size:14px}
+
+  /* Stripe Preview Checkout Modal */
+  dialog#pl-stripe-dlg{padding:0;border:0;background:transparent;max-width:min(520px,calc(100vw - 20px));width:100%;color:#FBF3E0}
+  dialog#pl-stripe-dlg::backdrop{background:rgba(5,8,18,.82);backdrop-filter:blur(6px)}
+  .pl-modal{background:linear-gradient(165deg,#151E3D 0%,#0B1022 100%);border:1.5px solid #FFD97D;border-radius:18px;padding:22px;box-shadow:0 24px 64px rgba(0,0,0,.75)}
+  .pl-modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .pl-stripe-tag{padding:4px 10px;border-radius:999px;background:#635BFF;color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .pl-modal h3{margin:0 0 6px;font-family:"Cinzel",Georgia,serif;font-size:21px;color:#FFF9EB}
+  .pl-modal-sub{margin:0 0 14px;font-size:13.5px;color:#C9B996}
+  .pl-form{display:grid;gap:11px}
+  .pl-field label{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#E8D39E;margin-bottom:4px}
+  .pl-field input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(227,168,43,.42);background:#0B1020;color:#fff;font:15px/1.3 inherit}
+  .pl-card-mock{padding:12px;border-radius:12px;background:#090E1D;border:1px dashed rgba(227,168,43,.52);font-size:13px;color:#D6C6A5}
+  .pl-card-mock strong{color:#FFD97D;display:block;margin-bottom:4px}
+  .pl-dates{padding:10px 12px;border-radius:10px;background:rgba(227,168,43,.1);border:1px solid rgba(227,168,43,.32);font-size:12.5px;color:#F4E9CF;line-height:1.5}
+  @media (max-width:860px){.pl-hero,.pl-grid,.pl-steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="trd-plans-page">
+<header class="tn-bar" role="banner">
+  <div class="tn-in">
+    <a class="tn-home" href="/">The Rubber Duck&trade;</a>
+    <nav class="tn-links" aria-label="Main">
+      <a href="/ledger.html">Q Drop Ledger</a>
+      <a href="/memes.html">Memes</a>
+      <a href="/videos.html">Videos</a>
+      <a href="/eo-library/">Executive Orders</a>
+      <a href="/vault/">My Vault</a>
+      <a href="/plans/" aria-current="page">Plans</a>
+    </nav>
+  </div>
+</header>
+
+<main class="pl-wrap">
+  <div class="pl-preview-bar">
+    <span><strong>PREVIEW MODE:</strong> Stripe 30-day free trial checkout is a local preview mockup. No real card is charged.</span>
+    <a href="/vault/" style="color:#FFD97D;font-weight:700">Open My Vault &rarr;</a>
+  </div>
+
+  <section class="pl-hero">
+    <div>
+      <span class="trd-si-badge"><span class="trd-si-dot"></span>SI-Powered Stored Search</span>
+      <h1>Your Personal Vault, Exchange Access &amp; SI-Powered Stored Search</h1>
+      <p>Save Q Drop Ledger drops, memes, videos, and Executive Orders into your own password-protected research repository. Personalize the site with custom Navy &amp; Gold skins, unlock full Exchange trading with no invite code, and let Superintelligence remember your searches.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <a href="#tiers" class="pl-cta" style="width:auto;padding:12px 22px;text-decoration:none">Start my free 30 days</a>
+        <a href="/vault/" class="pl-free-link">Preview the Vault UI</a>
+      </div>
+    </div>
+    <div class="pl-mosaic" aria-hidden="true">
+      <img src="/images/brand/room-q-drop-ledger-20261219.jpg" alt="">
+      <img src="/images/brand/room-memes-20261219.jpg" alt="">
+      <img src="/assets/trd/img/share-videos.jpg" alt="">
+      <img src="/eo-library/padfolio-desk.webp" alt="">
+    </div>
+  </section>
+
+  <div class="pl-toggle-wrap" id="tiers">
+    <div class="pl-toggle" role="group" aria-label="Billing frequency">
+      <button type="button" id="bill-monthly" aria-pressed="true">Monthly</button>
+      <button type="button" id="bill-annual" aria-pressed="false">Pay Yearly <span class="pl-save-pill">Save up to $40.88</span></button>
+    </div>
+  </div>
+
+  <section class="pl-grid" id="pl-grid" aria-label="Subscription tiers"></section>
+
+  <section class="pl-trial" aria-labelledby="trial-h">
+    <h2 id="trial-h">How your free 30-day Stripe trial works</h2>
+    <div class="pl-steps">
+      <div class="pl-step">
+        <span class="pl-step-day">Day 1 &middot; $0 Today</span>
+        <h3>Card up front, zero invite code</h3>
+        <p>Enter your card via Stripe to verify your account &mdash; no Exchange invite code required. Get instant access to your Vault, Exchange, skins, and SI-Powered Stored Search.</p>
+      </div>
+      <div class="pl-step">
+        <span class="pl-step-day">Day 25 &middot; Reminder</span>
+        <h3>5-day heads-up before billing</h3>
+        <p>On day 25, we send you a clear reminder that your free trial ends in 5 days so you can cancel free before anything is charged.</p>
+      </div>
+      <div class="pl-step">
+        <span class="pl-step-day">Day 30 &middot; Auto-Renew</span>
+        <h3>Seamless automatic billing</h3>
+        <p>Love it? Do nothing &mdash; your card is charged automatically on day 30 via Stripe at your chosen monthly or annual rate. Cancel anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pl-free-box">
+    <p><strong>Support the site, keep it free:</strong> Every broadcast, every Q Drop Ledger drop, and every room stays 100% free to browse. Subscriber tiers power your private Vault, Exchange access, and SI-Powered Stored Search.</p>
+    <a class="pl-free-link" href="/">Browse free &rarr;</a>
+  </section>
+</main>
+
+<dialog id="pl-stripe-dlg" aria-labelledby="pl-m-title">
+  <div class="pl-modal">
+    <div class="pl-modal-top">
+      <span class="pl-stripe-tag">Stripe Checkout &middot; Preview Mockup</span>
+      <button type="button" id="pl-m-close" style="background:none;border:1px solid rgba(227,168,43,.45);color:#FFD97D;width:30px;height:30px;border-radius:999px;font-size:18px;cursor:pointer" aria-label="Close">&times;</button>
+    </div>
+    <h3 id="pl-m-title">Start your free 30 days</h3>
+    <p class="pl-modal-sub" id="pl-m-sub"></p>
+    <form class="pl-form" id="pl-m-form">
+      <div class="pl-field">
+        <label for="pl-handle">Display Name / Handle</label>
+        <input id="pl-handle" required placeholder="e.g. PatriotResearcher" value="DuckResearcher">
+      </div>
+      <div class="pl-field">
+        <label for="pl-email">Email (for Day 25 trial reminder)</label>
+        <input id="pl-email" type="email" required placeholder="you@example.com">
+      </div>
+      <div class="pl-field">
+        <label for="pl-pw">Vault Password (locks your vault on this device)</label>
+        <input id="pl-pw" type="password" required minlength="4" placeholder="Choose a vault password">
+      </div>
+      <div class="pl-card-mock">
+        <strong>Stripe Card Up Front (Test Preview &mdash; No Charge)</strong>
+        Test card pre-filled: <code>&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4242</code> &middot; Exp <code>12/29</code> &middot; Replaces Exchange invite code.
+      </div>
+      <div class="pl-dates" id="pl-m-dates"></div>
+      <button type="submit" class="pl-cta">Start Free 30-Day Trial (Preview)</button>
+    </form>
+  </div>
+</dialog>
+
+<script src="/assets/trd/plans-config.js?v=20270101v2"></script>
+<script src="/assets/trd/vault.js?v=20270101v2"></script>
+<script src="/assets/trd/site-chrome.js?v=20270101fp3" defer data-trd-keep></script>
+<script>
+(function () {
+  var billing = 'monthly';
+  var chosenTier = null;
+  var grid = document.getElementById('pl-grid');
+  var bMon = document.getElementById('bill-monthly');
+  var bAnn = document.getElementById('bill-annual');
+  var dlg = document.getElementById('pl-stripe-dlg');
+
+  function fmtDate(ms) {
+    return new Date(ms).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  function render() {
+    var tiers = (window.TRD_PLANS_CONFIG && window.TRD_PLANS_CONFIG.tiers) || [];
+    grid.innerHTML = tiers.map(function (t) {
+      var price = billing === 'annual' ? t.annualPrice : t.monthlyPrice;
+      var cadence = billing === 'annual' ? '/year' : '/month';
+      var sub = billing === 'annual'
+        ? (t.annualSavings + ' · Free for 30 days, then ' + t.annualPrice + '/yr via Stripe')
+        : ('Or ' + t.annualPrice + '/year (' + t.annualSavings + ') · Free for 30 days via Stripe');
+      return '<article class="pl-card' + (t.featured ? ' is-featured' : '') + '">' +
+        '<div class="pl-card-art"><img src="' + t.image + '" alt="' + t.imageAlt + '"><span class="pl-card-badge">' + t.badge + '</span></div>' +
+        '<div class="pl-card-body">' +
+          '<h2>' + t.name + '</h2>' +
+          '<p class="pl-card-tag">' + t.tagline + '</p>' +
+          '<div class="pl-price-row"><span class="pl-price">' + price + '</span><span class="pl-cadence">' + cadence + '</span></div>' +
+          '<p class="pl-subprice">' + sub + '</p>' +
+          '<ul class="pl-list">' + t.features.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
+          '<button type="button" class="pl-cta" data-start-tier="' + t.id + '">Start my free 30 days</button>' +
+          '<p class="pl-cta-note">Stripe card up front &middot; No invite code &middot; Day 25 reminder</p>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+
+    grid.querySelectorAll('[data-start-tier]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-start-tier');
+        chosenTier = tiers.filter(function (x) { return x.id === id; })[0];
+        if (!chosenTier) return;
+        var price = billing === 'annual' ? (chosenTier.annualPrice + '/year') : (chosenTier.monthlyPrice + '/month');
+        var now = Date.now();
+        document.getElementById('pl-m-title').textContent = 'Start ' + chosenTier.name + ' — Free 30 Days';
+        document.getElementById('pl-m-sub').textContent = '$0.00 due today via Stripe. Automatically renews at ' + price + ' on Day 30 unless canceled.';
+        document.getElementById('pl-m-dates').innerHTML =
+          '<strong>Trial Schedule:</strong><br>' +
+          '&bull; <b>Today (' + fmtDate(now) + '):</b> $0 charged &mdash; Vault, Exchange &amp; SI-Powered Stored Search unlocked<br>' +
+          '&bull; <b>Day 25 (' + fmtDate(now + 25 * 864e5) + '):</b> Automatic reminder email &mdash; cancel free before Day 30<br>' +
+          '&bull; <b>Day 30 (' + fmtDate(now + 30 * 864e5) + '):</b> Automatic Stripe charge of ' + price;
+        if (typeof dlg.showModal === 'function') dlg.showModal();
+        else dlg.setAttribute('open', '');
+      });
+    });
+  }
+
+  bMon.addEventListener('click', function () { billing = 'monthly'; bMon.setAttribute('aria-pressed', 'true'); bAnn.setAttribute('aria-pressed', 'false'); render(); });
+  bAnn.addEventListener('click', function () { billing = 'annual'; bAnn.setAttribute('aria-pressed', 'true'); bMon.setAttribute('aria-pressed', 'false'); render(); });
+  document.getElementById('pl-m-close').addEventListener('click', function () { dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
+  document.getElementById('pl-m-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!chosenTier || !window.trdVault) return;
+    window.trdVault.createAccount({
+      handle: document.getElementById('pl-handle').value,
+      email: document.getElementById('pl-email').value,
+      password: document.getElementById('pl-pw').value,
+      tierId: chosenTier.id,
+      billing: billing,
+      cardLast4: '4242'
+    }).then(function () {
+      location.href = '/vault/';
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

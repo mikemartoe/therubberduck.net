@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Personal Research Vault | The Rubber Duck&trade;</title>
+<meta name="description" content="Your password-protected Personal Research Vault, SI-Powered Stored Search history, and custom site skins on therubberduck.net.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0C1020">
+<link rel="icon" href="/favicon-duck-white.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-duck-white-32.png">
+<link rel="stylesheet" href="/assets/trd/sitenav.css?v=20261226ng">
+<link rel="stylesheet" href="/assets/trd/vault.css?v=20270101v2">
+<style>
+  body.trd-vault-page{margin:0;background:#0C1020;color:#FBF3E0;font:15.5px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .vl-wrap{max-width:1140px;margin:0 auto;padding:22px 16px 80px}
+  .vl-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(227,168,43,.13);border:1px solid rgba(227,168,43,.5);font-size:13px;color:#FFE7A8;margin-bottom:18px}
+  .vl-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;border-radius:18px;background:linear-gradient(155deg,#151F40 0%,#0D1329 100%);border:1.5px solid rgba(227,168,43,.45);margin-bottom:18px}
+  .vl-head h1{margin:6px 0 4px;font-family:"Cinzel",Georgia,serif;font-size:clamp(24px,3.2vw,34px);color:#FFF9EB}
+  .vl-head p{margin:0;color:#C9B996;font-size:14px}
+  .vl-head-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .vl-btn{padding:9px 14px;border-radius:10px;border:1px solid rgba(227,168,43,.45);background:#172142;color:#FBF3E0;font:700 13.5px/1.1 inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .vl-btn:hover{border-color:#FFD97D;background:#1E2B54}
+  .vl-btn-gold{background:linear-gradient(180deg,#F3C24F 0%,#D99B1E 100%);color:#0B1020;border-color:#FFE296}
+  .vl-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .vl-tab{padding:10px 16px;border-radius:999px;border:1px solid rgba(227,168,43,.35);background:#121933;color:#D6C6A5;font:700 13.5px/1 inherit;cursor:pointer}
+  .vl-tab[aria-selected="true"]{background:linear-gradient(180deg,#F3C24F 0%,#D99B1E 100%);color:#0B1020;border-color:#FFE296}
+  .vl-layout{display:grid;grid-template-columns:250px 1fr;gap:18px;align-items:start}
+  .vl-side,.vl-panel{background:#121933;border:1px solid rgba(227,168,43,.34);border-radius:16px;padding:16px}
+  .vl-side h2,.vl-panel h2{margin:0 0 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#E3A82B}
+  .vl-folder-list{display:grid;gap:6px;margin-bottom:12px}
+  .vl-folder{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:9px;border:1px solid transparent;background:rgba(12,16,32,.6);color:#F4E9CF;font:600 13.5px/1.2 inherit;cursor:pointer;text-align:left}
+  .vl-folder[aria-pressed="true"]{border-color:#FFD97D;background:rgba(227,168,43,.18);color:#FFF9EB}
+  .vl-controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+  .vl-input{flex:1;min-width:180px;padding:10px 12px;border-radius:10px;border:1px solid rgba(227,168,43,.4);background:#0B1020;color:#fff;font:14.5px/1.2 inherit}
+  .vl-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .vl-pill{padding:6px 11px;border-radius:999px;border:1px solid rgba(227,168,43,.32);background:#0B1020;color:#D6C6A5;font:700 12px/1 inherit;cursor:pointer}
+  .vl-pill[aria-pressed="true"]{border-color:#FFD97D;color:#FFD97D;background:rgba(227,168,43,.15)}
+  .vl-items{display:grid;gap:12px}
+  .vl-item{padding:14px;border-radius:13px;background:#0C1124;border:1px solid rgba(227,168,43,.28);display:grid;gap:8px}
+  .vl-item-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .vl-item-kind{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#E3A82B}
+  .vl-item-title{font-size:16px;font-weight:700;color:#FFF9EB;text-decoration:none}
+  .vl-item-title:hover{color:#FFD97D;text-decoration:underline}
+  .vl-item-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:#C9B996}
+  .vl-tag{padding:2px 8px;border-radius:999px;background:rgba(227,168,43,.15);border:1px solid rgba(227,168,43,.35);color:#FFE7A8;font-size:11.5px;font-weight:600}
+  .vl-note{width:100%;box-sizing:border-box;min-height:54px;padding:8px 10px;border-radius:8px;border:1px solid rgba(227,168,43,.25);background:#121933;color:#FBF3E0;font:13.5px/1.4 inherit;resize:vertical}
+  .vl-lock-card{max-width:460px;margin:28px auto;padding:26px;border-radius:18px;background:linear-gradient(160deg,#151F40 0%,#0B1022 100%);border:1.5px solid #FFD97D;text-align:center}
+  .vl-skin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+  .vl-skin-card{padding:14px;border-radius:12px;border:1.5px solid rgba(227,168,43,.32);background:#0C1124;color:#FBF3E0;text-align:left;cursor:pointer}
+  .vl-skin-card[aria-pressed="true"]{border-color:#FFD97D;box-shadow:0 0 18px rgba(227,168,43,.25)}
+  .vl-swatch{height:24px;border-radius:6px;margin-bottom:8px;border:1px solid rgba(255,255,255,.15)}
+  @media (max-width:820px){.vl-layout,.vl-skin-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="trd-vault-page">
+<header class="tn-bar" role="banner">
+  <div class="tn-in">
+    <a class="tn-home" href="/">The Rubber Duck&trade;</a>
+    <nav class="tn-links" aria-label="Main">
+      <a href="/ledger.html">Q Drop Ledger</a>
+      <a href="/memes.html">Memes</a>
+      <a href="/videos.html">Videos</a>
+      <a href="/eo-library/">Executive Orders</a>
+      <a href="/vault/" aria-current="page">My Vault</a>
+      <a href="/plans/">Plans</a>
+    </nav>
+  </div>
+</header>
+
+<main class="vl-wrap">
+  <div class="vl-banner">
+    <span><strong>PREVIEW MODE:</strong> Password lock, saved vault items, skins &amp; SI-Powered Stored Search are stored locally on this device.</span>
+    <a href="/plans/" style="color:#FFD97D;font-weight:700">View Plans ($9.99 &middot; $19.99/mo) &rarr;</a>
+  </div>
+
+  <div id="vl-root"></div>
+</main>
+
+<script src="/assets/trd/plans-config.js?v=20270101v2"></script>
+<script src="/assets/trd/vault.js?v=20270101v2"></script>
+<script src="/assets/trd/site-chrome.js?v=20270101fp3" defer data-trd-keep></script>
+<script>
+(function () {
+  var root = document.getElementById('vl-root');
+  var activeTab = 'vault';
+  var activeFolder = 'ALL';
+  var activeKind = 'all';
+  var filterQ = '';
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function kindLabel(k) {
+    return { drop: 'Q Drop Ledger', meme: 'Meme', video: 'Video', eo: 'Executive Order', page: 'Site Page' }[k] || 'Saved Item';
+  }
+  function fmtDate(ms) {
+    return new Date(ms).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  function loadSamples() {
+    var V = window.trdVault;
+    V.saveItem({ kind: 'drop', id: '4510', title: 'Q Drop #4510 — Q Drop Ledger', url: '/ledger.html#4510', folder: 'Q Drop Research', tags: ['q-drop', 'ledger', 'source'], note: 'Cross-reference with timeline notes.' });
+    V.saveItem({ kind: 'eo', id: '13848', title: 'Executive Order 13848 — Foreign Interference in a U.S. Election', url: '/eo-library/', folder: 'Executive Orders', tags: ['eo', 'elections'], note: 'Check annual renewal dates.' });
+    V.saveItem({ kind: 'video', id: 'lbj-cronkite', title: 'LBJ & Walter Cronkite 1969 Interview Clip', url: '/videos.html', folder: 'JFK & History', tags: ['video', 'jfk', 'history'], note: 'Aired April 25, 1975 on CBS Evening News.' });
+    V.saveItem({ kind: 'meme', id: 'duck-signal', title: 'The Rubber Duck — Archive Meme', url: '/memes.html', folder: 'Memes & Clips', tags: ['meme', 'share'], note: 'Good visual for thread recap.' });
+    V.recordSearch('Executive Order 13848', 4);
+    V.recordSearch('Q Drop Ledger 4510', 3);
+    V.togglePinSearch('Executive Order 13848');
+    V.flagLearning('1975 Church Committee full declassified appendix', 'Zero archive hits — queued for SI-Powered Stored Search to learn & add', true);
+    render();
+  }
+
+  function exportMarkdown(st) {
+    var lines = ['# My Rubber Duck Research Vault', '', 'Exported: ' + new Date().toLocaleString(), ''];
+    st.items.forEach(function (it) {
+      lines.push('## ' + it.title);
+      lines.push('- **Type:** ' + kindLabel(it.kind));
+      lines.push('- **Folder:** ' + it.folder);
+      lines.push('- **Tags:** ' + (it.tags || []).join(', '));
+      lines.push('- **Link:** ' + it.url);
+      if (it.note) lines.push('- **Notes:** ' + it.note);
+      lines.push('');
+    });
+    var blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'rubber-duck-vault.md';
+    a.click();
+  }
+
+  function render() {
+    var V = window.trdVault;
+    var st = V.getState();
+    var acc = st.account;
+
+    /* Locked Screen */
+    if (acc && acc.locked) {
+      root.innerHTML =
+        '<div class="vl-lock-card">' +
+          '<span class="trd-si-badge" style="margin-bottom:12px"><span class="trd-si-dot"></span>Vault Locked</span>' +
+          '<h1 style="font-family:Cinzel,Georgia,serif;margin:0 0 8px">Unlock Your Research Vault</h1>' +
+          '<p style="color:#C9B996;margin:0 0 16px">Signed in as <b>' + esc(acc.handle) + '</b>. Enter your vault password to access your saved drops, notes, and SI-Powered Stored Search history.</p>' +
+          '<form id="vl-unlock-form" style="display:grid;gap:10px;text-align:left">' +
+            '<input class="vl-input" id="vl-unlock-pw" type="password" required placeholder="Enter vault password">' +
+            '<button type="submit" class="vl-btn vl-btn-gold" style="justify-content:center;padding:12px">Unlock Vault</button>' +
+            '<p id="vl-unlock-err" style="color:#ff8a8a;font-size:13px;margin:0" hidden>Incorrect password. Try again.</p>' +
+          '</form>' +
+        '</div>';
+      document.getElementById('vl-unlock-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        V.unlock(document.getElementById('vl-unlock-pw').value).then(function (ok) {
+          if (ok) render();
+          else document.getElementById('vl-unlock-err').hidden = false;
+        });
+      });
+      return;
+    }
+
+    var tier = acc ? V.tierMeta(acc.tierId, acc.billing) : null;
+    var trialLine = acc
+      ? (esc(acc.handle) + ' · ' + esc(tier.name) + ' (' + esc(tier.priceLabel) + ') · 30-day free trial active (Day 25 reminder ' + fmtDate(acc.day25ReminderAt) + ')')
+      : 'Preview Guest — create a password-protected account on /plans/ or below to lock your Vault.';
+
+    var html =
+      '<section class="vl-head">' +
+        '<div>' +
+          '<span class="trd-si-badge"><span class="trd-si-dot"></span>SI-Powered Stored Search &middot; Personal Vault</span>' +
+          '<h1>My Research Vault</h1>' +
+          '<p>' + trialLine + '</p>' +
+        '</div>' +
+        '<div class="vl-head-actions">' +
+          (!acc ? '<a class="vl-btn vl-btn-gold" href="/plans/">Start Free 30 Days</a>' : '<button type="button" class="vl-btn" id="vl-lock-btn">&#128274; Lock Vault</button>') +
+          (st.items.length === 0 ? '<button type="button" class="vl-btn" id="vl-sample-btn">+ Load Sample Items</button>' : '') +
+          (tier && tier.siUnlimited ? '<button type="button" class="vl-btn" id="vl-export-btn">Export Markdown</button>' : '') +
+        '</div>' +
+      '</section>' +
+      '<div class="vl-tabs" role="tablist">' +
+        '<button type="button" class="vl-tab" data-tab="vault" aria-selected="' + (activeTab === 'vault') + '">My Vault (' + st.items.length + ')</button>' +
+        '<button type="button" class="vl-tab" data-tab="si" aria-selected="' + (activeTab === 'si') + '">SI-Powered Stored Search (' + st.savedSearches.length + ')</button>' +
+        '<button type="button" class="vl-tab" data-tab="settings" aria-selected="' + (activeTab === 'settings') + '">Skins &amp; Settings</button>' +
+      '</div>';
+
+    if (activeTab === 'vault') {
+      var filtered = st.items.filter(function (it) {
+        if (activeFolder !== 'ALL' && it.folder !== activeFolder) return false;
+        if (activeKind !== 'all' && it.kind !== activeKind) return false;
+        if (filterQ) {
+          var hay = (it.title + ' ' + it.folder + ' ' + (it.tags || []).join(' ') + ' ' + (it.note || '')).toLowerCase();
+          if (hay.indexOf(filterQ.toLowerCase()) === -1) return false;
+        }
+        return true;
+      });
+
+      html += '<div class="vl-layout">' +
+        '<aside class="vl-side">' +
+          '<h2>Folders</h2>' +
+          '<div class="vl-folder-list">' +
+            '<button type="button" class="vl-folder" data-folder="ALL" aria-pressed="' + (activeFolder === 'ALL') + '"><span>All Saved Items</span><span>' + st.items.length + '</span></button>' +
+            st.folders.map(function (f) {
+              var n = st.items.filter(function (x) { return x.folder === f; }).length;
+              return '<button type="button" class="vl-folder" data-folder="' + esc(f) + '" aria-pressed="' + (activeFolder === f) + '"><span>' + esc(f) + '</span><span>' + n + '</span></button>';
+            }).join('') +
+          '</div>' +
+          '<form id="vl-add-folder" style="display:flex;gap:6px">' +
+            '<input class="vl-input" style="min-width:0;padding:7px 9px;font-size:13px" id="vl-new-folder" placeholder="New folder...">' +
+            '<button type="submit" class="vl-btn" style="padding:7px 10px">+</button>' +
+          '</form>' +
+        '</aside>' +
+        '<section class="vl-panel">' +
+          '<div class="vl-controls">' +
+            '<input class="vl-input" id="vl-search" placeholder="Search your vault titles, tags, or notes..." value="' + esc(filterQ) + '">' +
+          '</div>' +
+          '<div class="vl-pills">' +
+            [['all','All'],['drop','Q Drop Ledger'],['meme','Memes'],['video','Videos'],['eo','Executive Orders'],['page','Pages']].map(function (p) {
+              return '<button type="button" class="vl-pill" data-kind="' + p[0] + '" aria-pressed="' + (activeKind === p[0]) + '">' + p[1] + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="vl-items">' +
+            (filtered.length ? filtered.map(function (it) {
+              return '<article class="vl-item" data-key="' + esc(it.key) + '">' +
+                '<div class="vl-item-top">' +
+                  '<div><div class="vl-item-kind">' + kindLabel(it.kind) + ' &middot; ' + esc(it.folder) + '</div>' +
+                  '<a class="vl-item-title" href="' + esc(it.url) + '">' + esc(it.title) + '</a></div>' +
+                  '<button type="button" class="vl-btn" data-del="' + esc(it.key) + '" style="padding:5px 9px;font-size:12px">Remove</button>' +
+                '</div>' +
+                '<div class="vl-item-meta">' +
+                  '<select class="vl-input" data-move-folder="' + esc(it.key) + '" style="flex:0 0 auto;min-width:0;padding:4px 8px;font-size:12px">' +
+                    st.folders.map(function (f) { return '<option value="' + esc(f) + '"' + (f === it.folder ? ' selected' : '') + '>' + esc(f) + '</option>'; }).join('') +
+                  '</select>' +
+                  (it.tags || []).map(function (tg) { return '<span class="vl-tag">#' + esc(tg) + '</span>'; }).join('') +
+                '</div>' +
+                '<textarea class="vl-note" data-note="' + esc(it.key) + '" placeholder="Add private research notes...">' + esc(it.note || '') + '</textarea>' +
+              '</article>';
+            }).join('') : '<p style="color:#C9B996">No items here yet. Visit the <a href="/ledger.html" style="color:#FFD97D">Q Drop Ledger</a>, <a href="/memes.html" style="color:#FFD97D">Memes</a>, <a href="/videos.html" style="color:#FFD97D">Videos</a>, or <a href="/eo-library/" style="color:#FFD97D">Executive Orders</a> and click <b>Save to Vault</b> — or click <b>+ Load Sample Items</b> above.</p>') +
+          '</div>' +
+        '</section>' +
+      '</div>';
+    } else if (activeTab === 'si') {
+      html += '<div class="vl-layout" style="grid-template-columns:1fr 1fr">' +
+        '<section class="vl-panel">' +
+          '<div style="margin-bottom:10px"><span class="trd-si-badge"><span class="trd-si-dot"></span>SI-Powered Stored Search</span></div>' +
+          '<h2>Stored &amp; Recent Searches</h2>' +
+          '<p style="color:#C9B996;font-size:13.5px;margin-top:0">Your logged-in searches are remembered automatically so you can re-run research across the archive in one tap.</p>' +
+          '<form id="vl-si-run" style="display:flex;gap:8px;margin-bottom:14px">' +
+            '<input class="vl-input" id="vl-si-q" placeholder="Test SI-Powered Stored Search...">' +
+            '<button type="submit" class="vl-btn vl-btn-gold">Search</button>' +
+          '</form>' +
+          '<div class="vl-items">' +
+            (st.savedSearches.length ? st.savedSearches.map(function (s) {
+              return '<div class="vl-item" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center">' +
+                '<a class="vl-item-title" style="font-size:14.5px" href="/search.html?q=' + encodeURIComponent(s.q) + '">&#9733; ' + esc(s.q) + '</a>' +
+                '<button type="button" class="vl-btn" data-unpin="' + esc(s.q) + '" style="padding:4px 9px;font-size:12px">Unpin</button>' +
+              '</div>';
+            }).join('') : '<p style="color:#C9B996;font-size:13.5px">No pinned searches yet.</p>') +
+            (st.searchHistory.length ? '<h2 style="margin-top:12px">Recent Search History</h2>' + st.searchHistory.slice(0, 10).map(function (h) {
+              return '<div class="vl-item" style="padding:8px 12px;display:flex;justify-content:space-between;align-items:center">' +
+                '<a class="vl-item-title" style="font-size:14px" href="/search.html?q=' + encodeURIComponent(h.q) + '">&#8634; ' + esc(h.q) + '</a>' +
+                '<button type="button" class="vl-btn" data-pin="' + esc(h.q) + '" style="padding:4px 9px;font-size:12px">' + (V.isPinnedSearch(h.q) ? 'Stored' : '+ Store') + '</button>' +
+              '</div>';
+            }).join('') : '') +
+          '</div>' +
+        '</section>' +
+        '<section class="vl-panel">' +
+          '<h2>SI Missing-Intel Learning Queue</h2>' +
+          '<p style="color:#C9B996;font-size:13.5px;margin-top:0">Whenever SI-Powered Stored Search cannot find an answer, it logs the topic here so Superintelligence learns what sources to add next.</p>' +
+          '<div class="vl-items">' +
+            (st.learningQueue.length ? st.learningQueue.map(function (l) {
+              return '<div class="vl-item" style="padding:12px">' +
+                '<div class="vl-item-kind">' + esc(l.status) + ' &middot; ' + fmtDate(l.at) + '</div>' +
+                '<strong style="color:#FFF9EB">' + esc(l.q) + '</strong>' +
+                '<span style="font-size:13px;color:#C9B996">' + esc(l.reason) + '</span>' +
+              '</div>';
+            }).join('') : '<p style="color:#C9B996;font-size:13.5px">No unanswered searches logged yet.</p>') +
+          '</div>' +
+        '</section>' +
+      '</div>';
+    } else {
+      var curSkin = st.settings.skin || 'classic';
+      var curText = st.settings.textSize || 'std';
+      html += '<section class="vl-panel">' +
+        '<h2>Interactive Site Skins (Navy &amp; Gold)</h2>' +
+        '<div class="vl-skin-grid">' +
+          [
+            ['classic', 'Classic Navy & Gold', 'Standard therubberduck.net navy & gold palette', 'linear-gradient(90deg,#0C1020 65%,#E3A82B 100%)'],
+            ['midnight-scif', 'Midnight SCIF', 'Deep tactical obsidian-navy with crisp gold accents', 'linear-gradient(90deg,#060914 65%,#F0C45A 100%)'],
+            ['oval-navy', 'Oval Desk Navy', 'Rich sapphire-navy with warm presidential brass', 'linear-gradient(90deg,#101B36 65%,#D9A441 100%)'],
+            ['high-contrast', 'High-Contrast Gold', 'Maximum readability cream ink & bright gold borders', 'linear-gradient(90deg,#070A14 60%,#FFD25A 100%)']
+          ].map(function (sk) {
+            return '<button type="button" class="vl-skin-card" data-set-skin="' + sk[0] + '" aria-pressed="' + (curSkin === sk[0]) + '">' +
+              '<div class="vl-swatch" style="background:' + sk[3] + '"></div>' +
+              '<strong style="display:block;font-size:15px;margin-bottom:3px">' + sk[1] + '</strong>' +
+              '<span style="font-size:13px;color:#C9B996">' + sk[2] + '</span>' +
+            '</button>';
+          }).join('') +
+        '</div>' +
+        '<h2>Reading &amp; Preview Settings</h2>' +
+        '<div class="vl-controls">' +
+          '<button type="button" class="vl-pill" data-set-text="std" aria-pressed="' + (curText === 'std') + '">Standard Text</button>' +
+          '<button type="button" class="vl-pill" data-set-text="lg" aria-pressed="' + (curText === 'lg') + '">Large Text</button>' +
+          '<button type="button" class="vl-pill" data-set-text="xl" aria-pressed="' + (curText === 'xl') + '">Extra Large Text</button>' +
+          '<button type="button" class="vl-btn" id="vl-reset-wlc">Reset Welcome Pop-up (Preview)</button>' +
+        '</div>' +
+      '</section>';
+    }
+
+    root.innerHTML = html;
+
+    root.querySelectorAll('[data-tab]').forEach(function (b) {
+      b.addEventListener('click', function () { activeTab = b.getAttribute('data-tab'); render(); });
+    });
+    var lockBtn = document.getElementById('vl-lock-btn');
+    if (lockBtn) lockBtn.addEventListener('click', function () { V.lock(); render(); });
+    var sampBtn = document.getElementById('vl-sample-btn');
+    if (sampBtn) sampBtn.addEventListener('click', loadSamples);
+    var expBtn = document.getElementById('vl-export-btn');
+    if (expBtn) expBtn.addEventListener('click', function () { exportMarkdown(st); });
+
+    root.querySelectorAll('[data-folder]').forEach(function (b) {
+      b.addEventListener('click', function () { activeFolder = b.getAttribute('data-folder'); render(); });
+    });
+    var addF = document.getElementById('vl-add-folder');
+    if (addF) addF.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var inp = document.getElementById('vl-new-folder');
+      if (V.addFolder(inp.value)) { inp.value = ''; render(); }
+    });
+    var srch = document.getElementById('vl-search');
+    if (srch) srch.addEventListener('input', function () { filterQ = srch.value; render(); });
+    root.querySelectorAll('[data-kind]').forEach(function (b) {
+      b.addEventListener('click', function () { activeKind = b.getAttribute('data-kind'); render(); });
+    });
+    root.querySelectorAll('[data-del]').forEach(function (b) {
+      b.addEventListener('click', function () { V.removeItem(b.getAttribute('data-del')); render(); });
+    });
+    root.querySelectorAll('[data-move-folder]').forEach(function (sel) {
+      sel.addEventListener('change', function () { V.updateItem(sel.getAttribute('data-move-folder'), { folder: sel.value }); render(); });
+    });
+    root.querySelectorAll('[data-note]').forEach(function (ta) {
+      ta.addEventListener('change', function () { V.updateItem(ta.getAttribute('data-note'), { note: ta.value }); V.toast('Note saved'); });
+    });
+    var siForm = document.getElementById('vl-si-run');
+    if (siForm) siForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = document.getElementById('vl-si-q').value.trim();
+      if (!q) return;
+      V.recordSearch(q, 0);
+      location.href = '/search.html?q=' + encodeURIComponent(q);
+    });
+    root.querySelectorAll('[data-pin]').forEach(function (b) {
+      b.addEventListener('click', function () { V.togglePinSearch(b.getAttribute('data-pin')); render(); });
+    });
+    root.querySelectorAll('[data-unpin]').forEach(function (b) {
+      b.addEventListener('click', function () { V.togglePinSearch(b.getAttribute('data-unpin')); render(); });
+    });
+    root.querySelectorAll('[data-set-skin]').forEach(function (b) {
+      b.addEventListener('click', function () { V.setSetting('skin', b.getAttribute('data-set-skin')); render(); });
+    });
+    root.querySelectorAll('[data-set-text]').forEach(function (b) {
+      b.addEventListener('click', function () { V.setSetting('textSize', b.getAttribute('data-set-text')); render(); });
+    });
+    var rw = document.getElementById('vl-reset-wlc');
+    if (rw) rw.addEventListener('click', function () { V.resetWelcome(); });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -102,5 +102,46 @@
 </script>
 <script defer src="/assets/trd/intel.js?v=20261227si3" data-trd-keep></script>
 <script src="/assets/trd/site-chrome.js?v=20261230fbmenu" defer data-trd-keep></script>
+
+<script>
+(function(){
+  function wire(){
+    if(!window.trdVault) return;
+    var inp = document.querySelector('input[type="search"], input[name="q"], #q, .ft-form input');
+    var main = document.querySelector('.ft-main, main');
+    if(!inp || !main) return;
+    var host = document.createElement('div');
+    host.style.margin = '0 0 16px';
+    host.style.borderRadius = '12px';
+    host.style.overflow = 'hidden';
+    host.style.border = '1px solid rgba(227,168,43,.45)';
+    var form = inp.closest('form');
+    if(form && form.parentNode) form.parentNode.insertBefore(host, form.nextSibling);
+    else main.insertBefore(host, main.firstChild);
+    function paint(q, total){
+      window.trdVault.renderSearchMemory(host, q, total, function(picked){
+        inp.value = picked;
+        if(form) form.dispatchEvent(new Event('submit', {bubbles:true, cancelable:true}));
+        else inp.dispatchEvent(new Event('input', {bubbles:true}));
+      });
+    }
+    paint(inp.value || '', null);
+    if(form){
+      form.addEventListener('submit', function(){
+        var q = inp.value.trim();
+        setTimeout(function(){
+          var hits = document.querySelectorAll('.ft-hit').length;
+          if(q.length >= 2) window.trdVault.recordSearch(q, hits);
+          paint(q, hits);
+        }, 500);
+      });
+    }
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
+  else setTimeout(wire, 100);
+})();
+</script>
+<script src="/assets/trd/plans-config.js?v=20270101v2" defer data-trd-keep></script>
+<script src="/assets/trd/vault.js?v=20270101v2" defer data-trd-keep></script>
 </body>
 </html>
