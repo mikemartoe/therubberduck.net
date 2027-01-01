@@ -77,7 +77,7 @@ python3 brand/the-signal/make_graphics.py --newsletter
 python3 brand/the-signal/make_graphics.py --brand --newsletter --site
 ```
 
-`--brand` writes the newsroom kit. `--newsletter` writes Duck Sauce newsletter art. `--site` writes the app cards, phone icons, and cassette faces. Running the script with no flags writes both brand kits. Cassette and app-card labels use THE SIGNAL DAILY for the newsroom and WEEKLY DUCK SAUCE for the Sunday letter. The waveform stays on the newsroom only.
+`--brand` writes the newsroom kit. `--newsletter` writes Duck Sauce newsletter art. `--site` writes the app cards, phone icons, and cassette faces. Running the script with no flags writes both brand kits. Cassette and app-card labels use THE SIGNAL DAILY for the newsroom and WEEKLY DUCK SAUCE for the Sunday letter. The waveform stays on the newsroom only. The weekly-letter icon is a navy-and-gold sealed envelope with a deep-red duck seal.
 
 ## Make tomorrow’s graphics
 
