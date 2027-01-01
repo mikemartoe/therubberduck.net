@@ -30,10 +30,11 @@ from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-ROOT = Path(__file__).resolve().parents[1]
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
 SITE = "https://therubberduck.net"
 ET = ZoneInfo("America/New_York")
-STATUSES = ("reported claim", "what was said", "what changed", "verified", "watch")
+STATUSES = ("reported claim", "what was said", "what changed", "verified", "watch", "what the records show")
 ALLOWED_TAGS = {"p", "br", "strong", "b", "em", "i", "a", "ul", "ol", "li", "table", "thead", "tbody", "tr", "th", "td"}
 VOID_TAGS = {"br"}
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -63,6 +64,7 @@ ALLOWED_EMBED_HOSTS = {
     "youtu.be",
     "youtube-nocookie.com",
     "rumble.com",
+    "archive.org",
 }
 
 
@@ -80,12 +82,19 @@ def allowed_embed_url(url):
     if not u:
         return ""
     host = re.sub(r"^www\.", "", re.sub(r"^https://", "", u, flags=re.I).split("/", 1)[0].lower())
-    return u if host in ALLOWED_EMBED_HOSTS else ""
+    if host not in ALLOWED_EMBED_HOSTS:
+        return ""
+    if host == "archive.org" and "/embed/" not in u:
+        return ""
+    return u
 
 
 def load_breaking():
+    breaking = HERE / "newsroom-breaking.py"
+    if not breaking.exists():
+        breaking = ROOT / "tools" / "newsroom-breaking.py"
     spec = importlib.util.spec_from_file_location(
-        "newsroom_breaking", ROOT / "tools" / "newsroom-breaking.py"
+        "newsroom_breaking", breaking
     )
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -99,8 +108,18 @@ def now_et():
     return dt.datetime.now(ET).replace(microsecond=0).isoformat()
 
 
+def decode_entities(value):
+    prev = str(value or "")
+    for _ in range(8):
+        nxt = htmlmod.unescape(prev)
+        if nxt == prev:
+            return prev
+        prev = nxt
+    return prev
+
+
 def e(s):
-    return htmlmod.escape(s or "", quote=True)
+    return htmlmod.escape(decode_entities(s or ""), quote=True)
 
 
 def slugify(text):
@@ -162,7 +181,7 @@ def sanitize_html(raw):
         return ""
     text = str(raw)
     if "<" not in text:
-        return e(text)
+        return e(decode_entities(text))
     p = Sanitizer()
     p.feed(text)
     return p.close()
@@ -288,6 +307,12 @@ def embed_html(block):
             f'allowfullscreen loading="lazy" style="width:100%;aspect-ratio:16/9;border:1px solid rgba(208,175,108,.55)"></iframe>'
             f"{cap_html}</figure>"
         )
+    if provider == "archive" and "/embed/" in url:
+        return (
+            f'<figure class="ds-fig sig-embed"><iframe src="{e(url)}" title="{e(caption or "Internet Archive video")}" '
+            f'allowfullscreen loading="lazy" style="width:100%;aspect-ratio:16/9;border:1px solid rgba(208,175,108,.55)"></iframe>'
+            f"{cap_html}</figure>"
+        )
     rumble = rumble_embed(url)
     if provider == "rumble" or rumble:
         src = rumble or url
@@ -314,11 +339,13 @@ def detect_provider(url):
         return "youtube"
     if "rumble.com/" in u:
         return "rumble"
+    if "archive.org/" in u:
+        return "archive"
     return ""
 
 
 def youtube_id(url):
-    m = re.search(r"(?:v=|youtu\.be/|embed/)([A-Za-z0-9_-]{6,})", url or "")
+    m = re.search(r"(?:v=|youtu\.be/|embed/|shorts/)([A-Za-z0-9_-]{6,})", url or "")
     return m.group(1) if m else ""
 
 

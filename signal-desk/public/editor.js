@@ -1,4 +1,4 @@
-const STATUSES = ["reported claim", "what was said", "what changed", "verified", "watch"];
+const STATUSES = ["reported claim", "what was said", "what changed", "verified", "watch", "what the records show"];
 const state = { view: "list", draftId: null, doc: null, dirty: false, message: "" };
 
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -48,10 +48,26 @@ function escapeHtml(s) {
   return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
+function decodeEntities(value) {
+  let prev = String(value || "");
+  for (let i = 0; i < 8; i++) {
+    const next = prev
+      .replace(/&nbsp;/gi, " ")
+      .replace(/&quot;/gi, '"')
+      .replace(/&#0*39;/g, "'")
+      .replace(/&#x0*27;/gi, "'")
+      .replace(/&apos;/gi, "'")
+      .replace(/&lt;/gi, "<")
+      .replace(/&gt;/gi, ">")
+      .replace(/&amp;/gi, "&");
+    if (next === prev) return prev;
+    prev = next;
+  }
+  return prev;
+}
+
 function decodeHtml(s) {
-  const t = document.createElement("textarea");
-  t.innerHTML = String(s || "");
-  return t.value;
+  return decodeEntities(s);
 }
 
 function mediaUrl(src) {
@@ -73,7 +89,7 @@ function sanitizeHtml(raw) {
   let m;
   while ((m = re.exec(src))) {
     if (m[3] != null) {
-      out += escapeHtml(m[3]);
+      out += escapeHtml(decodeEntities(m[3]));
       continue;
     }
     if (!m[1]) {
@@ -92,10 +108,10 @@ function sanitizeHtml(raw) {
       continue;
     }
     if (tag === "a") {
-      const href = (m[2].match(/\bhref\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/i) || [])[2]
+      const href = decodeEntities((m[2].match(/\bhref\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/i) || [])[2]
         || (m[2].match(/\bhref\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/i) || [])[3]
         || (m[2].match(/\bhref\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/i) || [])[4]
-        || "";
+        || "");
       if (/^(https:\/\/|\/|#)/i.test(href) && !/javascript:/i.test(href)) {
         out += `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">`;
       } else {
@@ -106,6 +122,23 @@ function sanitizeHtml(raw) {
     out += `<${tag}>`;
   }
   return out;
+}
+
+function youtubeId(url) {
+  const m = String(url || "").match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{6,})/);
+  return m ? m[1] : "";
+}
+
+function embedPlayer(url) {
+  const raw = String(url || "");
+  const yt = youtubeId(raw);
+  if (yt && /(?:youtube\.com|youtu\.be|youtube-nocookie\.com)/i.test(raw)) {
+    return `<iframe src="https://www.youtube-nocookie.com/embed/${escapeHtml(yt)}" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+  }
+  if (/^https:\/\/(?:www\.)?archive\.org\/embed\/[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]+$/i.test(raw)) {
+    return `<iframe src="${escapeHtml(raw)}" title="Internet Archive video" allowfullscreen loading="lazy"></iframe>`;
+  }
+  return "";
 }
 
 function blockInner(block) {
@@ -121,18 +154,19 @@ function blockInner(block) {
     const src = mediaUrl(block.src || (block.screenshot ? (String(block.screenshot).includes("/") ? block.screenshot : "cite/" + block.screenshot) : ""));
     const klass = t === "map" ? "sig-map" : "ds-fig";
     return `<figure class="${klass}">${src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(block.alt || "")}">` : `<p class="hint">Add a picture from the phone.</p>`}
-      <figcaption class="editable" contenteditable="true" data-field="caption">${sanitizeHtml(block.caption_html || escapeHtml(block.caption || ""))}</figcaption></figure>
-      <div class="meta-row"><label>alt text</label><input data-field="alt" value="${escapeHtml(block.alt || "")}"><label>credit</label><input data-field="credit" value="${escapeHtml(block.credit || "")}"></div>`;
+      <figcaption class="editable" contenteditable="true" data-field="caption">${sanitizeHtml(block.caption_html || escapeHtml(decodeEntities(block.caption || "")))}</figcaption></figure>
+      <div class="meta-row"><label>alt text</label><input data-field="alt" value="${escapeHtml(decodeEntities(block.alt || ""))}"><label>credit</label><input data-field="credit" value="${escapeHtml(decodeEntities(block.credit || ""))}"></div>`;
   }
   if (t === "video") {
     return `<figure class="ds-fig">${block.src ? `<video controls playsinline src="${escapeHtml(mediaUrl(block.src))}"></video>` : `<p class="hint">Add a video from the phone.</p>`}
-      <figcaption class="editable" contenteditable="true" data-field="caption">${escapeHtml(block.caption || "")}</figcaption></figure>
-      <div class="meta-row"><label>credit</label><input data-field="credit" value="${escapeHtml(block.credit || "")}"></div>`;
+      <figcaption class="editable" contenteditable="true" data-field="caption">${escapeHtml(decodeEntities(block.caption || ""))}</figcaption></figure>
+      <div class="meta-row"><label>credit</label><input data-field="credit" value="${escapeHtml(decodeEntities(block.credit || ""))}"></div>`;
   }
   if (t === "embed") {
-    return `<figure class="ds-fig sig-embed"><blockquote>${escapeHtml(block.caption || block.url || "embed")}</blockquote>
-      <figcaption class="editable" contenteditable="true" data-field="caption">${escapeHtml(block.caption || "")}</figcaption></figure>
-      <div class="meta-row"><label>link</label><input data-field="url" value="${escapeHtml(block.url || "")}"></div>`;
+    const player = embedPlayer(block.url || "");
+    return `<figure class="ds-fig sig-embed">${player || `<blockquote>${escapeHtml(block.caption || block.url || "embed")}</blockquote>`}
+      <figcaption class="editable" contenteditable="true" data-field="caption">${escapeHtml(decodeEntities(block.caption || ""))}</figcaption></figure>
+      <div class="meta-row"><label>link</label><input data-field="url" value="${escapeHtml(decodeEntities(block.url || ""))}"></div>`;
   }
   if (t === "table" || /^\s*<table[\s>]/i.test(block.html || "")) {
     return `<div class="ds-table-wrap editable" contenteditable="true" data-field="html">${sanitizeHtml(block.html || "")}</div>`;
@@ -161,22 +195,22 @@ function renderEditor() {
     <main class="nr-room"><div class="nr-wrap"><article class="sheet">
       <p class="ear"><span>Breaking</span><span>${escapeHtml(doc.status || "reported claim")}</span></p>
       <p class="mast">THE SIGNAL</p>
-      <h1 class="asis editable" contenteditable="true" id="headline">${escapeHtml(doc.headline || "")}</h1>
+      <h1 class="asis editable" contenteditable="true" id="headline">${escapeHtml(decodeEntities(doc.headline || ""))}</h1>
       <p class="byline">By The Rubber Duck™ · @TheRubberDuck79</p>
       <div class="story nodrop">
         <figure class="ds-hero hero-edit">${heroSrc ? `<img src="${escapeHtml(heroSrc)}" alt="${escapeHtml(doc.hero?.alt || "")}">` : `<p class="hint">Hero / share image</p>`}
-          <figcaption>${escapeHtml(doc.hero?.caption || "THE SIGNAL. graphic: The Rubber Duck newsroom.")}</figcaption></figure>
+          <figcaption>${escapeHtml(decodeEntities(doc.hero?.caption || "THE SIGNAL. graphic: The Rubber Duck newsroom."))}</figcaption></figure>
         <div class="meta-row">
           <label>hero / share image</label>
           <input type="file" accept="image/*" data-hero="1">
           <label>dek / summary</label>
-          <textarea id="dek" rows="4">${escapeHtml(doc.dek || "")}</textarea>
+          <textarea id="dek" rows="4">${escapeHtml(decodeEntities(doc.dek || ""))}</textarea>
           <label>status</label>
           <select id="status">${STATUSES.map((s) => `<option ${s === doc.status ? "selected" : ""}>${s}</option>`).join("")}</select>
           <label>slug</label>
           <input id="slug" value="${escapeHtml(doc.slug || "")}">
         </div>
-        <p class="ds-dek" id="dek-live">${escapeHtml(doc.dek || "")}</p>
+        <p class="ds-dek" id="dek-live">${escapeHtml(decodeEntities(doc.dek || ""))}</p>
         <div class="insert-row"><button type="button" data-insert="0">Insert at top</button></div>
         <div id="blocks">${blocks}</div>
       </div>

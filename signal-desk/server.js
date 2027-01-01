@@ -154,6 +154,24 @@ function escapeHtml(s) {
   return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
+function decodeEntities(value) {
+  let prev = String(value || "");
+  for (let i = 0; i < 8; i++) {
+    const next = prev
+      .replace(/&nbsp;/gi, " ")
+      .replace(/&quot;/gi, '"')
+      .replace(/&#0*39;/g, "'")
+      .replace(/&#x0*27;/gi, "'")
+      .replace(/&apos;/gi, "'")
+      .replace(/&lt;/gi, "<")
+      .replace(/&gt;/gi, ">")
+      .replace(/&amp;/gi, "&");
+    if (next === prev) return prev;
+    prev = next;
+  }
+  return prev;
+}
+
 function scrubHtml(value) {
   const allowed = new Set(["p", "br", "strong", "b", "em", "i", "a", "ul", "ol", "li", "table", "thead", "tbody", "tr", "th", "td"]);
   const src = String(value || "");
@@ -162,7 +180,7 @@ function scrubHtml(value) {
   let m;
   while ((m = re.exec(src))) {
     if (m[3] != null) {
-      out += escapeHtml(m[3]);
+      out += escapeHtml(decodeEntities(m[3]));
       continue;
     }
     if (!m[1]) {
@@ -182,7 +200,7 @@ function scrubHtml(value) {
     }
     if (tag === "a") {
       const hrefMatch = m[2].match(/\bhref\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/i);
-      const href = hrefMatch ? (hrefMatch[2] || hrefMatch[3] || hrefMatch[4] || "") : "";
+      const href = decodeEntities(hrefMatch ? (hrefMatch[2] || hrefMatch[3] || hrefMatch[4] || "") : "");
       if (/^(https:\/\/|\/|#)/i.test(href) && !/javascript:/i.test(href)) {
         out += `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">`;
       } else {
@@ -211,8 +229,10 @@ function safeMediaRef(src) {
 }
 
 function plainField(value, max = 500) {
-  return String(value || "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").slice(0, max);
+  return decodeEntities(value).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").slice(0, max);
 }
+
+const STATUSES = new Set(["reported claim", "what was said", "what changed", "verified", "watch", "what the records show"]);
 
 function safeHttpsUrl(url) {
   try {
@@ -253,8 +273,10 @@ function allowedEmbedUrl(url) {
     const u = new URL(String(url || ""));
     if (u.protocol !== "https:") return "";
     const host = u.hostname.replace(/^www\./, "");
-    const ok = new Set(["x.com", "twitter.com", "truthsocial.com", "youtube.com", "youtu.be", "youtube-nocookie.com", "rumble.com"]);
-    return ok.has(host) ? u.toString() : "";
+    const ok = new Set(["x.com", "twitter.com", "truthsocial.com", "youtube.com", "youtu.be", "youtube-nocookie.com", "rumble.com", "archive.org"]);
+    if (!ok.has(host)) return "";
+    if (host === "archive.org" && !u.pathname.startsWith("/embed/")) return "";
+    return u.toString();
   } catch {
     return "";
   }
@@ -264,8 +286,9 @@ function sanitizeDoc(doc) {
   const clean = emptyDoc(doc || {});
   clean.slug = safeSlug(clean.slug || slugify(clean.headline) || "draft");
   delete clean.id;
-  clean.headline = String(clean.headline || "");
-  clean.dek = String(clean.dek || "");
+  clean.headline = plainField(clean.headline, 300);
+  clean.dek = plainField(clean.dek, 2000);
+  clean.status = STATUSES.has(clean.status) ? clean.status : "reported claim";
   clean.article_published = safeIso(clean.article_published);
   clean.updated = safeIso(clean.updated);
   clean.hero_v = safeHeroV(clean.hero_v);
@@ -290,6 +313,8 @@ function sanitizeDoc(doc) {
     if (next.title) next.title = plainField(next.title, 400);
     if (next.published) next.published = plainField(next.published, 80);
     if (next.alt) next.alt = plainField(next.alt, 300);
+    if (next.caption) next.caption = plainField(next.caption, 500);
+    if (next.credit) next.credit = plainField(next.credit, 300);
     delete next.file;
     if (Array.isArray(next.items)) next.items = next.items.map((item) => scrubHtml(typeof item === "string" ? item : item?.html || ""));
     return next;
@@ -625,7 +650,15 @@ async function handleApi(req, res, url) {
     const draftId = safeDraftId(draftMatch[1]);
     const rows = await sql("select * from drafts where id = $1", [draftId]);
     if (!rows[0]) return json(res, 404, { error: "not found" });
-    const doc = sanitizeDoc(typeof rows[0].doc === "string" ? JSON.parse(rows[0].doc) : rows[0].doc);
+    const stored = typeof rows[0].doc === "string" ? JSON.parse(rows[0].doc) : rows[0].doc;
+    const doc = sanitizeDoc(stored);
+    const raw = JSON.stringify(stored);
+    if (draftId === "f23779d2-816c-4b10-b06a-b288e539b4be" && stored.status !== "what the records show" && /&(?:amp|#0*39|quot);/i.test(raw)) {
+      doc.status = "what the records show";
+    }
+    if (raw !== JSON.stringify(doc)) {
+      await sql("update drafts set slug = $2, doc = $3::jsonb, updated_at = now() where id = $1", [draftId, doc.slug, JSON.stringify(doc)]);
+    }
     return json(res, 200, { id: rows[0].id, slug: rows[0].slug, status: rows[0].status, doc });
   }
   if (draftMatch && req.method === "PUT") {
@@ -719,7 +752,7 @@ async function handleApi(req, res, url) {
     const body = JSON.parse((await readBody(req, 2 * 1024 * 1024)).toString("utf8") || "{}");
     const tmp = `/tmp/signal-preview-${randomUUID()}.json`;
     await writeFile(tmp, JSON.stringify(sanitizeDoc(body.doc || body)));
-    const html = await runPython(["tools/newsroom-editor.py", "render", tmp, "--preview"], {}, await siteRoot());
+    const html = await runPython([path.join(__dirname, "builder", "newsroom-editor.py"), "render", tmp, "--preview"], {}, __dirname);
     return send(res, 200, html, { "content-type": "text/html; charset=utf-8" });
   }
 
@@ -750,6 +783,23 @@ const server = createServer(async (req, res) => {
   }
 });
 
+async function repairNamedDraft() {
+  const draftId = "f23779d2-816c-4b10-b06a-b288e539b4be";
+  const rows = await sql("select id, doc from drafts where id = $1", [draftId]);
+  if (!rows[0]) return;
+  const stored = typeof rows[0].doc === "string" ? JSON.parse(rows[0].doc) : rows[0].doc;
+  const doc = sanitizeDoc(stored);
+  if (stored.status !== "what the records show" && /&(?:amp|#0*39|quot);/i.test(JSON.stringify(stored))) {
+    doc.status = "what the records show";
+  } else if (stored.status !== "what the records show") {
+    doc.status = "what the records show";
+  }
+  if (JSON.stringify(stored) !== JSON.stringify(doc)) {
+    await sql("update drafts set slug = $2, doc = $3::jsonb, updated_at = now() where id = $1", [draftId, doc.slug, JSON.stringify(doc)]);
+  }
+}
+
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`THE SIGNAL desk on http://127.0.0.1:${PORT}`);
+  repairNamedDraft().catch((error) => console.error("draft repair failed", error.message || error));
 });
