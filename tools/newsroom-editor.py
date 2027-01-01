@@ -444,10 +444,26 @@ def block_html(block, preview=False):
     return f"<p>{sanitize_html(block.get('html') or block.get('text') or '')}</p>"
 
 
+SUPPORT_LINE = "Supporting the site keeps it free."
+OLD_SUPPORT_LINES = {
+    "support the mission.",
+    "support my mission.",
+    "support the duck",
+    "support the duck.",
+}
+
+
+def is_support_line(html):
+    text = plain_text(html).strip()
+    return text == SUPPORT_LINE or text.lower() in OLD_SUPPORT_LINES
+
+
 def story_html(doc, preview=False):
     parts = []
     for block in doc.get("blocks") or []:
         parts.append(block_html(block, preview))
+    while parts and is_support_line(parts[-1]):
+        parts.pop()
     citations = doc.get("citations") or []
     has_source_heading = any(
         (b.get("type") in ("h2", "heading") and plain_text(b.get("html") or b.get("text") or "").lower() == "sources")
@@ -461,7 +477,7 @@ def story_html(doc, preview=False):
     parts.append(
         '<p>keep your eyes open, check the receipts and the timestamps before you accept a headline, and browse the full archive in the <a href="https://therubberduck.net/newsroom.html">THE SIGNAL newsroom</a>.</p>'
     )
-    parts.append("<p>support the mission.</p>")
+    parts.append(f"<p>{SUPPORT_LINE}</p>")
     return "\n".join(parts)
 
 
@@ -597,11 +613,11 @@ def render_article(doc, preview=False, asset_prefix="../../"):
 <p class="sig-status"><b>{e(status)}</b></p>
 {story_html(doc, preview)}
 </div>
-<aside class="ds-support" id="ds-support" aria-label="support the mission">
+<aside class="ds-support" id="ds-support" aria-label="Supporting the site keeps it free.">
   <img class="ds-support-coin" src="/assets/trd/img/mission-coin-320.webp?v=20261122a" width="56" height="56" alt="" decoding="async">
   <div class="ds-support-copy">
-    <p class="ds-support-p">support keeps this site and the record standing, so the mission continues.</p>
-    <a class="ds-support-go" href="https://buymeacoffee.com/re7l3hzgju" target="_blank" rel="noopener">support the mission</a>
+    <p class="ds-support-p">Supporting the site keeps it free.</p>
+    <a class="ds-support-go" href="https://buymeacoffee.com/re7l3hzgju" target="_blank" rel="noopener">Supporting the site keeps it free.</a>
   </div>
 </aside>
 <section class="dx-share" aria-label="Share this piece"><p class="dx-share-h">Share this dispatch <small>Front page · platforms below</small></p><div class="dx-share-row" data-share-id="{e(slug)}" data-share-page="{e(url)}" data-share-card="{e(img)}" data-share-label="Share {e(headline)}" data-share-text="{e(headline)} · The Rubber Duck™"></div></section><p class="after"><a href="{asset_prefix}newsroom.html">&lsaquo; Back to THE SIGNAL</a></p></article>
@@ -814,7 +830,7 @@ class StoryParser(HTMLParser):
             return
         if text.startswith("keep your eyes open, check the receipts"):
             return
-        if text == "support the mission.":
+        if text == SUPPORT_LINE or text.lower() in OLD_SUPPORT_LINES:
             return
         if tag == "p":
             self.blocks.append({"type": "p", "html": html})
