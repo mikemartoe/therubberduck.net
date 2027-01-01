@@ -182,7 +182,7 @@
     if (hasItem(key)) return false;
     var folder = opts.folder || defaultFolderForKind(kind);
     if (state.folders.indexOf(folder) === -1) state.folders.push(folder);
-    state.items.unshift({
+    var newItem = {
       id: String(id),
       key: key,
       kind: kind,
@@ -193,8 +193,10 @@
       tags: Array.isArray(opts.tags) ? opts.tags : [kind === 'drop' ? 'q-drop' : kind],
       note: opts.note || '',
       savedAt: Date.now()
-    });
+    };
+    state.items.unshift(newItem);
     persist();
+    pushItemToServer(newItem);
     toast('Saved to your Vault (' + folder + ')');
     return true;
   }
@@ -204,6 +206,7 @@
     state.items = state.items.filter(function (it) { return it.key !== key; });
     if (state.items.length !== before) {
       persist();
+      deleteItemOnServer(key);
       toast('Removed from Vault');
       return true;
     }
@@ -212,7 +215,7 @@
 
   function updateItem(key, patch) {
     for (var i = 0; i < state.items.length; i++) {
-      if (state.items[i].key === key) { Object.assign(state.items[i], patch); persist(); return state.items[i]; }
+      if (state.items[i].key === key) { Object.assign(state.items[i], patch); persist(); patchItemOnServer(key, patch); return state.items[i]; }
     }
     return null;
   }
@@ -220,7 +223,7 @@
   function addFolder(name) {
     var clean = String(name || '').trim().slice(0, 40);
     if (!clean) return false;
-    if (state.folders.indexOf(clean) === -1) { state.folders.push(clean); persist(); }
+    if (state.folders.indexOf(clean) === -1) { state.folders.push(clean); persist(); pushStateToServer(); }
     return true;
   }
 
@@ -236,6 +239,7 @@
       flagLearning(clean, 'Zero archive hits — queued for SI-Powered Stored Search to learn & add', true);
     } else {
       persist();
+      pushStateToServer();
     }
   }
 
@@ -247,9 +251,10 @@
     for (var i = 0; i < state.savedSearches.length; i++) {
       if (state.savedSearches[i].q.toLowerCase() === clean.toLowerCase()) { idx = i; break; }
     }
-    if (idx >= 0) { state.savedSearches.splice(idx, 1); persist(); toast('Removed stored search'); return false; }
+    if (idx >= 0) { state.savedSearches.splice(idx, 1); persist(); pushStateToServer(); toast('Removed stored search'); return false; }
     state.savedSearches.unshift({ q: clean, pinned: true, lastRun: Date.now() });
     persist();
+    pushStateToServer();
     toast('Saved to SI-Powered Stored Search');
     return true;
   }
@@ -274,6 +279,7 @@
       if (state.learningQueue.length > 30) state.learningQueue.length = 30;
     }
     persist();
+    pushStateToServer();
     if (!silent) toast('Queued for SI to learn: "' + clean + '"');
   }
 
