@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0C1020">
 <link rel="icon" href="/favicon-duck-white.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-duck-white-32.png">
-<link rel="stylesheet" href="/assets/trd/vault.css?v=20270101declutter">
+<link rel="stylesheet" href="/assets/trd/vault.css?v=20270101freedl">
 <style>
   .pl-bar{background:#0B1022;border-bottom:1px solid rgba(227,168,43,.28)}
   .pl-in{max-width:1140px;margin:0 auto;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
@@ -82,8 +82,8 @@
   <div id="vl-root"></div>
 </main>
 
-<script src="/assets/trd/plans-config.js?v=20270101declutter"></script>
-<script src="/assets/trd/vault.js?v=20270101declutter"></script>
+<script src="/assets/trd/plans-config.js?v=20270101freedl"></script>
+<script src="/assets/trd/vault.js?v=20270101freedl"></script>
 <script src="/assets/trd/site-chrome.js?v=20270101fp3" defer data-trd-keep></script>
 <script>
 (function () {
@@ -129,7 +129,6 @@
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = 'rubber-duck-vault.md';
-    if (!window.trdVault || !window.trdVault.allowDownload(document.getElementById('vl-export-btn'))) return;
     a.click();
   }
 

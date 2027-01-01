@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0C1020">
 <link rel="icon" href="/favicon-duck-white.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-duck-white-32.png">
-<link rel="stylesheet" href="/assets/trd/vault.css?v=20270101declutter">
+<link rel="stylesheet" href="/assets/trd/vault.css?v=20270101freedl">
 <style>
   .pl-bar{background:#0B1022;border-bottom:1px solid rgba(227,168,43,.28)}
   .pl-in{max-width:1140px;margin:0 auto;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
@@ -77,8 +77,8 @@
   .pl-dates{padding:10px 12px;border-radius:10px;background:rgba(227,168,43,.1);border:1px solid rgba(227,168,43,.32);font-size:12.5px;color:#F4E9CF;line-height:1.5}
   @media (max-width:860px){.pl-hero,.pl-grid,.pl-steps{grid-template-columns:1fr}}
 
-.pl-list .pl-download-perk { display:block; list-style:none; margin:0 0 12px; padding:12px 14px; border:1px solid #E3A82B; border-radius:10px; background:linear-gradient(120deg,rgba(227,168,43,.24),rgba(227,168,43,.08)); color:#FFE49B; font-size:17px; font-weight:800; line-height:1.3; }
-.pl-list .pl-download-perk::before { display:none; }
+.pl-list .pl-headline-perk { display:block; list-style:none; margin:0 0 12px; padding:12px 14px; border:1px solid #E3A82B; border-radius:10px; background:linear-gradient(120deg,rgba(227,168,43,.24),rgba(227,168,43,.08)); color:#FFE49B; font-size:17px; font-weight:800; line-height:1.3; }
+.pl-list .pl-headline-perk::before { display:none; }
 </style>
 </head>
 <body class="trd-plans-page">
@@ -105,8 +105,8 @@
   <section class="pl-hero">
     <div>
       <span class="trd-si-badge"><span class="trd-si-dot"></span>SI-Powered Stored Search</span>
-      <h1>Your Personal Vault, Exchange Access &amp; SI-Powered Stored Search</h1>
-      <p>Save Q Drop Ledger drops, memes, videos, and Executive Orders into your own password-protected research repository. Personalize the site with custom Navy &amp; Gold skins, unlock full Exchange trading with no invite code, and let Superintelligence remember your searches.</p>
+      <h1>Your Vault. Your Search. Your Site.</h1>
+      <p>Keep drops, memes, videos, and Executive Orders in your own password-protected Vault. Let SI-Powered Stored Search remember your past searches. Stack your cassette tapes your way, choose your skins and settings, and join The Exchange. Viewing, downloading, and sharing stay free for everyone.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
         <a href="#tiers" class="pl-cta" style="width:auto;padding:12px 22px;text-decoration:none">Start my free 30 days</a>
         <a href="/vault/" class="pl-free-link">Preview the Vault UI</a>
@@ -138,7 +138,7 @@
       <div class="pl-step">
         <span class="pl-step-day">Day 1 &middot; $0 Today</span>
         <h3>Card up front, zero invite code</h3>
-        <p>Enter your card via Stripe to verify your account &mdash; no Exchange invite code required. Get instant access to your Vault, Exchange, skins, and SI-Powered Stored Search.</p>
+        <p>Enter your card via Stripe to verify your account &mdash; no Exchange invite code required. Get instant access to your Vault, SI-Powered Stored Search, cassette order, skins, settings, and The Exchange.</p>
       </div>
       <div class="pl-step">
         <span class="pl-step-day">Day 25 &middot; Reminder</span>
@@ -161,7 +161,7 @@
   </section>
 
   <section class="pl-free-box">
-    <p><strong>Support the site, keep it free:</strong> Every broadcast, every Q Drop Ledger drop, and every room stays 100% free to browse. Subscriber tiers power your private Vault, Exchange access, and SI-Powered Stored Search.</p>
+    <p><strong>Support the site, keep it free:</strong> Every broadcast, every Q Drop Ledger drop, and every room stays 100% free to view, download, and share. Subscribers get a private Vault, SI-Powered Stored Search, their own cassette order, skins and settings, and The Exchange.</p>
     <a class="pl-free-link" href="/">Browse free &rarr;</a>
   </section>
 </main>
@@ -177,7 +177,7 @@
     <form class="pl-form" id="pl-m-form">
       <fieldset class="pl-offer-choice" id="pl-offer-choice">
         <legend>Choose your free offer</legend>
-        <label id="pl-founding-option"><input type="radio" name="pl-offer" value="founding"> <span><b>Founding Member — 12 months free</b><small>Card on file. No charge for 12 months.</small></span></label>
+        <label id="pl-founding-option"><input type="radio" name="pl-offer" value="founding"> <span><b>Founding Member — 12 months free</b><small id="pl-founding-cutoff">Spots close Jan 15, 2027. Card on file. No charge for 12 months.</small></span></label>
         <label><input type="radio" name="pl-offer" value="standard"> <span><b>30-day free trial</b><small>Card on file. No charge for 30 days.</small></span></label>
       </fieldset>
       <div class="pl-field">
@@ -202,8 +202,8 @@
   </div>
 </dialog>
 
-<script src="/assets/trd/plans-config.js?v=20270101declutter"></script>
-<script src="/assets/trd/vault.js?v=20270101declutter"></script>
+<script src="/assets/trd/plans-config.js?v=20270101freedl"></script>
+<script src="/assets/trd/vault.js?v=20270101freedl"></script>
 <script src="/assets/trd/site-chrome.js?v=20270101fp3" defer data-trd-keep></script>
 <script>
 (function () {
@@ -236,7 +236,7 @@
           '<p class="pl-card-tag">' + t.tagline + '</p>' +
           '<div class="pl-price-row"><span class="pl-price">' + price + '</span><span class="pl-cadence">' + cadence + '</span></div>' +
           '<p class="pl-subprice">' + sub + '</p>' +
-          '<ul class="pl-list">' + t.features.map(function (f, i) { return i === 0 ? '<li class="pl-download-perk"><span>' + f + '</span></li>' : '<li>' + f + '</li>'; }).join('') + '</ul>' +
+          '<ul class="pl-list">' + t.features.map(function (f, i) { return i === 0 ? '<li class="pl-headline-perk"><span>' + f + '</span></li>' : '<li>' + f + '</li>'; }).join('') + '</ul>' +
           ((window.TRD_PLANS_CONFIG.foundingOpen && window.TRD_PLANS_CONFIG.foundingOpen())
             ? '<button type="button" class="pl-cta" data-founding-tier="' + t.id + '">Claim 12 free months</button>' : '') +
           '<button type="button" class="' + ((window.TRD_PLANS_CONFIG.foundingOpen && window.TRD_PLANS_CONFIG.foundingOpen()) ? 'pl-secondary-trial' : 'pl-cta') + '" data-start-tier="' + t.id + '">Start my free 30 days</button>' +
@@ -271,6 +271,7 @@
   function updateCheckout() {
     if (!chosenTier) return;
     var founding = selectedOffer() === 'founding';
+    document.getElementById('pl-founding-cutoff').textContent = 'Spots close ' + window.TRD_PLANS_CONFIG.foundingMember.cutoffLabel + '. Card on file. No charge for 12 months.';
     var price = billing === 'annual' ? (chosenTier.annualPrice + '/year') : (chosenTier.monthlyPrice + '/month');
     var now = Date.now();
     var end = new Date(now);
@@ -287,7 +288,7 @@
       (founding ? 'Your first 12 months are free. ' : '') + 'Automatically charged ' + price + ' on ' + fmtDate(endMs) + ' unless you cancel before then.';
     document.getElementById('pl-m-dates').innerHTML =
       '<strong>' + (founding ? 'Founding Member Schedule:' : 'Trial Schedule:') + '</strong><br>' +
-      '&bull; <b>Today (' + fmtDate(now) + '):</b> $0 charged &mdash; Vault, Exchange &amp; SI-Powered Stored Search unlocked<br>' +
+      '&bull; <b>Today (' + fmtDate(now) + '):</b> $0 charged &mdash; Vault, SI-Powered Stored Search, cassette order, skins, settings &amp; The Exchange unlocked<br>' +
       '&bull; <b>' + (founding ? '5 days before billing' : 'Day 25') + ' (' + fmtDate(endMs - 5 * 864e5) + '):</b> Reminder email &mdash; cancel free before your first charge<br>' +
       '&bull; <b>' + (founding ? 'After 12 months' : 'Day 30') + ' (' + fmtDate(endMs) + '):</b> Automatic Stripe charge of ' + price;
     document.getElementById('pl-email-label').textContent = founding ? 'Email (for reminder before your first charge)' : 'Email (for Day 25 trial reminder)';

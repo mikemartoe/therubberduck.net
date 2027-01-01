@@ -124,12 +124,6 @@
           say(H[p === 'ig' ? 'igShare' : 'tiktokShare']); return;
         }
       }
-      var subscriber = false;
-      try { subscriber = !!(JSON.parse(localStorage.getItem('trd-vault-v1') || 'null') || {}).account; } catch (e) {}
-      if (!subscriber) {
-        say(H[p === 'ig' ? 'igShare' : 'tiktokShare']);
-        return;
-      }
       (blob ? Promise.resolve(blob) : fetchBlob(pic)).then(function (bb) { saveBlob(bb, name); }, function () { W.open(pic, '_blank', 'noopener'); });
       say(H[p]);
     });

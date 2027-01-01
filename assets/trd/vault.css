@@ -500,8 +500,7 @@ body:not(.trd-vault-subscriber) .trd-vault-pill,
 body:not(.trd-vault-subscriber) .trd-vdrawer,
 .trd-vault-pill[hidden] { display: none !important; }
 
-#trd-welcome-dlg .trd-wlc-download { padding:6px 9px; border:1px solid rgba(227,168,43,.65); border-radius:8px; background:rgba(227,168,43,.14); color:#FFE49B; font-weight:700; }
-.trd-download-lock { display:inline-block; min-width: min(220px, 100%); }
+#trd-welcome-dlg .trd-wlc-headline { padding:6px 9px; border:1px solid rgba(227,168,43,.65); border-radius:8px; background:rgba(227,168,43,.14); color:#FFE49B; font-weight:700; }
 
 .trd-founding-banner { box-sizing:border-box; margin:0 0 14px; padding:14px 16px; border:1px solid #E3A82B; border-radius:12px; background:linear-gradient(120deg,#17244B,#0C1430); color:#FFF9EB; font:500 14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; text-align:left; }
 .trd-founding-badge { display:inline-block; margin:0 6px 6px 0; padding:4px 10px; border-radius:999px; background:linear-gradient(180deg,#F3C24F,#D99B1E); color:#0B1020; font-size:12px; font-weight:800; }

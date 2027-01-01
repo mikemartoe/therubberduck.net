@@ -4,10 +4,10 @@
   'use strict';
   W.TRD_PLANS_CONFIG = {
     foundingMember: {
-      /* Set cutoff to the confirmed launch date (YYYY-MM-DD) or an ISO date and time.
-         A date-only cutoff remains open through the end of launch day, US Eastern time. */
-      cutoff: null,
-      cutoffLabel: 'launch day [date to be confirmed]',
+      /* Confirmed Founding Member cutoff: Jan 15, 2027.
+         Open through the end of January 15, 2027, US Eastern time. */
+      cutoff: '2027-01-15',
+      cutoffLabel: 'Jan 15, 2027',
       reminderDaysBefore: 5,
       source: 'https://therubberduck78.substack.com/p/therubberducknet-free-year-on-the'
     },
@@ -36,12 +36,12 @@
         featuredListings: false,
         storageLabel: 'Standard Vault storage (up to 1,000 saved items)',
         features: [
-          'Watermark-free downloads of every document, video and meme',
-          'Password-protected Personal Vault — save Q Drop Ledger drops, memes, videos, Executive Orders & pages',
-          'Folders, custom tags, private research notes, interactive site skins & display settings',
-          'Full Exchange membership — buy, sell & private messages (card up front replaces invite code)',
-          'SI-Powered Stored Search — remembers your prior searches while logged in and learns what it could not find'
-        ]
+          'Your own password-protected Vault — save drops, memes, videos & EOs',
+          'SI-Powered Stored Search — remembers your past searches so you can pick up where you left off',
+          'Stack the cassette tapes in your own order and save it',
+          'Custom skins & settings to make the site yours',
+          'The Exchange — full membership to buy, sell & send private messages',
+      ]
       },
       {
         id: 'vault-1999',
@@ -60,12 +60,11 @@
         featuredListings: true,
         storageLabel: 'Expanded Vault storage + research exports',
         features: [
-          'Watermark-free downloads of every document, video and meme',
-          'Everything in Vault + Exchange ($9.99/mo or $99/yr)',
+          'Everything in Vault + Exchange ($9.99/mo or $99/yr): your password-protected Vault, SI-Powered Stored Search, cassette order, skins, settings & The Exchange',
           'Unlimited SI-Powered Stored Searches & full cross-room search recall',
           'More Vault storage for deep investigations, plus Markdown & JSON research exports',
           'Featured Exchange listings — priority placement across Swap Shop & Exchange'
-        ]
+      ]
       }
     ]
   };
@@ -96,7 +95,7 @@
     return '<div class="trd-founding-banner' + (compact ? ' is-compact' : '') + '">' +
       '<span class="trd-founding-badge">★ Founding Member</span> ' +
       (open
-        ? '<strong>Founding Member spots close on launch day</strong><span class="trd-founding-date">Cutoff: ' + label + '.</span>' +
+        ? '<strong>Founding Member spots close <span style="white-space:nowrap">' + label + '</span></strong>' +
           '<p>Put a card on file. Nothing is charged for 12 months. We remind you 5 days before your first charge, and you can cancel anytime before it. Anyone joining later gets the 30-day trial.</p>'
         : '<strong>Founding Member spots are closed.</strong><p>New members can start with the free 30-day trial.</p>') +
       '<p class="trd-founding-original">The <a href="' + f.source + '" target="_blank" rel="noopener">December 28 Substack gift</a> still stands: everyone who read that post gets their first year on The Exchange free when it opens, with no card required.</p>' +
