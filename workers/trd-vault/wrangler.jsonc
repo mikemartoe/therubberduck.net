@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "trd-vault-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "trd-vault-db",
+      "database_id": "71b204a7-1f34-43ba-a31d-f26e14f325fa"
+    }
+  ],
+  "triggers": {
+    "crons": ["0 14 * * *"]
+  },
+  "vars": {
+    "FOUNDING_CUTOFF": "2027-01-15",
+    "STRIPE_PRICE_VAULT_999_MONTHLY": "price_1UtFJjGC9fEXRvQSmKpMJzsi",
+    "STRIPE_PRICE_VAULT_999_ANNUAL": "price_1UtFJkGC9fEXRvQSG4e0SOG4",
+    "STRIPE_PRICE_VAULT_1999_MONTHLY": "price_1UtFJlGC9fEXRvQSkRBqgjpY",
+    "STRIPE_PRICE_VAULT_1999_ANNUAL": "price_1UtFJmGC9fEXRvQSli76pbFa",
+    "STRIPE_PRICE_GRANDFATHERED_5": "price_1UtFJmGC9fEXRvQSB4zQGI37"
+  }
+}

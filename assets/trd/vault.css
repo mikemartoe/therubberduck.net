@@ -524,3 +524,8 @@ body:not(.trd-vault-subscriber) .trd-vdrawer,
 dialog#pl-stripe-dlg { max-height:calc(100dvh - 20px); overflow:auto; }
 
 .trd-founding-banner:not(.is-compact) strong { display:block; }
+
+.trd-always-free-note { margin:6px 0 0; padding:6px 9px; border-left:3px solid #E3A82B; border-radius:4px; background:rgba(227,168,43,.1); color:#FFF3CC; font-size:12px; line-height:1.38; font-weight:600; }
+.pl-card-free-note { margin:0 0 12px; padding:7px 10px; border-left:3px solid #E3A82B; border-radius:6px; background:rgba(227,168,43,.09); color:#F7E8BC; font-size:12px; line-height:1.38; font-weight:600; }
+.pl-si-checkout-pop { padding:10px 12px; border:1px solid #E3A82B; border-radius:10px; background:linear-gradient(120deg,rgba(227,168,43,.22),rgba(12,20,48,.85)); color:#FFE49B; font-size:13px; line-height:1.4; }
+.pl-si-checkout-pop strong { display:block; font-size:14px; color:#FFF4C8; margin-bottom:2px; }

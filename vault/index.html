@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0C1020">
 <link rel="icon" href="/favicon-duck-white.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-duck-white-32.png">
-<link rel="stylesheet" href="/assets/trd/vault.css?v=20270101freedl">
+<link rel="stylesheet" href="/assets/trd/vault.css?v=20270101live">
 <style>
   .pl-bar{background:#0B1022;border-bottom:1px solid rgba(227,168,43,.28)}
   .pl-in{max-width:1140px;margin:0 auto;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
@@ -75,15 +75,15 @@
 
 <main class="vl-wrap">
   <div class="vl-banner">
-    <span><strong>PREVIEW MODE:</strong> Password lock, saved vault items, skins &amp; SI-Powered Stored Search are stored locally on this device.</span>
-    <a href="/plans/" style="color:#FFD97D;font-weight:700">View Plans ($9.99 &middot; $19.99/mo) &rarr;</a>
+    <span><strong>REAL SERVER PREVIEW:</strong> Your account, Vault, skins, cassette order &amp; SI-Powered Stored Search sync to Cloudflare D1. <em>Site is always free, no paywalls.</em></span>
+    <a href="/plans/" style="color:#FFD97D;font-weight:700">View Plans ($9.99 &middot; $19.99/mo &middot; site always free) &rarr;</a>
   </div>
 
   <div id="vl-root"></div>
 </main>
 
-<script src="/assets/trd/plans-config.js?v=20270101freedl"></script>
-<script src="/assets/trd/vault.js?v=20270101freedl"></script>
+<script src="/assets/trd/plans-config.js?v=20270101live"></script>
+<script src="/assets/trd/vault.js?v=20270101live"></script>
 <script src="/assets/trd/site-chrome.js?v=20270101fp3" defer data-trd-keep></script>
 <script>
 (function () {
@@ -163,7 +163,7 @@
     var tier = acc ? V.tierMeta(acc.tierId, acc.billing) : null;
     var trialLine = acc
       ? (esc(acc.handle) + ' · ' + esc(tier.name) + ' (' + esc(tier.priceLabel) + ') · 30-day free trial active (Day 25 reminder ' + fmtDate(acc.day25ReminderAt) + ')')
-      : 'Preview Guest — create a password-protected account on /plans/ or below to lock your Vault.';
+      : 'Not signed in — sign in below to sync your Vault, cassette order, skins, and SI-Powered Stored Search across devices. The site is always free with no paywalls — only premium tools cost money because they cost money to run.';
 
     if (acc && acc.foundingMember) {
       trialLine = '★ Founding Member · ' + esc(acc.handle) + ' · ' + esc(tier.name) + ' (' + esc(tier.priceLabel) + ') · 12 months free. ' +
@@ -179,12 +179,25 @@
           '<p>' + trialLine + '</p>' +
         '</div>' +
         '<div class="vl-head-actions">' +
-          (!acc ? '<a class="vl-btn vl-btn-gold" href="/plans/">Start Free 30 Days</a>' : '<button type="button" class="vl-btn" id="vl-lock-btn">&#128274; Lock Vault</button>') +
+          (!acc ? '<a class="vl-btn vl-btn-gold" href="/plans/">Claim 12 Free Months</a>' : '<button type="button" class="vl-btn" id="vl-lock-btn">&#128274; Lock Vault</button><button type="button" class="vl-btn" id="vl-logout-btn">Sign Out</button>') +
           (st.items.length === 0 ? '<button type="button" class="vl-btn" id="vl-sample-btn">+ Load Sample Items</button>' : '') +
           (acc && acc.foundingMember && !acc.cancelAtPeriodEnd && Date.now() < acc.firstChargeAt ? '<button type="button" class="vl-btn" id="vl-cancel-founding">Cancel before first charge</button>' : '') +
           (tier && tier.siUnlimited ? '<button type="button" class="vl-btn" id="vl-export-btn">Export Markdown</button>' : '') +
         '</div>' +
       '</section>' +
+      (!acc ? (
+        '<section class="vl-panel" style="margin-bottom:18px;border:1px solid rgba(227,168,43,.45);border-radius:14px;padding:18px;background:#111936">' +
+          '<h2 style="margin:0 0 6px;font-family:Cinzel,Georgia,serif;color:#FFF9EB;font-size:19px">Sign in to Your Research Vault &amp; SI-Powered Stored Search</h2>' +
+          '<p style="margin:0 0 12px;color:#C9B996;font-size:13.5px">Access your saved drops, memes, videos, Executive Orders, cassette tape order, skins, and search memory on any device. <strong style="color:#FFE49B">Site is always free, no paywalls.</strong></p>' +
+          '<form id="vl-login-form" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">' +
+            '<input class="vl-input" id="vl-login-email" type="email" required placeholder="Email address" style="flex:1 1 200px">' +
+            '<input class="vl-input" id="vl-login-pw" type="password" required placeholder="Password" style="flex:1 1 160px">' +
+            '<button type="submit" class="vl-btn vl-btn-gold">Sign In</button>' +
+            '<a class="vl-btn" href="/plans/">Create Account &amp; Start Free</a>' +
+          '</form>' +
+          '<p id="vl-login-err" style="color:#ff8a8a;font-size:13px;margin:8px 0 0" hidden></p>' +
+        '</section>'
+      ) : '') +
       '<div class="vl-tabs" role="tablist">' +
         '<button type="button" class="vl-tab" data-tab="vault" aria-selected="' + (activeTab === 'vault') + '">My Vault (' + st.items.length + ')</button>' +
         '<button type="button" class="vl-tab" data-tab="si" aria-selected="' + (activeTab === 'si') + '">SI-Powered Stored Search (' + st.savedSearches.length + ')</button>' +
@@ -341,7 +354,25 @@
     if (sampBtn) sampBtn.addEventListener('click', loadSamples);
     var cancelFounding = document.getElementById('vl-cancel-founding');
     if (cancelFounding) cancelFounding.addEventListener('click', function () {
-      if (V.cancelFoundingRenewal()) render();
+      V.cancelSubscription().then(function () { render(); }).catch(function () {
+        if (V.cancelFoundingRenewal()) render();
+      });
+    });
+    var logoutBtn = document.getElementById('vl-logout-btn');
+    if (logoutBtn) logoutBtn.addEventListener('click', function () {
+      V.logout().then(function () { render(); });
+    });
+    var loginForm = document.getElementById('vl-login-form');
+    if (loginForm) loginForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var errEl = document.getElementById('vl-login-err');
+      if (errEl) errEl.hidden = true;
+      V.login({
+        email: document.getElementById('vl-login-email').value,
+        password: document.getElementById('vl-login-pw').value
+      }).then(function () { render(); }).catch(function (err) {
+        if (errEl) { errEl.textContent = (err && err.message) || 'Sign in failed.'; errEl.hidden = false; }
+      });
     });
     var expBtn = document.getElementById('vl-export-btn');
     if (expBtn) expBtn.addEventListener('click', function () { exportMarkdown(st); });
@@ -404,6 +435,7 @@
   }
 
   if (location.hash === '#stack-my-tapes') activeTab = 'settings';
+  if (window.trdVault && window.trdVault.onSync) window.trdVault.onSync(render);
   render();
 })();
 </script>

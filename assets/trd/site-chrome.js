@@ -28,8 +28,8 @@
   var onAppHome = path === '/app/' || path === '/app' || path === '/app/index.html';
   var swap = /^\/swap-shop(\/|$)/.test(path);
   if (!swap && !W.trdVault && !D.querySelector('script[src*="/assets/trd/vault.js"]')) {
-    var vc = D.createElement('script'); vc.src = '/assets/trd/plans-config.js?v=20270101freedl'; vc.defer = true; vc.setAttribute('data-trd-keep', ''); (D.head || D.documentElement).appendChild(vc);
-    var vj = D.createElement('script'); vj.src = '/assets/trd/vault.js?v=20270101freedl'; vj.defer = true; vj.setAttribute('data-trd-keep', ''); (D.head || D.documentElement).appendChild(vj);
+    var vc = D.createElement('script'); vc.src = '/assets/trd/plans-config.js?v=20270101live'; vc.defer = true; vc.setAttribute('data-trd-keep', ''); (D.head || D.documentElement).appendChild(vc);
+    var vj = D.createElement('script'); vj.src = '/assets/trd/vault.js?v=20270101live'; vj.defer = true; vj.setAttribute('data-trd-keep', ''); (D.head || D.documentElement).appendChild(vj);
   }
 
   function ss(k, v) {

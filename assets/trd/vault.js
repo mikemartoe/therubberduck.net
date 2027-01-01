@@ -10,7 +10,7 @@
   var isSwap = /^\/swap-shop(\/|$)/.test(path);
   var LS_STATE = 'trd-vault-v1';
   var LS_WELCOME = 'trd-welcome-choice';
-  var CSS_HREF = '/assets/trd/vault.css?v=20270101freedl';
+  var CSS_HREF = '/assets/trd/vault.css?v=20270101live';
 
   if (!isSwap && !D.querySelector('link[href*="/assets/trd/vault.css"]')) {
     var lk = D.createElement('link');
@@ -153,8 +153,12 @@
     } catch (e) { return !!state.account; }
   }
   function lockHtml(kind) {
-    return '<span aria-hidden="true">🔒 </span>' + (kind === 'search' ? 'Search history is for subscribers.' : 'Vault is for subscribers.') +
-      ' <a href="/plans/">Start your free 30 days.</a>';
+    var msg = kind === 'search'
+      ? 'SI-Powered Stored Search (memory for your past searches) is a subscriber tool.'
+      : 'Personal Vault is a subscriber tool.';
+    return '<span aria-hidden="true">🔒 </span>' + msg +
+      ' The site is always free with no paywalls — only premium tools cost money to run. ' +
+      '<a href="/plans/">See plans</a>';
   }
   function inlineLock(button) {
     var next = button.nextElementSibling;
@@ -367,31 +371,29 @@
             '</div>' +
           '</div>' +
           '<div class="trd-wlc-body">' +
-            '<span class="trd-si-badge"><span class="trd-si-dot"></span>SI-Powered Stored Search &middot; Preview</span>' +
-            '<h2 class="trd-wlc-title" id="trd-wlc-h">How would you like to explore?</h2>' +
-            '<p class="trd-wlc-lead">Browse, stream, download &amp; share free. Or ' +
-            (W.TRD_PLANS_CONFIG && W.TRD_PLANS_CONFIG.foundingOpen && W.TRD_PLANS_CONFIG.foundingOpen() ? 'claim 12 free months as a Founding Member' : 'try a subscriber account free for 30 days') + ' &mdash; no invite code needed.</p>' +
+            '<span class="trd-si-badge"><span class="trd-si-dot"></span>SI-Powered Stored Search &middot; Superintelligence + Memory</span>' +
+            '<h2 class="trd-wlc-title" id="trd-wlc-h">Meet SI-Powered Stored Search</h2>' +
+            '<p class="trd-wlc-lead">The site is always free with no paywalls — only premium tools cost money because they cost money to run.</p>' +
             (W.TRD_PLANS_CONFIG && W.TRD_PLANS_CONFIG.foundingHtml ? W.TRD_PLANS_CONFIG.foundingHtml(true) : '') +
             '<ul class="trd-wlc-perks">' +
-              '<li class="trd-wlc-headline"><span>Your own password-protected Vault for drops, memes, videos &amp; EOs</span></li>' +
-              '<li><span><b>SI-Powered Stored Search</b> remembers your past searches</span></li>' +
-              '<li>Stack your cassette tapes in your own order</li>' +
-              '<li>Make the site yours with custom skins &amp; settings</li>' +
-              '<li>Join The Exchange to buy, sell &amp; trade</li>' +
+              '<li class="trd-wlc-headline"><span><b>SI-Powered Stored Search</b> — remembers your past searches, picks up where you left off, and learns what it couldn&#39;t find</span></li>' +
+              '<li>Your own password-protected Vault for drops, memes, videos &amp; Executive Orders</li>' +
+              '<li>Stack your cassette tapes in your own order, plus custom Navy &amp; Gold skins &amp; settings</li>' +
+              '<li>Join The Exchange to buy, sell &amp; trade with no invite code</li>' +
             '</ul>' +
             '<div class="trd-wlc-actions">' +
               '<a class="trd-wlc-btn trd-wlc-btn-primary" href="/plans/" data-wlc="trial">' +
                 '<span>' + (W.TRD_PLANS_CONFIG && W.TRD_PLANS_CONFIG.foundingOpen && W.TRD_PLANS_CONFIG.foundingOpen() ? 'Claim my 12 free months' : 'Start my free 30 days') + '</span>' +
-                '<small>Personal Vault, cassette order, skins, settings &amp; The Exchange</small>' +
+                '<small>SI-Powered Stored Search, Personal Vault, cassette order, skins &amp; The Exchange</small>' +
               '</a>' +
               '<button type="button" class="trd-wlc-btn trd-wlc-btn-free" data-wlc="free">' +
                 '<span>Browse free</span>' +
-                '<small>Jump straight in &mdash; Support the site, keep it free</small>' +
+                '<small>Always free, no paywalls &mdash; Support the site, keep it free</small>' +
               '</button>' +
               "<div class=\"trd-wlc-mail\"><form id=\"trd-welcome-email-form\" novalidate><label for=\"trd-welcome-email\">Get THE SIGNAL free by email. <small>(optional)</small></label><div class=\"trd-wlc-mail-row\"><input id=\"trd-welcome-email\" type=\"email\" name=\"email\" autocomplete=\"email\" inputmode=\"email\" placeholder=\"Your email address\" required><button type=\"submit\">Send me emails</button></div><p class=\"trd-wlc-mail-err\" role=\"status\" hidden></p></form><div class=\"trd-wlc-mail-ok\" role=\"status\" hidden></div></div>" +
             '</div>' +
             '<div class="trd-wlc-foot">' +
-              '<span>We remember your choice and won\'t nag you again.</span>' +
+              '<span>Site is always free, no paywalls. Only premium tools cost money to run.</span>' +
               '<a href="/plans/" data-wlc="plans">See plans ($9.99 &middot; $19.99/mo or save yearly)</a>' +
             '</div>' +
           '</div>' +
@@ -760,7 +762,7 @@
       supportBar = D.createElement('aside');
       supportBar.id = 'trd-support-bar';
       supportBar.setAttribute('aria-label', 'Support the site');
-      supportBar.innerHTML = '<p><span>Supporting the site keeps it free.</span> <a href="/plans/">' + (W.TRD_PLANS_CONFIG && W.TRD_PLANS_CONFIG.foundingOpen && W.TRD_PLANS_CONFIG.foundingOpen() ? 'Get your Vault free for 12 months.' : 'Try the Vault free for 30 days.') + '</a></p>' +
+      supportBar.innerHTML = '<p><span>The site is always free — no paywalls. Only premium tools cost money to run.</span> <a href="/plans/">' + (W.TRD_PLANS_CONFIG && W.TRD_PLANS_CONFIG.foundingOpen && W.TRD_PLANS_CONFIG.foundingOpen() ? 'Get SI-Powered Stored Search free for 12 months.' : 'Try SI-Powered Stored Search free for 30 days.') + '</a></p>' +
         '<button type="button" aria-label="Dismiss for 7 days" title="Dismiss for 7 days">&times;</button>';
       supportBar.querySelector('button').addEventListener('click', function () {
         barDismissedMemory = Date.now();
@@ -858,7 +860,147 @@
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot);
   else boot();
 
+
+  /* ---- Real Server Backend Sync (/api/vault/* on Cloudflare D1) ---- */
+  var syncListeners = [];
+  var serverSynced = false;
+  var stateSyncTimer = null;
+
+  function apiFetch(endpoint, opts) {
+    opts = opts || {};
+    var headers = Object.assign({ 'content-type': 'application/json' }, opts.headers || {});
+    return fetch('/api/vault' + endpoint, {
+      method: opts.method || 'GET',
+      credentials: 'same-origin',
+      headers: headers,
+      body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok) {
+          var err = new Error(data.error || ('Request failed (' + res.status + ')'));
+          err.status = res.status;
+          err.data = data;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  function applyServerPayload(data) {
+    if (!data || !data.member) {
+      if (state.account) {
+        state.account = null;
+        persist();
+      }
+      serverSynced = true;
+      notifySync();
+      return null;
+    }
+    state.account = Object.assign({}, data.member, { locked: false });
+    if (Array.isArray(data.items)) state.items = data.items;
+    if (Array.isArray(data.folders) && data.folders.length) state.folders = data.folders;
+    if (data.settings && typeof data.settings === 'object') {
+      state.settings = Object.assign({}, state.settings, data.settings);
+    }
+    if (Array.isArray(data.searchHistory)) state.searchHistory = data.searchHistory;
+    if (Array.isArray(data.savedSearches)) state.savedSearches = data.savedSearches;
+    if (Array.isArray(data.learningQueue)) state.learningQueue = data.learningQueue;
+    serverSynced = true;
+    persist();
+    applySettings();
+    syncButtons();
+    if (typeof refreshPromotions === 'function') refreshPromotions();
+    notifySync();
+    return state.account;
+  }
+
+  function notifySync() {
+    syncListeners.forEach(function (fn) { try { fn(state); } catch (e) {} });
+  }
+
+  function syncFromServer() {
+    return apiFetch('/me').then(applyServerPayload).catch(function () {
+      serverSynced = true;
+      notifySync();
+      return null;
+    });
+  }
+
+  function pushStateToServer() {
+    if (!state.account || !state.account.id) return;
+    clearTimeout(stateSyncTimer);
+    stateSyncTimer = setTimeout(function () {
+      apiFetch('/state', {
+        method: 'PUT',
+        body: {
+          folders: state.folders,
+          settings: state.settings,
+          searchHistory: state.searchHistory,
+          savedSearches: state.savedSearches,
+          learningQueue: state.learningQueue
+        }
+      }).catch(function () {});
+    }, 250);
+  }
+
+  function pushItemToServer(it) {
+    if (!state.account || !state.account.id || !it) return;
+    apiFetch('/items', { method: 'POST', body: it }).catch(function () {});
+  }
+
+  function patchItemOnServer(key, patch) {
+    if (!state.account || !state.account.id || !key) return;
+    apiFetch('/items/' + encodeURIComponent(key), { method: 'PATCH', body: patch }).catch(function () {});
+  }
+
+  function deleteItemOnServer(key) {
+    if (!state.account || !state.account.id || !key) return;
+    apiFetch('/items/' + encodeURIComponent(key), { method: 'DELETE' }).catch(function () {});
+  }
+
+  syncFromServer();
+
   W.trdVault = {
+    syncFromServer: syncFromServer,
+    onSync: function (fn) { if (typeof fn === 'function') syncListeners.push(fn); },
+    signup: function (opts) {
+      return apiFetch('/auth/signup', { method: 'POST', body: opts }).then(applyServerPayload);
+    },
+    login: function (opts) {
+      return apiFetch('/auth/login', { method: 'POST', body: opts }).then(applyServerPayload);
+    },
+    logout: function () {
+      return apiFetch('/auth/logout', { method: 'POST' }).then(function () {
+        state.account = null;
+        state.items = [];
+        state.searchHistory = [];
+        state.savedSearches = [];
+        state.learningQueue = [];
+        persist();
+        if (typeof refreshPromotions === 'function') refreshPromotions();
+        notifySync();
+      });
+    },
+    startCheckout: function (opts) {
+      return apiFetch('/checkout', { method: 'POST', body: opts }).then(function (data) {
+        if (data && data.member) applyServerPayload(data);
+        return data;
+      });
+    },
+    cancelSubscription: function () {
+      return apiFetch('/subscription/cancel', { method: 'POST' }).then(function (data) {
+        if (data && data.member && state.account) {
+          Object.assign(state.account, data.member);
+          persist();
+          notifySync();
+        }
+        return data;
+      });
+    },
+    claimExchangeGift: function (opts) {
+      return apiFetch('/exchange-gift', { method: 'POST', body: opts });
+    },
     saveTapeSettings: function (patch) {
       var a = state.account;
       if (!a || (a.tierId !== 'vault-999' && a.tierId !== 'vault-1999')) return false;
@@ -874,7 +1016,7 @@
         return false;
       }
       writingTapes = true;
-      try { persist(); } finally { writingTapes = false; }
+      try { persist(); pushStateToServer(); } finally { writingTapes = false; }
       return true;
     },
     getState: function () { return state; },
