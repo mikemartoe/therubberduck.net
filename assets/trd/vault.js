@@ -1084,7 +1084,7 @@
       persist();
       return Promise.resolve(state.account);
     },
-    setSetting: function (k, v) { state.settings[k] = v; applySettings(); persist(); },
+    setSetting: function (k, v) { state.settings[k] = v; applySettings(); persist(); pushStateToServer(); },
     saveItem: saveItem,
     removeItem: removeItem,
     hasItem: hasItem,
