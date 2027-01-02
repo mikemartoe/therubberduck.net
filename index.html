@@ -342,6 +342,27 @@ html body.eol-home .mk-b .b-unit .b-bay1 .deck .deck-well .cas {
  html body.eol-home .mk-b .b-unit .b-bay1 .deck .deck-keys {margin-top:0!important;}
 }
 </style>
+<style id="homepage-walkman-no-box">
+html body.eol-home .mk-b .b-unit {background:none!important;border-top-color:transparent!important;box-shadow:none!important;isolation:isolate;}
+html body.eol-home .mk-b .b-unit .b-bay1 {background:none!important;border:0!important;box-shadow:none!important;padding:0!important;}
+html body.eol-home .mk-b .b-unit .b-bay1::before,html body.eol-home .mk-b .b-unit .b-bay1::after {display:none!important;content:none!important;}
+@media (min-width:900px) {
+ /* Keep the remaining cabinet only behind the two tape racks. */
+ html body.eol-home .mk-b .b-unit::before {
+  content:"";display:block;position:absolute;z-index:-1;pointer-events:none;box-sizing:border-box;
+  grid-row:1;grid-column:2 / 4;top:-1px;bottom:0;left:0;right:-14px;
+  background:linear-gradient(90deg,#151B33,#1C2444 60%,#0E1224) right/14px 100% no-repeat,#0E1224;
+  border-top:1px solid rgba(214,175,96,.55);border-radius:8px;
+  box-shadow:0 0 0 1px #2A3358,0 0 0 2px rgba(208,175,108,.22),0 22px 40px rgba(0,0,0,.6);
+ }
+}
+@media (min-width:900px) and (max-width:1299px) and (hover:hover) and (pointer:fine) {
+ html body.eol-home .mk-b .b-unit .b-bay1 {padding-left:16px!important;padding-right:16px!important;}
+}
+@media not all and (min-width:900px) {
+ html body.eol-home .mk-b .b-unit .b-bay1 {padding-top:18px!important;padding-left:12px!important;padding-right:12px!important;padding-bottom:12px!important;}
+}
+</style>
 </head>
 <body class="eol-home xrp-by-coin">
 <header class="trd-nav" id="trd-nav"><div class="tn-in">
