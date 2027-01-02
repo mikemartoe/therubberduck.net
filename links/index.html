@@ -218,6 +218,58 @@ h1{margin:3px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(1.2
   .badge{min-width:24px;height:18px;line-height:18px;font-size:.68rem}
   h1{font-size:1.9rem}
 }
+
+/* Web App first, then the next three, then full, evenly spaced rows */
+:root{--icon:52px}
+.wrap{padding-top:12px;padding-bottom:8px}
+.brand{margin:0 0 8px}
+h1{margin:0;font-size:1.3rem;line-height:1.15}
+.lede{margin:3px 0 0;font-size:.88rem;line-height:1.3}
+.featured{list-style:none;margin:0 0 8px;padding:0;display:flex;justify-content:center}
+.featured>li{margin:0;padding:0;width:120px}
+.grid{gap:8px 4px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr));width:calc(75% + 1px);margin:0 auto}
+.app{gap:4px;padding:0}
+.tile{width:var(--icon);height:var(--icon)}
+.t-webapp{
+  width:92px;height:92px;
+  background:#fff;
+  box-shadow:0 0 0 1.5px var(--gold),0 0 0 5px rgba(208,175,108,.12),0 10px 24px rgba(0,0,0,.5);
+}
+.t-webapp img{width:100%;height:100%;object-fit:cover}
+.t-webapp::after{opacity:.35}
+.lbl{font-size:.72rem;line-height:1.2}
+.sub{font-size:.62rem;margin-top:-3px}
+.app-web .lbl{font-size:.84rem;font-weight:700;color:var(--gold-bright)}
+.sec{margin:9px 0 7px;font-size:.56rem;line-height:1.2}
+.free-note{margin:8px auto 0;padding:5px 10px;font-size:.68rem;line-height:1.3;max-width:none}
+.foot{margin-top:10px;padding-bottom:10px;padding-bottom:max(10px,env(safe-area-inset-bottom));font-size:.72rem;line-height:1.3}
+footer.foot .trd-swapnote-foot{margin:3px auto 0;font-size:.68rem;line-height:1.3}
+.badge{min-width:18px;height:14px;line-height:14px;font-size:.56rem;right:2px;bottom:2px;padding:0 3px}
+
+@media (max-width:359px){
+  :root{--icon:46px}
+  .t-webapp{width:82px;height:82px}
+  .lbl{font-size:.64rem}
+}
+@media (min-width:700px){
+  :root{--icon:60px}
+  .wrap{max-width:36rem;padding-top:20px;padding-bottom:8px}
+  .brand{margin-bottom:12px}
+  h1{font-size:1.9rem}
+  .lede{font-size:1rem;margin-top:5px}
+  .featured{margin-bottom:14px;width:auto}
+  .grid{gap:10px 8px}
+  .grid.three{width:calc(75% + 2px)}
+  .t-webapp{width:108px;height:108px}
+  .lbl{font-size:.8rem}
+  .sub{font-size:.68rem}
+  .app-web .lbl{font-size:.96rem}
+  .sec{margin:11px 0 9px}
+  .free-note{margin-top:10px;font-size:.74rem;padding:6px 12px}
+  .badge{min-width:21px;height:16px;line-height:16px;font-size:.62rem;right:3px;bottom:3px}
+  .foot{max-width:34rem;font-size:.76rem}
+}
 @media (prefers-reduced-motion:reduce){
   .tile{transition:none}
   .app:hover .tile,.app:focus-visible .tile,.app:active .tile{transform:none}
@@ -228,12 +280,13 @@ h1{margin:3px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(1.2
 <div class="cheat" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 <main class="wrap">
   <header class="brand">
-    <img class="logo" src="/images/brand/duck-hero-soft-640.webp" width="160" height="137" alt="The Rubber Duck: a glossy black chrome duck with a glowing red eye and a lit cigar" decoding="async">
-    <p class="eyebrow">links</p>
     <h1>the rubber duck ™</h1>
     <p class="lede">I may be wrong, but I'm not lying.</p>
   </header>
   <nav id="links" class="icons" aria-label="the rubber duck links">
+  <ul class="featured">
+    <li><a class="app app-web" href="/app/" data-internal aria-label="The Rubber Duck Web App"><span class="tile t-webapp"><img src="/images/app/app-icon-192.png?v=20261213a" srcset="/images/app/app-icon-192.png?v=20261213a 1x, /images/app/app-icon-512.png?v=20261213a 2x" width="192" height="192" alt="" decoding="async"></span><span class="lbl">Web App</span></a></li>
+  </ul>
   <ul class="grid three">
     <li><a class="app" href="https://therubberduck.locals.com/support" target="_blank" rel="noopener" aria-label="Duck Sauce Club on Locals ($10/mo)"><span class="tile t-locals"><img src="/links/icons/locals.png" width="144" height="144" alt="" decoding="async"></span><span class="lbl">Locals</span><span class="sub">$10/mo</span></a></li>
     <li><a class="app" href="https://therubberduck78.substack.com/subscribe" target="_blank" rel="noopener" aria-label="Subscribe on Substack (DUCK SAUCE)"><span class="tile t-substack"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></span><span class="lbl">Substack</span></a></li>
@@ -248,7 +301,7 @@ h1{margin:3px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(1.2
     <li><a class="app" href="/" data-internal aria-label="The Rubber Duck Home &amp; Archive"><span class="tile t-navy"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E4C98A" d="M12 3.2 2.8 11h2.4v9.2h5.1v-5.6h3.4v5.6h5.1V11h2.4z"/><path fill="#0C1020" d="M8.2 12.2h7.6v1.3H8.2zm0 2.3h7.6v1.3H8.2z"/></svg></span><span class="lbl">Home &amp; Archive</span></a></li>
   </ul>
   <h2 class="sec" id="also-on">Also on</h2>
-  <ul class="grid">
+  <ul class="grid three">
     <li><a class="app" href="https://x.com/TheRubberDuck79" target="_blank" rel="me noopener" aria-label="@TheRubberDuck79 on X"><span class="tile t-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span class="badge" aria-hidden="true">79</span></span><span class="lbl">X @79</span></a></li>
     <li><a class="app" href="https://x.com/TheRubberDuck78" target="_blank" rel="me noopener" aria-label="@TheRubberDuck78 on X"><span class="tile t-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span class="badge" aria-hidden="true">78</span></span><span class="lbl">X @78</span></a></li>
     <li><a class="app" href="https://rumble.com/user/TheRubberDuck78" target="_blank" rel="me noopener" aria-label="Rumble"><span class="tile t-rumble"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14.4528 13.5458c.8064-.6542.9297-1.8381.2756-2.6445a1.8802 1.8802 0 0 0-.2756-.2756 21.2127 21.2127 0 0 0-4.3121-2.776c-1.066-.51-2.256.2-2.4261 1.414a23.5226 23.5226 0 0 0-.14 5.5021c.116 1.23 1.292 1.964 2.372 1.492a19.6285 19.6285 0 0 0 4.5062-2.704v-.008zm6.9322-5.4002c2.0335 2.228 2.0396 5.637.014 7.8723A26.1487 26.1487 0 0 1 8.2946 23.846c-2.6848.6713-5.4168-.914-6.1662-3.5781-1.524-5.2002-1.3-11.0803.17-16.3045.772-2.744 3.3521-4.4661 6.0102-3.832 4.9242 1.174 9.5443 4.196 13.0764 8.0121v.002z"/></svg></span><span class="lbl">Rumble</span></a></li>
