@@ -364,6 +364,7 @@
       a.href = lk.url;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
+      if (lk.screenshot || lk.image) a.dataset.screenshot = lk.screenshot || lk.image;
       const badge = el("span", "src-badge type-" + esc(lk.type || "gov"), esc((lk.type || "gov").toUpperCase()));
       const txt = el("span", "src-link-text");
       txt.appendChild(el("span", null, esc(lk.label)));
@@ -777,6 +778,10 @@
   });
 
   document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && closeTopSourceViewer()) {
+      e.preventDefault();
+      return;
+    }
     if (e.key === "Escape" && openItemId) {
       e.preventDefault();
       closeCard({ restoreFocus: true });
@@ -1106,4 +1111,407 @@
   }
 
   init();
+
+  // Source viewer: outbound card links open a floating window. The anchor still
+  // has target=_blank, so the source opens in a new tab when script does not run.
+  const NO_EMBED_HOSTS = [
+    "x.com", "twitter.com", "t.co", "truthsocial.com", "justthenews.com",
+    "trumpstruth.org"
+  ];
+  const sourceWindows = [];
+  let sourceZ = 1400;
+  const STACK_NOTE = "stack and organize multiple sources with THE SIGNAL delivery — coming soon.";
+  const LAYOUT_KEY = "gttf-source-layout";
+
+  // THE SIGNAL delivery is not built yet. Wire this to the real subscription check
+  // when it exists. It must stay false until then, and it must not read the URL.
+  function isSignalSubscriber() {
+    return false;
+  }
+
+  function hostOf(url) {
+    try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; }
+  }
+  function blocksEmbed(url) {
+    const host = hostOf(url);
+    if (!host) return true;
+    if (host === "gov" || host.endsWith(".gov")) return true;
+    return NO_EMBED_HOSTS.some(blocked => host === blocked || host.endsWith("." + blocked));
+  }
+  function phoneViewer() { return window.innerWidth < 700; }
+  function bringSourceFront(win) {
+    sourceZ += 1;
+    win.style.zIndex = String(sourceZ);
+  }
+  function closeTopSourceViewer() {
+    if (!sourceWindows.length) return false;
+    const top = sourceWindows.slice().sort((a, b) => Number(b.style.zIndex) - Number(a.style.zIndex))[0];
+    top.remove();
+    sourceWindows.splice(sourceWindows.indexOf(top), 1);
+    return true;
+  }
+  function clampViewer(win, left, top, width, height) {
+    const phone = phoneViewer();
+    const minW = phone ? Math.round(window.innerWidth * 0.5) : 280;
+    const minH = phone ? Math.round(window.innerHeight * 0.35) : 220;
+    width = Math.max(minW, Math.min(window.innerWidth, width));
+    height = Math.max(minH, Math.min(window.innerHeight, height));
+    left = Math.max(0, Math.min(window.innerWidth - 48, left));
+    top = Math.max(0, Math.min(window.innerHeight - 48, top));
+    win.style.left = left + "px";
+    win.style.top = top + "px";
+    win.style.width = width + "px";
+    win.style.height = height + "px";
+  }
+  function showSourceFallback(win, title, url, shot) {
+    const frame = win.querySelector("iframe");
+    const panel = win.querySelector(".src-viewer-fallback");
+    if (frame) frame.remove();
+    panel.hidden = false;
+    panel.querySelector("h2").textContent = title || hostOf(url) || "source";
+    panel.querySelector(".src-viewer-domain").textContent = hostOf(url);
+    const img = panel.querySelector("img");
+    if (shot) { img.src = shot; img.hidden = false; }
+    else { img.hidden = true; img.removeAttribute("src"); }
+    const open = panel.querySelector("a");
+    open.href = url;
+  }
+  function fillSourceWindow(win, url, title, shot) {
+    const label = title || hostOf(url) || "source";
+    win.dataset.url = url;
+    win.querySelector(".src-viewer-title").textContent = label;
+    win.querySelector(".src-viewer-title").title = hostOf(url);
+    win.querySelector(".src-viewer-tab").onclick = () => window.open(url, "_blank", "noopener,noreferrer");
+    const body = win.querySelector(".src-viewer-body");
+    body.querySelectorAll("iframe").forEach(frame => frame.remove());
+    const panel = win.querySelector(".src-viewer-fallback");
+    panel.hidden = true;
+    if (blocksEmbed(url)) {
+      showSourceFallback(win, label, url, shot);
+      return;
+    }
+    const frame = document.createElement("iframe");
+    frame.title = label;
+    frame.referrerPolicy = "no-referrer";
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      showSourceFallback(win, label, url, shot);
+    }, 4000);
+    frame.addEventListener("load", () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+    });
+    frame.src = url;
+    body.appendChild(frame);
+  }
+
+  function showStackNote(win) {
+    let note = win.querySelector(".src-viewer-note");
+    if (!note) {
+      note = document.createElement("span");
+      note.className = "src-viewer-note";
+      win.querySelector(".src-viewer-bar").appendChild(note);
+    }
+    note.textContent = STACK_NOTE;
+  }
+
+  function saveSubscriberLayout() {
+    if (!isSignalSubscriber()) return;
+    const layout = sourceWindows.map(win => ({
+      url: win.dataset.url || "",
+      title: win.querySelector(".src-viewer-title").textContent,
+      left: win.offsetLeft,
+      top: win.offsetTop,
+      width: win.offsetWidth,
+      height: win.offsetHeight,
+      minimized: win.classList.contains("is-min")
+    }));
+    try { localStorage.setItem(LAYOUT_KEY, JSON.stringify(layout)); } catch {}
+  }
+
+  function ensureSourceTray() {
+    let tray = document.getElementById("src-tray");
+    if (tray) return tray;
+    tray = document.createElement("div");
+    tray.id = "src-tray";
+    tray.innerHTML = '<button type="button" data-tray="cascade">cascade</button>'
+      + '<button type="button" data-tray="tile">tile</button>'
+      + '<button type="button" data-tray="close-all">close all</button>'
+      + '<div class="src-tray-chips"></div>';
+    document.body.appendChild(tray);
+    tray.addEventListener("click", e => {
+      const chip = e.target.closest("[data-front]");
+      if (chip) {
+        const win = sourceWindows[Number(chip.dataset.front)];
+        if (!win) return;
+        win.classList.remove("is-min");
+        win.hidden = false;
+        bringSourceFront(win);
+        renderSourceTray();
+        saveSubscriberLayout();
+        return;
+      }
+      const action = e.target.closest("[data-tray]")?.dataset.tray;
+      if (action === "cascade") cascadeSourceWindows();
+      if (action === "tile") tileSourceWindows();
+      if (action === "close-all") closeAllSourceWindows();
+    });
+    return tray;
+  }
+
+  function renderSourceTray() {
+    if (!isSignalSubscriber()) {
+      document.getElementById("src-tray")?.remove();
+      return;
+    }
+    const tray = ensureSourceTray();
+    tray.hidden = sourceWindows.length === 0;
+    const chips = tray.querySelector(".src-tray-chips");
+    chips.innerHTML = "";
+    sourceWindows.forEach((win, i) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.dataset.front = String(i);
+      chip.textContent = win.querySelector(".src-viewer-title").textContent;
+      chips.appendChild(chip);
+    });
+  }
+
+  function cascadeSourceWindows() {
+    sourceWindows.forEach((win, i) => {
+      win.classList.remove("is-min", "is-max");
+      win.hidden = false;
+      const width = Math.min(720, window.innerWidth - 48);
+      const height = Math.min(520, window.innerHeight - 80);
+      clampViewer(win, 24 + i * 28, 36 + i * 28, width, height);
+      bringSourceFront(win);
+    });
+    renderSourceTray();
+    saveSubscriberLayout();
+  }
+
+  function tileSourceWindows() {
+    const n = sourceWindows.length || 1;
+    const cols = Math.ceil(Math.sqrt(n));
+    const rows = Math.ceil(n / cols);
+    const width = Math.floor(window.innerWidth / cols);
+    const height = Math.floor((window.innerHeight - 56) / rows);
+    sourceWindows.forEach((win, i) => {
+      win.classList.remove("is-min", "is-max");
+      win.hidden = false;
+      clampViewer(win, (i % cols) * width, 48 + Math.floor(i / cols) * height, width - 8, height - 8);
+    });
+    renderSourceTray();
+    saveSubscriberLayout();
+  }
+
+  function closeAllSourceWindows() {
+    sourceWindows.splice(0).forEach(win => win.remove());
+    renderSourceTray();
+    saveSubscriberLayout();
+  }
+
+  function openSourceViewer(url, title, shot) {
+    if (!isSignalSubscriber() && sourceWindows.length) {
+      const win = sourceWindows[0];
+      fillSourceWindow(win, url, title, shot);
+      showStackNote(win);
+      bringSourceFront(win);
+      return;
+    }
+    const win = document.createElement("div");
+    win.className = "src-viewer";
+    win.setAttribute("role", "dialog");
+    win.setAttribute("aria-label", title || "source");
+    const phone = phoneViewer();
+    const width = phone ? Math.round(window.innerWidth * 0.92) : Math.min(760, window.innerWidth - 48);
+    const height = phone ? Math.round(window.innerHeight * 0.70) : Math.min(560, window.innerHeight - 48);
+    const left = Math.round((window.innerWidth - width) / 2) + sourceWindows.length * 18;
+    const top = Math.round((window.innerHeight - height) / 2) + sourceWindows.length * 18;
+    win.innerHTML = '<div class="src-viewer-bar"><span class="src-viewer-title"></span>'
+      + '<button type="button" class="src-viewer-max" aria-label="Maximize">□</button>'
+      + '<button type="button" class="src-viewer-tab">open in new tab</button>'
+      + '<button type="button" class="src-viewer-close" aria-label="Close">×</button></div>'
+      + '<div class="src-viewer-body"><div class="src-viewer-fallback" hidden>'
+      + '<h2></h2><p class="src-viewer-domain"></p><img alt="" hidden>'
+      + '<a class="src-viewer-open" target="_blank" rel="noopener noreferrer">open source in new tab</a>'
+      + '</div></div>';
+    ["n","s","e","w","ne","nw","se","sw"].forEach(edge => {
+      const handle = document.createElement("div");
+      handle.className = "src-viewer-handle " + edge;
+      handle.dataset.edge = edge;
+      win.appendChild(handle);
+    });
+    document.body.appendChild(win);
+    sourceWindows.push(win);
+    clampViewer(win, left, top, width, height);
+    bringSourceFront(win);
+    fillSourceWindow(win, url, title, shot);
+    win.querySelector(".src-viewer-close").addEventListener("click", () => {
+      win.remove();
+      sourceWindows.splice(sourceWindows.indexOf(win), 1);
+      renderSourceTray();
+      saveSubscriberLayout();
+    });
+    if (isSignalSubscriber()) {
+      const min = document.createElement("button");
+      min.type = "button";
+      min.className = "src-viewer-min";
+      min.textContent = "minimize";
+      min.addEventListener("click", () => {
+        win.classList.add("is-min");
+        win.hidden = true;
+        renderSourceTray();
+        saveSubscriberLayout();
+      });
+      win.querySelector(".src-viewer-bar").insertBefore(min, win.querySelector(".src-viewer-max"));
+    }
+    let restore = null;
+    const toggleMax = () => {
+      if (win.classList.contains("is-max")) {
+        win.classList.remove("is-max");
+        if (restore) clampViewer(win, restore.left, restore.top, restore.width, restore.height);
+      } else {
+        restore = { left: win.offsetLeft, top: win.offsetTop, width: win.offsetWidth, height: win.offsetHeight };
+        win.classList.add("is-max");
+        clampViewer(win, 0, 0, window.innerWidth, window.innerHeight);
+      }
+    };
+    win.querySelector(".src-viewer-max").addEventListener("click", toggleMax);
+    win.addEventListener("pointerdown", () => bringSourceFront(win));
+
+    bindViewerChrome(win, toggleMax);
+    renderSourceTray();
+    saveSubscriberLayout();
+  }
+
+  function bindViewerChrome(win, toggleMax) {
+    const bar = win.querySelector(".src-viewer-bar");
+    const pointers = new Map();
+    let drag = null;
+    let pinch = null;
+    let lastTap = 0;
+
+    function local(e) { return { x: e.clientX, y: e.clientY }; }
+
+    bar.addEventListener("pointerdown", e => {
+      if (e.target.closest("button")) return;
+      bar.setPointerCapture?.(e.pointerId);
+      pointers.set(e.pointerId, local(e));
+      if (pointers.size === 1) {
+        drag = { x: e.clientX, y: e.clientY, left: win.offsetLeft, top: win.offsetTop };
+        const now = performance.now();
+        if (phoneViewer() && now - lastTap < 320) toggleMax();
+        lastTap = now;
+      } else if (pointers.size === 2) {
+        drag = null;
+        const pts = [...pointers.values()];
+        pinch = {
+          dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1,
+          width: win.offsetWidth,
+          height: win.offsetHeight,
+          left: win.offsetLeft,
+          top: win.offsetTop
+        };
+      }
+      e.preventDefault();
+      e.stopPropagation();
+    });
+    bar.addEventListener("pointermove", e => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, local(e));
+      if (pinch && pointers.size >= 2) {
+        const pts = [...pointers.values()];
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
+        const ratio = dist / pinch.dist;
+        const width = pinch.width * ratio;
+        const height = pinch.height * ratio;
+        clampViewer(win, pinch.left - (width - pinch.width) / 2, pinch.top - (height - pinch.height) / 2, width, height);
+        return;
+      }
+      if (drag && pointers.size === 1) {
+        clampViewer(win, drag.left + (e.clientX - drag.x), drag.top + (e.clientY - drag.y), win.offsetWidth, win.offsetHeight);
+      }
+    });
+    function endBar(e) {
+      pointers.delete(e.pointerId);
+      if (pointers.size < 2) pinch = null;
+      if (pointers.size === 0) drag = null;
+    }
+    bar.addEventListener("pointerup", endBar);
+    bar.addEventListener("pointercancel", endBar);
+
+    // Pinch on the window frame, not inside the iframe, resizes the viewer.
+    const framePointers = new Map();
+    let framePinch = null;
+    win.addEventListener("pointerdown", e => {
+      if (e.target.closest("iframe, button, a, .src-viewer-bar")) return;
+      if (!e.target.closest(".src-viewer-handle") && e.target !== win && !e.target.classList.contains("src-viewer-body")) return;
+      framePointers.set(e.pointerId, local(e));
+      if (framePointers.size === 2) {
+        const pts = [...framePointers.values()];
+        framePinch = {
+          dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1,
+          width: win.offsetWidth,
+          height: win.offsetHeight,
+          left: win.offsetLeft,
+          top: win.offsetTop
+        };
+      }
+    });
+    win.addEventListener("pointermove", e => {
+      if (!framePointers.has(e.pointerId)) return;
+      framePointers.set(e.pointerId, local(e));
+      if (!framePinch || framePointers.size < 2) return;
+      const pts = [...framePointers.values()];
+      const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
+      const ratio = dist / framePinch.dist;
+      const width = framePinch.width * ratio;
+      const height = framePinch.height * ratio;
+      clampViewer(win, framePinch.left - (width - framePinch.width) / 2, framePinch.top - (height - framePinch.height) / 2, width, height);
+    });
+    win.addEventListener("pointerup", e => {
+      framePointers.delete(e.pointerId);
+      if (framePointers.size < 2) framePinch = null;
+    });
+
+    win.querySelectorAll(".src-viewer-handle").forEach(handle => {
+      handle.addEventListener("pointerdown", e => {
+        if (phoneViewer()) return;
+        e.preventDefault();
+        e.stopPropagation();
+        handle.setPointerCapture?.(e.pointerId);
+        const edge = handle.dataset.edge;
+        const start = { x: e.clientX, y: e.clientY, left: win.offsetLeft, top: win.offsetTop, width: win.offsetWidth, height: win.offsetHeight };
+        const move = ev => {
+          let { left, top, width, height } = start;
+          const dx = ev.clientX - start.x;
+          const dy = ev.clientY - start.y;
+          if (edge.includes("e")) width = start.width + dx;
+          if (edge.includes("s")) height = start.height + dy;
+          if (edge.includes("w")) { width = start.width - dx; left = start.left + dx; }
+          if (edge.includes("n")) { height = start.height - dy; top = start.top + dy; }
+          clampViewer(win, left, top, width, height);
+        };
+        const up = () => {
+          handle.removeEventListener("pointermove", move);
+          handle.removeEventListener("pointerup", up);
+        };
+        handle.addEventListener("pointermove", move);
+        handle.addEventListener("pointerup", up);
+      });
+    });
+  }
+
+  cardLinks.addEventListener("click", e => {
+    const link = e.target.closest("a.source-link");
+    if (!link) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openSourceViewer(link.href, link.textContent.trim(), link.dataset.screenshot || "");
+  });
 })();
