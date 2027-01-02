@@ -41,11 +41,18 @@
   function embedFor(href) {
     var u; try { u = new URL(href, location.href); } catch (e) { return null; }
     var h = u.hostname.replace(/^www\./, '');
+    /* A channel's current live broadcast (used by Israel Watch for the Al-Aqsa channels). */
+    if ((h === 'youtube-nocookie.com' || h === 'youtube.com') && /^\/embed\/live_stream$/.test(u.pathname) && /^UC[A-Za-z0-9_-]{22}$/.test(u.searchParams.get('channel') || '')) {
+      return { kind: 'youtube', src: 'https://www.youtube-nocookie.com/embed/live_stream?channel=' + u.searchParams.get('channel') + '&autoplay=1&playsinline=1&enablejsapi=1' };
+    }
     var id = ytId(u.href);
     if (id) return { kind: 'youtube', src: ytEmbed(id) };
     if (h === 'live.house.gov') return { kind: 'youtube', src: 'https://www.youtube-nocookie.com/embed/live_stream?channel=' + HOUSE_CHANNEL + '&autoplay=1&playsinline=1&enablejsapi=1', house: true };
     if (h === 'senate.gov' && /^\/(general\/capcam\.htm|isvp\/)/.test(u.pathname)) return { kind: 'frame', src: 'https://www.senate.gov/isvp/capcam.html' };
     if (h === 'rumble.com' && /^\/embed\//.test(u.pathname)) return { kind: 'frame', src: u.href };
+    /* Israel Watch and Vatican Watch: official players that allow embedding. */
+    if (h === 'watch.knesset.tv') return { kind: 'frame', src: u.href };
+    if (h === 'wm.cast-tv.com' && /^\/player/.test(u.pathname)) return { kind: 'frame', src: u.href };
     return null;
   }
 
@@ -311,7 +318,7 @@
   /* ---------- DC Watch wiring ---------- */
   function dcTitle(el) { return el.getAttribute('data-title') || 'DC Watch live camera'; }
   function wireDC() {
-    if (!/^\/dc-watch(\/|$)/.test(location.pathname)) return;
+    if (!/^\/(dc|israel|vatican)-watch(\/|$)/.test(location.pathname)) return;
     D.querySelectorAll('.dc-play[data-yt]').forEach(function (b) {
       if (b.getAttribute('data-tf-wired')) return;
       b.setAttribute('data-tf-wired', '1');
@@ -333,7 +340,7 @@
     if (!t || !t.closest) return;
     /* DC Watch camera play buttons: play in the floating player */
     var play = t.closest('.dc-play[data-yt]');
-    if (play && /^\/dc-watch(\/|$)/.test(location.pathname)) {
+    if (play && /^\/(dc|israel|vatican)-watch(\/|$)/.test(location.pathname)) {
       e.preventDefault(); e.stopImmediatePropagation();
       var id = play.getAttribute('data-yt');
       open({ kind: 'youtube', src: ytEmbed(id), title: dcTitle(play), back: location.href.split('#')[0] });
@@ -349,7 +356,7 @@
     }
     var a = t.closest('a[href]');
     if (!a) return;
-    if (/^\/dc-watch(\/|$)/.test(location.pathname)) {
+    if (/^\/(dc|israel|vatican)-watch(\/|$)/.test(location.pathname)) {
       var em2 = embedFor(a.href);
       if (em2 && a.target === '_blank') {
         e.preventDefault(); e.stopImmediatePropagation();
