@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  TEMPLATE: broadcast episode page for The Rubber Duck live shows (Tue & Fri, 1:00 PM ET, from Fri Jan 1, 2027).
+  Published location: /listen/{{EPISODE_ID}}/index.html  (same /listen/ scheme as the existing Spaces and Rumble show pages).
+  How to fill and publish: tools/templates/broadcast-episode-README.md
+  Placeholders look like {{NAME}}. Every {{...}} must be replaced or removed before the page is published.
+  Keep this template noindexed. Do not link it from anywhere.
+-->
+<title>{{PAGE_TITLE}}</title>
+<meta name="description" content="{{META_DESCRIPTION}}">
+<!-- Keep "noindex, nofollow" until the episode has aired and the page is filled in. Then switch to: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1 -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://therubberduck.net/listen/{{EPISODE_ID}}/">
+<link rel="alternate" type="application/rss+xml" title="The Rubber Duck™ Podcast" href="https://therubberduck.net/podcast.xml">
+<meta name="theme-color" content="#0C1020">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="The Rubber Duck™">
+<meta property="og:title" content="{{PAGE_TITLE}}">
+<meta property="og:description" content="{{META_DESCRIPTION}}">
+<meta property="og:url" content="https://therubberduck.net/listen/{{EPISODE_ID}}/">
+<!-- {{OG_IMAGE}}: podcast cover until a Rumble thumbnail exists -->
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TheRubberDuck79">
+<meta name="twitter:title" content="{{PAGE_TITLE}}">
+<meta name="twitter:description" content="{{META_DESCRIPTION}}">
+<meta name="twitter:image" content="{{OG_IMAGE}}">
+<link rel="icon" href="/favicon-duck-white.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-duck-white-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/seo/archive.css?v=20261226ng">
+<script type="application/ld+json">
+{{JSONLD}}
+</script>
+<script data-goatcounter="https://therubberduck.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/trd/analytics.js?v=20261221sb" data-trd-keep></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">THE RUBBER DUCK&trade;</a>
+<nav aria-label="Rooms"><a href="/">Home</a><a href="/ledger.html">Q Drop Ledger</a><a href="/videos.html">Video Room</a><a href="/listening-room.html">Listening Room</a><a href="/pdfs.html">SCI[F]</a><a href="/x/">X Archive</a><a href="/memes.html">Meme Dump</a><a href="/album.html">Red Pill Album</a><a class="shop" href="/#stores">Rubber Duck Merch &amp; Exchange Mall</a><a class="book" href="/book/anon-mission/">anon mission</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">&rsaquo;</span> <a href="/listening-room.html">Listening Room</a> <span aria-hidden="true">&rsaquo;</span> <a href="/listen/">All volumes</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">{{CRUMB_TITLE}}</span></nav>
+<p class="meta">{{STATUS_LINE}}</p>
+<h1>{{EPISODE_TITLE}}</h1>
+<p class="lede">{{LEDE}}</p>
+<!-- PLAYER: before the show, leave the note below. Once the Rumble replay exists, replace the note with:
+<div class="player"><iframe src="https://rumble.com/embed/{{RUMBLE_EMBED_ID}}/" title="{{EPISODE_TITLE}}" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+-->
+{{PLAYER_BLOCK}}
+<!-- AUDIO: once the podcast MP3 is hosted, add:
+<p><audio controls preload="none" src="{{AUDIO_URL}}" style="width:100%">Your browser does not support the audio player. <a href="{{AUDIO_URL}}">Download the episode audio</a>.</audio></p>
+-->
+{{AUDIO_BLOCK}}
+<dl class="facts"><dt>Episode</dt><dd>{{EPISODE_ID}}</dd><dt>Date</dt><dd>{{DATE_LONG}}</dd><dt>Time</dt><dd>{{TIME_ET}} Eastern</dd><dt>Series</dt><dd>The Rubber Duck live broadcasts</dd><dt>Where</dt><dd>Live on Rumble, Locals, YouTube and X</dd><dt>Length</dt><dd>{{LENGTH}}</dd><dt>Host</dt><dd>The Rubber Duck</dd><dt>Topics</dt><dd>{{TOPICS}}</dd></dl>
+<h2>What this show covers</h2>
+<!-- Run of show from the Jan 1, 2027 plan. Replace with the real summary, minutes and sources after the show. -->
+<ol class="minutes">
+{{RUNDOWN_OR_MINUTES}}
+</ol>
+{{SUMMARY_BLOCK}}
+<h2>Sources shown on the show</h2>
+{{SOURCES_BLOCK}}
+<h2>Transcript</h2>
+{{TRANSCRIPT_BLOCK}}
+<h2>Clips</h2>
+{{CLIPS_BLOCK}}
+<h2>Listen and watch</h2>
+<ul class="links">
+{{LINKS_BLOCK}}
+<li><a href="https://podcasts.apple.com/us/podcast/the-rubber-duck/id6846779307" rel="noopener" target="_blank">The Rubber Duck on Apple Podcasts</a></li>
+<li><a href="https://open.spotify.com/show/62kpluYg16VCU2aci6lJLP" rel="noopener" target="_blank">The Rubber Duck on Spotify</a></li>
+<li><a href="https://therubberduck.net/podcast.xml">Podcast feed (RSS)</a></li>
+</ul>
+</main>
+<aside class="wrap support" aria-label="Support the site, keep it free">
+<p>Keep the archive running: pick up a signed cap or tee at <a href="/#stores">Rubber Duck Merch &amp; Exchange Mall</a>, or get the book <a href="/book/anon-mission/">anon mission, Volume 1</a> ($19.99 on Gumroad).</p>
+</aside>
+<footer class="wrap foot">
+<div class="sf-substack" role="region" aria-label="Subscribe by email on Substack">
+  <iframe data-src="https://therubberduck78.substack.com/embed" width="480" height="260" style="border: 1px solid #EEE; background: white; max-width: 100%; width: 480px; height: 260px;" frameborder="0" scrolling="no" loading="lazy" title="Subscribe to The Rubber Duck on Substack"></iframe><noscript><iframe src="https://therubberduck78.substack.com/embed" width="480" height="260" style="border: 1px solid #EEE; background: white; max-width: 100%; width: 480px; height: 260px;" frameborder="0" scrolling="no" loading="lazy" title="Subscribe to The Rubber Duck on Substack"></iframe></noscript><script>(function(){var f=document.querySelector(".sf-substack iframe[data-src]");if(!f)return;function go(){if(!f.src||f.src==="about:blank"){f.src=f.getAttribute("data-src");}}if(!("IntersectionObserver" in window)){go();return;}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();go();}},{rootMargin:"400px 0px"});o.observe(f);})();</script>
+</div>
+<p>The Rubber Duck&trade; &middot; <a href="/">therubberduck.net</a> &middot; <a href="https://x.com/TheRubberDuck79" rel="me">@TheRubberDuck79</a> &middot; <a href="https://x.com/TheRubberDuck78" rel="me">@TheRubberDuck78</a> &middot; <a href="https://rumble.com/user/TheRubberDuck78" rel="me">Rumble</a> &middot; <a href="/drops/">Q drops by month</a> &middot; <a href="/x/archive/">X posts by month</a> &middot; <a href="/library/">PDF library</a> &middot; <a href="/watch/">Videos</a> &middot; <a href="/listen/">Spaces and shows</a> &middot; <a href="mailto:therubberduk@gmail.com">therubberduk@gmail.com</a> &middot; <a href="https://therubberduck78.substack.com/subscribe" target="_blank" rel="noopener">email updates</a> &middot; <a href="/suggest.html">suggestion box</a></p></footer>
+<script src="/assets/trd/site-chrome.js?v=20261226n" defer data-trd-keep></script>
+</body>
+</html>

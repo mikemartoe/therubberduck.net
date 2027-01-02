@@ -5,10 +5,10 @@
     <title>The Rubber Duck™</title>
     <link>https://therubberduck.net/</link>
     <atom:link href="https://therubberduck.net/podcast.xml" rel="self" type="application/rss+xml"/>
-    <description>X Spaces hosted by The Rubber Duck: the disclosure, Q drops, current events, faith and open listener calls, in his own words. Supporting the site keeps it free. Visit therubberduck.net.</description>
+    <description>X Spaces hosted by The Rubber Duck: the disclosure, Q drops, current events, faith and open listener calls, in his own words. Supporting the site keeps it free. Visit therubberduck.net. The feed also carries The Rubber Duck LIVE broadcasts.</description>
     <language>en-us</language>
     <copyright>© 2026 The Rubber Duck™</copyright>
-    <lastBuildDate>Sun, 13 Dec 2026 01:51:38 -0500</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 11:13:07 -0500</lastBuildDate>
     <generator>The Rubber Duck</generator>
     <image><url>https://therubberduck.net/podcast-cover-3000.jpg</url><title>The Rubber Duck™</title><link>https://therubberduck.net/</link></image>
     <itunes:image href="https://therubberduck.net/podcast-cover-3000.jpg"/>
@@ -22,6 +22,23 @@
     <podcast:guid>a766b8b8-52a4-5ce1-8b7a-a6932f2da33f</podcast:guid>
     <podcast:locked owner="therubberduk@gmail.com">no</podcast:locked>
     <podcast:funding url="https://therubberduck.net/merch.html">Support the site, keep it free</podcast:funding>
+    <item>
+      <title>The Rubber Duck LIVE - Premiere - Friday, January 1, 2027</title>
+      <description><![CDATA[<p>The premiere of The Rubber Duck LIVE, Friday, January 1, 2027: a 54-minute tour of therubberduck.net and the web app, the Q Drop Ledger, the executive order library, Duck Sauce and THE SIGNAL, and more.</p><p><a href="https://therubberduck.net/listen/TRD-20270101-001/">Show notes, topics and transcript</a> | <a href="https://therubberduck.net/">therubberduck.net</a> | <a href="https://therubberduck.net/merch.html">Support the site, keep it free</a></p>]]></description>
+      <itunes:summary>The premiere of The Rubber Duck LIVE, Friday, January 1, 2027: a 54-minute tour of therubberduck.net and the web app, the Q Drop Ledger, the executive order library, Duck Sauce and THE SIGNAL, and more.
+
+Show notes, topics and transcript: https://therubberduck.net/listen/TRD-20270101-001/
+Site: https://therubberduck.net/
+Support the site, keep it free: https://therubberduck.net/merch.html</itunes:summary>
+      <link>https://therubberduck.net/listen/TRD-20270101-001/</link>
+      <guid isPermaLink="false">trd-broadcast-TRD-20270101-001</guid>
+      <pubDate>Fri, 01 Jan 2027 13:00:00 -0500</pubDate>
+      <enclosure url="https://memes.therubberduck.net/podcast/episodes/TRD-20270101-001.mp3" length="51841288" type="audio/mpeg"/>
+      <itunes:duration>3240</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>The Rubber Duck</itunes:author>
+    </item>
     <item>
       <title>Military vs Civilian</title>
       <description><![CDATA[<p>The Rubber Duck argues the country has been under military authority, plays a 2018 Senate hearing clip on the law of war, takes calls, and closes with where to find his site.</p><p><a href="https://therubberduck.net/listen/1XyedygoPKjPMm/">Show notes, minutes and topics</a> | <a href="https://therubberduck.net/">therubberduck.net</a> | <a href="https://therubberduck.net/merch.html">Support the site, keep it free</a></p>]]></description>
