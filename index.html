@@ -242,7 +242,7 @@ html body .mk-b .b-unit .tc-tapes > .spine {
  html body.eol-home .mk-b .b-unit {grid-template-columns:minmax(0,440px) minmax(0,350px) minmax(0,350px)!important;justify-content:center!important;}
  html body.eol-home .mk-b .b-unit .b-bay1 .deck, html body.eol-home .mk-b .b-unit .b-bay1 .stk-lyric {align-self:center!important;}
  html body.eol-home .mk-b .b-unit .tcase-wrap {--pw:480px;width:100%!important;min-width:0!important;height:auto!important;}
- html body.eol-home .mk-b .b-unit .b-bay1 {--pw:480px;}
+ html body.eol-home .mk-b .b-unit .b-bay1 {--pw:384px;}
  html body.eol-home .mk-b .b-unit .b-bay1 .deck {display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important;width:calc(var(--pw) * .662)!important;max-width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;flex:0 0 auto!important;align-self:center!important;margin-left:auto!important;margin-right:auto!important;transform:none!important;overflow:visible!important;}
  html body.eol-home .mk-b .b-unit .b-bay1 .stk-lyric {width:calc(var(--pw) * .662)!important;max-width:100%!important;align-self:center!important;}
  html body.eol-home .mk-b .b-unit .b-bay1 .deck-well {position:absolute!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;display:block!important;box-sizing:border-box!important;width:var(--pw)!important;height:calc(var(--pw) * .662)!important;min-width:0!important;min-height:0!important;max-width:none!important;margin:0!important;padding:0!important;transform-origin:center center!important;transform:translate(calc((var(--pw) * .662 - var(--pw))/2),calc((var(--pw) - var(--pw) * .662)/2)) rotate(90deg)!important;overflow:visible!important;}
@@ -281,7 +281,7 @@ html body .mk-b .b-unit .tc-tapes > .spine {
  html body.eol-home .mk-b .b-unit .stk-bg svg {transform:none!important;}
 }
 @media (min-width:900px) and (max-width:1299px) and (hover:hover) and (pointer:fine) {
- html body.eol-home .mk-b .b-unit .b-bay1 {--pw:440px;}
+ html body.eol-home .mk-b .b-unit .b-bay1 {--pw:352px;}
  html body.eol-home .mk-b .b-unit {grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important;}
 }
 @media (min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce) {
@@ -328,6 +328,15 @@ html body.eol-home .mk-b .b-unit .tcase .tc-tapes > .spine.t15.spine-dc .sp .sp-
 html body.eol-home .mk-b .b-unit .tcase .tc-tapes > .spine.t15.spine-dc .sp .sp-ic{box-shadow:0 0 0 1.5px #B5122B,0 1px 3px rgba(0,0,0,.35)!important}
 html body.eol-home .mk-b .b-unit .tcase .tc-tapes > .spine.t15.spine-dc .sp .sp-go{background:#B5122B!important;color:#ffffff!important;border-color:#B5122B!important}
 html body.eol-home .mk-b .b-unit .tcase .tc-tapes > .spine.t15.spine-dc .sp .sp-go svg{color:#ffffff!important}
+</style>
+<style id="homepage-walkman-resize">
+html body.eol-home .mk-b .b-unit .b-bay1 .deck-well {container-type:size;}
+html body.eol-home .mk-b .b-unit .b-bay1 .deck .deck-well .cas {
+ width:93.480cqw!important;left:3.260cqw!important;top:3.399cqw!important;z-index:4;
+}
+@media not all and (min-width:900px) and (hover:hover) and (pointer:fine) {
+ html body.eol-home .mk-b .b-unit .b-bay1 .deck {width:80%!important;margin-left:auto!important;margin-right:auto!important;}
+}
 </style>
 </head>
 <body class="eol-home xrp-by-coin">
