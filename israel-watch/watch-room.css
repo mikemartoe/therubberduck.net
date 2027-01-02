@@ -1,0 +1,47 @@
+/* Israel Watch and Vatican Watch: additions on top of the DC Watch style (preview, Jan 1, 2027) */
+body.watch-room .wr-rooms{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
+body.watch-room .dc-room .wr-rooms a{display:inline-flex;align-items:center;min-height:38px;padding:5px 12px;border:1px solid var(--dc-line);border-radius:999px;color:var(--dc-marble);font-size:.86rem;font-weight:600}
+body.watch-room .dc-room .wr-rooms a:hover{border-color:var(--dc-gold);text-decoration:none}
+body.watch-room .dc-room .wr-rooms a[aria-current="page"]{background:var(--dc-gold);border-color:var(--dc-gold);color:var(--dc-deep)}
+
+body.watch-room .wr-status{display:inline-flex;align-items:center;gap:7px;margin:10px 0 0;padding:3px 10px 3px 8px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.02em;line-height:1.4}
+body.watch-room .wr-dot{width:9px;height:9px;border-radius:50%;flex:none}
+body.watch-room .wr-live{background:rgba(190,32,38,.18);color:#ffb3b0;border:1px solid rgba(255,120,110,.45)}
+body.watch-room .wr-live .wr-dot{background:#ff3b30;box-shadow:0 0 0 3px rgba(255,59,48,.25)}
+body.watch-room .wr-sched{background:rgba(205,181,126,.14);color:#f0dca8;border:1px solid rgba(205,181,126,.5)}
+body.watch-room .wr-sched .wr-dot{background:var(--dc-gold)}
+body.watch-room .dc-capitol .wr-live{background:#fbe4e2;color:#8e1b1b;border-color:#e3a6a1}
+body.watch-room .dc-capitol .wr-sched{background:#f3ead2;color:#5d481a;border-color:#cdb57e}
+
+/* Picture cards for feeds that play on their own site or in the floating player */
+body.watch-room .wr-card{display:flex;flex-direction:column;background:#071525;aspect-ratio:auto}
+body.watch-room .wr-card-pic{display:block;position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#071525}
+body.watch-room .wr-card-pic img{display:block;width:100%;height:100%;object-fit:cover}
+body.watch-room .wr-cal .wr-card-pic{aspect-ratio:3/2}
+body.watch-room .wr-cal .wr-card-pic img{object-fit:cover;object-position:top center}
+body.watch-room .wr-card-act{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 12px 12px;text-align:center}
+body.watch-room .wr-card .dc-external{margin:0;color:#e5e9ef;font-size:.8rem;line-height:1.4}
+body.watch-room .dc-capitol .dc-credit{color:#30445a}
+
+/* Schedule list */
+body.watch-room .wr-events{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid #cdb57e}
+body.watch-room .wr-events li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;padding:7px 0;border-bottom:1px solid #e0d6bd;font-size:.92rem;line-height:1.35;color:#1c3047}
+body.watch-room .wr-day{font-weight:700;color:#705820;white-space:nowrap}
+body.watch-room .wr-hr{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+body.watch-room .wr-tz{margin:8px 0 0;font-size:.78rem;color:#4a5b6e}
+
+/* Jump bar: more feeds than DC Watch, so allow wrapping */
+body.watch-room .dc-jump{flex-wrap:wrap}
+@media(max-width:760px){
+ body.watch-room .dc-top-in{flex-wrap:wrap;gap:6px 12px;padding-top:6px;padding-bottom:6px}
+ body.watch-room .wr-rooms{order:3;width:100%;justify-content:flex-start;padding-bottom:4px}
+ body.watch-room .dc-room .wr-rooms a{font-size:.8rem;min-height:36px;padding:4px 10px}
+ body.watch-room .dc-jump{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body.watch-room .wr-events li{grid-template-columns:58px minmax(0,1fr) auto;font-size:.86rem}
+}
+@media(max-width:359px){
+ body.watch-room .dc-jump{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+body.watch-room .wr-card .dc-button .dc-external-icon{width:16px;height:16px;max-width:16px;max-height:16px;flex:none}
+body.watch-room .wr-card .dc-button{display:inline-flex;align-items:center;gap:8px}

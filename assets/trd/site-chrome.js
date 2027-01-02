@@ -272,11 +272,11 @@
     if (activeBtn === btn && D.querySelector('.trd-sharepop')) { closePop(); return; }
     var url = cleanUrl();
     /* DC Watch: every sharing choice uses the same clean public address. */
-    if (D.body && D.body.classList.contains('dc-watch')) {
+    if (D.body && (D.body.classList.contains('dc-watch') || D.body.classList.contains('watch-room'))) {
       url = canonicalUrl();
-      if (/^#(white-house|national-mall|us-capitol|house-floor)$/.test(location.hash)) url += location.hash;
+      if (/^#(pentagon-pizza|dc-scanner|white-house|national-mall|us-capitol|house-floor)$/.test(location.hash)) url += location.hash;
     }
-    var facebookUrl = D.body && D.body.classList.contains('dc-watch') ? url : canonicalUrl();
+    var facebookUrl = D.body && (D.body.classList.contains('dc-watch') || D.body.classList.contains('watch-room')) ? url : canonicalUrl();
     showPop(btn, url, D.title || 'The Rubber Duck', facebookUrl);
   }
 
@@ -453,7 +453,7 @@
       l.setAttribute('data-trd-float-css', ''); l.setAttribute('data-trd-keep', '');
       (D.head || D.documentElement).appendChild(l);
     }
-    var s = D.createElement('script'); s.src = '/assets/trd/floating-player.js?v=20270101fp2'; s.defer = true;
+    var s = D.createElement('script'); s.src = '/assets/trd/floating-player.js?v=20270101wr1'; s.defer = true;
     s.setAttribute('data-trd-float-js', ''); s.setAttribute('data-trd-keep', '');
     (D.head || D.documentElement).appendChild(s);
   }
