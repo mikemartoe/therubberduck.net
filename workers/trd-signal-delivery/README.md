@@ -35,7 +35,7 @@ Email uses a provider interface. Default is the Cloudflare `send_email` binding.
 
 SMS uses Twilio REST and stays off unless `SMS_ENABLED=true`.
 
-`MAILING_ADDRESS` is a config var and starts empty. Email refuses to send until it is set. Use a PO box or other non-home address.
+`MAILING_ADDRESS` is a config var set in `wrangler.jsonc` to `The Rubber Duck, 605 W 9th Street, Suite #4376, Austin, TX 78701`. Email refuses to send if it is empty. Keep using this public business mailbox, never a home address.
 
 `SEND_ENABLED` starts `false`.
 
@@ -53,7 +53,7 @@ Do these only after the owner says to go live. This preview branch does not run 
 6. Add the webhook endpoint and store the signing secret.
 7. Configure the customer portal.
 8. Put every secret with `npx wrangler secret put NAME`. Never commit keys or personal data.
-9. Set `MAILING_ADDRESS` to the public mailing address.
+9. Confirm `MAILING_ADDRESS` is `The Rubber Duck, 605 W 9th Street, Suite #4376, Austin, TX 78701`.
 10. Confirm Cloudflare Email Sending for the sending domain, or switch `EMAIL_PROVIDER` to `resend`.
 11. Deploy only after review:
     `npx wrangler deploy`
@@ -129,7 +129,7 @@ Never commit these. Never put them in `wrangler.jsonc`.
 - `TWILIO_FROM_NUMBER`
 - `RESEND_API_KEY` (needed only if `EMAIL_PROVIDER=resend`)
 
-Config vars (not secrets): `MAILING_ADDRESS` (empty until the owner sets it), `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`, `SEND_ENABLED`, `SMS_ENABLED`, `EMAIL_PROVIDER`, `FROM_EMAIL`.
+Config vars (not secrets): `MAILING_ADDRESS` (the public Austin business mailbox), `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`, `SEND_ENABLED`, `SMS_ENABLED`, `EMAIL_PROVIDER`, `FROM_EMAIL`.
 
 Webhook price mapping: when a subscription event includes a price id, `STRIPE_PRICE_MONTHLY` maps to `monthly` and `STRIPE_PRICE_YEARLY` maps to `yearly`. Checkout metadata is the fallback.
 
@@ -199,7 +199,6 @@ Tonight: no deploy, no Stripe writes, no emails, no texts.
 
 These inputs have to come from Duck first:
 
-- PO box mailing address for `MAILING_ADDRESS`
 - Twilio status: leave SMS off unless he says texting is registered
 - Stripe live prices, created by Bus Dev after Duck's yes: one product `THE SIGNAL daily delivery`, with a `$5` monthly recurring price and a `$50` yearly recurring price
 - Workers Paid, if Cloudflare Email Sending must reach subscriber inboxes
@@ -210,7 +209,7 @@ Once those arrive, each step is a few minutes:
 1. `npx wrangler d1 create trd-signal-delivery` and paste the id into `wrangler.jsonc`.
 2. `npx wrangler d1 migrations apply trd-signal-delivery --remote`
 3. `npx wrangler secret put` for each secret above.
-4. Put the live price ids in `STRIPE_PRICE_MONTHLY` and `STRIPE_PRICE_YEARLY`, and the PO box in `MAILING_ADDRESS`.
+4. Put the live price ids in `STRIPE_PRICE_MONTHLY` and `STRIPE_PRICE_YEARLY`, and confirm `MAILING_ADDRESS` is `The Rubber Duck, 605 W 9th Street, Suite #4376, Austin, TX 78701`.
 5. Add the Stripe webhook and portal settings from the sections above.
 6. `npx wrangler deploy`
 7. Confirm `GET https://therubberduck.net/api/signal-delivery/health` shows `mailingAddressSet: true` and `smsEnabled: false`.
