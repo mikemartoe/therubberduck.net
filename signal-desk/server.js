@@ -309,6 +309,7 @@ function sanitizeDoc(doc) {
     if (next.src) next.src = safeMediaRef(next.src);
     if (next.preview_src) next.preview_src = safeMediaRef(next.preview_src);
     if (next.screenshot) next.screenshot = safeMediaRef(next.screenshot);
+    if (next.poster) next.poster = safeMediaRef(next.poster);
     if (next.outlet) next.outlet = plainField(next.outlet, 200);
     if (next.title) next.title = plainField(next.title, 400);
     if (next.published) next.published = plainField(next.published, 80);
@@ -511,24 +512,36 @@ async function materializeMedia(doc, draftId) {
   for (const block of doc.blocks || []) {
     if (block.src) block.src = rewrite(block.src);
     if (block.screenshot) block.screenshot = rewrite(block.screenshot);
+    if (block.poster) block.poster = rewrite(block.poster);
   }
   return mediaDir;
 }
 
-async function publishDraft(draft, action) {
-  const jobId = randomUUID();
-  await sql(
-    "insert into publish_jobs (id, draft_id, action, state) values ($1, $2, $3, 'running')",
-    [jobId, draft.id, action],
-  );
+async function jobStillOpen(jobId) {
+  const rows = await sql("select state from publish_jobs where id = $1", [jobId]);
+  return rows[0]?.state === "running" || rows[0]?.state === "queued";
+}
+
+async function publishDraft(draft, action, jobId) {
+  if (!jobId) {
+    jobId = randomUUID();
+    await sql(
+      "insert into publish_jobs (id, draft_id, action, state) values ($1, $2, $3, 'running')",
+      [jobId, draft.id, action],
+    );
+  } else {
+    await sql("update publish_jobs set state = 'running', updated_at = now() where id = $1", [jobId]);
+  }
   try {
     if (process.env.CURSOR_APP_ID) await syncCheckout(true);
     const root = await siteRoot();
     await ensurePillow();
+    if (!(await jobStillOpen(jobId))) throw new Error("publish cancelled");
     if (action === "unpublish") {
       const slug = safeSlug(draft.slug);
       await runPython([builderScript(), "unpublish", slug], { SIGNAL_SITE_ROOT: root }, root);
       await sql("update drafts set status = 'draft', updated_at = now() where id = $1", [draft.id]);
+      if (!(await jobStillOpen(jobId))) throw new Error("publish cancelled");
       const pushed = await gitCommit(root, `Unpublish THE SIGNAL article ${draft.slug}`);
       await sql("update publish_jobs set state = 'done', detail = $2, updated_at = now() where id = $1", [jobId, JSON.stringify(pushed)]);
       return { slug: draft.slug, unpublished: true, ...pushed };
@@ -539,6 +552,7 @@ async function publishDraft(draft, action) {
     await writeFile(tmp, JSON.stringify(doc, null, 2));
     const out = await runPython([builderScript(), "publish", tmp, "--media", mediaDir], { SIGNAL_SITE_ROOT: root }, root);
     const line = out.trim().split("\n").filter(Boolean).pop();
+    if (!(await jobStillOpen(jobId))) throw new Error("publish cancelled");
     await sql("update drafts set status = 'published', slug = $2, doc = $3::jsonb, updated_at = now() where id = $1", [
       draft.id,
       doc.slug,
@@ -548,12 +562,47 @@ async function publishDraft(draft, action) {
     await sql("update publish_jobs set state = 'done', detail = $2, updated_at = now() where id = $1", [jobId, out.trim()]);
     return { ...JSON.parse(line), ...pushed };
   } catch (error) {
-    await sql("update publish_jobs set state = 'error', detail = $2, updated_at = now() where id = $1", [
+    await sql("update publish_jobs set state = 'error', detail = $2, updated_at = now() where id = $1 and state <> 'cancelled'", [
       jobId,
       String(error.message || error),
     ]);
     throw error;
   }
+}
+
+let publishChain = Promise.resolve();
+
+function withPublishLock(fn) {
+  const run = publishChain.then(fn, fn);
+  publishChain = run.catch(() => {});
+  return run;
+}
+
+async function cancelOpenJobs(reason) {
+  await sql(
+    "update publish_jobs set state = 'cancelled', detail = $1, updated_at = now() where state in ('queued', 'running')",
+    [reason],
+  );
+}
+
+async function runOpenJob(draftId) {
+  return withPublishLock(async () => {
+    const jobs = await sql(
+      "select id, action, state from publish_jobs where draft_id = $1 order by created_at desc limit 1",
+      [draftId],
+    );
+    const job = jobs[0];
+    if (!job || job.state === "done" || job.state === "error" || job.state === "cancelled") return job || null;
+    const drafts = await sql("select * from drafts where id = $1", [draftId]);
+    if (!drafts[0]) return job;
+    try {
+      await publishDraft(drafts[0], job.action, job.id);
+    } catch (error) {
+      console.error("publish failed", error.message || error);
+    }
+    const again = await sql("select state, detail from publish_jobs where id = $1", [job.id]);
+    return again[0] || job;
+  });
 }
 
 async function gitCommit(root, message) {
@@ -726,22 +775,57 @@ async function handleApi(req, res, url) {
   if (pubMatch && req.method === "POST") {
     const rows = await sql("select * from drafts where id = $1", [safeDraftId(pubMatch[1])]);
     if (!rows[0]) return json(res, 404, { error: "not found" });
-    publishDraft(rows[0], "publish").catch((error) => {
-      console.error("publish failed", error.message || error);
+    const open = await sql(
+      "select id from publish_jobs where draft_id = $1 and state in ('queued', 'running') order by created_at desc limit 1",
+      [rows[0].id],
+    );
+    if (!open[0]) {
+      await sql(
+        "insert into publish_jobs (id, draft_id, action, state) values ($1, $2, 'publish', 'queued')",
+        [randomUUID(), rows[0].id],
+      );
+    }
+    // Finish the publish on this request, and keep writing so the host does not
+    // drop a silent connection. A background task started after a 202 was being
+    // frozen, which left the job stuck in running.
+    res.writeHead(200, {
+      "content-type": "application/x-ndjson; charset=utf-8",
+      "cache-control": "no-store",
+      "X-Robots-Tag": "noindex, nofollow, noarchive",
     });
-    return json(res, 202, { pending: true, id: rows[0].id });
+    res.write(JSON.stringify({ pending: true, id: rows[0].id }) + "\n");
+    const beat = setInterval(() => {
+      if (!res.writableEnded) res.write(JSON.stringify({ pending: true }) + "\n");
+    }, 4000);
+    try {
+      const job = await runOpenJob(rows[0].id);
+      clearInterval(beat);
+      const drafts = await sql("select status, slug from drafts where id = $1", [rows[0].id]);
+      res.end(JSON.stringify({
+        pending: false,
+        state: job?.state || "error",
+        status: drafts[0]?.status || "",
+        slug: drafts[0]?.slug || rows[0].slug,
+        error: job?.state === "done" ? "" : "publish failed",
+      }) + "\n");
+    } catch (error) {
+      clearInterval(beat);
+      res.end(JSON.stringify({ pending: false, state: "error", error: "publish failed" }) + "\n");
+    }
+    return;
   }
   const pubStatus = url.pathname.match(/^\/api\/drafts\/([^/]+)\/publish-status$/);
   if (pubStatus && req.method === "GET") {
     const draftId = safeDraftId(pubStatus[1]);
-    const jobs = await sql("select state, detail from publish_jobs where draft_id = $1 order by created_at desc limit 1", [draftId]);
     const drafts = await sql("select status, slug from drafts where id = $1", [draftId]);
     if (!drafts[0]) return json(res, 404, { error: "not found" });
+    let jobs = await sql("select state, detail from publish_jobs where draft_id = $1 order by created_at desc limit 1", [draftId]);
+    if (jobs[0]?.state === "queued") jobs = [await runOpenJob(draftId)];
     return json(res, 200, {
       state: jobs[0]?.state || "idle",
       status: drafts[0].status,
       slug: drafts[0].slug,
-      detail: jobs[0]?.state === "error" ? "publish failed" : "",
+      detail: jobs[0]?.state === "error" || jobs[0]?.state === "cancelled" ? "publish failed" : "",
     });
   }
   const unpubMatch = url.pathname.match(/^\/api\/drafts\/([^/]+)\/unpublish$/);
@@ -789,4 +873,7 @@ const server = createServer(async (req, res) => {
 
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`THE SIGNAL desk on http://127.0.0.1:${PORT}`);
+  cancelOpenJobs("cancelled because the desk restarted before publish finished").catch((error) => {
+    console.error("could not cancel unfinished publish jobs", error.message || error);
+  });
 });

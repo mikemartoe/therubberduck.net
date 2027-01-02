@@ -314,13 +314,20 @@ app.addEventListener("click", async (ev) => {
     if (btn.dataset.act === "publish") {
       await save();
       setMsg("Publishing…");
-      const started = await api(`/api/drafts/${state.draftId}/publish`, { method: "POST" });
-      let result = started;
-      for (let i = 0; started.pending && i < 90; i++) {
-        await new Promise((resolve) => setTimeout(resolve, 2000));
-        result = await api(`/api/drafts/${state.draftId}/publish-status`);
-        if (result.state === "done" || result.status === "published") break;
-        if (result.state === "error") throw new Error("publish failed");
+      const startedRes = await fetch(`/api/drafts/${state.draftId}/publish`, { method: "POST", credentials: "same-origin" });
+      if (startedRes.status === 401) throw new Error("unauthorized");
+      const startedText = await startedRes.text();
+      let result = {};
+      for (const line of startedText.trim().split("\n")) {
+        if (line.trim()) result = JSON.parse(line);
+      }
+      if (result.pending || (result.state !== "done" && result.status !== "published")) {
+        for (let i = 0; i < 90; i++) {
+          await new Promise((resolve) => setTimeout(resolve, 2000));
+          result = await api(`/api/drafts/${state.draftId}/publish-status`);
+          if (result.state === "done" || result.status === "published") break;
+          if (result.state === "error" || result.state === "cancelled") throw new Error("publish failed");
+        }
       }
       if (result.state !== "done" && result.status !== "published") throw new Error("publish failed");
       setMsg("Published at /newsroom/" + (result.slug || state.doc.slug) + "/");
