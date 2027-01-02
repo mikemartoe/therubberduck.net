@@ -1100,6 +1100,8 @@ def copy_media_into_article(doc, dest: Path, media_root: Path | None):
         if block.get("screenshot"):
             block["screenshot"] = place(block["screenshot"], "cite/")
             block["src"] = block["screenshot"]
+        if block.get("poster"):
+            block["poster"] = place(block["poster"])
     for cite in doc.get("citations") or []:
         shot = cite.get("screenshot") or ""
         if shot:
