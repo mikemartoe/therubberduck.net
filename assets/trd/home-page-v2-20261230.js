@@ -1020,19 +1020,27 @@
   window.addEventListener('load',function(){arrange();setTimeout(arrange,400);});
 })();
 ;
-/* PREVIEW v2: on PC, move the stack-your-tapes hint out of the rack lid and down beside the Twelve rooms caption. */
+/* PREVIEW v2: on PC, move the stack-your-tapes hint and the rooms caption under the right stack when there are two stacks. */
 (function(){
   var mq=window.matchMedia('(min-width:900px)');
-  var mark=null;
+  var mark=null,capMark=null,capHome=null;
   function place(){
     var bar=document.querySelector('.stk-bar');
-    var cap=document.querySelector('.b-bay2 .tc-cap');
+    var cap=capHome||document.querySelector('.b-bay2 .tc-cap');
     if(!bar||!cap) return;
     if(!mark){ mark=document.createComment('stk-bar-home'); if(bar.parentNode) bar.parentNode.insertBefore(mark, bar); }
+    if(!capMark){ capHome=cap; capMark=document.createComment('tc-cap-home'); if(cap.parentNode) cap.parentNode.insertBefore(capMark, cap); }
+    var right=document.querySelector('.b-bay3 .tcase-wrap-b');
     if(mq.matches){
+      if(right&&right.getBoundingClientRect().width>0){
+        if(cap.parentNode!==right) right.appendChild(cap);
+      } else if(cap.previousSibling!==capMark){
+        capMark.parentNode.insertBefore(cap,capMark.nextSibling);
+      }
       if(bar.nextElementSibling!==cap) cap.insertAdjacentElement('beforebegin', bar);
       bar.classList.add('stk-bar-bottom');
     } else {
+      if(cap.previousSibling!==capMark) capMark.parentNode.insertBefore(cap,capMark.nextSibling);
       if(mark && mark.parentNode && bar.previousSibling!==mark) mark.parentNode.insertBefore(bar, mark.nextSibling);
       bar.classList.remove('stk-bar-bottom');
     }
