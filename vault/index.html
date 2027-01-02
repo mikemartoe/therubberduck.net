@@ -56,6 +56,22 @@
   .vl-skin-card[aria-pressed="true"]{border-color:#FFD97D;box-shadow:0 0 18px rgba(227,168,43,.25)}
   .vl-swatch{height:24px;border-radius:6px;margin-bottom:8px;border:1px solid rgba(255,255,255,.15)}
   @media (max-width:820px){.vl-layout,.vl-skin-grid{grid-template-columns:1fr}}
+  .vl-daily-deltas{display:flex;align-items:center;gap:20px;margin:0 0 18px;padding:12px 18px 12px 12px;border:1.5px solid #E3A82B;border-radius:16px;background:linear-gradient(110deg,#172346,#0D1329);color:#FFF9EB;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+  .vl-daily-deltas img{width:180px;height:100px;object-fit:cover;border-radius:10px;flex:none}
+  .vl-daily-deltas-copy{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+  .vl-daily-deltas-kicker{color:#E3A82B;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .vl-daily-deltas strong{font-family:Cinzel,Georgia,serif;font-size:24px;line-height:1.2;color:#FFF9EB}
+  .vl-daily-deltas-copy>span:last-child{color:#D8CDB5;font-size:14px;line-height:1.4}
+  .vl-daily-deltas-go{flex:none;background:#E3A82B;color:#0D1329;border-radius:9px;padding:11px 15px;font-weight:800;font-size:14px}
+  .vl-daily-deltas:hover{background:linear-gradient(110deg,#22315E,#111936)}
+  .vl-daily-deltas:focus-visible{outline:3px solid #FFE49B;outline-offset:3px}
+  @media(max-width:620px){
+   .vl-daily-deltas{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:12px}
+   .vl-daily-deltas img{width:86px;height:100%;min-height:100px}
+   .vl-daily-deltas strong{font-size:21px}
+   .vl-daily-deltas-copy>span:last-child{font-size:12.5px}
+   .vl-daily-deltas-go{grid-column:1/-1;text-align:center}
+  }
 </style>
 </head>
 <body class="trd-vault-page">
@@ -208,6 +224,10 @@
           '<p id="vl-login-err" style="color:#ff8a8a;font-size:13px;margin:8px 0 0" hidden></p>' +
         '</section>'
       ) : '') +
+      (acc ? '<a class="vl-daily-deltas" id="vl-daily-deltas" href="/deltas/">' +
+        '<img src="/images/brand/room-deltas-20261219.jpg" width="1200" height="630" alt="">' +
+        '<span class="vl-daily-deltas-copy"><span class="vl-daily-deltas-kicker">Your daily shortcut</span><strong>Daily Deltas</strong><span>Read the drops posted on this date in past years. Free for everyone, with no paywalls.</span></span>' +
+        '<span class="vl-daily-deltas-go">Open Daily Deltas &rarr;</span></a>' : '') +
       '<div class="vl-tabs" role="tablist">' +
         '<button type="button" class="vl-tab" data-tab="vault" aria-selected="' + (activeTab === 'vault') + '">My Vault (' + st.items.length + ')</button>' +
         '<button type="button" class="vl-tab" data-tab="si" aria-selected="' + (activeTab === 'si') + '">SI-Powered Stored Search (' + st.savedSearches.length + ')</button>' +
