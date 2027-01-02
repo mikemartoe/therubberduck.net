@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Government Transparency Task Force — Interactive Source Map</title>
+<meta name="description" content="Interactive, zoomable guide to the White House Government Transparency Task Force, with sourced links on every line, from the White House, agencies and the President's own posts.">
+<link rel="canonical" href="https://therubberduck.net/gttf/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THE SIGNAL — The Rubber Duck">
+<meta property="og:url" content="https://therubberduck.net/gttf/">
+<meta property="og:title" content="Government Transparency Task Force — Interactive Source Map">
+<meta property="og:description" content="Pinch to zoom and tap any line to see what it means, how it connects, and the sourced links behind it, from the White House, agencies and the President's own posts.">
+<meta property="og:image" content="https://therubberduck.net/gttf/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="THE SIGNAL infographic by The Rubber Duck showing the White House Government Transparency Task Force: people, chain of authority, cooperating agencies, records under review and timeline">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Government Transparency Task Force — Interactive Source Map">
+<meta name="twitter:description" content="Interactive, zoomable GTTF infographic with sourced links on every line, from the White House, agencies and the President's own posts.">
+<meta name="twitter:image" content="https://therubberduck.net/gttf/assets/og.png">
+<meta name="twitter:image:alt" content="THE SIGNAL infographic by The Rubber Duck showing the White House Government Transparency Task Force: people, chain of authority, cooperating agencies, records under review and timeline">
+<link rel="icon" type="image/png" href="assets/seal.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="signal-bar">
+  <div class="signal-brand">
+    <span class="signal-name">THE SIGNAL</span>
+    <span class="signal-byline">by The Rubber Duck</span>
+  </div>
+  <div id="signal-status"></div>
+  <div class="share-wrap">
+    <button type="button" id="btn-share" aria-haspopup="menu" aria-expanded="false" aria-controls="share-menu">share</button>
+    <div id="share-menu" role="menu" aria-label="share this page" hidden>
+      <a role="menuitem" id="share-facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftherubberduck.net%2Fgttf%2F" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a role="menuitem" id="share-x" href="https://x.com/intent/post?url=https%3A%2F%2Ftherubberduck.net%2Fgttf%2F" target="_blank" rel="noopener noreferrer">X</a>
+      <button role="menuitem" type="button" id="share-copy">copy link</button>
+    </div>
+  </div>
+</header>
+<nav id="section-nav" aria-label="jump to a section">
+  <button type="button" data-section="all">whole graphic</button>
+  <button type="button" data-section="header" aria-pressed="false">header</button>
+  <button type="button" data-section="oversight" aria-pressed="false">oversight</button>
+  <button type="button" data-section="chain" aria-pressed="false">chain of authority</button>
+  <button type="button" data-section="agencies" aria-pressed="false">agencies &amp; records</button>
+  <button type="button" data-section="timeline" aria-pressed="false">timeline</button>
+  <button type="button" id="btn-list-view" aria-pressed="false" aria-controls="list-view">list view</button>
+</nav>
+<div id="viewport" aria-label="Interactive Government Transparency Task Force infographic">
+  <div id="stage" role="region" aria-label="Infographic canvas"></div>
+</div>
+
+<div id="toolbar" role="toolbar" aria-label="Zoom controls">
+  <button type="button" id="btn-zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+  <span id="zoom-readout" aria-live="polite">100%</span>
+  <button type="button" id="btn-zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+  <button type="button" id="btn-reset" aria-label="Reset zoom" title="Reset view">Reset</button>
+</div>
+
+<main id="list-view" aria-label="list of every line on the graphic" hidden></main>
+
+<div id="hint-pill"><b>pinch or scroll</b> to zoom · <b>drag</b> to pan · <b>tap any line</b> for sources</div>
+
+<aside id="info-card" role="dialog" aria-modal="false" aria-labelledby="card-title" aria-hidden="true" inert>
+  <div class="card-head">
+    <div>
+      <div class="card-kicker" id="card-kicker"></div>
+      <h2 class="card-title" id="card-title"></h2>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="card-btn" id="btn-copy-link" title="Copy direct link to this item">copy link</button>
+      <button type="button" class="card-btn close-btn" id="btn-close-card" aria-label="Close card" title="Close (Esc)">×</button>
+    </div>
+  </div>
+  <div class="card-body">
+    <div>
+      <div class="card-section-lbl">what this is</div>
+      <p class="card-text" id="card-summary"></p>
+    </div>
+    <div>
+      <div class="card-section-lbl">how it connects</div>
+      <div class="card-conn">
+        <div id="card-connection"></div>
+        <div class="rel-chips" id="card-relations"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card-section-lbl">primary sources &amp; records</div>
+      <ul class="source-list" id="card-links"></ul>
+    </div>
+  </div>
+</aside>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
