@@ -198,5 +198,11 @@ export default {
   async scheduled(event, env, ctx) {
     if (event.cron === '0 13 * * *') ctx.waitUntil(deltasMessage(env).then(m => fanOut('deltas', m, env)));
     else ctx.waitUntil(newDropMessage(env, true).then(m => m && fanOut('drops', m, env)));
+    if (env.SIGNAL_DELIVERY_CRON_SECRET) {
+      ctx.waitUntil(fetch('https://therubberduck.net/api/signal-delivery/cron/run', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + env.SIGNAL_DELIVERY_CRON_SECRET }
+      }).catch(() => {}));
+    }
   },
 };

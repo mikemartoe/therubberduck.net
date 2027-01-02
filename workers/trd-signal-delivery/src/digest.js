@@ -1,4 +1,4 @@
-import { escapeHtml, hmacHex, mailingAddress } from './lib.js';
+import { escapeHtml, hmacHex, mailingAddress, MONEY_LINE } from './lib.js';
 
 export function itemGuids(items) {
   return items.map((item) => item.guid).join('|');
@@ -41,7 +41,8 @@ export function digestEmail({ items, unsubscribeUrl, manageUrl, address, site })
     rows +
     '<p><a href="' + escapeHtml(manageUrl) + '" style="color:#E4C98A">manage subscription</a> · ' +
     '<a href="' + escapeHtml(unsubscribeUrl) + '" style="color:#E4C98A">unsubscribe</a></p>' +
-    '<p style="color:#C4C8D6;font-size:14px">THE SIGNAL stays free on the site. supporting the site keeps it free.<br>' +
+    '<p style="color:#C4C8D6;font-size:14px">' + escapeHtml(MONEY_LINE) + '<br>' +
+    'to cancel billing, open the manage page and use cancel. unsubscribing from email does not cancel billing.<br>' +
     escapeHtml(address) + '<br>' +
     '<a href="' + escapeHtml(site) + '" style="color:#E4C98A">' + escapeHtml(site.replace(/^https?:\/\//, '')) + '</a></p>' +
     '</div>';
@@ -50,10 +51,11 @@ export function digestEmail({ items, unsubscribeUrl, manageUrl, address, site })
     '',
     ...items.map((item) => item.title + '\n' + oneLine(item.description) + '\n' + item.link),
     '',
-    'manage: ' + manageUrl,
+    'manage or cancel: ' + manageUrl,
     'unsubscribe: ' + unsubscribeUrl,
     '',
-    'THE SIGNAL stays free on the site. supporting the site keeps it free.',
+    MONEY_LINE,
+    'to cancel billing, open the manage page and use cancel. unsubscribing from email does not cancel billing.',
     address
   ].join('\n');
   return { subject, html, text };

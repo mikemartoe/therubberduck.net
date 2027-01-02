@@ -10,7 +10,8 @@ import { digestSms } from './src/digest.js';
 import { e164, validEmail } from './src/lib.js';
 import { sendEmail } from './src/mail.js';
 import { signSession } from './src/session.js';
-import { planFromPriceId, planFromSubscription } from './src/stripe.js';
+import { planFromPriceId, planFromSubscription, invoiceSubscriptionId, STRIPE_VERSION } from './src/stripe.js';
+import vm from 'node:vm';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const schema = readFileSync(join(root, 'migrations/0001_init.sql'), 'utf8');
@@ -39,9 +40,9 @@ function env(extra = {}) {
     DB: extra.DB || d1(),
     SITE: 'https://therubberduck.net',
     FEED_URL: 'https://therubberduck.net/newsroom/feed.xml',
-    FROM_EMAIL: 'signal@therubberduck.net',
-    FROM_NAME: 'THE SIGNAL',
-    EMAIL_PROVIDER: 'cloudflare',
+    FROM_EMAIL: 'therubberduk@gmail.com',
+    FROM_NAME: 'The Rubber Duck - THE SIGNAL',
+    CRON_SECRET: extra.CRON_SECRET || 'cron-test-secret',
     SEND_ENABLED: extra.SEND_ENABLED || 'false',
     SMS_ENABLED: extra.SMS_ENABLED || 'false',
     MAILING_ADDRESS: extra.MAILING_ADDRESS == null ? '' : extra.MAILING_ADDRESS,
@@ -81,6 +82,12 @@ const originalFetch = globalThis.fetch;
 function mockFeed() {
   globalThis.fetch = async (url) => {
     if (String(url).includes('feed.xml')) return new Response(SAMPLE_FEED, { status: 200 });
+    if (String(url).includes('gttf/data.json')) {
+      return new Response(JSON.stringify({ meta: { updated_at: '2027-01-01T22:40:00-05:00' } }), {
+        status: 200,
+        headers: { 'content-type': 'application/json' }
+      });
+    }
     return originalFetch(url);
   };
 }
@@ -136,7 +143,7 @@ function restoreFetch() {
     method: 'POST',
     body: { plan: 'monthly', email: 'reader@example.com', phone: '5550100199', sms_consent: false }
   }), e);
-  assert.equal(res.status, 400);
+  assert.equal(res.status, 503);
 }
 
 {
@@ -182,7 +189,7 @@ function restoreFetch() {
     const preview = await worker.fetch(req('/api/signal-delivery/admin/preview', { token: e.ADMIN_TOKEN }), e);
     const body = await preview.json();
     assert.equal(preview.status, 200);
-    assert.equal(body.newCount, 2);
+    assert.equal(body.newCount, 3);
     const first = await runDailySend(e, { force: true });
     assert.equal(first.reason, 'baseline');
     const second = await runDailySend(e, { force: true });
@@ -236,7 +243,7 @@ function restoreFetch() {
   const anon = await worker.fetch(req('/api/signal-delivery/subscriber'), e);
   const anonBody = await anon.json();
   assert.equal(anonBody.subscriber, false);
-  assert.match(anonBody.gttfBenefit, /until it ends/);
+  assert.match(anonBody.gttfBenefit, /Jan 28, 2027/);
   await e.DB.prepare(
     `INSERT INTO subscribers (id, email, plan, status, email_optout, sms_optout, welcome_sms_sent, created_at, updated_at)
      VALUES ('s2', 'reader@example.com', 'yearly', 'active', 0, 0, 0, '2026-12-30T00:00:00Z', '2026-12-30T00:00:00Z')`
@@ -267,6 +274,173 @@ function restoreFetch() {
   assert.equal(planFromPriceId(prices, 'price_year'), 'yearly');
   assert.equal(planFromSubscription(prices, { items: { data: [{ price: { id: 'price_year' } }] } }), 'yearly');
   assert.equal(planFromPriceId(prices, 'price_other'), '');
+}
+
+{
+  const src = readFileSync(join(root, '../../signal-delivery/subscriber.js'), 'utf8');
+  const sandbox = {
+    location: { hostname: 'localhost' },
+    fetch: async () => ({ ok: true, json: async () => ({ subscriber: true }) })
+  };
+  sandbox.window = sandbox;
+  vm.runInNewContext(src, sandbox);
+  const value = sandbox.isSignalSubscriber();
+  assert.equal(typeof value, 'boolean');
+  assert.equal(value instanceof Promise, false);
+  await sandbox.TRDSignal.ready;
+  assert.equal(sandbox.isSignalSubscriber(), true);
+}
+
+{
+  const e = env({ SEND_ENABLED: 'false', STRIPE_SECRET_KEY: 'sk_test', STRIPE_PRICE_MONTHLY: 'price_month' });
+  const res = await worker.fetch(req('/api/signal-delivery/checkout', {
+    method: 'POST',
+    body: { plan: 'monthly', email: 'reader@example.com', sms_consent: false }
+  }), e);
+  const body = await res.json();
+  assert.equal(res.status, 503);
+  assert.match(body.error, /preview/);
+}
+
+{
+  const e = env({ SEND_ENABLED: 'true', STRIPE_SECRET_KEY: 'sk_test', STRIPE_PRICE_MONTHLY: 'price_month' });
+  await e.DB.prepare(
+    `INSERT INTO subscribers (id, email, plan, status, stripe_customer_id, email_optout, sms_optout, welcome_sms_sent, created_at, updated_at)
+     VALUES ('s-active', 'reader@example.com', 'monthly', 'active', 'cus_old', 0, 0, 0, '2026-12-30T00:00:00Z', '2026-12-30T00:00:00Z')`
+  ).run();
+  const res = await worker.fetch(req('/api/signal-delivery/checkout', {
+    method: 'POST',
+    body: { plan: 'yearly', email: 'reader@example.com', sms_consent: false }
+  }), e);
+  const body = await res.json();
+  assert.equal(res.status, 409);
+  assert.equal(body.manage, true);
+  const row = await e.DB.prepare('SELECT plan, status FROM subscribers WHERE email = ?').bind('reader@example.com').first();
+  assert.equal(row.plan, 'monthly');
+  assert.equal(row.status, 'active');
+}
+
+{
+  assert.equal(STRIPE_VERSION, '2026-12-16.endive');
+  assert.equal(invoiceSubscriptionId({ subscription: 'sub_old' }), 'sub_old');
+  assert.equal(invoiceSubscriptionId({ parent: { subscription_details: { subscription: 'sub_new' } } }), 'sub_new');
+  const e = env({
+    STRIPE_PRICE_MONTHLY: 'price_month',
+    STRIPE_PRICE_YEARLY: 'price_year',
+    STRIPE_SECRET_KEY: 'sk_test'
+  });
+  globalThis.fetch = async (url) => {
+    if (String(url).includes('/v1/subscriptions/sub_other')) {
+      return new Response(JSON.stringify({
+        id: 'sub_other',
+        status: 'active',
+        customer: 'cus_other',
+        metadata: { plan: 'monthly', email: 'other@example.com' },
+        items: { data: [{ price: { id: 'price_other_product' } }] }
+      }), { status: 200, headers: { 'content-type': 'application/json' } });
+    }
+    return originalFetch(url);
+  };
+  try {
+    const payload = JSON.stringify({
+      id: 'evt_other_product',
+      type: 'checkout.session.completed',
+      data: { object: { customer_email: 'other@example.com', customer: 'cus_other', subscription: 'sub_other', metadata: { plan: 'monthly', email: 'other@example.com' } } }
+    });
+    const header = await signStripe(payload, e.STRIPE_WEBHOOK_SECRET);
+    const res = await worker.fetch(req('/api/signal-delivery/webhook', {
+      method: 'POST',
+      raw: payload,
+      headers: { 'Stripe-Signature': header, 'Content-Type': 'application/json' }
+    }), e);
+    const body = await res.json();
+    assert.equal(res.status, 200);
+    assert.equal(body.ignored, true);
+    const row = await e.DB.prepare('SELECT * FROM subscribers WHERE email = ?').bind('other@example.com').first();
+    assert.equal(row, null);
+  } finally {
+    restoreFetch();
+  }
+}
+
+{
+  const e = env({
+    SEND_ENABLED: 'true',
+    STRIPE_SECRET_KEY: 'sk_test',
+    STRIPE_PRICE_MONTHLY: 'price_month',
+    STRIPE_PRICE_YEARLY: 'price_year'
+  });
+  await e.DB.prepare(
+    `INSERT INTO subscribers (id, email, phone, sms_consent, consent_text, plan, status, email_optout, sms_optout, welcome_sms_sent, created_at, updated_at)
+     VALUES ('s-old', 'keep@example.com', NULL, 0, NULL, 'monthly', 'canceled', 1, 0, 0, '2026-12-30T00:00:00Z', '2026-12-30T00:00:00Z')`
+  ).run();
+  globalThis.fetch = async (url, init) => {
+    const href = String(url);
+    if (href.includes('/v1/customers')) {
+      return new Response(JSON.stringify({ data: [{ id: 'cus_reuse' }] }), { status: 200, headers: { 'content-type': 'application/json' } });
+    }
+    if (href.includes('/v1/checkout/sessions')) {
+      const body = String(init && init.body || '');
+      assert.match(body, /customer=cus_reuse/);
+      return new Response(JSON.stringify({ id: 'cs_test', url: 'https://checkout.stripe.com/c/pay/cs_test' }), { status: 200, headers: { 'content-type': 'application/json' } });
+    }
+    return originalFetch(url);
+  };
+  try {
+    const res = await worker.fetch(req('/api/signal-delivery/checkout', {
+      method: 'POST',
+      body: { plan: 'yearly', email: 'keep@example.com', sms_consent: false }
+    }), e);
+    assert.equal(res.status, 200);
+    const row = await e.DB.prepare('SELECT * FROM subscribers WHERE email = ?').bind('keep@example.com').first();
+    assert.equal(row.plan, 'monthly');
+    assert.equal(row.status, 'canceled');
+    assert.equal(row.sms_consent, 0);
+    assert.equal(row.email_optout, 1);
+    assert.equal(row.stripe_checkout_id, null);
+  } finally {
+    restoreFetch();
+  }
+}
+
+{
+  mockFeed();
+  try {
+    const e = env({ MAILING_ADDRESS: 'The Rubber Duck, 605 W 9th Street, Suite #4376, Austin, TX 78701' });
+    await e.DB.prepare(
+      `INSERT INTO subscribers (id, email, plan, status, email_optout, sms_optout, welcome_sms_sent, created_at, updated_at)
+       VALUES ('s-test', 'reader@example.com', 'monthly', 'active', 0, 0, 0, '2026-12-30T00:00:00Z', '2026-12-30T00:00:00Z')`
+    ).run();
+    const first = await runDailySend(e, { force: true });
+    assert.equal(first.reason, 'baseline');
+    globalThis.fetch = async (url) => {
+      if (String(url).includes('feed.xml')) {
+        return new Response(SAMPLE_FEED.replace('</channel>', `<item><title>third story</title><link>https://therubberduck.net/newsroom/third-story/</link><guid>https://therubberduck.net/newsroom/third-story/</guid><pubDate>Wed, 30 Dec 2026 12:00:00 -0500</pubDate><description>new today.</description></item></channel>`), { status: 200 });
+      }
+      if (String(url).includes('gttf/data.json')) {
+        return new Response(JSON.stringify({ meta: { updated_at: '2027-01-01T22:40:00-05:00' } }), { status: 200 });
+      }
+      return originalFetch(url);
+    };
+    const testSend = await worker.fetch(req('/api/signal-delivery/admin/send', {
+      method: 'POST',
+      token: e.ADMIN_TOKEN
+    }), e);
+    const testBody = await testSend.json();
+    assert.equal(testSend.status, 200);
+    assert.equal(testBody.test, true);
+    assert.equal(testBody.live, false);
+    const sent = await e.DB.prepare(`SELECT COUNT(*) AS n FROM sends WHERE status = 'sent'`).first();
+    assert.equal(sent.n, 0);
+    const delivered = await e.DB.prepare(`SELECT guid FROM delivered_items WHERE guid = ?`).bind('https://therubberduck.net/newsroom/third-story/').first();
+    assert.equal(delivered, null);
+    const liveish = await runDailySend(e, { force: true, dryRun: false });
+    assert.equal(liveish.skipped, false);
+    const stillUnsent = await e.DB.prepare(`SELECT COUNT(*) AS n FROM sends WHERE status = 'sent'`).first();
+    assert.equal(stillUnsent.n, 0);
+  } finally {
+    restoreFetch();
+  }
 }
 
 console.log('trd-signal-delivery tests passed');

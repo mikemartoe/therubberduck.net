@@ -68,19 +68,27 @@ export function nyParts(d = new Date()) {
       month: '2-digit',
       day: '2-digit',
       hour: '2-digit',
+      minute: '2-digit',
       hourCycle: 'h23'
     }).formatToParts(d).map((x) => [x.type, x.value])
   );
   return {
     date: parts.year + '-' + parts.month + '-' + parts.day,
-    hour: Number(parts.hour)
+    hour: Number(parts.hour),
+    minute: Number(parts.minute)
   };
 }
 
 export function inSendWindow(d = new Date()) {
-  const { hour } = nyParts(d);
-  return hour >= 8 && hour <= 12;
+  const { hour, minute } = nyParts(d);
+  if (hour < 8) return false;
+  if (hour > 12) return false;
+  if (hour === 12 && minute > 30) return false;
+  return true;
 }
+
+export const MONEY_LINE =
+  'therubberduck.net is always free, with no paywalls. Viewing and downloads stay free. Only premium tools cost money, because of what they cost to run.';
 
 export async function sha256Hex(text) {
   const buf = await crypto.subtle.digest('SHA-256', te.encode(text));

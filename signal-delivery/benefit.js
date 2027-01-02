@@ -1,8 +1,9 @@
-/* One phrasing for the GTTF subscriber benefit.
-   The tracker stays included until the task force dissolves or is no longer needed.
-   Change GTTF_BENEFIT_LINE here if that wording needs to change. */
-window.GTTF_BENEFIT_LINE = 'includes the GTTF tracker free until it ends, when the task force dissolves or is no longer needed';
+/* GTTF tracker wording for THE SIGNAL daily delivery pages.
+   The tracker stays free for everyone. Delivery billing is separate. */
+window.GTTF_BENEFIT_LINE = 'the GTTF tracker stays free for everyone. limited time through Jan 28, 2027 unless the task force is extended. THE SIGNAL delivery billing continues after GTTF ends unless you cancel.';
 
 window.gttfBenefitLimitLine = function () {
   return window.GTTF_BENEFIT_LINE;
 };
+
+window.MONEY_LINE = 'therubberduck.net is always free, with no paywalls. Viewing and downloads stay free. Only premium tools cost money, because of what they cost to run.';

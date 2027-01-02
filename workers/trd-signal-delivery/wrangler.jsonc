@@ -1,6 +1,8 @@
 {
   // PREVIEW: do not deploy until the owner asks.
   // Create D1 first, then paste the real database_id. Never commit secrets.
+  // No cron trigger: the free Cloudflare account already uses all 5 cron slots.
+  // An existing scheduled worker calls POST /api/signal-delivery/cron/run.
   "name": "trd-signal-delivery",
   "main": "src/index.js",
   "compatibility_date": "2026-12-30",
@@ -8,9 +10,6 @@
     { "pattern": "therubberduck.net/api/signal-delivery*", "zone_name": "therubberduck.net" },
     { "pattern": "www.therubberduck.net/api/signal-delivery*", "zone_name": "therubberduck.net" }
   ],
-  "triggers": {
-    "crons": ["0,30 12-17 * * *"]
-  },
   "d1_databases": [
     {
       "binding": "DB",
@@ -19,23 +18,19 @@
       "migrations_dir": "migrations"
     }
   ],
-  "send_email": [
-    {
-      "name": "EMAIL",
-      "allowed_sender_addresses": ["signal@therubberduck.net"]
-    }
-  ],
   "vars": {
     "SITE": "https://therubberduck.net",
     "FEED_URL": "https://therubberduck.net/newsroom/feed.xml",
-    "FROM_EMAIL": "signal@therubberduck.net",
-    "FROM_NAME": "THE SIGNAL",
-    "EMAIL_PROVIDER": "cloudflare",
+    "GTTF_DATA_URL": "https://therubberduck.net/gttf/data.json",
+    "FROM_EMAIL": "therubberduk@gmail.com",
+    "FROM_NAME": "The Rubber Duck - THE SIGNAL",
     "SEND_ENABLED": "false",
     "SMS_ENABLED": "false",
     "MAILING_ADDRESS": "The Rubber Duck, 605 W 9th Street, Suite #4376, Austin, TX 78701",
     "STRIPE_PRICE_MONTHLY": "",
     "STRIPE_PRICE_YEARLY": "",
+    "DAILY_BATCH_SIZE": "20",
+    "GMAIL_DAILY_CAP": "450",
     "ALLOWED_ORIGINS": "https://therubberduck.net,https://www.therubberduck.net"
   },
   "observability": {

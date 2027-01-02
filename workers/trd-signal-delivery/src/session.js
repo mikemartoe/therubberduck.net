@@ -53,5 +53,5 @@ export function clearSubscriberCookie() {
 }
 
 export function gttfBenefitLine() {
-  return 'includes the GTTF tracker free until it ends, when the task force dissolves or is no longer needed';
+  return 'the GTTF tracker stays free for everyone, limited time through Jan 28, 2027 unless the task force is extended';
 }

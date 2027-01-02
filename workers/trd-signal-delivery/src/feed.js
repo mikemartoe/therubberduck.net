@@ -52,3 +52,22 @@ export function newItems(items, deliveredGuids) {
   const seen = deliveredGuids instanceof Set ? deliveredGuids : new Set(deliveredGuids || []);
   return items.filter((item) => item.guid && !seen.has(item.guid));
 }
+
+export async function readGttfTracker(env) {
+  const url = env.GTTF_DATA_URL || 'https://therubberduck.net/gttf/data.json';
+  const res = await fetch(url, { cf: { cacheTtl: 120 } });
+  if (!res.ok) return null;
+  const data = await res.json();
+  if (!data || typeof data !== 'object') return null;
+  const updated = (data.meta && data.meta.updated_at) || data.updated_at || '';
+  if (!updated) return null;
+  const site = env.SITE || 'https://therubberduck.net';
+  return {
+    title: 'GTTF tracker update',
+    link: site + '/gttf/',
+    guid: 'gttf-tracker-' + updated,
+    pubDate: updated,
+    published: Date.parse(updated) || 0,
+    description: 'the free GTTF tracker at therubberduck.net/gttf/ has new source-map data. the tracker stays free for everyone.'
+  };
+}

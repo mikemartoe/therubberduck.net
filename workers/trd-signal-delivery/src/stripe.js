@@ -1,6 +1,9 @@
 import { randomLetters, timingSafeEqual } from './lib.js';
 
-const STRIPE_VERSION = '2026-12-16.endive';
+export const STRIPE_VERSION = '2026-12-16.endive';
+
+export const CHECKOUT_MONEY_LINE =
+  'therubberduck.net is always free, with no paywalls. Viewing and downloads stay free. Only premium tools cost money, because of what they cost to run.';
 
 export function stripeForm(obj) {
   const params = new URLSearchParams();
@@ -46,20 +49,59 @@ export function planFromPriceId(env, priceId) {
   return '';
 }
 
-export function planFromSubscription(env, sub) {
+export function priceIdFromSubscription(sub) {
   const item = sub && sub.items && sub.items.data && sub.items.data[0];
   const price = item && item.price;
-  const priceId = typeof price === 'string' ? price : price && price.id;
-  return planFromPriceId(env, priceId);
+  return typeof price === 'string' ? price : (price && price.id) || '';
 }
 
-export async function createCheckoutSession(env, { plan, email, phone, smsConsent, consentText }) {
+export function planFromSubscription(env, sub) {
+  return planFromPriceId(env, priceIdFromSubscription(sub));
+}
+
+export function invoiceSubscriptionId(invoice) {
+  if (!invoice || typeof invoice !== 'object') return '';
+  const direct = invoice.subscription;
+  if (typeof direct === 'string' && direct) return direct;
+  if (direct && typeof direct === 'object' && direct.id) return direct.id;
+  const parent = invoice.parent;
+  const details = parent && parent.subscription_details;
+  const nested = details && details.subscription;
+  if (typeof nested === 'string' && nested) return nested;
+  if (nested && typeof nested === 'object' && nested.id) return nested.id;
+  const lines = invoice.lines && invoice.lines.data;
+  if (Array.isArray(lines)) {
+    for (const line of lines) {
+      const sub = line && (line.subscription || (line.parent && line.parent.subscription_item_details && line.parent.subscription_item_details.subscription));
+      if (typeof sub === 'string' && sub) return sub;
+      if (sub && sub.id) return sub.id;
+    }
+  }
+  return '';
+}
+
+export function subscriptionIsSignal(env, sub) {
+  if (!sub) return false;
+  if (planFromSubscription(env, sub)) return true;
+  const pricesConfigured = !!(env.STRIPE_PRICE_MONTHLY || env.STRIPE_PRICE_YEARLY);
+  if (pricesConfigured) return false;
+  const plan = sub.metadata && sub.metadata.plan;
+  return plan === 'monthly' || plan === 'yearly';
+}
+
+export async function findCustomerByEmail(env, email) {
+  const q = new URLSearchParams({ email, limit: '1' });
+  const data = await stripeRequest(env, 'GET', '/v1/customers?' + q.toString());
+  const row = data && data.data && data.data[0];
+  return row && row.id ? row : null;
+}
+
+export async function createCheckoutSession(env, { plan, email, phone, smsConsent, consentText, customerId }) {
   const price = plan === 'yearly' ? env.STRIPE_PRICE_YEARLY : env.STRIPE_PRICE_MONTHLY;
   if (!price) throw new Error('price_unconfigured');
   const site = env.SITE || 'https://therubberduck.net';
-  return stripeRequest(env, 'POST', '/v1/checkout/sessions', {
+  const payload = {
     mode: 'subscription',
-    customer_email: email,
     client_reference_id: email,
     success_url: site + '/signal-delivery/thanks/?session_id={CHECKOUT_SESSION_ID}',
     cancel_url: site + '/signal-delivery/',
@@ -69,18 +111,27 @@ export async function createCheckoutSession(env, { plan, email, phone, smsConsen
       email,
       phone: phone || '',
       sms_consent: smsConsent ? '1' : '0',
-      consent_text: consentText || ''
+      consent_text: consentText || '',
+      product: 'signal_delivery'
     },
     subscription_data: {
       metadata: {
         plan,
         email,
         phone: phone || '',
-        sms_consent: smsConsent ? '1' : '0'
+        sms_consent: smsConsent ? '1' : '0',
+        product: 'signal_delivery'
       }
     },
+    custom_text: {
+      submit: { message: CHECKOUT_MONEY_LINE },
+      after_submit: { message: CHECKOUT_MONEY_LINE }
+    },
     integration_identifier: 'trd_signal_delivery_' + randomLetters(8)
-  });
+  };
+  if (customerId) payload.customer = customerId;
+  else payload.customer_email = email;
+  return stripeRequest(env, 'POST', '/v1/checkout/sessions', payload);
 }
 
 export async function createPortalSession(env, customerId) {
