@@ -24,9 +24,10 @@
 <h1>terms</h1>
 <p class="sd-copy">these terms cover use of therubberduck.net and THE SIGNAL daily delivery.</p>
 <h2>the site stays free</h2>
-<p>THE SIGNAL stays free on the site for everyone. there is no paywall. paid daily delivery is optional. support the site, keep it free.</p>
+<p>THE SIGNAL stays free on the site for everyone. there is no paywall. paid daily delivery is optional. Supporting the site keeps it free.</p>
+<p>subscribers get GTTF tracker updates delivered with THE SIGNAL, and can stack and organize multiple source windows on the GTTF tracker. the subscription <span id="gttf-limit">includes the GTTF tracker free until it ends, when the task force dissolves or is no longer needed</span>.</p>
 <h2>daily delivery</h2>
-<p>weekly delivery is $1.25 a week. yearly delivery is $20 a year. both plans auto-renew until you cancel. the fee pays for personal daily delivery by email and text and helps keep the site free.</p>
+<p>monthly delivery is $5 a month. yearly delivery is $50 a year. both plans auto-renew until you cancel. the fee pays for personal daily delivery and helps keep the site free.</p>
 <p>delivery goes out only when THE SIGNAL publishes a new dispatch. on days with nothing new, nothing is sent. we send links to articles already published on the site.</p>
 <h2>texts</h2>
 <p>texts are optional. you must check the consent box and give a mobile number. consent is not a condition of purchase. recurring automated daily texts come from THE SIGNAL by The Rubber Duck. Msg &amp; data rates may apply. reply STOP to cancel, HELP for help.</p>
@@ -38,5 +39,12 @@
 <p>questions can go through the suggestion box, or by messaging The Rubber Duck on X at @TheRubberDuck79. see also the <a href="../privacy/">privacy policy</a>.</p>
 </div>
 </main>
+<script src="../signal-delivery/benefit.js?v=launch1"></script>
+<script>
+if (window.gttfBenefitLimitLine) {
+  var limit = document.getElementById('gttf-limit');
+  if (limit) limit.textContent = window.gttfBenefitLimitLine();
+}
+</script>
 </body>
 </html>

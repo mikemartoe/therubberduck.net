@@ -9,6 +9,8 @@ import { verifyStripeSignature, stripeForm } from './src/stripe.js';
 import { digestSms } from './src/digest.js';
 import { e164, validEmail } from './src/lib.js';
 import { sendEmail } from './src/mail.js';
+import { signSession } from './src/session.js';
+import { planFromPriceId, planFromSubscription } from './src/stripe.js';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const schema = readFileSync(join(root, 'migrations/0001_init.sql'), 'utf8');
@@ -43,7 +45,7 @@ function env(extra = {}) {
     SEND_ENABLED: extra.SEND_ENABLED || 'false',
     SMS_ENABLED: extra.SMS_ENABLED || 'false',
     MAILING_ADDRESS: extra.MAILING_ADDRESS == null ? '' : extra.MAILING_ADDRESS,
-    STRIPE_PRICE_WEEKLY: extra.STRIPE_PRICE_WEEKLY || '',
+    STRIPE_PRICE_MONTHLY: extra.STRIPE_PRICE_MONTHLY || '',
     STRIPE_PRICE_YEARLY: extra.STRIPE_PRICE_YEARLY || '',
     STRIPE_SECRET_KEY: extra.STRIPE_SECRET_KEY || '',
     STRIPE_WEBHOOK_SECRET: extra.STRIPE_WEBHOOK_SECRET || 'whsec_test',
@@ -121,7 +123,7 @@ function restoreFetch() {
   const e = env();
   const res = await worker.fetch(req('/api/signal-delivery/checkout', {
     method: 'POST',
-    body: { plan: 'weekly', email: 'reader@example.com', sms_consent: false }
+    body: { plan: 'monthly', email: 'reader@example.com', sms_consent: false }
   }), e);
   const body = await res.json();
   assert.equal(res.status, 503);
@@ -132,7 +134,7 @@ function restoreFetch() {
   const e = env();
   const res = await worker.fetch(req('/api/signal-delivery/checkout', {
     method: 'POST',
-    body: { plan: 'weekly', email: 'reader@example.com', phone: '5550100199', sms_consent: false }
+    body: { plan: 'monthly', email: 'reader@example.com', phone: '5550100199', sms_consent: false }
   }), e);
   assert.equal(res.status, 400);
 }
@@ -142,7 +144,7 @@ function restoreFetch() {
   const payload = JSON.stringify({
     id: 'evt_checkout_1',
     type: 'checkout.session.completed',
-    data: { object: { customer_email: 'reader@example.com', customer: 'cus_1', subscription: 'sub_1', metadata: { plan: 'weekly', email: 'reader@example.com', sms_consent: '0' } } }
+    data: { object: { customer_email: 'reader@example.com', customer: 'cus_1', subscription: 'sub_1', metadata: { plan: 'monthly', email: 'reader@example.com', sms_consent: '0' } } }
   });
   const bad = await worker.fetch(req('/api/signal-delivery/webhook', {
     method: 'POST',
@@ -216,7 +218,7 @@ function restoreFetch() {
   const e = env({ SMS_SKIP_SIGNATURE: 'true' });
   await e.DB.prepare(
     `INSERT INTO subscribers (id, email, phone, sms_consent, plan, status, email_optout, sms_optout, welcome_sms_sent, created_at, updated_at)
-     VALUES ('s1', 'reader@example.com', '+15550100199', 1, 'weekly', 'active', 0, 0, 0, '2026-12-30T00:00:00Z', '2026-12-30T00:00:00Z')`
+     VALUES ('s1', 'reader@example.com', '+15550100199', 1, 'monthly', 'active', 0, 0, 0, '2026-12-30T00:00:00Z', '2026-12-30T00:00:00Z')`
   ).run();
   const form = new URLSearchParams({ From: '+15550100199', Body: 'STOP' });
   const stop = await worker.fetch(new Request('https://therubberduck.net/api/signal-delivery/sms/inbound', {
@@ -227,6 +229,44 @@ function restoreFetch() {
   assert.equal(stop.status, 200);
   const row = await e.DB.prepare('SELECT sms_optout FROM subscribers WHERE id = ?').bind('s1').first();
   assert.equal(row.sms_optout, 1);
+}
+
+{
+  const e = env();
+  const anon = await worker.fetch(req('/api/signal-delivery/subscriber'), e);
+  const anonBody = await anon.json();
+  assert.equal(anonBody.subscriber, false);
+  assert.match(anonBody.gttfBenefit, /until it ends/);
+  await e.DB.prepare(
+    `INSERT INTO subscribers (id, email, plan, status, email_optout, sms_optout, welcome_sms_sent, created_at, updated_at)
+     VALUES ('s2', 'reader@example.com', 'yearly', 'active', 0, 0, 0, '2026-12-30T00:00:00Z', '2026-12-30T00:00:00Z')`
+  ).run();
+  const token = await signSession(e, 's2', Math.floor(Date.now() / 1000) + 3600);
+  const yes = await worker.fetch(new Request('https://therubberduck.net/api/signal-delivery/subscriber', {
+    headers: { Origin: 'https://therubberduck.net', Cookie: 'trd_signal_sub=' + token }
+  }), e);
+  const yesBody = await yes.json();
+  assert.equal(yesBody.subscriber, true);
+  assert.equal(yesBody.plan, 'yearly');
+}
+
+{
+  const e = env();
+  const login = await worker.fetch(req('/api/signal-delivery/login', {
+    method: 'POST',
+    body: { email: 'reader@example.com' }
+  }), e);
+  const body = await login.json();
+  assert.equal(login.status, 200);
+  assert.match(body.message, /sign-in link/);
+}
+
+{
+  const prices = { STRIPE_PRICE_MONTHLY: 'price_month', STRIPE_PRICE_YEARLY: 'price_year' };
+  assert.equal(planFromPriceId(prices, 'price_month'), 'monthly');
+  assert.equal(planFromPriceId(prices, 'price_year'), 'yearly');
+  assert.equal(planFromSubscription(prices, { items: { data: [{ price: { id: 'price_year' } }] } }), 'yearly');
+  assert.equal(planFromPriceId(prices, 'price_other'), '');
 }
 
 console.log('trd-signal-delivery tests passed');

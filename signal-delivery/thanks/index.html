@@ -26,10 +26,26 @@
 <p class="sd-preview">preview. delivery starts after the owner turns the Worker on.</p>
 <p class="sd-kicker">THE SIGNAL · daily delivery</p>
 <h1>thanks</h1>
-<p class="sd-lede">supporting the site keeps it free.</p>
-<p class="sd-copy">THE SIGNAL stays free on the site for everyone. if checkout finished, daily delivery by email starts after the next new dispatch. texts start only if you checked the consent box, and only after texting is turned on.</p>
+<p class="sd-lede">Supporting the site keeps it free.</p>
+<p class="sd-copy">THE SIGNAL stays free on the site for everyone. if checkout finished, daily delivery by email starts after the next new dispatch. texts stay off until texting is turned on.</p>
 <p class="sd-copy">a receipt comes from Stripe. you can cancel from the manage link in any delivery email, or from the <a href="../">subscribe page</a>. <a href="../../privacy/">privacy</a> · <a href="../../terms/">terms</a></p>
-<p class="sd-note"><a href="../../newsroom.html">read THE SIGNAL on the site</a></p>
+<p class="sd-note"><a href="../../newsroom.html">read THE SIGNAL on the site</a> · <a href="../../gttf/">open the GTTF tracker</a></p>
+<p class="sd-msg" id="sd-claim-msg" role="status"></p>
+<script>
+(function () {
+  var msg = document.getElementById('sd-claim-msg');
+  var sid = new URLSearchParams(location.search).get('session_id');
+  if (!sid) return;
+  fetch('/api/signal-delivery/claim', {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ session_id: sid })
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    if (j && j.subscriber) msg.textContent = 'this browser is signed in for subscriber benefits, including the GTTF tracker tools.';
+  }).catch(function () {});
+})();
+</script>
 </div>
 </main>
 <footer class="sd-wrap sd-foot">

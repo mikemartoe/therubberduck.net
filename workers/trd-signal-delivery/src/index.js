@@ -4,11 +4,12 @@ import {
 } from './lib.js';
 import { newItems, readFeed } from './feed.js';
 import {
-  createCheckoutSession, createPortalSession, mapStripeStatus, retrieveSubscription, verifyStripeSignature
+  createCheckoutSession, createPortalSession, mapStripeStatus, planFromSubscription, retrieveCheckoutSession, retrieveSubscription, verifyStripeSignature
 } from './stripe.js';
 import { emailReady, sendEmail } from './mail.js';
 import { sendSms, smsEnabled, smsKeyword, twiml, verifyTwilioSignature } from './sms.js';
 import { digestEmail, digestSms, helpSms, itemGuids, readToken, signToken, startSms, stopSms, welcomeSms } from './digest.js';
+import { clearSubscriberCookie, gttfBenefitLine, readSubscriberCookie, subscriberCookie } from './session.js';
 
 function withCors(req, env, response) {
   const headers = new Headers(response.headers);
@@ -77,7 +78,7 @@ async function applySubscription(env, sub, extras = {}) {
   const customer = typeof sub.customer === 'string' ? sub.customer : (sub.customer && sub.customer.id) || extras.customer;
   const status = extras.status || mapStripeStatus(sub.status);
   const period = sub.current_period_end ? new Date(sub.current_period_end * 1000).toISOString() : extras.current_period_end || null;
-  const plan = (sub.metadata && sub.metadata.plan) || extras.plan || '';
+  const plan = planFromSubscription(env, sub) || (sub.metadata && sub.metadata.plan) || extras.plan || '';
   const phone = e164((sub.metadata && sub.metadata.phone) || extras.phone || '');
   const smsConsent = String((sub.metadata && sub.metadata.sms_consent) || extras.sms_consent || '') === '1' ? 1 : 0;
   let row = null;
@@ -92,7 +93,7 @@ async function applySubscription(env, sub, extras = {}) {
       `INSERT INTO subscribers (id, email, phone, sms_consent, plan, status, stripe_customer_id, stripe_subscription_id,
         current_period_end, email_optout, sms_optout, welcome_sms_sent, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, 0, ?, ?)`
-    ).bind(id, email, phone || null, smsConsent, plan || 'weekly', status, customer || null, sub.id || null, period, stamp, stamp).run();
+    ).bind(id, email, phone || null, smsConsent, plan || 'monthly', status, customer || null, sub.id || null, period, stamp, stamp).run();
     return subscriberById(env, id);
   }
   await env.DB.prepare(
@@ -117,11 +118,11 @@ async function markProcessed(env, event) {
 async function handleCheckout(req, env) {
   const parsed = await readJson(req);
   if (parsed.error) return json({ error: parsed.error }, 400);
-  const plan = parsed.data.plan === 'yearly' ? 'yearly' : parsed.data.plan === 'weekly' ? 'weekly' : '';
+  const plan = parsed.data.plan === 'yearly' ? 'yearly' : parsed.data.plan === 'monthly' ? 'monthly' : '';
   const email = validEmail(parsed.data.email);
   const phone = e164(parsed.data.phone);
   const smsConsent = parsed.data.sms_consent === true || parsed.data.sms_consent === 1 || parsed.data.sms_consent === '1';
-  if (!plan) return json({ error: 'choose weekly or yearly' }, 400);
+  if (!plan) return json({ error: 'choose monthly or yearly' }, 400);
   if (!email) return json({ error: 'enter a valid email' }, 400);
   if (smsConsent && !phone) return json({ error: 'add a mobile number for texts, or leave consent unchecked' }, 400);
   if (phone && !smsConsent) return json({ error: 'text consent is required to store a mobile number' }, 400);
@@ -209,6 +210,91 @@ async function handleWebhook(req, env) {
   } catch (err) {
     return json({ error: 'webhook_failed' }, 500);
   }
+}
+
+function withCookie(response, cookie) {
+  const headers = new Headers(response.headers);
+  if (cookie) headers.append('Set-Cookie', cookie);
+  return new Response(response.body, { status: response.status, headers });
+}
+
+async function activeSubscriber(env, id) {
+  const row = await subscriberById(env, id);
+  if (!row || row.status !== 'active') return null;
+  return row;
+}
+
+async function handleSubscriber(req, env) {
+  const id = await readSubscriberCookie(req, env);
+  const row = id ? await activeSubscriber(env, id) : null;
+  const body = {
+    subscriber: !!row,
+    plan: row ? row.plan : null,
+    gttfBenefit: gttfBenefitLine()
+  };
+  const res = json(body);
+  if (id && !row) return withCookie(res, clearSubscriberCookie());
+  return res;
+}
+
+async function handleClaim(req, env) {
+  const parsed = await readJson(req);
+  if (parsed.error) return json({ error: parsed.error }, 400);
+  const sessionId = clip(parsed.data.session_id, 200);
+  if (!sessionId || !env.STRIPE_SECRET_KEY) return json({ subscriber: false }, 400);
+  try {
+    const session = await retrieveCheckoutSession(env, sessionId);
+    const paid = session && (session.payment_status === 'paid' || session.status === 'complete');
+    if (!paid) return json({ subscriber: false }, 400);
+    const email = validEmail(session.customer_email || (session.metadata && session.metadata.email) || session.client_reference_id);
+    let row = email ? await subscriberByEmail(env, email) : null;
+    if ((!row || row.status !== 'active') && session.subscription && env.STRIPE_SECRET_KEY) {
+      const sub = await retrieveSubscription(env, session.subscription);
+      row = await applySubscription(env, sub, {
+        email,
+        customer: session.customer,
+        status: 'active'
+      });
+    }
+    if (!row || row.status !== 'active') return json({ subscriber: false }, 409);
+    return withCookie(json({ subscriber: true, plan: row.plan }), await subscriberCookie(env, row.id));
+  } catch {
+    return json({ subscriber: false }, 400);
+  }
+}
+
+async function handleLogin(req, env) {
+  const parsed = await readJson(req);
+  if (parsed.error) return json({ error: parsed.error }, 400);
+  const email = validEmail(parsed.data.email);
+  const generic = { message: 'if that email is on file, a sign-in link is on the way.' };
+  if (!email) return json({ error: 'enter a valid email' }, 400);
+  const row = await subscriberByEmail(env, email);
+  if (!row || row.status !== 'active') return json(generic);
+  if (String(env.SEND_ENABLED) !== 'true' || !emailReady(env)) return json(generic);
+  try {
+    const token = await signToken(env, row.id, 'login');
+    const site = env.SITE || 'https://therubberduck.net';
+    const link = site + '/api/signal-delivery/login/claim?token=' + encodeURIComponent(token);
+    await sendEmail(env, {
+      to: email,
+      subject: 'THE SIGNAL: sign in on this browser',
+      text: 'open this link to sign in: ' + link + '\n\n' + mailingAddress(env),
+      html: '<p><a href="' + link + '">sign in for THE SIGNAL subscriber benefits</a></p><p>' + mailingAddress(env) + '</p>',
+      headers: {}
+    });
+  } catch { /* generic reply either way */ }
+  return json(generic);
+}
+
+async function handleLoginClaim(req, env) {
+  const url = new URL(req.url);
+  const id = await readToken(env, url.searchParams.get('token') || '', 'login');
+  const row = id ? await activeSubscriber(env, id) : null;
+  const site = env.SITE || 'https://therubberduck.net';
+  if (!row) return html('<p>that sign-in link is not valid.</p>', 400);
+  const res = Response.redirect(site + '/gttf/', 302);
+  return withCookie(res, await subscriberCookie(env, row.id));
 }
 
 async function handleManage(req, env) {
@@ -412,7 +498,8 @@ export default {
           service: 'trd-signal-delivery',
           sendEnabled: String(env.SEND_ENABLED) === 'true',
           smsEnabled: smsEnabled(env),
-          mailingAddressSet: emailReady(env)
+          mailingAddressSet: emailReady(env),
+          gttfBenefit: gttfBenefitLine()
         }));
       }
       if (path === '/api/signal-delivery/checkout' && req.method === 'POST') {
@@ -423,6 +510,18 @@ export default {
       }
       if (path === '/api/signal-delivery/manage' && req.method === 'POST') {
         return withCors(req, env, await handleManage(req, env));
+      }
+      if (path === '/api/signal-delivery/subscriber' && req.method === 'GET') {
+        return withCors(req, env, await handleSubscriber(req, env));
+      }
+      if (path === '/api/signal-delivery/claim' && req.method === 'POST') {
+        return withCors(req, env, await handleClaim(req, env));
+      }
+      if (path === '/api/signal-delivery/login' && req.method === 'POST') {
+        return withCors(req, env, await handleLogin(req, env));
+      }
+      if (path === '/api/signal-delivery/login/claim' && req.method === 'GET') {
+        return handleLoginClaim(req, env);
       }
       if (path === '/api/signal-delivery/unsubscribe' && (req.method === 'GET' || req.method === 'POST')) {
         return handleUnsubscribe(req, env);

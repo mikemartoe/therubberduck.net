@@ -4,9 +4,11 @@ PREVIEW Worker for THE SIGNAL daily delivery on therubberduck.net.
 
 This Worker is **not deployed**. Do not deploy, and do not create Stripe, Cloudflare, or Twilio resources, until the owner asks.
 
-THE SIGNAL stays free on the site for everyone. There is no paywall. The fee pays for personal daily delivery by email and text and helps keep the site free. Support the site, keep it free.
+THE SIGNAL stays free on the site for everyone. There is no paywall. The fee pays for personal daily delivery and supports the site. Supporting the site keeps it free.
 
-Prices: **$1.25 a week** and **$20 a year**, both auto-renewing.
+Email-first launch: keep `SMS_ENABLED=false` until Twilio/A2P is ready. Email delivery can go live without texts.
+
+Prices: **$5 a month** and **$50 a year**, both auto-renewing.
 
 ## Routes
 
@@ -18,6 +20,10 @@ All under `therubberduck.net/api/signal-delivery`:
 | POST | `/checkout` | create a Stripe Checkout Session (`mode=subscription`) |
 | POST | `/webhook` | signature-verified Stripe webhook |
 | POST | `/manage` | email a Stripe customer portal link |
+| GET | `/subscriber` | signed-cookie check for `/gttf/` `isSignalSubscriber()` |
+| POST | `/claim` | after checkout, verify `session_id` and set the subscriber cookie |
+| POST | `/login` | email a magic-link login if that address is an active subscriber |
+| GET | `/login/claim?token=` | set the subscriber cookie and send the browser to `/gttf/` |
 | GET/POST | `/unsubscribe?token=` | CAN-SPAM unsubscribe, including one-click POST |
 | POST | `/sms/inbound` | Twilio STOP / START / HELP |
 | GET | `/admin/preview` | dry-run of the next digest (`Authorization: Bearer ADMIN_TOKEN`) |
@@ -43,7 +49,7 @@ Do these only after the owner says to go live. This preview branch does not run 
 3. Apply the schema:
    `npx wrangler d1 migrations apply trd-signal-delivery --remote`
 4. Create a restricted Stripe key that can write Checkout Sessions, read Subscriptions, and write Customer Portal sessions. Store it as a Wrangler secret. Do not use a full `sk_` key if a restricted key will do.
-5. Create the Stripe product and prices below. Paste the price ids into `STRIPE_PRICE_WEEKLY` and `STRIPE_PRICE_YEARLY`.
+5. Create the Stripe product and prices below. Paste the price ids into `STRIPE_PRICE_MONTHLY` and `STRIPE_PRICE_YEARLY`.
 6. Add the webhook endpoint and store the signing secret.
 7. Configure the customer portal.
 8. Put every secret with `npx wrangler secret put NAME`. Never commit keys or personal data.
@@ -74,8 +80,8 @@ Attach **two** recurring prices to that product (same plan, two billing interval
 
 | price | amount | interval | nickname |
 |---|---|---|---|
-| weekly | `$1.25` USD (`125` cents) | `week` | weekly |
-| yearly | `$20.00` USD (`2000` cents) | `year` | yearly |
+| monthly | `$5.00` USD (`500` cents) | `month` | monthly |
+| yearly | `$50.00` USD (`5000` cents) | `year` | yearly |
 
 Both auto-renew. Checkout is created by this Worker, not a static Payment Link, so phone and SMS consent travel as metadata.
 
@@ -104,7 +110,7 @@ In Stripe customer portal configuration, allow:
 - cancel at period end
 - update payment method
 - invoice history
-- optionally switch between the weekly and yearly prices of THE SIGNAL daily delivery
+- optionally switch between the monthly and yearly prices of THE SIGNAL daily delivery
 
 Return URL: `https://therubberduck.net/signal-delivery/`
 
@@ -123,7 +129,9 @@ Never commit these. Never put them in `wrangler.jsonc`.
 - `TWILIO_FROM_NUMBER`
 - `RESEND_API_KEY` (needed only if `EMAIL_PROVIDER=resend`)
 
-Config vars (not secrets): `MAILING_ADDRESS` (empty until the owner sets it), `STRIPE_PRICE_WEEKLY`, `STRIPE_PRICE_YEARLY`, `SEND_ENABLED`, `SMS_ENABLED`, `EMAIL_PROVIDER`, `FROM_EMAIL`.
+Config vars (not secrets): `MAILING_ADDRESS` (empty until the owner sets it), `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY`, `SEND_ENABLED`, `SMS_ENABLED`, `EMAIL_PROVIDER`, `FROM_EMAIL`.
+
+Webhook price mapping: when a subscription event includes a price id, `STRIPE_PRICE_MONTHLY` maps to `monthly` and `STRIPE_PRICE_YEARLY` maps to `yearly`. Checkout metadata is the fallback.
 
 ## SMS registration checklist
 
@@ -164,8 +172,49 @@ Consent language on the page: recurring automated daily texts from THE SIGNAL by
 - Every message includes a physical mailing address, an unsubscribe link, a manage link, and `List-Unsubscribe` plus `List-Unsubscribe-Post`.
 - Cloudflare Email Sending to arbitrary recipients needs Workers Paid. On Workers Free, only verified destination addresses can receive mail.
 
-## Go-live site steps (not in this preview)
+## GTTF subscriber check
 
-- Link `/signal-delivery/` from `newsroom.html`
-- Add the page to the sitemaps, `llms.txt`, and `assets/search/site-index.json`
-- Do not add a paywall to THE SIGNAL
+`/gttf/` does not yet define `isSignalSubscriber()`. Plug it in like this:
+
+1. On `gttf/index.html`, before `app.js`, add:
+   `<script src="/signal-delivery/subscriber.js"></script>`
+2. In `gttf/app.js`, gate the stacking-windows tools with:
+   ```js
+   async function isSignalSubscriber() {
+     return window.TRDSignal ? window.TRDSignal.isSignalSubscriber() : false;
+   }
+   ```
+3. `subscriber.js` calls `GET /api/signal-delivery/subscriber` with `credentials: 'include'`.
+4. The Worker reads the HttpOnly cookie `trd_signal_sub`, checks the HMAC, and returns `{ subscriber: true }` only when that D1 row is `active`.
+5. The cookie is set in two ways:
+   - `/signal-delivery/thanks/?session_id=...` posts the Checkout Session id to `POST /api/signal-delivery/claim`
+   - a magic-link email from `POST /api/signal-delivery/login` opens `/api/signal-delivery/login/claim?token=...`
+6. The GTTF benefit line lives in `signal-delivery/benefit.js` as `GTTF_BENEFIT_LINE`: includes the GTTF tracker free until it ends, when the task force dissolves or is no longer needed.
+
+Do not add a paywall to THE SIGNAL or to the public GTTF map. The subscriber check is only for the extra stacking and update-delivery benefit.
+
+## Go-live checklist
+
+Tonight: no deploy, no Stripe writes, no emails, no texts.
+
+These inputs have to come from Duck first:
+
+- PO box mailing address for `MAILING_ADDRESS`
+- Twilio status: leave SMS off unless he says texting is registered
+- Stripe live prices, created by Bus Dev after Duck's yes: one product `THE SIGNAL daily delivery`, with a `$5` monthly recurring price and a `$50` yearly recurring price
+- Workers Paid, if Cloudflare Email Sending must reach subscriber inboxes
+- Secrets: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `ADMIN_TOKEN`, `UNSUBSCRIBE_SECRET`
+
+Once those arrive, each step is a few minutes:
+
+1. `npx wrangler d1 create trd-signal-delivery` and paste the id into `wrangler.jsonc`.
+2. `npx wrangler d1 migrations apply trd-signal-delivery --remote`
+3. `npx wrangler secret put` for each secret above.
+4. Put the live price ids in `STRIPE_PRICE_MONTHLY` and `STRIPE_PRICE_YEARLY`, and the PO box in `MAILING_ADDRESS`.
+5. Add the Stripe webhook and portal settings from the sections above.
+6. `npx wrangler deploy`
+7. Confirm `GET https://therubberduck.net/api/signal-delivery/health` shows `mailingAddressSet: true` and `smsEnabled: false`.
+8. Run the admin dry-run: `GET /api/signal-delivery/admin/preview` with `Authorization: Bearer ADMIN_TOKEN`.
+9. Merge the site pages, then link `/signal-delivery/` from `newsroom.html` and add it to the sitemaps, `llms.txt`, and search index.
+10. Add the GTTF script tag and `isSignalSubscriber()` plug-in above.
+11. Set `SEND_ENABLED=true` only after the dry-run looks right. Leave `SMS_ENABLED=false` unless Twilio is ready.

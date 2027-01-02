@@ -39,8 +39,22 @@ export async function stripeRequest(env, method, path, body) {
   return data;
 }
 
+export function planFromPriceId(env, priceId) {
+  const id = String(priceId || '');
+  if (id && env.STRIPE_PRICE_YEARLY && id === env.STRIPE_PRICE_YEARLY) return 'yearly';
+  if (id && env.STRIPE_PRICE_MONTHLY && id === env.STRIPE_PRICE_MONTHLY) return 'monthly';
+  return '';
+}
+
+export function planFromSubscription(env, sub) {
+  const item = sub && sub.items && sub.items.data && sub.items.data[0];
+  const price = item && item.price;
+  const priceId = typeof price === 'string' ? price : price && price.id;
+  return planFromPriceId(env, priceId);
+}
+
 export async function createCheckoutSession(env, { plan, email, phone, smsConsent, consentText }) {
-  const price = plan === 'yearly' ? env.STRIPE_PRICE_YEARLY : env.STRIPE_PRICE_WEEKLY;
+  const price = plan === 'yearly' ? env.STRIPE_PRICE_YEARLY : env.STRIPE_PRICE_MONTHLY;
   if (!price) throw new Error('price_unconfigured');
   const site = env.SITE || 'https://therubberduck.net';
   return stripeRequest(env, 'POST', '/v1/checkout/sessions', {
@@ -79,6 +93,10 @@ export async function createPortalSession(env, customerId) {
 
 export async function retrieveSubscription(env, id) {
   return stripeRequest(env, 'GET', '/v1/subscriptions/' + encodeURIComponent(id));
+}
+
+export async function retrieveCheckoutSession(env, id) {
+  return stripeRequest(env, 'GET', '/v1/checkout/sessions/' + encodeURIComponent(id));
 }
 
 export async function verifyStripeSignature(payload, header, secret, nowSec) {
