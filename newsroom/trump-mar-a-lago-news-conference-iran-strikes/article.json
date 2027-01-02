@@ -14,8 +14,8 @@
   "blocks": [
     {
       "type": "html",
-      "html": "<aside class=\"sig-live\" style=\"margin:0 0 1.1em;padding:12px 14px;border:1px solid rgba(208,175,108,.55);border-left:4px solid #d0af6c;background:#0d1a2c;color:#f3ead7;font:400 18px/1.45 'EB Garamond',Georgia,serif\"><p style=\"margin:0 0 .45em\">\"I'll be providing streaming coverage with commentary\" — The Rubber Duck</p><p style=\"margin:0\">tune in Saturday at 9 a.m. ET, when the Mar-a-Lago news conference begins.</p></aside>",
-      "text": "\"I'll be providing streaming coverage with commentary\" — The Rubber Duck tune in Saturday at 9 a.m. ET, when the Mar-a-Lago news conference begins."
+      "html": "<aside class=\"sig-live\" style=\"margin:0 0 1.1em;padding:12px 14px;border:1px solid rgba(208,175,108,.55);border-left:4px solid #d0af6c;background:#0d1a2c;color:#f3ead7;font:400 18px/1.45 'EB Garamond',Georgia,serif\"><p style=\"margin:0 0 .45em\">\"I'll be providing streaming coverage with commentary\" — The Rubber Duck</p><p style=\"margin:0 0 .7em\"><a href=\"https://therubberduck.net/live/trump-mar-a-lago-presser/\" style=\"color:#d0af6c\">tune in Saturday at 9 a.m. ET</a>, when the Mar-a-Lago news conference begins.</p><p style=\"margin:0\"><a href=\"https://therubberduck.net/live/trump-mar-a-lago-presser/\" style=\"display:inline-block;background:#d0af6c;color:#0C1020;text-decoration:none;font-weight:800;padding:8px 16px;border-radius:6px\">watch live</a></p></aside>",
+      "text": "\"I'll be providing streaming coverage with commentary\" — The Rubber Duck tune in Saturday at 9 a.m. ET, when the Mar-a-Lago news conference begins. watch live"
     },
     {
       "type": "p",
