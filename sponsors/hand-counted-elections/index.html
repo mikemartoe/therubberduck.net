@@ -272,15 +272,20 @@ h2 em{font-style:normal;color:#c8102e}
   });
 })();
 </script>
-<style>html.embed,html.embed body{background:transparent}</style>
+<style>html.embed,html.embed body{background:transparent}
+/* Keep the shared top controls above the full-width sponsor ad. */
+body{flex-direction:column;justify-content:flex-start;align-items:center}
+body > .trd-sharebar,body > .trd-appnav{width:100%;flex:none;align-self:stretch;margin:0 0 10px}
+body > .shell{flex:none}
+</style>
 <script>
 (function(){
   var embed=/[?&]embed=1/.test(location.search);
   if(embed)document.documentElement.classList.add('embed');
-  function h(){return Math.ceil(document.querySelector('.shell').getBoundingClientRect().height);}
+  function h(){return Math.ceil(document.querySelector('.shell').getBoundingClientRect().bottom+window.scrollY);}
   function post(){ if(embed && window.parent!==window){ try{parent.postMessage({trdSponsorAd:'dave-cantera-v2',height:h()},'*');}catch(e){} } }
   window.addEventListener('load',post); window.addEventListener('resize',post);
-  if(window.ResizeObserver){ new ResizeObserver(post).observe(document.querySelector('.shell')); }
+  if(window.ResizeObserver){ var ro=new ResizeObserver(post);ro.observe(document.querySelector('.shell'));ro.observe(document.body); }
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(post);
   window.addEventListener('message',function(e){ if(e.data&&e.data.trdSponsorAdAsk==='dave-cantera-v2')post(); });
 })();
