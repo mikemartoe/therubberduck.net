@@ -113,8 +113,45 @@
   function kindLabel(k) {
     return { drop: 'Q Drop Ledger', meme: 'Meme', video: 'Video', eo: 'Executive Order', page: 'Site Page' }[k] || 'Saved Item';
   }
+  function parseDate(value) {
+    if (value == null || value === '' || typeof value === 'boolean') return null;
+    var d;
+    if (typeof value === 'number' || (typeof value === 'string' && /^\d+(\.\d+)?$/.test(value.trim()))) {
+      var n = Number(value);
+      if (!Number.isFinite(n) || n <= 0) return null;
+      d = new Date(n < 100000000000 ? n * 1000 : n);
+    } else if (value instanceof Date) {
+      d = new Date(value.getTime());
+    } else if (typeof value === 'string' && value.trim()) {
+      var v = value.trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(v)) v += 'T12:00:00';
+      else if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(v)) {
+        v = v.replace(' ', 'T');
+        if (!/(Z|[+-]\d{2}:?\d{2})$/i.test(v)) v += 'Z';
+      }
+      d = new Date(v);
+    } else return null;
+    return Number.isFinite(d.getTime()) ? d : null;
+  }
+  function firstDate() {
+    for (var i = 0; i < arguments.length; i++) {
+      var d = parseDate(arguments[i]);
+      if (d) return d.getTime();
+    }
+    return null;
+  }
   function fmtDate(ms) {
-    return new Date(ms).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    var d = parseDate(ms);
+    return d ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+  }
+  function reminderDate(a) {
+    var direct = firstDate(a.reminderAt, a.day25ReminderAt);
+    if (a.foundingMember) direct = firstDate(a.reminderAt);
+    if (direct) return direct;
+    var end = firstDate(a.firstChargeAt, a.day30BillingAt);
+    if (end) return end - 5 * 864e5;
+    var start = parseDate(a.trialStartedAt);
+    return start && !a.foundingMember ? start.getTime() + 25 * 864e5 : null;
   }
 
   function loadSamples() {
@@ -177,23 +214,28 @@
     }
 
     var tier = acc ? V.tierMeta(acc.tierId, acc.billing) : null;
-    var trialLine = acc
-      ? (esc(acc.handle) + ' · ' + esc(tier.name) + ' (' + esc(tier.priceLabel) + ') · 30-day free trial active (Day 25 reminder ' + fmtDate(acc.day25ReminderAt) + ')')
-      : 'Not signed in — sign in below to sync your Vault, cassette order, skins, and SI-Powered Stored Search across devices. The site is always free with no paywalls — only premium tools cost money because they cost money to run.';
-
-    if (acc && acc.foundingMember) {
-      trialLine = '★ Founding Member · ' + esc(acc.handle) + ' · ' + esc(tier.name) + ' (' + esc(tier.priceLabel) + ') · 12 months free. ' +
-        (acc.cancelAtPeriodEnd
-          ? 'Renewal canceled. Your card will not be charged on ' + fmtDate(acc.firstChargeAt) + '.'
-          : 'Reminder ' + fmtDate(acc.reminderAt) + '. First charge ' + fmtDate(acc.firstChargeAt) + ' unless you cancel before then.');
-    }
-    if (acc && !acc.foundingMember && acc.id) {
-      if (!acc.subscribed && acc.tierId === 'free') {
-        trialLine = esc(acc.handle) + ' · Your account is signed in. No subscription is active yet. If you just completed checkout, this page will update in a moment.';
-      } else if (acc.cancelAtPeriodEnd) {
-        trialLine = esc(acc.handle) + ' · ' + esc(tier.name) + ' (' + esc(tier.priceLabel) + ') · Renewal canceled. You will not be charged again at the next billing date.';
-      } else if (acc.status === 'trialing' && acc.firstChargeAt) {
-        trialLine = esc(acc.handle) + ' · ' + esc(tier.name) + ' (' + esc(tier.priceLabel) + ') · Free trial active. Reminder ' + fmtDate(acc.reminderAt) + '. First charge ' + fmtDate(acc.firstChargeAt) + ' unless you cancel before then.';
+    var trialLine = 'Not signed in — sign in below to sync your Vault, cassette order, skins, and SI-Powered Stored Search across devices. The site is always free with no paywalls — only premium tools cost money because they cost money to run.';
+    if (acc) {
+      var reminderOn = fmtDate(reminderDate(acc));
+      var chargeOn = fmtDate(firstDate(acc.firstChargeAt, acc.day30BillingAt));
+      var memberLabel = esc(acc.handle) + ' · ' + esc(tier.name) + ' (' + esc(tier.priceLabel) + ') · ';
+      var schedule = (reminderOn ? 'Reminder on ' + reminderOn + '. ' : '') +
+        (chargeOn ? 'First charge on ' + chargeOn + ' unless you cancel before then.' : 'Billing date is not available yet.');
+      trialLine = memberLabel + '30-day free trial active (' + (reminderOn ? 'reminder on ' + reminderOn : 'reminder date not available') + ')';
+      if (acc.foundingMember) {
+        trialLine = '★ Founding Member · ' + memberLabel + '12 months free. ' +
+          (acc.cancelAtPeriodEnd
+            ? 'Renewal canceled. ' + (chargeOn ? 'Your card will not be charged on ' + chargeOn + '.' : 'You will not be charged again at the next billing date.')
+            : schedule);
+      } else if (acc.id) {
+        if (!acc.subscribed && acc.tierId === 'free') {
+          trialLine = esc(acc.handle) + ' · Your account is signed in. No subscription is active yet. If you just completed checkout, this page will update in a moment.';
+        } else if (acc.cancelAtPeriodEnd) {
+          trialLine = memberLabel + 'Renewal canceled. You will not be charged again at the next billing date.';
+        } else if (acc.status === 'trialing') {
+          trialLine = memberLabel + 'Free trial active (' + (reminderOn ? 'reminder on ' + reminderOn : 'reminder date not available') + '). ' +
+            (chargeOn ? 'First charge on ' + chargeOn + ' unless you cancel before then.' : 'Billing date is not available yet.');
+        }
       }
     }
     if (acc) trialLine += '<span class="trd-always-free-note" style="display:block">The site is always free with no paywalls — only premium tools cost money because they cost money to run.</span>';
