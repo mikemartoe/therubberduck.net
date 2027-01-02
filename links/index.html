@@ -54,8 +54,6 @@ window.goatcounter = {
   --navy:#0C1020;
   --navy-mid:#151B33;
   --navy-card:#1C2444;
-  --red:#8B142E;
-  --red-pill:#9A1633;
   --gold:#D0AF6C;
   --gold-bright:#E4C98A;
   --cream:#F6F1E4;
@@ -63,180 +61,257 @@ window.goatcounter = {
   --display:"Bungee","Arial Black",Impact,sans-serif;
   --body:"Roboto","Helvetica Neue",Arial,sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
-  --col:26.5rem;
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;overflow-x:hidden}
 body{
-  margin:0;
-  min-height:100dvh;
-  background:var(--navy);
+  margin:0;min-height:100dvh;
+  background:
+    radial-gradient(120% 60% at 50% -10%, #1a2244 0%, rgba(26,34,68,0) 60%),
+    var(--navy);
   color:var(--cream);
-  font-family:var(--body);
-  font-size:16px;
-  line-height:1.5;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
+  font-family:var(--body);font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-.skip{
-  position:absolute;left:-9999px;top:0;z-index:20;
-  background:var(--gold);color:var(--navy);
-  padding:12px 18px;font-weight:700;text-decoration:none;border-radius:0 0 10px 0;
-}
+.skip{position:absolute;left:-9999px;top:0;z-index:20;background:var(--gold);color:var(--navy);padding:12px 18px;font-weight:700;text-decoration:none;border-radius:0 0 10px 0}
 .skip:focus{left:0}
 .cheat{display:grid;grid-template-columns:1fr 10px 22px 1fr;height:8px;background:var(--navy-mid)}
 .cheat span:nth-child(1){background:#fff}
 .cheat span:nth-child(2){background:var(--gold)}
-.cheat span:nth-child(3){background:var(--red)}
+.cheat span:nth-child(3){background:#8B142E}
 .cheat span:nth-child(4){background:var(--navy-mid)}
 .wrap{
-  width:100%;
-  max-width:var(--col);
-  margin:0 auto;
-  padding:18px 20px 40px;
-  padding-left:max(20px, env(safe-area-inset-left));
-  padding-right:max(20px, env(safe-area-inset-right));
-  padding-bottom:max(40px, env(safe-area-inset-bottom));
+  width:100%;max-width:27rem;margin:0 auto;
+  padding:10px 12px 16px;
+  padding-left:max(12px, env(safe-area-inset-left));
+  padding-right:max(12px, env(safe-area-inset-right));
 }
-.brand{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 0 16px}
-.logo{
-  width:112px;height:auto;
-  margin:0 auto 10px;
-  filter:drop-shadow(0 10px 24px rgba(0,0,0,.45));
+.brand{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 0 12px}
+.logo{width:62px;height:auto;margin:0 auto 6px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+.eyebrow{margin:0;font-family:var(--display);font-weight:400;font-size:.62rem;letter-spacing:.28em;color:var(--gold)}
+h1{margin:3px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(1.25rem,5.6vw,1.7rem);line-height:1.15;letter-spacing:.01em;color:var(--cream);text-wrap:balance}
+.lede{margin:5px 0 0;max-width:22rem;font-size:.95rem;line-height:1.35;color:var(--muted);text-wrap:balance}
+
+.icons{margin:0;padding:0}
+.grid{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px 4px;
 }
-.eyebrow{
-  margin:0;
-  font-family:var(--display);
-  font-weight:400;
-  font-size:.72rem;
-  letter-spacing:.28em;
-  color:var(--gold);
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr));width:75%;margin:0 auto}
+.grid > li{margin:0;padding:0;min-width:0}
+.app{
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  text-decoration:none;color:var(--cream);
+  -webkit-tap-highlight-color:transparent;
+  border-radius:14px;
+  padding:2px 0;
 }
-h1{
-  margin:6px 0 0;
-  font-family:var(--display);
-  font-weight:400;
-  font-size:clamp(1.45rem,6.2vw,2.05rem);
-  line-height:1.15;
-  letter-spacing:.01em;
-  color:var(--cream);
-  text-wrap:balance;
-}
-.lede{
-  margin:8px 0 0;
-  max-width:22rem;
-  font-size:1rem;
-  line-height:1.4;
-  color:var(--muted);
-  text-wrap:balance;
-}
-.links{display:flex;flex-direction:column;gap:12px;margin:0;padding:0}
-.btn{
+.app:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
+.tile{
+  position:relative;
+  width:62px;height:62px;
+  border-radius:22.5%;
   display:flex;align-items:center;justify-content:center;
-  width:100%;
-  min-height:56px;
-  padding:14px 18px;
-  border-radius:999px;
-  border:2px solid transparent;
-  font-family:var(--body);
-  font-size:clamp(.98rem,3.8vw,1.08rem);
-  font-weight:700;
-  line-height:1.25;
-  letter-spacing:.01em;
-  text-decoration:none;
-  text-align:center;
-  cursor:pointer;
-  transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease);
+  overflow:hidden;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.14) inset,
+    0 6px 14px rgba(0,0,0,.42),
+    0 0 0 1px rgba(208,175,108,.22);
+  transition:transform .18s var(--ease);
 }
-.btn:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px}
-.btn-red{
-  background:var(--red-pill);
-  border-color:var(--red-pill);
+.tile::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,.04) 42%, rgba(0,0,0,.10) 100%);
+}
+.tile svg{width:56%;height:56%;display:block;position:relative;z-index:1}
+.tile img{position:relative;z-index:1}
+.app:hover .tile,.app:focus-visible .tile{transform:translateY(-2px) scale(1.03)}
+.app:active .tile{transform:scale(.95)}
+.lbl{
+  display:block;max-width:100%;
+  font-size:.72rem;font-weight:500;line-height:1.2;
+  text-align:center;white-space:nowrap;
   color:var(--cream);
-  box-shadow:0 8px 20px rgba(0,0,0,.35);
+  letter-spacing:0;
 }
-.btn-red:hover,.btn-red:focus-visible{background:#7A1028;border-color:#7A1028}
-.btn-gold{
-  background:var(--gold);
-  border-color:var(--gold);
-  color:var(--navy);
-  box-shadow:0 8px 20px rgba(0,0,0,.35);
+.sub{
+  display:block;margin-top:-3px;
+  font-size:.64rem;line-height:1.1;color:var(--gold-bright);
+  text-align:center;white-space:nowrap;
 }
-.btn-gold:hover,.btn-gold:focus-visible{background:var(--gold-bright);border-color:var(--gold-bright)}
-.btn-navy{
-  background:var(--navy-mid);
-  border-color:var(--gold);
-  color:var(--cream);
+
+.t-locals{background:#fff}
+.t-locals img{width:100%;height:100%;object-fit:cover}
+.t-substack{background:linear-gradient(180deg,#ff7a33,#ff6719)}
+.t-support{background:linear-gradient(180deg,#E8CF93,#C9A55E)}
+.t-navy{background:linear-gradient(180deg,#26305a,#161d3a)}
+.t-swap{background:radial-gradient(120% 90% at 30% 15%, #2a2a30 0%, #0a0a0c 55%, #050506 100%);box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 6px 14px rgba(0,0,0,.5),0 0 0 1px rgba(216,220,227,.38)}
+.t-swap svg{width:64%;height:64%}
+.t-x{background:linear-gradient(180deg,#1c1c1e,#000)}
+.t-rumble{background:linear-gradient(180deg,#8fd14f,#6fb02f)}
+.t-youtube{background:linear-gradient(180deg,#ff3b3b,#e00000)}
+.t-youtube svg{width:64%;height:64%}
+.t-truth{background:#5b5bf0}
+.t-truth img{width:100%;height:100%;object-fit:cover}
+.t-anon{background:#fff}
+.t-anon img{width:60%;height:auto}
+.t-insta{background:radial-gradient(circle at 30% 110%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%)}
+.t-tiktok{background:linear-gradient(180deg,#161616,#000)}
+.t-telegram{background:linear-gradient(180deg,#37bbfe,#1e96c8)}
+.t-telegram svg{width:100%;height:100%}
+.badge{
+  position:absolute;right:3px;bottom:3px;z-index:2;
+  min-width:20px;height:16px;padding:0 4px;
+  border-radius:6px;
+  background:var(--gold);color:var(--navy);
+  font-size:.6rem;font-weight:700;line-height:16px;text-align:center;
+  box-shadow:0 1px 3px rgba(0,0,0,.5);
 }
-.btn-navy:hover,.btn-navy:focus-visible{background:var(--navy-card);border-color:var(--gold-bright);color:var(--gold-bright)}
-.also{
-  margin:16px 0 0;
-  font-family:var(--display);
-  font-weight:400;
-  font-size:.68rem;
-  letter-spacing:.22em;
+
+.sec{
+  margin:13px 0 8px;
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--display);font-weight:400;
+  font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;
   color:var(--gold);
-  text-align:center;
 }
-.foot{
-  margin:24px auto 0;
-  max-width:var(--col);
-  padding:0 20px 28px;
-  padding-left:max(20px, env(safe-area-inset-left));
-  padding-right:max(20px, env(safe-area-inset-right));
-  text-align:center;
-  font-size:.92rem;
+.sec::before,.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg, rgba(208,175,108,0), rgba(208,175,108,.55))}
+.sec::after{background:linear-gradient(90deg, rgba(208,175,108,.55), rgba(208,175,108,0))}
+
+.free-note{
+  margin:12px auto 0;max-width:24rem;
+  padding:7px 12px;
+  border-radius:12px;
+  border:1px solid rgba(208,175,108,.35);
+  background:rgba(21,27,51,.7);
+  font-size:.72rem;line-height:1.35;text-align:center;
   color:var(--muted);
+}
+.free-note b{color:var(--gold-bright);font-weight:700}
+
+.foot{
+  margin:12px auto 0;max-width:27rem;
+  padding:0 14px 18px;
+  padding-bottom:max(18px, env(safe-area-inset-bottom));
+  text-align:center;font-size:.8rem;color:var(--muted);
 }
 .foot p{margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.2em .8em}
 .foot a{color:var(--gold);text-decoration:none}
 .foot a:hover,.foot a:focus-visible{color:var(--gold-bright);text-decoration:underline}
 .foot a:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px}
-@media (min-width:900px){
-  .wrap{padding-top:40px}
-  .logo{width:148px;margin-bottom:14px}
-  .brand{margin-bottom:22px}
-  h1{font-size:2.15rem}
-  .lede{font-size:1.02rem}
-  .btn{padding:14px 22px;font-size:1.08rem}
+
+@media (max-width:359px){
+  .tile{width:56px;height:56px}
+  .lbl{font-size:.66rem}
+}
+@media (min-width:700px){
+  .wrap{max-width:34rem;padding-top:22px}
+  .logo{width:84px}
+  .grid{gap:18px 12px}
+  .tile{width:78px;height:78px}
+  .lbl{font-size:.84rem}
+  .sub{font-size:.72rem}
+  .badge{min-width:24px;height:18px;line-height:18px;font-size:.68rem}
+  h1{font-size:1.9rem}
+}
+
+/* Web App first, then the next three, then full, evenly spaced rows */
+:root{--icon:52px}
+.wrap{padding-top:12px;padding-bottom:8px}
+.brand{margin:0 0 8px}
+h1{margin:0;font-size:1.3rem;line-height:1.15}
+.lede{margin:3px 0 0;font-size:.88rem;line-height:1.3}
+.featured{list-style:none;margin:0 0 8px;padding:0;display:flex;justify-content:center}
+.featured>li{margin:0;padding:0;width:120px}
+.grid{gap:8px 4px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr));width:calc(75% + 1px);margin:0 auto}
+.app{gap:4px;padding:0}
+.tile{width:var(--icon);height:var(--icon)}
+.t-webapp{
+  width:92px;height:92px;
+  background:#fff;
+  box-shadow:0 0 0 1.5px var(--gold),0 0 0 5px rgba(208,175,108,.12),0 10px 24px rgba(0,0,0,.5);
+}
+.t-webapp img{width:100%;height:100%;object-fit:cover}
+.t-webapp::after{opacity:.35}
+.lbl{font-size:.72rem;line-height:1.2}
+.sub{font-size:.62rem;margin-top:-3px}
+.app-web .lbl{font-size:.84rem;font-weight:700;color:var(--gold-bright)}
+.sec{margin:9px 0 7px;font-size:.56rem;line-height:1.2}
+.free-note{margin:8px auto 0;padding:5px 10px;font-size:.68rem;line-height:1.3;max-width:none}
+.foot{margin-top:10px;padding-bottom:10px;padding-bottom:max(10px,env(safe-area-inset-bottom));font-size:.72rem;line-height:1.3}
+footer.foot .trd-swapnote-foot{margin:3px auto 0;font-size:.68rem;line-height:1.3}
+.badge{min-width:18px;height:14px;line-height:14px;font-size:.56rem;right:2px;bottom:2px;padding:0 3px}
+
+@media (max-width:359px){
+  :root{--icon:46px}
+  .t-webapp{width:82px;height:82px}
+  .lbl{font-size:.64rem}
+}
+@media (min-width:700px){
+  :root{--icon:60px}
+  .wrap{max-width:36rem;padding-top:20px;padding-bottom:8px}
+  .brand{margin-bottom:12px}
+  h1{font-size:1.9rem}
+  .lede{font-size:1rem;margin-top:5px}
+  .featured{margin-bottom:14px;width:auto}
+  .grid{gap:10px 8px}
+  .grid.three{width:calc(75% + 2px)}
+  .t-webapp{width:108px;height:108px}
+  .lbl{font-size:.8rem}
+  .sub{font-size:.68rem}
+  .app-web .lbl{font-size:.96rem}
+  .sec{margin:11px 0 9px}
+  .free-note{margin-top:10px;font-size:.74rem;padding:6px 12px}
+  .badge{min-width:21px;height:16px;line-height:16px;font-size:.62rem;right:3px;bottom:3px}
+  .foot{max-width:34rem;font-size:.76rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .btn{transition:none}
+  .tile{transition:none}
+  .app:hover .tile,.app:focus-visible .tile,.app:active .tile{transform:none}
 }
 </style>
-</head>
 <body>
 <a class="skip" href="#links">skip to links</a>
 <div class="cheat" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 <main class="wrap">
   <header class="brand">
-    <img class="logo" src="/images/brand/duck-hero-soft-640.webp" width="160" height="137" alt="The Rubber Duck: a glossy black chrome duck with a glowing red eye and a lit cigar" decoding="async">
-    <p class="eyebrow">links</p>
     <h1>the rubber duck ™</h1>
     <p class="lede">I may be wrong, but I'm not lying.</p>
   </header>
-  <nav id="links" class="links" aria-label="the rubber duck links">
-    <a class="btn btn-red" href="https://therubberduck.locals.com/support" target="_blank" rel="noopener">Duck Sauce Club on Locals ($10/mo)</a>
-    <a class="btn btn-gold" href="https://therubberduck78.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack (DUCK SAUCE)</a>
-    <a class="btn btn-navy" href="https://buymeacoffee.com/re7l3hzgju" target="_blank" rel="noopener">Support the site, keep it free</a>
-    <h2 class="also" id="shop-archive">Shop &amp; Archive</h2>
-    <a class="btn btn-navy" data-internal href="/gear.html">Merch / Rubber Duck Merch</a>
-    <a class="btn btn-navy" data-internal href="/swap-shop/">Swap Shop &amp; Exchange</a>
-    <a class="btn btn-navy" data-internal href="/bundles/">Mission Bundles</a>
-    <a class="btn btn-navy" data-internal href="/">The Rubber Duck Home &amp; Archive</a>
-    <h2 class="also" id="also-on">Also on</h2>
-    <a class="btn btn-navy" href="https://x.com/TheRubberDuck79" target="_blank" rel="me noopener">@TheRubberDuck79</a>
-    <a class="btn btn-navy" href="https://x.com/TheRubberDuck78" target="_blank" rel="me noopener">@TheRubberDuck78</a>
-    <a class="btn btn-navy" href="https://rumble.com/user/TheRubberDuck78" target="_blank" rel="me noopener">Rumble</a>
-    <a class="btn btn-navy" href="https://www.youtube.com/@therubberduck_79" target="_blank" rel="me noopener">YouTube</a>
-    <a class="btn btn-navy" href="https://truthsocial.com/@therubberduck" target="_blank" rel="me noopener">Truth Social</a>
-    <a class="btn btn-navy" href="https://anonup.com/@TheRubberDuck" target="_blank" rel="me noopener">AnonUp</a>
-    <a class="btn btn-navy" href="https://instagram.com/therubberduck79" target="_blank" rel="me noopener">Instagram</a>
-    <a class="btn btn-navy" href="https://tiktok.com/@therubberduck79" target="_blank" rel="me noopener">TikTok</a>
-    <a class="btn btn-navy" href="https://t.me/therubberducknet" target="_blank" rel="me noopener">Telegram</a>
+  <nav id="links" class="icons" aria-label="the rubber duck links">
+  <ul class="featured">
+    <li><a class="app app-web" href="/app/" data-internal aria-label="The Rubber Duck Web App"><span class="tile t-webapp"><img src="/images/app/app-icon-192.png?v=20261213a" srcset="/images/app/app-icon-192.png?v=20261213a 1x, /images/app/app-icon-512.png?v=20261213a 2x" width="192" height="192" alt="" decoding="async"></span><span class="lbl">Web App</span></a></li>
+  </ul>
+  <ul class="grid three">
+    <li><a class="app" href="https://therubberduck.locals.com/support" target="_blank" rel="noopener" aria-label="Duck Sauce Club on Locals ($10/mo)"><span class="tile t-locals"><img src="/links/icons/locals.png" width="144" height="144" alt="" decoding="async"></span><span class="lbl">Locals</span><span class="sub">$10/mo</span></a></li>
+    <li><a class="app" href="https://therubberduck78.substack.com/subscribe" target="_blank" rel="noopener" aria-label="Subscribe on Substack (DUCK SAUCE)"><span class="tile t-substack"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></span><span class="lbl">Substack</span></a></li>
+    <li><a class="app" href="https://buymeacoffee.com/re7l3hzgju" target="_blank" rel="noopener" aria-label="Support the site, keep it free"><span class="tile t-support"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0C1020" d="M12 20.6s-7.6-4.6-9.4-9.1C1.3 8.2 3.2 4.8 6.6 4.8c2 0 3.5 1.1 4.4 2.6l1 1.5 1-1.5c.9-1.5 2.4-2.6 4.4-2.6 3.4 0 5.3 3.4 4 6.7-1.8 4.5-9.4 9.1-9.4 9.1z"/></svg></span><span class="lbl">Support</span><span class="sub">keep it free</span></a></li>
+  </ul>
+  <p class="free-note"><b>therubberduck.net is always free, with no paywalls.</b> Only the premium tools cost money, because they cost money to run.</p>
+  <h2 class="sec" id="shop-archive">Shop &amp; Archive</h2>
+  <ul class="grid">
+    <li><a class="app" href="/gear.html" data-internal aria-label="Merch / Rubber Duck Merch"><span class="tile t-navy"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E4C98A" d="M8.6 3 3 5.6l1.9 4.3 2.1-.9V21h10V9l2.1.9L21 5.6 15.4 3c-.4 1.9-1.7 3-3.4 3S9 4.9 8.6 3z"/></svg></span><span class="lbl">Merch</span></a></li>
+    <li><a class="app" href="/swap-shop/" data-internal aria-label="Swap Shop &amp; Exchange"><span class="tile t-swap"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="chr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9ced8"/><stop offset=".55" stop-color="#7d8494"/><stop offset="1" stop-color="#eef1f6"/></linearGradient></defs><path fill="url(#chr)" d="M4 7.2h11.2V4.4L20.6 9l-5.4 4.6V10.8H4z"/><path fill="#E0113B" d="M20 16.8H8.8v2.8L3.4 15l5.4-4.6v2.8H20z"/></svg></span><span class="lbl">Swap Shop</span></a></li>
+    <li><a class="app" href="/bundles/" data-internal aria-label="Mission Bundles"><span class="tile t-navy"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E4C98A" d="M3.5 8.2 12 4l8.5 4.2v1.6L12 14 3.5 9.8z"/><path fill="#D0AF6C" d="M3.5 11.4 12 15.6l8.5-4.2v2.2L12 17.8l-8.5-4.2z"/><path fill="#B8955A" d="M3.5 15.2 12 19.4l8.5-4.2V17L12 21.2 3.5 17z"/></svg></span><span class="lbl">Bundles</span></a></li>
+    <li><a class="app" href="/" data-internal aria-label="The Rubber Duck Home &amp; Archive"><span class="tile t-navy"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E4C98A" d="M12 3.2 2.8 11h2.4v9.2h5.1v-5.6h3.4v5.6h5.1V11h2.4z"/><path fill="#0C1020" d="M8.2 12.2h7.6v1.3H8.2zm0 2.3h7.6v1.3H8.2z"/></svg></span><span class="lbl">Home &amp; Archive</span></a></li>
+  </ul>
+  <h2 class="sec" id="also-on">Also on</h2>
+  <ul class="grid three">
+    <li><a class="app" href="https://x.com/TheRubberDuck79" target="_blank" rel="me noopener" aria-label="@TheRubberDuck79 on X"><span class="tile t-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span class="badge" aria-hidden="true">79</span></span><span class="lbl">X @79</span></a></li>
+    <li><a class="app" href="https://x.com/TheRubberDuck78" target="_blank" rel="me noopener" aria-label="@TheRubberDuck78 on X"><span class="tile t-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span class="badge" aria-hidden="true">78</span></span><span class="lbl">X @78</span></a></li>
+    <li><a class="app" href="https://rumble.com/user/TheRubberDuck78" target="_blank" rel="me noopener" aria-label="Rumble"><span class="tile t-rumble"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14.4528 13.5458c.8064-.6542.9297-1.8381.2756-2.6445a1.8802 1.8802 0 0 0-.2756-.2756 21.2127 21.2127 0 0 0-4.3121-2.776c-1.066-.51-2.256.2-2.4261 1.414a23.5226 23.5226 0 0 0-.14 5.5021c.116 1.23 1.292 1.964 2.372 1.492a19.6285 19.6285 0 0 0 4.5062-2.704v-.008zm6.9322-5.4002c2.0335 2.228 2.0396 5.637.014 7.8723A26.1487 26.1487 0 0 1 8.2946 23.846c-2.6848.6713-5.4168-.914-6.1662-3.5781-1.524-5.2002-1.3-11.0803.17-16.3045.772-2.744 3.3521-4.4661 6.0102-3.832 4.9242 1.174 9.5443 4.196 13.0764 8.0121v.002z"/></svg></span><span class="lbl">Rumble</span></a></li>
+    <li><a class="app" href="https://www.youtube.com/@therubberduck_79" target="_blank" rel="me noopener" aria-label="YouTube"><span class="tile t-youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span><span class="lbl">YouTube</span></a></li>
+    <li><a class="app" href="https://truthsocial.com/@therubberduck" target="_blank" rel="me noopener" aria-label="Truth Social"><span class="tile t-truth"><img src="/links/icons/truth-social.png" width="64" height="64" alt="" decoding="async"></span><span class="lbl">Truth Social</span></a></li>
+    <li><a class="app" href="https://anonup.com/@TheRubberDuck" target="_blank" rel="me noopener" aria-label="AnonUp"><span class="tile t-anon"><img src="/links/icons/anonup.png" width="87" height="95" alt="" decoding="async"></span><span class="lbl">AnonUp</span></a></li>
+    <li><a class="app" href="https://instagram.com/therubberduck79" target="_blank" rel="me noopener" aria-label="Instagram"><span class="tile t-insta"><svg aria-hidden="true" fill="#fff" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span class="lbl">Instagram</span></a></li>
+    <li><a class="app" href="https://tiktok.com/@therubberduck79" target="_blank" rel="me noopener" aria-label="TikTok"><span class="tile t-tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(1.1 0)"><path fill="#25F4EE" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></g><g transform="translate(-1.1 0)"><path fill="#FE2C55" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></g><path fill="#fff" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span><span class="lbl">TikTok</span></a></li>
+    <li><a class="app" href="https://t.me/therubberducknet" target="_blank" rel="me noopener" aria-label="Telegram"><span class="tile t-telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span><span class="lbl">Telegram</span></a></li>
+  </ul>
   </nav>
 </main>
 <footer class="foot">
