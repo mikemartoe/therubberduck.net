@@ -1120,7 +1120,8 @@
   ];
   const sourceWindows = [];
   let sourceZ = 1400;
-  const STACK_NOTE = "stack and organize multiple sources with THE SIGNAL delivery — coming soon.";
+  const TASK_FORCE_NOTE_THROUGH = "jan 28, 2027";
+  const STACK_NOTE = "stack and organize multiple sources with THE SIGNAL delivery — coming soon, limited time through " + TASK_FORCE_NOTE_THROUGH + " unless the task force is extended.";
   const LAYOUT_KEY = "gttf-source-layout";
 
   // THE SIGNAL delivery is not built yet. Wire this to the real subscription check
