@@ -314,8 +314,16 @@ app.addEventListener("click", async (ev) => {
     if (btn.dataset.act === "publish") {
       await save();
       setMsg("Publishing…");
-      const result = await api(`/api/drafts/${state.draftId}/publish`, { method: "POST" });
-      setMsg("Published at /newsroom/" + result.slug + "/");
+      const started = await api(`/api/drafts/${state.draftId}/publish`, { method: "POST" });
+      let result = started;
+      for (let i = 0; started.pending && i < 90; i++) {
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+        result = await api(`/api/drafts/${state.draftId}/publish-status`);
+        if (result.state === "done" || result.status === "published") break;
+        if (result.state === "error") throw new Error("publish failed");
+      }
+      if (result.state !== "done" && result.status !== "published") throw new Error("publish failed");
+      setMsg("Published at /newsroom/" + (result.slug || state.doc.slug) + "/");
       return;
     }
     if (btn.dataset.act === "unpublish") {

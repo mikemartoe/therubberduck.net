@@ -467,7 +467,7 @@ function runCmd(cmd, args, opts = {}) {
     const timer = setTimeout(() => {
       child.kill("SIGKILL");
       reject(new Error(`${cmd} timed out`));
-    }, opts.timeoutMs || 45000);
+    }, opts.timeoutMs || 180000);
     child.stdout.on("data", (d) => { out += d; });
     child.stderr.on("data", (d) => { err += d; });
     child.on("close", (code) => {
@@ -726,8 +726,23 @@ async function handleApi(req, res, url) {
   if (pubMatch && req.method === "POST") {
     const rows = await sql("select * from drafts where id = $1", [safeDraftId(pubMatch[1])]);
     if (!rows[0]) return json(res, 404, { error: "not found" });
-    const result = await publishDraft(rows[0], "publish");
-    return json(res, 200, result);
+    publishDraft(rows[0], "publish").catch((error) => {
+      console.error("publish failed", error.message || error);
+    });
+    return json(res, 202, { pending: true, id: rows[0].id });
+  }
+  const pubStatus = url.pathname.match(/^\/api\/drafts\/([^/]+)\/publish-status$/);
+  if (pubStatus && req.method === "GET") {
+    const draftId = safeDraftId(pubStatus[1]);
+    const jobs = await sql("select state, detail from publish_jobs where draft_id = $1 order by created_at desc limit 1", [draftId]);
+    const drafts = await sql("select status, slug from drafts where id = $1", [draftId]);
+    if (!drafts[0]) return json(res, 404, { error: "not found" });
+    return json(res, 200, {
+      state: jobs[0]?.state || "idle",
+      status: drafts[0].status,
+      slug: drafts[0].slug,
+      detail: jobs[0]?.state === "error" ? "publish failed" : "",
+    });
   }
   const unpubMatch = url.pathname.match(/^\/api\/drafts\/([^/]+)\/unpublish$/);
   if (unpubMatch && req.method === "POST") {

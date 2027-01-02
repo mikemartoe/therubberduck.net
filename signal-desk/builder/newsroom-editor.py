@@ -1066,6 +1066,7 @@ def copy_media_into_article(doc, dest: Path, media_root: Path | None):
         candidates = []
         if media_base:
             candidates.append(media_base / name)
+            candidates.append(media_base / "cite" / name)
         if SAFE_MEDIA_RE.match(raw):
             candidates.append(dest / raw)
         for cand in candidates:
