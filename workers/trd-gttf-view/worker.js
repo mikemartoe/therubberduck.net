@@ -86,7 +86,26 @@ function youtubeId(url) {
   return m ? m[1] : "";
 }
 
+function articleBody(html) {
+  const opened = html.match(/<div[^>]*class="[^"]*node__text--full-article[^"]*"[^>]*>/i);
+  if (opened) {
+    const start = opened.index;
+    let end = html.length;
+    for (const marker of ["node__text--dig-deeper", "</article>"]) {
+      const found = html.indexOf(marker, start + opened[0].length);
+      if (found >= 0) end = Math.min(end, found);
+    }
+    return html.slice(start, end);
+  }
+  const art = html.match(/<article[\s\S]*?<\/article>/i);
+  let source = art ? art[0] : "";
+  source = source.replace(/<!-- Default Player -->[\s\S]*?jtn-video[\s\S]*?<\/div>\s*<\/div>/i, " ");
+  source = source.replace(/<[^>]+class="[^"]*(?:related|sidebar|playlist|product-carousel|jtn-video)[^"]*"[\s\S]*?<\/(?:div|aside|section)>/gi, " ");
+  return source;
+}
+
 function videosOf(html) {
+  html = articleBody(html);
   const videos = [];
   const seen = new Set();
   const add = (item) => {

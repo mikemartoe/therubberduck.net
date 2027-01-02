@@ -200,7 +200,31 @@ def add_video(videos: list, item: dict) -> None:
     videos.append(item)
 
 
+def article_body(html: str) -> str:
+    """Return the main story element only, without hero players, sidebars, or playlists."""
+    opened = re.search(r'<div[^>]*class="[^"]*node__text--full-article[^"]*"[^>]*>', html, re.I)
+    if opened:
+        start = opened.start()
+        end = len(html)
+        for marker in ("node__text--dig-deeper", "</article>"):
+            found = html.find(marker, opened.end())
+            if found >= 0:
+                end = min(end, found)
+        return html[start:end]
+    art = re.search(r"<article[\s\S]*?</article>", html, re.I)
+    source = art.group(0) if art else ""
+    source = re.sub(r"<!-- Default Player -->[\s\S]*?jtn-video[\s\S]*?</div>\s*</div>", " ", source, flags=re.I)
+    source = re.sub(
+        r'<[^>]+class="[^"]*(?:related|sidebar|playlist|product-carousel|jtn-video)[^"]*"[\s\S]*?</(?:div|aside|section)>',
+        " ",
+        source,
+        flags=re.I,
+    )
+    return source
+
+
 def videos_of(html: str) -> list[dict]:
+    html = article_body(html)
     videos: list[dict] = []
     for src in re.findall(r'<iframe[^>]+src=["\']([^"\']+)["\']', html, re.I):
         src = unescape(src)
@@ -234,9 +258,8 @@ def videos_of(html: str) -> list[dict]:
                 "title": "YouTube video",
                 "embed": "https://www.youtube.com/embed/" + yid,
             })
-    # Just the News plays Rumble files through its own Video.js player.
-    # The page does not publish a rumble.com/embed URL, so the same file is
-    # played in-window and labeled with the playlist title.
+    # A Rumble file counts only when the article body itself carries it.
+    # Page-level playlists and the default hero player are ignored.
     blob = html.replace("\\/", "/")
     for m in re.finditer(
         r'\{"sources":\[\{"src":"(https://[^"]+rumble\.cloud/[^"]+\.mp4[^"]*)","type":"video/mp4"\}\],"poster":"([^"]*)","title":"((?:\\.|[^"\\])*)"',

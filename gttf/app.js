@@ -1583,6 +1583,9 @@
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     e.stopPropagation();
-    openSourceViewer(link.href, link.textContent.trim(), link.dataset.screenshot || "");
+    const badge = link.querySelector(".src-badge")?.textContent.trim() || "";
+    const label = link.querySelector(".src-link-text")?.textContent.trim() || link.textContent.trim();
+    const title = badge ? badge + " · " + label : label;
+    openSourceViewer(link.href, title, link.dataset.screenshot || "");
   });
 })();
