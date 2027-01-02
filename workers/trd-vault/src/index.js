@@ -235,69 +235,132 @@ async function verifyStripeSignature(payload, sigHeader, secret) {
   });
 }
 
+function stripeKeyReady(env, req) {
+  const key = String(env.STRIPE_SECRET_KEY || '');
+  const test = key.startsWith('sk_test_') || key.startsWith('rk_test_');
+  const live = key.startsWith('sk_live_') || key.startsWith('rk_live_');
+  if (isPreview(env, req)) return test;
+  return test || live;
+}
+
+function isPreview(env, req) {
+  if (env.PREVIEW_MODE === '1') return true;
+  if (req) {
+    const host = new URL(req.url).hostname;
+    if (host === 'trd-preview-subscriber-vault.therubberduck.workers.dev') return true;
+  }
+  return false;
+}
+
+async function stripeGet(env, path) {
+  if (!env.STRIPE_SECRET_KEY) return null;
+  const res = await fetch('https://api.stripe.com/v1/' + path, {
+    headers: { authorization: 'Bearer ' + env.STRIPE_SECRET_KEY }
+  });
+  if (!res.ok) throw new Error('Stripe lookup failed (' + res.status + ')');
+  return res.json();
+}
+
+function idOf(v) {
+  return v && typeof v === 'object' ? (v.id || null) : (v || null);
+}
+
+async function applySubscription(env, sub, overrides) {
+  const meta = Object.assign({}, sub.metadata || {}, overrides || {});
+  const subId = idOf(sub.id);
+  let m = subId ? await env.DB.prepare('SELECT * FROM members WHERE stripe_subscription_id = ?').bind(subId).first() : null;
+  if (!m && meta.member_id) m = await env.DB.prepare('SELECT * FROM members WHERE id = ?').bind(meta.member_id).first();
+  if (!m) return null;
+
+  // Never replace an existing grandfathered subscription with a different subscription.
+  if (m.stripe_subscription_id && m.stripe_subscription_id !== subId &&
+      (m.grandfathered_price_cents === 500 || ['active', 'trialing', 'past_due'].includes(m.status))) {
+    return null;
+  }
+  const existingSame = m.stripe_subscription_id === subId;
+  if (existingSame && m.status === 'canceled' && sub.status !== 'canceled') return m;
+
+  const founding = m.founding_member && existingSame ? 1 : (meta.founding_member === '1' ? 1 : 0);
+  const now = Date.now();
+  const started = existingSame && m.trial_started_at ? m.trial_started_at :
+    (sub.trial_start ? sub.trial_start * 1000 : now);
+  const end = sub.trial_end ? sub.trial_end * 1000 :
+    (existingSame && m.first_charge_at ? m.first_charge_at : (founding ? addOneYearMs(started) : started + 30 * 864e5));
+  const price = idOf(sub.items && sub.items.data && sub.items.data[0] && sub.items.data[0].price) || m.stripe_price_id || null;
+  const tier = m.grandfathered_price_cents === 500 && meta.tier_id !== 'vault-1999' ? 'vault-999' : (meta.tier_id === 'vault-1999' ? 'vault-1999' : (meta.tier_id || m.tier_id || 'vault-999'));
+  const billing = m.grandfathered_price_cents === 500 && tier === 'vault-999' && price === priceIdFor(env, 'grandfathered-5', 'monthly') ? 'monthly' :
+    (meta.billing || m.billing || 'monthly');
+  await env.DB.prepare(
+    'UPDATE members SET tier_id = ?, billing = ?, status = ?, founding_member = ?, stripe_customer_id = COALESCE(?, stripe_customer_id), stripe_subscription_id = ?, stripe_price_id = ?, trial_started_at = ?, reminder_at = ?, first_charge_at = ?, cancel_at_period_end = ?, reminder_sent_at = ?, updated_at = ? WHERE id = ?'
+  ).bind(
+    tier, billing === 'annual' ? 'annual' : 'monthly', sub.status || 'incomplete', founding,
+    idOf(sub.customer), subId, price, started, end - 5 * 864e5, end,
+    sub.cancel_at_period_end ? 1 : 0,
+    existingSame ? (m.reminder_sent_at || null) : null, now, m.id
+  ).run();
+  return m;
+}
+
 async function handleStripeWebhook(req, env) {
   if (!env.STRIPE_WEBHOOK_SECRET) return json({ error: 'Webhook secret not configured' }, 503);
   const rawBody = await req.text();
   const sig = req.headers.get('stripe-signature') || '';
   const ok = await verifyStripeSignature(rawBody, sig, env.STRIPE_WEBHOOK_SECRET);
   if (!ok) return json({ error: 'Invalid signature' }, 400);
-  const evt = JSON.parse(rawBody);
+  let evt;
+  try { evt = JSON.parse(rawBody); } catch (e) { return json({ error: 'Invalid event' }, 400); }
+  if (!evt || !evt.id) return json({ error: 'Invalid event' }, 400);
+  if (isPreview(env, req) && evt.livemode) return json({ error: 'Live events are disabled on the preview' }, 400);
   const existing = await env.DB.prepare('SELECT event_id FROM stripe_events WHERE event_id = ?').bind(evt.id).first();
   if (existing) return json({ received: true, duplicate: true });
-  await env.DB.prepare('INSERT INTO stripe_events (event_id, type, received_at) VALUES (?, ?, ?)').bind(evt.id, evt.type, Date.now()).run();
 
-  const obj = evt.data && evt.data.object;
-  if (!obj) return json({ received: true });
-
-  if (evt.type === 'checkout.session.completed') {
-    const memberId = obj.client_reference_id || (obj.metadata && obj.metadata.member_id);
-    if (memberId) {
-      const meta = obj.metadata || {};
-      const founding = meta.founding_member === '1' ? 1 : 0;
-      const now = Date.now();
-      const firstCharge = founding ? addOneYearMs(now) : (now + 30 * 864e5);
-      await env.DB.prepare(
-        'UPDATE members SET tier_id = ?, billing = ?, status = ?, founding_member = ?, stripe_customer_id = ?, stripe_subscription_id = ?, trial_started_at = ?, reminder_at = ?, first_charge_at = ?, cancel_at_period_end = 0, updated_at = ? WHERE id = ?'
-      ).bind(
-        meta.tier_id || 'vault-999',
-        meta.billing === 'annual' ? 'annual' : 'monthly',
-        'trialing',
-        founding,
-        obj.customer || null,
-        obj.subscription || null,
-        now,
-        firstCharge - 5 * 864e5,
-        firstCharge,
-        now,
-        memberId
-      ).run();
+  try {
+    const obj = evt.data && evt.data.object;
+    if (obj) {
+      if (evt.type === 'checkout.session.completed') {
+        const memberId = obj.client_reference_id || (obj.metadata && obj.metadata.member_id);
+        const subId = idOf(obj.subscription);
+        if (memberId && subId && (!obj.status || obj.status === 'complete')) {
+          let sub = null;
+          if (stripeKeyReady(env, req)) sub = await stripeGet(env, 'subscriptions/' + encodeURIComponent(subId));
+          if (!sub) {
+            sub = {
+              id: subId, customer: idOf(obj.customer), status: 'trialing',
+              trial_end: obj.metadata && obj.metadata.first_charge_at ? Number(obj.metadata.first_charge_at) : null
+            };
+          }
+          await applySubscription(env, sub, Object.assign({}, obj.metadata || {}, { member_id: memberId }));
+        }
+      } else if (evt.type === 'customer.subscription.updated' || evt.type === 'customer.subscription.created' || evt.type === 'customer.subscription.deleted') {
+        if (evt.type === 'customer.subscription.deleted') {
+          await env.DB.prepare('UPDATE members SET status = ?, updated_at = ? WHERE stripe_subscription_id = ?')
+            .bind('canceled', Date.now(), obj.id).run();
+        } else {
+          await applySubscription(env, obj, {});
+        }
+      } else if (evt.type === 'invoice.payment_failed' || evt.type === 'invoice.paid') {
+        const subId = idOf(obj.subscription) || idOf(obj.parent && obj.parent.subscription_details && obj.parent.subscription_details.subscription);
+        if (subId) {
+          if (evt.type === 'invoice.payment_failed') {
+            await env.DB.prepare("UPDATE members SET status = 'past_due', updated_at = ? WHERE stripe_subscription_id = ? AND status != 'canceled'")
+              .bind(Date.now(), subId).run();
+          } else if (Number(obj.amount_paid) > 0) {
+            await env.DB.prepare("UPDATE members SET status = 'active', updated_at = ? WHERE stripe_subscription_id = ? AND status != 'canceled'")
+              .bind(Date.now(), subId).run();
+          }
+        }
+      }
     }
-  } else if (evt.type === 'customer.subscription.updated' || evt.type === 'customer.subscription.created' || evt.type === 'customer.subscription.deleted') {
-    const subId = obj.id;
-    const status = evt.type === 'customer.subscription.deleted' ? 'canceled' : (obj.status || 'active');
-    const trialEndMs = obj.trial_end ? obj.trial_end * 1000 : null;
-    await env.DB.prepare(
-      'UPDATE members SET status = ?, cancel_at_period_end = ?, first_charge_at = COALESCE(?, first_charge_at), reminder_at = COALESCE(?, reminder_at), updated_at = ? WHERE stripe_subscription_id = ?'
-    ).bind(
-      status,
-      obj.cancel_at_period_end ? 1 : 0,
-      trialEndMs,
-      trialEndMs ? trialEndMs - 5 * 864e5 : null,
-      Date.now(),
-      subId
-    ).run();
-  } else if (evt.type === 'invoice.payment_failed') {
-    if (obj.subscription) {
-      await env.DB.prepare('UPDATE members SET status = ?, updated_at = ? WHERE stripe_subscription_id = ?')
-        .bind('past_due', Date.now(), obj.subscription).run();
-    }
-  } else if (evt.type === 'invoice.paid') {
-    if (obj.subscription) {
-      await env.DB.prepare('UPDATE members SET status = ?, updated_at = ? WHERE stripe_subscription_id = ?')
-        .bind('active', Date.now(), obj.subscription).run();
-    }
+    // Existing timed checks send reminders five days before billing.
+    // Stripe's own trial_will_end event is a final backup three days before billing.
+    await runReminderSweep(env);
+    await env.DB.prepare('INSERT OR IGNORE INTO stripe_events (event_id, type, received_at) VALUES (?, ?, ?)')
+      .bind(evt.id, evt.type, Date.now()).run();
+    return json({ received: true });
+  } catch (e) {
+    console.error('Stripe webhook processing failed', e && e.message);
+    return json({ error: 'Webhook processing failed; retry later' }, 500);
   }
-  return json({ received: true });
 }
 
 export async function handleVaultApi(req, env) {
@@ -309,6 +372,17 @@ export async function handleVaultApi(req, env) {
     return handleStripeWebhook(req, env);
   }
 
+  if (path === '/api/vault/internal/reminders' && method === 'POST') {
+    if (!env.REMINDER_SWEEP_SECRET) return json({ error: 'Not configured' }, 503);
+    const given = (req.headers.get('authorization') || '').replace(/^Bearer /, '');
+    const a = await sha256Hex(given), b = await sha256Hex(env.REMINDER_SWEEP_SECRET);
+    let diff = 0;
+    for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    if (diff !== 0) return json({ error: 'Unauthorized' }, 401);
+    const body = await req.json().catch(() => ({}));
+    return json(await runReminderSweep(env, { memberId: body.memberId || null }));
+  }
+
   if (method !== 'GET' && method !== 'HEAD' && !checkSameOrigin(req)) {
     return json({ error: 'Invalid origin' }, 403);
   }
@@ -317,8 +391,11 @@ export async function handleVaultApi(req, env) {
     return json({
       ok: true,
       backend: 'cloudflare-d1',
-      stripeCheckoutReady: Boolean(env.STRIPE_SECRET_KEY),
+      stripeCheckoutReady: stripeKeyReady(env, req),
       stripeWebhookReady: Boolean(env.STRIPE_WEBHOOK_SECRET),
+      reminderFrom: REMINDER_FROM,
+      reminderEmailReady: gmailReady(env),
+      reminderMode: isPreview(env, req) && env.SEND_PREVIEW_EMAILS !== '1' ? 'preview-outbox' : 'gmail',
       foundingOpen: foundingOpen(),
       foundingCutoff: '2027-01-15',
       prices: TEST_PRICES
@@ -425,24 +502,37 @@ export async function handleVaultApi(req, env) {
       setCookieHeader = sessionCookie(token, SESSION_TTL_MS / 1000);
     }
 
+    const checkoutHeaders = setCookieHeader ? { 'set-cookie': setCookieHeader } : {};
+    const grandfathered = member.grandfathered_price_cents === 500 || member.tier_id === 'grandfathered-5';
+    if (member.stripe_subscription_id && ['active', 'trialing', 'past_due'].includes(member.status)) {
+      return json({
+        error: grandfathered ? 'Your existing $5/month membership is unchanged. Open your Vault to continue.' : 'You already have a membership. Open your Vault to manage it.'
+      }, 409, checkoutHeaders);
+    }
     const tierId = body.tierId === 'vault-1999' ? 'vault-1999' : 'vault-999';
-    const billing = body.billing === 'annual' ? 'annual' : 'monthly';
+    const keepGrandfathered = grandfathered && tierId === 'vault-999';
+    const billing = keepGrandfathered ? 'monthly' : (body.billing === 'annual' ? 'annual' : 'monthly');
     const wantFounding = Boolean(body.foundingMember);
     if (wantFounding && !foundingOpen()) {
       return json({ error: 'Founding Member spots closed after Jan 15, 2027. Please select the 30-day free trial.' }, 400);
     }
-    const priceId = priceIdFor(env, tierId, billing);
+    const priceId = keepGrandfathered ? priceIdFor(env, 'grandfathered-5', 'monthly') : priceIdFor(env, tierId, billing);
     const now = Date.now();
     const firstChargeAt = wantFounding ? addOneYearMs(now) : (now + 30 * 864e5);
     const reminderAt = firstChargeAt - 5 * 864e5;
     const headers = setCookieHeader ? { 'set-cookie': setCookieHeader } : {};
 
+    if (env.STRIPE_SECRET_KEY && !stripeKeyReady(env, req)) {
+      return json({ error: 'Stripe Checkout is not configured with a usable test secret key for this preview.' }, 503, headers);
+    }
     if (env.STRIPE_SECRET_KEY) {
       const origin = url.origin;
       const params = new URLSearchParams();
       params.set('mode', 'subscription');
       params.set('payment_method_collection', 'always');
-      params.set('customer_email', member.email);
+      params.set('payment_method_types[0]', 'card');
+      if (member.stripe_customer_id) params.set('customer', member.stripe_customer_id);
+      else params.set('customer_email', member.email);
       params.set('client_reference_id', member.id);
       params.set('success_url', origin + '/vault/?checkout=success');
       params.set('cancel_url', origin + '/plans/?checkout=canceled');
@@ -453,10 +543,24 @@ export async function handleVaultApi(req, env) {
       } else {
         params.set('subscription_data[trial_period_days]', '30');
       }
-      params.set('metadata[member_id]', member.id);
-      params.set('metadata[tier_id]', tierId);
-      params.set('metadata[billing]', billing);
-      params.set('metadata[founding_member]', wantFounding ? '1' : '0');
+      const metadata = {
+        member_id: member.id, tier_id: tierId, billing: billing,
+        founding_member: wantFounding ? '1' : '0',
+        first_charge_at: String(Math.floor(firstChargeAt / 1000)),
+        grandfathered: keepGrandfathered ? '1' : '0'
+      };
+      for (const [k, v] of Object.entries(metadata)) {
+        params.set('metadata[' + k + ']', v);
+        params.set('subscription_data[metadata][' + k + ']', v);
+      }
+      params.set('custom_text[submit][message]', 'The site is always free with no paywalls — only premium tools cost money because they cost money to run.');
+      if (wantFounding && FOUNDING_CUTOFF_UTC < now + 24 * 3600000) {
+        if (FOUNDING_CUTOFF_UTC - now >= 31 * 60000) {
+          params.set('expires_at', String(Math.floor(FOUNDING_CUTOFF_UTC / 1000)));
+        } else {
+          params.set('expires_at', String(Math.floor((now + 30 * 60000 + 60000) / 1000)));
+        }
+      }
       const sRes = await fetch('https://api.stripe.com/v1/checkout/sessions', {
         method: 'POST',
         headers: {
@@ -486,7 +590,8 @@ export async function handleVaultApi(req, env) {
 
   if (path === '/api/vault/subscription/cancel' && method === 'POST') {
     if (env.STRIPE_SECRET_KEY && member.stripe_subscription_id) {
-      await fetch('https://api.stripe.com/v1/subscriptions/' + encodeURIComponent(member.stripe_subscription_id), {
+      if (!stripeKeyReady(env, req)) return json({ error: 'Stripe is not configured for this preview.' }, 503);
+      const cancelRes = await fetch('https://api.stripe.com/v1/subscriptions/' + encodeURIComponent(member.stripe_subscription_id), {
         method: 'POST',
         headers: {
           'authorization': 'Bearer ' + env.STRIPE_SECRET_KEY,
@@ -494,6 +599,7 @@ export async function handleVaultApi(req, env) {
         },
         body: 'cancel_at_period_end=true'
       });
+      if (!cancelRes.ok) return json({ error: 'Stripe could not cancel the subscription. Please try again.' }, 502);
     }
     await env.DB.prepare('UPDATE members SET cancel_at_period_end = 1, updated_at = ? WHERE id = ?').bind(Date.now(), member.id).run();
     const updated = await env.DB.prepare('SELECT * FROM members WHERE id = ?').bind(member.id).first();
@@ -562,32 +668,140 @@ export async function handleVaultApi(req, env) {
   return json({ error: 'Not found' }, 404);
 }
 
-export async function runReminderSweep(env) {
+const REMINDER_FROM = 'therubberduk@gmail.com';
+
+function gmailReady(env) {
+  if (env.GMAIL_RELAY_URL && env.GMAIL_RELAY_SECRET) return true;
+  return Boolean(env.GMAIL_CLIENT_ID && env.GMAIL_CLIENT_SECRET && env.GMAIL_REFRESH_TOKEN);
+}
+
+function base64Text(text) {
+  const bytes = new TextEncoder().encode(text);
+  let binary = '';
+  for (const b of bytes) binary += String.fromCharCode(b);
+  return btoa(binary);
+}
+
+function subscriptionPrice(m) {
+  if (m.grandfathered_price_cents === 500 && m.tier_id !== 'vault-1999') return '$5/month';
+  if (m.tier_id === 'grandfathered-5') return '$5/month';
+  if (m.tier_id === 'vault-1999') return m.billing === 'annual' ? '$199/year' : '$19.99/month';
+  return m.billing === 'annual' ? '$99/year' : '$9.99/month';
+}
+
+async function sendGmailReminder(env, mail) {
+  if (env.GMAIL_RELAY_URL && env.GMAIL_RELAY_SECRET) {
+    const u = new URL(env.GMAIL_RELAY_URL);
+    if (u.protocol !== 'https:' || u.hostname !== 'script.google.com') throw new Error('Invalid Gmail relay address');
+    const res = await fetch(u.toString(), {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ secret: env.GMAIL_RELAY_SECRET, to: mail.to, subject: mail.subject, text: mail.text }),
+      redirect: 'follow'
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok || data.from !== REMINDER_FROM) throw new Error('Gmail relay did not confirm sending');
+    return;
+  }
+
+  const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      client_id: env.GMAIL_CLIENT_ID,
+      client_secret: env.GMAIL_CLIENT_SECRET,
+      refresh_token: env.GMAIL_REFRESH_TOKEN,
+      grant_type: 'refresh_token'
+    }).toString()
+  });
+  const token = await tokenRes.json().catch(() => ({}));
+  if (!tokenRes.ok || !token.access_token) throw new Error('Gmail authorization failed');
+  const auth = { authorization: 'Bearer ' + token.access_token };
+  const infoRes = await fetch('https://openidconnect.googleapis.com/v1/userinfo', { headers: auth });
+  const info = await infoRes.json().catch(() => ({}));
+  if (!infoRes.ok || String(info.email || '').toLowerCase() !== REMINDER_FROM) {
+    throw new Error('Gmail authorization must belong to therubberduk@gmail.com');
+  }
+  const to = String(mail.to).replace(/[\r\n]/g, '');
+  const content = base64Text(mail.text).match(/.{1,76}/g) || [];
+  const mime = [
+    'From: The Rubber Duck <' + REMINDER_FROM + '>',
+    'Reply-To: ' + REMINDER_FROM,
+    'To: ' + to,
+    'Subject: =?UTF-8?B?' + base64Text(mail.subject) + '?=',
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=UTF-8',
+    'Content-Transfer-Encoding: base64',
+    '',
+    ...content
+  ].join('\r\n');
+  const raw = base64Text(mime).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const res = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
+    method: 'POST',
+    headers: Object.assign({ 'content-type': 'application/json' }, auth),
+    body: JSON.stringify({ raw })
+  });
+  if (!res.ok) throw new Error('Gmail sending failed (' + res.status + ')');
+}
+
+export async function runReminderSweep(env, options = {}) {
   const now = Date.now();
+  const preview = isPreview(env);
+  const whereMember = options.memberId ? ' AND id = ?' : '';
+  const args = ['trialing', now, now];
+  if (options.memberId) args.push(options.memberId);
   const due = await env.DB.prepare(
-    'SELECT id, email, handle, tier_id, billing, first_charge_at, founding_member FROM members WHERE status = ? AND cancel_at_period_end = 0 AND reminder_at IS NOT NULL AND reminder_at <= ? AND reminder_sent_at IS NULL LIMIT 50'
-  ).bind('trialing', now).all();
-  let sent = 0;
+    "SELECT id, email, handle, tier_id, billing, first_charge_at, founding_member, grandfathered_price_cents, stripe_subscription_id FROM members WHERE status = ? AND cancel_at_period_end = 0 AND reminder_at IS NOT NULL AND reminder_at <= ? AND first_charge_at > ? AND reminder_sent_at IS NULL" + whereMember + " ORDER BY reminder_at LIMIT 20"
+  ).bind(...args).all();
+  let sent = 0, captured = 0, waiting = 0;
   for (const m of (due.results || [])) {
-    if (env.RESEND_API_KEY) {
-      const chargeDate = new Date(m.first_charge_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-      const res = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { 'authorization': 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' },
-        body: JSON.stringify({
-          from: env.REMINDER_FROM || 'The Rubber Duck <noreply@therubberduck.net>',
-          to: [m.email],
-          subject: 'Reminder: Your free period on TheRubberDuck.net ends in 5 days',
-          text: 'Hi ' + m.handle + ',\n\nThis is your 5-day heads-up before your first charge on ' + chargeDate + '.\n\nRemember: therubberduck.net is always free with no paywalls — only the premium tools cost money because they cost money to run. If you want to cancel before any charge, open https://therubberduck.net/vault/ and click Cancel.\n\n- The Rubber Duck'
-        })
-      });
-      if (res.ok) {
+    const claim = await env.DB.prepare(
+      "INSERT OR IGNORE INTO reminder_emails (member_id, first_charge_at, sender, recipient, subject, body, status, created_at) VALUES (?, ?, ?, ?, '', '', 'pending', ?)"
+    ).bind(m.id, m.first_charge_at, REMINDER_FROM, m.email, now).run();
+    if (!claim.meta || !claim.meta.changes) {
+      const old = await env.DB.prepare('SELECT status, created_at FROM reminder_emails WHERE member_id = ? AND first_charge_at = ?')
+        .bind(m.id, m.first_charge_at).first();
+      if (!old || old.status !== 'failed') continue;
+      const retry = await env.DB.prepare("UPDATE reminder_emails SET status = 'pending', created_at = ? WHERE member_id = ? AND first_charge_at = ? AND status = 'failed'")
+        .bind(now, m.id, m.first_charge_at).run();
+      if (!retry.meta || !retry.meta.changes) continue;
+    }
+
+    const chargeDate = new Date(m.first_charge_at).toLocaleString('en-US', {
+      timeZone: 'America/New_York', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
+    });
+    const vaultUrl = preview ? 'https://trd-preview-subscriber-vault.therubberduck.workers.dev/vault/' : 'https://therubberduck.net/vault/';
+    const mail = {
+      to: m.email,
+      subject: 'Reminder: Your free period on TheRubberDuck.net ends soon',
+      text: 'Hi ' + m.handle + ',\n\nYour free period is ending soon. Your first charge will be ' + subscriptionPrice(m) + ' on ' + chargeDate + '.\n\n' +
+        'The site is always free with no paywalls — only premium tools cost money because they cost money to run.\n\n' +
+        'You can cancel before this charge from your Vault: ' + vaultUrl + '\n\n- The Rubber Duck'
+    };
+    const save = (status) => env.DB.prepare(
+      'UPDATE reminder_emails SET subject = ?, body = ?, status = ? WHERE member_id = ? AND first_charge_at = ?'
+    ).bind(mail.subject, mail.text, status, m.id, m.first_charge_at).run();
+
+    try {
+      if (preview && env.SEND_PREVIEW_EMAILS !== '1') {
+        await save('preview');
+        await env.DB.prepare('UPDATE members SET reminder_sent_at = ? WHERE id = ?').bind(now, m.id).run();
+        captured++;
+      } else if (!gmailReady(env)) {
+        await env.DB.prepare('DELETE FROM reminder_emails WHERE member_id = ? AND first_charge_at = ?').bind(m.id, m.first_charge_at).run();
+        waiting++;
+      } else {
+        await sendGmailReminder(env, mail);
+        await save('sent');
         await env.DB.prepare('UPDATE members SET reminder_sent_at = ? WHERE id = ?').bind(now, m.id).run();
         sent++;
       }
+    } catch (e) {
+      console.error('Reminder email failed', e && e.message);
+      await save('failed');
     }
   }
-  return { checked: (due.results || []).length, sent };
+  return { checked: (due.results || []).length, sent, captured, waiting };
 }
 
 export default {

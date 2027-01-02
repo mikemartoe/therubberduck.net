@@ -10,9 +10,6 @@
       "database_id": "71b204a7-1f34-43ba-a31d-f26e14f325fa"
     }
   ],
-  "triggers": {
-    "crons": ["0 14 * * *"]
-  },
   "vars": {
     "FOUNDING_CUTOFF": "2027-01-15",
     "STRIPE_PRICE_VAULT_999_MONTHLY": "price_1UtFJjGC9fEXRvQSmKpMJzsi",

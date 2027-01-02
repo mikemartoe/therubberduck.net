@@ -81,3 +81,15 @@ CREATE TABLE IF NOT EXISTS stripe_events (
   type TEXT NOT NULL,
   received_at INTEGER NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS reminder_emails (
+  member_id TEXT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
+  first_charge_at INTEGER NOT NULL,
+  sender TEXT NOT NULL,
+  recipient TEXT NOT NULL,
+  subject TEXT NOT NULL,
+  body TEXT NOT NULL,
+  status TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (member_id, first_charge_at)
+);
