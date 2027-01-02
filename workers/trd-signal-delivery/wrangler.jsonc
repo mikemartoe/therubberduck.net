@@ -14,7 +14,7 @@
     {
       "binding": "DB",
       "database_name": "trd-signal-delivery",
-      "database_id": "00000000-0000-4000-8000-000000000001",
+      "database_id": "f0df1d60-fe93-42d2-a266-b6baa29358a0",
       "migrations_dir": "migrations"
     }
   ],
@@ -27,8 +27,8 @@
     "SEND_ENABLED": "false",
     "SMS_ENABLED": "false",
     "MAILING_ADDRESS": "The Rubber Duck, 605 W 9th Street, Suite #4376, Austin, TX 78701",
-    "STRIPE_PRICE_MONTHLY": "",
-    "STRIPE_PRICE_YEARLY": "",
+    "STRIPE_PRICE_MONTHLY": "price_1UtKFeGC9fEXRvQSw29U97jJ",
+    "STRIPE_PRICE_YEARLY": "price_1UtKGCGC9fEXRvQS1D9vteE9",
     "DAILY_BATCH_SIZE": "20",
     "GMAIL_DAILY_CAP": "450",
     "ALLOWED_ORIGINS": "https://therubberduck.net,https://www.therubberduck.net"
