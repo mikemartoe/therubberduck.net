@@ -52,12 +52,75 @@ export async function vapidAuth(endpoint, env) {
   const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, te.encode(header + '.' + claims));
   return 'vapid t=' + header + '.' + claims + '.' + b64u.enc(sig) + ', k=' + env.VAPID_PUBLIC_KEY;
 }
+/* Apple rejects some valid-looking Topic headers, such as those whose length is 4n + 1.
+   The first 24 bytes of SHA-256 always encode as 32 base64url characters.
+   The original tag stays in the encrypted payload. */
+export async function pushTopic(tag) {
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', te.encode(tag || 'trd')));
+  return b64u.enc(digest.slice(0, 24));
+}
+const PUSH_REASONS = new Set(['BadTtl', 'BadUrgency', 'BadWebPushRequest', 'BadWebPushTopic', 'VapidPkHashMismatch', 'IdleTimeout', 'BadAuthorizationHeader', 'BadJwtToken', 'BadVapidPublicKey', 'BadDeviceToken', 'Unregistered', 'ExpiredToken', 'PayloadTooLarge', 'TooManyRequests', 'InternalServerError', 'ServiceUnavailable', 'Shutdown', 'BadPath', 'MethodNotAllowed', 'BadEncoding', 'INVALID_ARGUMENT', 'UNAUTHENTICATED', 'PERMISSION_DENIED', 'NOT_FOUND', 'RESOURCE_EXHAUSTED', 'INTERNAL', 'UNAVAILABLE']);
 export async function sendPush(sub, message, env, ttl = 86400) {
+  return (await sendPushDetailed(sub, message, env, ttl)).status;
+}
+async function sendPushDetailed(sub, message, env, ttl = 86400) {
   const body = await encryptPayload(JSON.stringify(message), sub.keys.p256dh, sub.keys.auth);
   const r = await fetch(sub.endpoint, { method: 'POST', body, headers: {
     Authorization: await vapidAuth(sub.endpoint, env), TTL: String(ttl), Urgency: 'normal',
-    'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', Topic: (message.tag || 'trd').slice(0, 32) } });
-  return r.status;
+    'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', Topic: await pushTopic(message.tag) } });
+  const result = { status: r.status };
+  try {
+    if (r.status >= 200 && r.status < 300) {
+      if (r.body) await r.body.cancel();
+    } else {
+      const text = await r.text();
+      let data; try { data = JSON.parse(text); } catch (e) {}
+      const candidates = [data && data.reason, data && data.error && data.error.status].filter(x => typeof x === 'string');
+      const reason = candidates.find(x => PUSH_REASONS.has(x)) || ['BadWebPushTopic'].find(x => text.includes(x));
+      if (reason) result.reason = reason;
+    }
+  } catch (e) { /* Reading the response must not change the delivery result. */ }
+  return result;
+}
+function classifyPushFailure(status) {
+  if (status === 404 || status === 410) return 'expired';
+  if (status === 401 || status === 403) return 'authentication';
+  if (status === 413) return 'payload-too-large';
+  if (status === 400) return 'bad-request';
+  if (status === 429 || status >= 500) return 'temporary';
+  if (status === null) return 'exception';
+  return 'other';
+}
+function newDiagnostics() { return { byProvider: {}, failureCounts: {}, failures: [] }; }
+async function deliverSubscription(name, v, message, env, ttl, counts, diagnostics) {
+  let provider = 'unknown';
+  try { const host = new URL(v.subscription.endpoint).hostname; if (PUSH_HOSTS.test(host)) provider = host; } catch (e) {}
+  const p = diagnostics.byProvider[provider] || (diagnostics.byProvider[provider] = { sent: 0, gone: 0, failed: 0 });
+  const record = (status, category, reason) => {
+    const k = category + ':' + (status === null ? 'none' : status);
+    diagnostics.failureCounts[k] = (diagnostics.failureCounts[k] || 0) + 1;
+    if (diagnostics.failures.length < 200) diagnostics.failures.push({ subscription: name, provider, status, category, ...(reason ? { reason } : {}) });
+    else diagnostics.failuresTruncated = true;
+  };
+  let result;
+  try {
+    result = ttl === undefined ? await sendPushDetailed(v.subscription, message, env) : await sendPushDetailed(v.subscription, message, env, ttl);
+  } catch (e) {
+    counts.failed++; p.failed++;
+    record(null, 'exception');
+    return;
+  }
+  const st = result.status;
+  if (st >= 200 && st < 300) { counts.sent++; p.sent++; return; }
+  if (st === 404 || st === 410) {
+    counts.gone++; p.gone++;
+    record(st, 'expired', result.reason);
+    try { await env.SUBS.delete(name); }
+    catch (e) { counts.failed++; p.failed++; record(st, 'cleanup-error'); }
+    return;
+  }
+  counts.failed++; p.failed++;
+  record(st, classifyPushFailure(st), result.reason);
 }
 async function idFor(endpoint) { return b64u.enc(await crypto.subtle.digest('SHA-256', te.encode(endpoint))).slice(0, 32); }
 function cors(req, env) {
@@ -96,7 +159,9 @@ async function newDropMessage(env, commit) {
 }
 async function fanOut(topic, message, env) {
   const live = env.SEND_ENABLED === 'true';
-  let cursor, sent = 0, gone = 0, failed = 0, matched = 0;
+  let cursor, matched = 0;
+  const counts = { sent: 0, gone: 0, failed: 0 };
+  const diagnostics = newDiagnostics();
   do {
     const page = await env.SUBS.list({ prefix: 'sub:', cursor, limit: 1000 });
     const subs = [];
@@ -105,13 +170,13 @@ async function fanOut(topic, message, env) {
     if (live) {
       for (let i = 0; i < subs.length; i += 20) {
         await Promise.all(subs.slice(i, i + 20).map(async ([name, v]) => {
-          try { const st = await sendPush(v.subscription, message, env); if (st === 404 || st === 410) { gone++; await env.SUBS.delete(name); } else if (st >= 200 && st < 300) sent++; else failed++; } catch (e) { failed++; }
+          await deliverSubscription(name, v, message, env, undefined, counts, diagnostics);
         }));
       }
     }
     cursor = page.list_complete ? null : page.cursor;
   } while (cursor);
-  const log = { at: new Date().toISOString(), topic, live, matched, sent, gone, failed, message };
+  const log = { at: new Date().toISOString(), topic, live, matched, ...counts, message, diagnostics };
   await env.SUBS.put('log:' + topic + ':last', JSON.stringify(log));
   return log;
 }
@@ -125,7 +190,9 @@ function cleanAnnounce(b) {
   return { message: { title: t, body, url, tag } };
 }
 async function announce(message, env, send) {
-  let cursor, matched = 0, sent = 0, gone = 0, failed = 0;
+  let cursor, matched = 0;
+  const counts = { sent: 0, gone: 0, failed: 0 };
+  const diagnostics = newDiagnostics();
   do {
     const page = await env.SUBS.list({ prefix: 'sub:', cursor, limit: 1000 });
     const subs = [];
@@ -134,14 +201,15 @@ async function announce(message, env, send) {
     if (send) {
       for (let i = 0; i < subs.length; i += 20) {
         await Promise.all(subs.slice(i, i + 20).map(async ([name, v]) => {
-          try { const st = await sendPush(v.subscription, message, env, 86400); if (st === 404 || st === 410) { gone++; await env.SUBS.delete(name); } else if (st >= 200 && st < 300) sent++; else failed++; } catch (e) { failed++; }
+          await deliverSubscription(name, v, message, env, 86400, counts, diagnostics);
         }));
       }
     }
     cursor = page.list_complete ? null : page.cursor;
   } while (cursor);
-  const log = { at: new Date().toISOString(), topic: 'announce', live: !!send, matched, sent, gone, failed, message };
-  await env.SUBS.put('log:announce:last', JSON.stringify(log));
+  const log = { at: new Date().toISOString(), topic: 'announce', live: !!send, matched, ...counts, message, diagnostics };
+  /* A dry run must not overwrite the results of the last actual announcement. */
+  await env.SUBS.put(send ? 'log:announce:last' : 'log:announce:dry-run', JSON.stringify(log));
   return log;
 }
 export default {
