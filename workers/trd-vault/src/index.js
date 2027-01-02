@@ -1,6 +1,7 @@
 // The Rubber Duck — Subscriber Vault, SI-Powered Stored Search & Stripe Backend
 // Runs on Cloudflare Workers + D1 (free tier).
 
+const STRIPE_API_VERSION = '2026-09-30.endive';
 const COOKIE_NAME = 'trd_vault_session';
 const SESSION_TTL_MS = 30 * 864e5;
 const FOUNDING_CUTOFF_UTC = Date.parse('2027-01-16T05:00:00Z'); // End of Jan 15, 2027 US Eastern (EST, UTC-5)
@@ -255,7 +256,7 @@ function isPreview(env, req) {
 async function stripeGet(env, path) {
   if (!env.STRIPE_SECRET_KEY) return null;
   const res = await fetch('https://api.stripe.com/v1/' + path, {
-    headers: { authorization: 'Bearer ' + env.STRIPE_SECRET_KEY }
+    headers: { authorization: 'Bearer ' + env.STRIPE_SECRET_KEY, 'Stripe-Version': STRIPE_API_VERSION }
   });
   if (!res.ok) throw new Error('Stripe lookup failed (' + res.status + ')');
   return res.json();
@@ -530,7 +531,7 @@ export async function handleVaultApi(req, env) {
       const params = new URLSearchParams();
       params.set('mode', 'subscription');
       params.set('payment_method_collection', 'always');
-      params.set('payment_method_types[0]', 'card');
+      params.set('allowed_payment_method_types[0]', 'card');
       if (member.stripe_customer_id) params.set('customer', member.stripe_customer_id);
       else params.set('customer_email', member.email);
       params.set('client_reference_id', member.id);
@@ -565,6 +566,7 @@ export async function handleVaultApi(req, env) {
         method: 'POST',
         headers: {
           'authorization': 'Bearer ' + env.STRIPE_SECRET_KEY,
+          'Stripe-Version': STRIPE_API_VERSION,
           'content-type': 'application/x-www-form-urlencoded'
         },
         body: params.toString()
@@ -595,6 +597,7 @@ export async function handleVaultApi(req, env) {
         method: 'POST',
         headers: {
           'authorization': 'Bearer ' + env.STRIPE_SECRET_KEY,
+          'Stripe-Version': STRIPE_API_VERSION,
           'content-type': 'application/x-www-form-urlencoded'
         },
         body: 'cancel_at_period_end=true'
