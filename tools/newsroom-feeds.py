@@ -21,6 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://therubberduck.net'
 PUB = 'The Rubber Duck'
 ET = dt.timezone(dt.timedelta(hours=-5))  # date-only legacy stories: treat as midnight ET
+LOCALE_DIRS = ['es', 'pt-br', 'ar', 'de', 'fr', 'ja', 'nl']
 NEWS_TYPES = {'NewsArticle', 'Article', 'OpinionNewsArticle', 'ReportageNewsArticle', 'AnalysisNewsArticle'}
 
 def parse_date(s):
@@ -31,7 +32,12 @@ def parse_date(s):
 
 def stories():
     out = []
-    for f in glob.glob(os.path.join(ROOT, 'newsroom', '*', 'index.html')):
+    paths = [(f, '') for f in glob.glob(os.path.join(ROOT, 'newsroom', '*', 'index.html'))]
+    # translated briefs (/{locale}/newsroom/<slug>/) are listed in the news sitemap too,
+    # so a rebuild on the next publish no longer drops them.
+    for loc in LOCALE_DIRS:
+        paths += [(f, loc) for f in glob.glob(os.path.join(ROOT, loc, 'newsroom', '*', 'index.html'))]
+    for f, loc in paths:
         s = open(f, encoding='utf-8').read()
         if re.search(r'<meta name="robots" content="[^"]*noindex', s): continue
         m = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
@@ -40,12 +46,13 @@ def stories():
         art = next((x for x in graph if x.get('@type') not in ('Organization', 'BreadcrumbList', 'Person', 'WebSite')), None)
         if not art or not art.get('datePublished'): continue
         slug = os.path.basename(os.path.dirname(f))
+        if loc and 'translationOfWork' not in s: continue
         desc = re.search(r'<meta name="description" content="([^"]*)"', s)
         img = art.get('image'); img = img[0] if isinstance(img, list) else img
         if isinstance(img, dict): img = img.get('url')
         out.append(dict(
             slug=slug, type=art['@type'], title=html.unescape(art.get('headline', slug)),
-            url=f'{SITE}/newsroom/{slug}/', desc=html.unescape(desc.group(1)) if desc else '',
+            url=f'{SITE}/{loc}/newsroom/{slug}/' if loc else f'{SITE}/newsroom/{slug}/', desc=html.unescape(desc.group(1)) if desc else '',
             pub=parse_date(art['datePublished']), mod=parse_date(art.get('dateModified') or art['datePublished']),
             img=img, lang=art.get('inLanguage', 'en')))
     out.sort(key=lambda x: x['mod'] or x['pub'], reverse=True)
