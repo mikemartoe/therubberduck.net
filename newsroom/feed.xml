@@ -6,8 +6,20 @@
     <atom:link href="https://therubberduck.net/newsroom/feed.xml" rel="self" type="application/rss+xml"/>
     <description>breaking news and a narrative tracker by the rubber duck. stories tracked as they break, with original news, commentary and dispatches.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 19:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 20:30:00 -0500</lastBuildDate>
     <image><url>https://therubberduck.net/favicon-192.png</url><title>THE SIGNAL | breaking news, a narrative tracker by The Rubber Duck</title><link>https://therubberduck.net/newsroom.html</link></image>
+    <item>
+      <title>Trump announces a 9 a.m. Saturday news conference at Mar-a-Lago on the Iran strikes</title>
+      <link>https://therubberduck.net/newsroom/trump-mar-a-lago-news-conference-iran-strikes/</link>
+      <guid isPermaLink="true">https://therubberduck.net/newsroom/trump-mar-a-lago-news-conference-iran-strikes/</guid>
+      <pubDate>Fri, 01 Jan 2027 20:30:00 -0500</pubDate>
+      <dc:date>2027-01-01T20:30:00-05:00</dc:date>
+      <atom:updated>2027-01-01T20:30:00-05:00</atom:updated>
+      <dc:creator>The Rubber Duck</dc:creator>
+      <category>news</category>
+      <description>in a Truth Social post at 8:23 PM ET on Friday, Jan 1, 2027, President Trump said General Caine, Pete Hegseth, CIA Director John Ratcliffe and Director of National Intelligence Jay Clayton will discuss the strikes on Iran at Mar-a-Lago on Saturday morning, and that he will attend.</description>
+      <enclosure url="https://therubberduck.net/newsroom/trump-mar-a-lago-news-conference-iran-strikes/hero.png?v=ed20270101-2030" type="image/png" length="123018"/>
+    </item>
     <item>
       <title>Trump says the U.S. and Israel have launched new strikes on Iran</title>
       <link>https://therubberduck.net/newsroom/trump-weighs-resuming-iran-strikes/</link>

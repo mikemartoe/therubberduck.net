@@ -1,6 +1,136 @@
 {
   "items": [
     {
+      "slug": "trump-mar-a-lago-news-conference-iran-strikes",
+      "kind": "listed",
+      "canonical": "https://therubberduck.net/newsroom/trump-mar-a-lago-news-conference-iran-strikes/",
+      "headline": "Trump announces a 9 a.m. Saturday news conference at Mar-a-Lago on the Iran strikes",
+      "status": "what was said",
+      "summary": "in a Truth Social post at 8:23 PM ET on Friday, Jan 1, 2027, President Trump said General Caine, Pete Hegseth, CIA Director John Ratcliffe and Director of National Intelligence Jay Clayton will discuss the strikes on Iran at Mar-a-Lago on Saturday morning, and that he will attend.",
+      "body": [
+        "President Trump announced on Friday night, Jan 1, 2027 that he and his top military and intelligence officials will hold a news conference on the strikes against Iran. in a post on Truth Social at 8:23 PM ET, he said the news conference will be held at 9 A.M. on Saturday morning at Mar-a-Lago. the announcement came about two hours after he said the United States had struck Iran, in the joint campaign that the Israel Defense Forces calls Operation True Alliance.",
+        "There will be a News Conference tomorrow morning at 9 A.M., at Mar-a-Lago, where Chairman of the Joint Chiefs of Staff, General Caine, Secretary of War, Pete Hegseth, Director of the CIA, John Ratcliffe, and Director of National Intelligence, Jay Clayton, will discuss and document the so far very successful attack on the World's State Sponsor of Terror, the Islamic Republic of Iran. I will likewise attend. Thank you for your attention to this matter! President DONALD J. TRUMP",
+        "who will be at the news conference",
+        "Trump named four officials who will speak: Chairman of the Joint Chiefs of Staff General Caine, Secretary of War Pete Hegseth, CIA Director John Ratcliffe and Director of National Intelligence Jay Clayton. he said they \"will discuss and document the so far very successful attack\" on Iran, and added, \"I will likewise attend.\"",
+        "will discuss and document the so far very successful attack on the World's State Sponsor of Terror, the Islamic Republic of Iran. I will likewise attend.",
+        "the White House posts the announcement",
+        "Rapid Response 47 posted a screenshot of Trump's Truth Social post on X at 8:24 PM ET. at 8:27 PM ET, the White House posted the full text on X, in quotation marks and credited to \"President DONALD J. TRUMP,\" with the same screenshot.",
+        "what officials have said since the strikes",
+        "at 6:17 PM ET, Trump posted his statement announcing the strikes , which THE SIGNAL covered earlier tonight. at 7:40 PM ET, the White House posted what it called \"Newly declassified intelligence, including Iranian plans to assassinate U.S. public officials,\" and said it \"underscores the grave threat posed by the Iranian regime and the duty President Trump had to act.\"",
+        "at 7:46 PM ET, U.S. Central Command said that \"At the direction of the Commander in Chief,\" it \"has initiated major combat operations against Iran's Islamic Revolutionary Guard Corps (IRGC),\" and that \"The operations are ongoing.\" CENTCOM told Iranian civilians to remain indoors and stay away from the IRGC. Just the News reported earlier Friday evening that the strikes were the first major military action Trump has ordered in 2027.",
+        "At the direction of the Commander in Chief, U.S. Central Command has initiated major combat operations against Iran's Islamic Revolutionary Guard Corps (IRGC). The operations are ongoing.",
+        "Iran's response, and reported claims",
+        "at 8:17 PM ET, Al Jazeera English reported that Iran's IRGC announced the launch of the first wave of missile and drone attacks against U.S. and Israeli targets, and pledged that Iran will determine when the war ends. at 8:32 PM ET, Al Jazeera Breaking News posted footage it said shows Iranian missiles being intercepted above Tel Aviv.",
+        "two claims reported Friday night have not been confirmed by the Pentagon or the White House. at 8:08 PM ET, The Jerusalem Post reported that a U.S. official told CNN the U.S. had dropped the \"Mother of All Bombs\" (MOAB), its largest non-nuclear bomb, on Iran for the first time in the conflict, and that the targets remained unclear. Fox News reported the same at 8:32 PM ET, citing its correspondent Jennifer Griffin, and said the specific target was not yet known. at 8:23 PM ET, The Jerusalem Post also reported that a Western source said the U.S. had struck Iran's Pickaxe Mountain, a site linked to its nuclear program.",
+        "watch",
+        "keep your eyes open for the 9 A.M. news conference at Mar-a-Lago on Saturday, for the targets and damage assessments the officials said they will document, for any Pentagon confirmation of the reported use of the \"Mother of All Bombs\" and the reported strike on Pickaxe Mountain, and for Iran's next response.",
+        "related: Trump says the U.S. and Israel have launched new strikes on Iran .",
+        "Supporting the site keeps it free."
+      ],
+      "citations": [
+        {
+          "outlet": "Donald J. Trump on Truth Social",
+          "title": "There will be a News Conference tomorrow morning at 9 A.M., at Mar-a-Lago",
+          "published": "Jan 1, 2027, 8:23 PM ET",
+          "url": "https://truthsocial.com/@realDonaldTrump/117889632457081462",
+          "schema_type": "SocialMediaPosting",
+          "screenshot": "screenshots/trumpalert-trump-news-conference-jan-1-2027.webp",
+          "screenshot_size": [
+            1200,
+            1500
+          ],
+          "screenshot_note": "archive copy from TrumpAlert (https://www.trumpalert.app/posts/truth-117889632457081462); trumpstruth.org had not archived this post as of 8:36 PM ET; link points to the original post"
+        },
+        {
+          "outlet": "The White House on X",
+          "title": "President Trump's announcement of a news conference at Mar-a-Lago",
+          "published": "Jan 1, 2027, 8:27 PM ET",
+          "url": "https://x.com/WhiteHouse/status/2139171662641656245",
+          "schema_type": "SocialMediaPosting",
+          "screenshot": "screenshots/whitehouse-trump-news-conference-jan-1-2027.webp",
+          "screenshot_size": [
+            1200,
+            1500
+          ]
+        },
+        {
+          "outlet": "Rapid Response 47 on X",
+          "title": "screenshot of President Trump's Truth Social post on the Mar-a-Lago news conference",
+          "published": "Jan 1, 2027, 8:24 PM ET",
+          "url": "https://x.com/RapidResponse47/status/2139171062856454372",
+          "schema_type": "SocialMediaPosting",
+          "screenshot": "screenshots/rapidresponse47-trump-news-conference-jan-1-2027.webp",
+          "screenshot_size": [
+            1200,
+            1500
+          ]
+        },
+        {
+          "outlet": "The White House on X",
+          "title": "Newly declassified intelligence, including Iranian plans to assassinate U.S. public officials",
+          "published": "Jan 1, 2027, 7:40 PM ET",
+          "url": "https://x.com/WhiteHouse/status/2139159924567429232",
+          "schema_type": "SocialMediaPosting"
+        },
+        {
+          "outlet": "U.S. Central Command on X",
+          "title": "major combat operations against Iran's Islamic Revolutionary Guard Corps",
+          "published": "Jan 1, 2027, 7:46 PM ET",
+          "url": "https://x.com/CENTCOM/status/2139161443886829708",
+          "schema_type": "SocialMediaPosting",
+          "screenshot": "screenshots/centcom-major-combat-operations-iran-jan-1-2027.webp",
+          "screenshot_size": [
+            1200,
+            1500
+          ]
+        },
+        {
+          "outlet": "Just the News",
+          "title": "Trump launches New Year’s Day airstrikes against Iran, citing Tehran’s ‘increasingly brazen conduct’",
+          "published": "Jan 1, 2027, 6:01 PM ET (updated 7:37 PM ET)",
+          "url": "https://justthenews.com/world/middle-east/trump-launches-airstrikes-iran-over-new-years-day",
+          "schema_type": "NewsArticle"
+        },
+        {
+          "outlet": "Al Jazeera English on X",
+          "title": "IRGC announces first wave of missile and drone attacks against US and Israeli targets",
+          "published": "Jan 1, 2027, 8:17 PM ET",
+          "url": "https://x.com/AJEnglish/status/2139169059740774810",
+          "schema_type": "SocialMediaPosting"
+        },
+        {
+          "outlet": "The Jerusalem Post on X",
+          "title": "US dropped the Mother of All Bombs on Iran, US official tells CNN",
+          "published": "Jan 1, 2027, 8:08 PM ET",
+          "url": "https://x.com/Jerusalem_Post/status/2139166840459002119",
+          "schema_type": "SocialMediaPosting"
+        },
+        {
+          "outlet": "Fox News on X",
+          "title": "U.S. dropped the Mother of All Bombs on Iran, Jennifer Griffin reports",
+          "published": "Jan 1, 2027, 8:32 PM ET",
+          "url": "https://x.com/FoxNews/status/2139173000825987227",
+          "schema_type": "SocialMediaPosting"
+        },
+        {
+          "outlet": "The Jerusalem Post on X",
+          "title": "US struck Iran's Pickaxe Mountain, Western source says",
+          "published": "Jan 1, 2027, 8:23 PM ET",
+          "url": "https://x.com/Jerusalem_Post/status/2139170625696461264",
+          "schema_type": "SocialMediaPosting"
+        },
+        {
+          "outlet": "THE SIGNAL",
+          "title": "Trump says the U.S. and Israel have launched new strikes on Iran",
+          "published": "Jan 1, 2027",
+          "url": "https://therubberduck.net/newsroom/trump-weighs-resuming-iran-strikes/",
+          "schema_type": "NewsArticle"
+        }
+      ],
+      "article_published": "2027-01-01T20:30:00-05:00",
+      "editor": true
+    },
+    {
       "slug": "navy-postpones-usns-comfort-panama-visit",
       "kind": "listed",
       "canonical": "https://therubberduck.net/newsroom/navy-postpones-usns-comfort-panama-visit/",

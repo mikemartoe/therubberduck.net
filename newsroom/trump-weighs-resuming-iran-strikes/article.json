@@ -193,6 +193,11 @@
     },
     {
       "type": "p",
+      "html": "related: <a href=\"https://therubberduck.net/newsroom/trump-mar-a-lago-news-conference-iran-strikes/\">Trump announces a 9 a.m. Saturday news conference at Mar-a-Lago on the Iran strikes</a>.",
+      "text": "related: Trump announces a 9 a.m. Saturday news conference at Mar-a-Lago on the Iran strikes."
+    },
+    {
+      "type": "p",
       "html": "Supporting the site keeps it free.",
       "text": "Supporting the site keeps it free."
     }
