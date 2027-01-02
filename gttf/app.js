@@ -814,7 +814,7 @@
     }
   });
 
-  window.addEventListener("resize", () => {
+  function relayoutView() {
     const wasFit = Math.abs(scale - fitScale) < 0.01;
     computeFit();
     if (wasFit) {
@@ -823,7 +823,54 @@
       scale = Math.min(maxScale, Math.max(minScale, scale));
       applyTransform();
     }
-  });
+  }
+  window.addEventListener("resize", relayoutView);
+
+  // Measure controls added by the site, and fit the page to the visible browser area.
+  (() => {
+    const root = document.documentElement;
+    const bar = document.getElementById("signal-bar");
+    let previous = "";
+    let observedApp = null;
+    const resized = typeof ResizeObserver === "function" ? new ResizeObserver(() => syncLayout()) : null;
+    function syncLayout() {
+      const app = document.querySelector("body > .trd-appnav");
+      const appH = app ? Math.ceil(app.getBoundingClientRect().height) : 0;
+      root.style.setProperty("--app-nav-h", appH + "px");
+      if (app) root.style.setProperty("--header-safe-top", "0px");
+      else root.style.removeProperty("--header-safe-top");
+      if (app !== observedApp && resized) {
+        if (observedApp) resized.unobserve(observedApp);
+        if (app) resized.observe(app);
+        observedApp = app;
+      }
+      const vv = window.visualViewport;
+      let covered = 0;
+      if (vv && Math.abs(vv.scale - 1) < 0.01) {
+        const diff = window.innerHeight - vv.height - vv.offsetTop;
+        if (diff > 1) covered = Math.ceil(diff);
+      }
+      root.style.setProperty("--browser-bottom", covered + "px");
+      const now = [viewport.clientWidth, viewport.clientHeight, viewport.getBoundingClientRect().top].join(",");
+      if (previous && now !== previous && DATA && document.body.dataset.ready === "1") relayoutView();
+      previous = now;
+    }
+    if (resized) {
+      resized.observe(viewport);
+      resized.observe(bar);
+    }
+    new MutationObserver(syncLayout).observe(document.body, { childList: true });
+    window.addEventListener("resize", syncLayout);
+    window.addEventListener("load", syncLayout);
+    window.addEventListener("pageshow", syncLayout);
+    document.addEventListener("DOMContentLoaded", syncLayout);
+    document.addEventListener("trdfloat:page", syncLayout);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", syncLayout);
+      window.visualViewport.addEventListener("scroll", syncLayout);
+    }
+    syncLayout();
+  })();
 
   window.addEventListener("hashchange", () => {
     const m = location.hash.match(/^#item=(.+)$/);

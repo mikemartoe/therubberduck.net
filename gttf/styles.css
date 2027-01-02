@@ -1,11 +1,11 @@
 
-@font-face { font-family: "Barlow"; src: url("assets/fonts/Barlow-Regular.ttf"); font-weight: 400; }
-@font-face { font-family: "Barlow"; src: url("assets/fonts/Barlow-Medium.ttf"); font-weight: 500; }
-@font-face { font-family: "Barlow"; src: url("assets/fonts/Barlow-SemiBold.ttf"); font-weight: 600; }
-@font-face { font-family: "Barlow"; src: url("assets/fonts/Barlow-Bold.ttf"); font-weight: 700; }
-@font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-Medium.ttf"); font-weight: 500; }
-@font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-SemiBold.ttf"); font-weight: 600; }
-@font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Barlow"; src: url("assets/fonts/Barlow-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("assets/fonts/Barlow-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("assets/fonts/Barlow-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("assets/fonts/Barlow-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/BarlowCondensed-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
 
 :root {
   --gold: #EBC47F;
@@ -20,7 +20,20 @@
   --outcome: #203F44;
   --outcome-border: #42726B;
 }
-:root { --signal-bar-h: 48px; }
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --browser-bottom: 0px;
+  --app-nav-h: 0px;
+  --header-base-h: 48px;
+  --header-safe-top: var(--safe-top);
+  --signal-bar-h: calc(var(--app-nav-h) + var(--header-base-h) + var(--header-safe-top));
+  --section-nav-h: 0px;
+  --phone-zoom-h: 0px;
+  --bottom-safe: calc(var(--safe-bottom) + var(--browser-bottom));
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100%; height: 100%; overflow: hidden; background: #0B1726; }
 body {
@@ -768,3 +781,164 @@ ul.bullets li::before { content: ""; position: absolute; left: 2px; top: 14px; w
   }
   .share-wrap { flex-shrink: 0; }
 }
+
+
+/* One combined top bar. The sitewide script adds a second share bar; this page
+   already has its own share button, so hide only the duplicate. */
+html {
+  font-family: "Barlow", sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html, body { overscroll-behavior: none; }
+@supports (height: 100dvh) {
+  html, body { height: 100dvh; }
+}
+button, select, input, textarea {
+  font-family: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+body > .trd-sharebar,
+body > .trd-appnav .trd-sharebtn { display: none !important; }
+body > .trd-appnav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  padding: calc(6px + var(--safe-top)) calc(12px + var(--safe-right)) 6px calc(12px + var(--safe-left));
+  font-family: "Barlow", sans-serif;
+}
+body > .trd-appnav .trd-appnav-lbl { display: inline; }
+body > .trd-appnav button,
+body > .trd-appnav a {
+  min-height: 34px;
+  padding: 0 12px;
+  font-family: "Barlow", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+#signal-bar {
+  top: var(--app-nav-h);
+  height: calc(var(--header-base-h) + var(--header-safe-top));
+  z-index: 950;
+  padding: var(--header-safe-top) calc(16px + var(--safe-right)) 0 calc(16px + var(--safe-left));
+}
+#btn-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 64px;
+  height: 34px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#viewport {
+  top: calc(var(--signal-bar-h) + var(--section-nav-h));
+  left: var(--safe-left);
+  right: var(--safe-right);
+  bottom: var(--phone-zoom-h);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --header-base-h: 48px;
+    --signal-bar-h: calc(var(--app-nav-h) + var(--header-base-h) + var(--header-safe-top));
+    --section-nav-h: 54px;
+    --phone-zoom-h: calc(60px + var(--bottom-safe));
+  }
+  #signal-bar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: var(--header-safe-top) calc(12px + var(--safe-right)) 0 calc(12px + var(--safe-left));
+  }
+  .signal-brand {
+    display: flex;
+    visibility: visible;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    white-space: nowrap;
+  }
+  .signal-name { font-size: 20px; line-height: 20px; }
+  .signal-byline { font-size: 12px; line-height: 14px; white-space: nowrap; }
+  #signal-status {
+    display: block;
+    min-width: 0;
+    margin: 0;
+    font: 500 11px/13px "Barlow", sans-serif;
+    text-align: right;
+    white-space: normal;
+  }
+  .share-wrap { justify-self: end; }
+
+  #section-nav {
+    top: var(--signal-bar-h);
+    height: var(--section-nav-h);
+    padding: 10px calc(12px + var(--safe-right)) 9px calc(12px + var(--safe-left));
+    touch-action: pan-x;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  #section-nav button { font-family: inherit; line-height: 1; }
+
+  #toolbar {
+    position: fixed;
+    top: auto;
+    bottom: calc(6px + var(--bottom-safe));
+    left: calc(50% + (var(--safe-left) - var(--safe-right)) / 2);
+    right: auto;
+    max-width: calc(100% - 16px - var(--safe-left) - var(--safe-right));
+    background: #0E1E2D;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--phone-zoom-h);
+    background: #0B1726;
+    border-top: 1px solid #244058;
+    pointer-events: none;
+    z-index: 790;
+  }
+  body.list-open::after { display: none; }
+  #hint-pill {
+    bottom: calc(var(--phone-zoom-h) + 8px);
+    max-width: calc(100% - 20px - var(--safe-left) - var(--safe-right));
+  }
+  #list-view {
+    top: calc(var(--signal-bar-h) + var(--section-nav-h));
+    bottom: var(--browser-bottom);
+    padding: 12px calc(12px + var(--safe-right)) calc(24px + var(--safe-bottom)) calc(12px + var(--safe-left));
+  }
+  #info-card, #info-card.dock-left {
+    top: auto;
+    left: calc(8px + var(--safe-left));
+    right: calc(8px + var(--safe-right));
+    bottom: calc(8px + var(--bottom-safe));
+    max-height: min(62vh, calc(100dvh - var(--signal-bar-h) - var(--section-nav-h) - var(--bottom-safe) - 16px));
+  }
+  #share-menu { max-width: calc(100vw - 24px); }
+}
+@media (max-width: 359px) {
+  #signal-status { display: none; }
+  .share-wrap { grid-column: 3; }
+}
+@media (min-width: 1100px) {
+  #hint-pill { top: calc(var(--app-nav-h) + var(--header-safe-top) + 12px); }
+}
+
+.trd-sharebtn, .trd-sharepop, .trd-sharepop * { font-family: "Barlow", sans-serif; }
