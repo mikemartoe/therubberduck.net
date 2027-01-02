@@ -1,19 +1,17 @@
 {
   "live": true,
-  "liveUrl": "https://rumble.com/v7kzdgg-the-rubber-duck-live-premiere-friday-january-1-2027.html",
-  "liveLabel": "LIVE NOW — RUMBLE · YOUTUBE",
-  "liveStart": "2027-01-01T13:00:00-05:00",
-  "liveEnd": "2027-01-01T14:15:00-05:00",
+  "liveUrl": "https://therubberduck.net/live/trump-mar-a-lago-presser/",
+  "liveLabel": "",
+  "liveStart": "2027-01-02T09:00:00-05:00",
+  "liveEnd": "2027-01-02T10:30:00-05:00",
   "replayUntil": "",
   "replayLabel": "",
-  "liveTitle": "The Rubber Duck LIVE - Premiere - Friday, January 1, 2027",
-  "liveEmbedUrl": "https://rumble.com/embed/v7it0iy/?pub=ddul3",
-  "youtubeUrl": "https://www.youtube.com/watch?v=WhFDjkeWzOo",
   "sign": false,
+  "liveTitle": "LIVE: Trump's Mar-a-Lago News Conference on the Iran Strikes - The Rubber Duck LIVE Commentary",
   "latestArticle": {
-    "slug": "trump-calls-war-pornography-story-fake-news",
-    "title": "Trump denies receiving graphic war videos after Tucker Carlson accuses Pete Hegseth",
-    "url": "/newsroom/trump-calls-war-pornography-story-fake-news/",
-    "publishedAt": "2026-12-31T15:00:00-05:00"
+    "slug": "trump-mar-a-lago-news-conference-iran-strikes",
+    "title": "Trump announces a 9 a.m. Saturday news conference at Mar-a-Lago on the Iran strikes",
+    "url": "/newsroom/trump-mar-a-lago-news-conference-iran-strikes/",
+    "publishedAt": "2027-01-01T20:30:00-05:00"
   }
 }
