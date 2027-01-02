@@ -1207,9 +1207,9 @@ function openAt(i){
   var host=$('shrhost'); host.innerHTML='';
   if(window.trdShare) host.appendChild(trdShare.build({kind:'meme', id:it.id, label:(it.title||it.id), page:shareUrl(it), noPic:true,
     text:(it.title||it.id)+' \u00b7 The Meme Dump', thumb:mediaUrl(it.poster||it.file), file:mediaUrl(it.file), igFile:null,
-    fileName:it.file.split('/').pop()}));
+    fileName:it.file.split('?')[0].split('/').pop()}));
   $('dl').href=mediaUrl(it.file);
-  $('dl').setAttribute('download', it.file.split('/').pop());
+  $('dl').setAttribute('download', it.file.split('?')[0].split('/').pop());
   var nv=document.querySelector('.trd-nav');lb.style.setProperty('--trd-navh',(nv?Math.max(0,Math.round(nv.getBoundingClientRect().bottom)):0)+'px');
   lb.classList.add('open');
   document.body.style.overflow='hidden';
