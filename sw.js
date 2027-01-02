@@ -4,7 +4,7 @@
      offline page is shown instead. Drop pages are never cached here.
    - Everything else goes straight to the network (normal HTTP caching).
    - Handles push alerts (new drops, daily Deltas digest). */
-var VERSION = 'trd-shell-20270102sponsortiles1';
+var VERSION = 'trd-shell-20270102updateicon2';
 var SHELL = [
   '/offline.html',
   '/assets/trd/pwa.css?v=20261230a',
@@ -21,8 +21,8 @@ function fetchRetry(req, n) {
 }
 
 var LAUNCH_TAG = '<script src="/assets/trd/app-launch.js?v=20261227b" defer data-trd-keep></script>';
-var CHROME_TAG = '<script src="/assets/trd/site-chrome.js?v=20270102up1" defer data-trd-keep></script>';
-var UPDATE_TAG = '<script src="/assets/trd/app-update.js?v=20270102up1" defer data-trd-keep></script>';
+var CHROME_TAG = '<script src="/assets/trd/site-chrome.js?v=20270102up2" defer data-trd-keep></script>';
+var UPDATE_TAG = '<script src="/assets/trd/app-update.js?v=20270102up2" defer data-trd-keep></script>';
 /* separate installed apps and private areas that must not count main-app launches:
    the closed-beta Swap Shop & Exchange (/swap-shop/barter/, its own manifest) and /intel/ */
 function noLaunch(u) {
@@ -66,8 +66,12 @@ self.addEventListener('fetch', function (e) {
   /* Older page copies, including untouched proof pages, get the corrected share menu too. */
   /* Versioned files are cached for a long time. Older pages also get the scripts
      that include the floating mini player. */
+  if (url.origin === self.location.origin && url.pathname === '/assets/trd/app-update.js') {
+    if (url.search !== '?v=20270102up2') e.respondWith(fetch(url.pathname + '?v=20270102up2'));
+    return;
+  }
   if (url.origin === self.location.origin && url.pathname === '/assets/trd/site-chrome.js') {
-    if (url.search !== '?v=20270102up1') e.respondWith(fetch(url.pathname + '?v=20270102up1'));
+    if (url.search !== '?v=20270102up2') e.respondWith(fetch(url.pathname + '?v=20270102up2'));
     return;
   }
   if (url.origin === self.location.origin &&

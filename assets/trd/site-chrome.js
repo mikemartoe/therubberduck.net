@@ -461,7 +461,7 @@
     if (W.trdAppUpdate || D.querySelector('script[src*="/assets/trd/app-update.js"]')) return;
     if (noUpdateArea()) return;
     var s = D.createElement('script');
-    s.src = '/assets/trd/app-update.js?v=20270102up1';
+    s.src = '/assets/trd/app-update.js?v=20270102up2';
     s.defer = true;
     s.setAttribute('data-trd-keep', '');
     (D.head || D.documentElement).appendChild(s);
