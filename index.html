@@ -191,11 +191,62 @@ html body .mk-b .b-unit .tc-tapes > .spine {
  html body .mk-b .b-unit .b-bay3 .tcase-wrap-b {margin-top:0!important;}
 }
 </style>
+<style id="homepage-approved-cassette-size">
+@media (min-width:900px) and (hover:hover) and (pointer:fine) {
+ html body.eol-home .mk-b .b-unit {
+  grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)!important;
+  justify-content:center!important;
+ }
+ html body.eol-home .mk-b .b-unit .b-bay1 .deck,
+ html body.eol-home .mk-b .b-unit .b-bay1 .stk-lyric {
+  width:100%!important;max-width:539.4px!important;align-self:center!important;
+ }
+ html body.eol-home .mk-b .b-unit .deck {
+  height:auto!important;min-height:0!important;max-height:none!important;flex:0 0 auto!important;
+ }
+ html body.eol-home .mk-b .b-unit .deck-window {
+  width:100%!important;height:auto!important;aspect-ratio:1000/662!important;object-fit:contain!important;
+ }
+ html body.eol-home .mk-b .b-unit .tcase-wrap {
+  width:100%!important;min-width:0!important;height:auto!important;
+ }
+ html body.eol-home .mk-b .b-unit .tcase {
+  box-sizing:border-box!important;width:calc(100% + 14px)!important;max-width:337.4px!important;
+  height:auto!important;min-height:0!important;flex:0 0 auto!important;
+  --sh:62px!important;
+ }
+ html body.eol-home .mk-b .b-unit .tc-tapes {
+  container-type:inline-size;
+  width:100%!important;display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;justify-content:flex-start!important;gap:9px!important;
+ }
+ html body.eol-home .mk-b .b-unit .tc-tapes > .spine {
+  box-sizing:border-box!important;
+  --tape-w:min(100cqw,307.4px);
+  width:var(--tape-w)!important;min-width:0!important;max-width:307.4px!important;
+  height:calc(var(--tape-w) * 62 / 307.4)!important;
+  min-height:calc(var(--tape-w) * 62 / 307.4)!important;
+  max-height:calc(var(--tape-w) * 62 / 307.4)!important;
+  flex:0 0 calc(var(--tape-w) * 62 / 307.4)!important;
+  align-self:flex-start!important;
+ }
+}
+@media (min-width:1360px) and (hover:hover) and (pointer:fine) {
+ html body.eol-home .mk-b .b-unit {
+  grid-template-columns:minmax(0,580px) 364px 364px!important;
+ }
+}
+</style>
+<style id="homepage-daily-deltas-nav">
+@media (min-width:821px) and (max-width:1679px){
+ #tn-links a.tn-daily-deltas{display:none}
+}
+</style>
 </head>
 <body class="eol-home xrp-by-coin">
 <header class="trd-nav" id="trd-nav"><div class="tn-in">
 <a class="tn-logo" href="/" aria-label="THE RUBBER DUCK™, home"><img decoding="async" src="/assets/trd/img/duck-banner-80.webp" srcset="/assets/trd/img/duck-banner-80.webp 80w, /assets/trd/img/duck-banner-128.webp 128w" sizes="40px" width="40" height="34" alt=""><span class="tn-wm" aria-hidden="true">THE RUBBER DUCK<sup>&trade;</sup></span></a>
-<nav class="tn-links" id="tn-links" aria-label="Rooms"><a href="/videos.html">Videos</a><a href="/listening-room.html">Recordings</a><a href="/pdfs.html">PDFs</a><a href="/eo-library/">EO Library</a><a href="/ledger.html">Q-drop Ledger</a><a href="/ledger.html?view=photos">Photo Search</a><a href="/memes.html">Memes</a><a href="/x/">X Archive</a><a href="/newsroom.html">THE SIGNAL</a><a href="/gear.html#anon-mission">Book</a></nav>
+<nav class="tn-links" id="tn-links" aria-label="Rooms"><a href="/videos.html">Videos</a><a href="/listening-room.html">Recordings</a><a href="/pdfs.html">PDFs</a><a href="/eo-library/">EO Library</a><a href="/ledger.html">Q-drop Ledger</a><a href="/ledger.html?view=photos">Photo Search</a><a class="tn-daily-deltas" href="/deltas/">Daily Deltas</a><a href="/memes.html">Memes</a><a href="/x/">X Archive</a><a href="/newsroom.html">THE SIGNAL</a><a href="/gear.html#anon-mission">Book</a></nav>
 <form class="tn-search" id="tn-form" role="search" action="/x/" method="get"><svg class="tn-mag" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input class="tn-q" id="tn-q" name="q" type="search" placeholder="Search the archive" aria-label="Search the whole archive" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="tn-res" aria-autocomplete="list"><div class="tn-res" id="tn-res" role="listbox" aria-label="Search results" hidden></div></form>
 <button class="tn-btn tn-menu" id="tn-menu" type="button" aria-expanded="false" aria-controls="tn-links" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 <button class="tn-btn tn-sb" id="tn-sbtn" type="button" aria-expanded="false" aria-label="Search the archive"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
@@ -468,7 +519,7 @@ lists.forEach(function(l,i){l.forEach(function(k){if(m[k])N[i].appendChild(m[k])
     </div>
     <nav class="sf-col" aria-label="The archive">
       <h2>The archive</h2>
-      <ul><li><a href="/videos.html">Videos</a></li><li><a href="/listening-room.html">Recordings</a></li><li><a href="/pdfs.html">PDFs</a></li><li><a href="/eo-library/">EO Library</a></li><li><a href="/ledger.html">Q-drop Ledger</a></li><li><a href="/ledger.html?view=photos">Photo Search</a></li><li><a href="/memes.html">Memes</a></li><li><a href="/x/">X Archive</a></li><li><a href="/newsroom.html">THE SIGNAL</a></li><li><a href="/scripture.html">Evening Scripture</a></li><li><a href="/album.html">The Red Pill Album</a></li></ul>
+      <ul><li><a href="/videos.html">Videos</a></li><li><a href="/listening-room.html">Recordings</a></li><li><a href="/pdfs.html">PDFs</a></li><li><a href="/eo-library/">EO Library</a></li><li><a href="/ledger.html">Q-drop Ledger</a></li><li><a href="/ledger.html?view=photos">Photo Search</a></li><li><a href="/memes.html">Memes</a></li><li><a href="/x/">X Archive</a></li><li><a href="/newsroom.html">THE SIGNAL</a></li><li><a href="/deltas/">Daily Deltas</a></li><li><a href="/scripture.html">Evening Scripture</a></li><li><a href="/album.html">The Red Pill Album</a></li></ul>
     </nav>
     <nav class="sf-col" aria-label="Support the site, keep it free">
       <h2>Support</h2>
