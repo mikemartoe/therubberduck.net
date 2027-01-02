@@ -511,6 +511,9 @@ PAPER = (246, 241, 228)
 PAPER2 = (252, 249, 242)
 INK = (12, 16, 32)
 GOLD_DEEP = (168, 132, 64)
+SAUCE = (138, 28, 36)
+SAUCE2 = (176, 42, 46)
+AMBER = (196, 132, 48)
 
 
 def _paper_field(w: int, h: int) -> Image.Image:
@@ -742,44 +745,230 @@ def render_brand_assets(out_dir: Path):
     render_newsletter_brand(out_dir)
 
 
-def render_site_art(root: Path):
-    """App cards, icons, cassette faces. Distinct art for THE SIGNAL and Newsletter."""
-    logo = render_logo(1024, ghosts=False)
-    logo.resize((168, 168), Image.Resampling.LANCZOS).save(root / "images/icons/the-signal.webp", "WEBP", quality=92)
-    icon84 = render_logo(336, ghosts=False).resize((84, 84), Image.Resampling.LANCZOS)
-    icon84.save(root / "images/icons/the-signal-84.webp", "WEBP", quality=92)
-    logo.resize((168, 168), Image.Resampling.LANCZOS).save(root / "images/icons/ducksauce.webp", "WEBP", quality=92)
-    icon84.save(root / "images/icons/ducksauce-84.webp", "WEBP", quality=92)
+def _fit_cinzel(draw, text, max_width, start, weight=700, minimum=18):
+    size = start
+    while size > minimum:
+        font = cinzel(size, weight)
+        if draw.textlength(text, font=font) <= max_width:
+            return font
+        size -= 1
+    return cinzel(minimum, weight)
 
+
+def render_signal_icon(size=512, pulse=1.0, rings=(), labeled=False):
+    """Navy-and-gold waveform mark. Optional pulse/rings are for the looping beep."""
+    im = Image.new("RGB", (size, size), NAVY)
+    d = ImageDraw.Draw(im)
+    m = int(size * 0.07)
+    d.rounded_rectangle(
+        [m, m, size - m - 1, size - m - 1],
+        radius=int(size * 0.10),
+        outline=GOLD,
+        width=max(4, size // 28),
+    )
+    if rings:
+        overlay = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        od = ImageDraw.Draw(overlay)
+        cx = cy = size / 2
+        for radius, alpha in rings:
+            if radius <= 2 or alpha <= 0:
+                continue
+            od.ellipse(
+                [cx - radius, cy - radius, cx + radius, cy + radius],
+                outline=GOLD2 + (int(max(0, min(255, alpha))),),
+                width=max(2, size // 90),
+            )
+        base = im.convert("RGBA")
+        base.alpha_composite(overlay)
+        im = base.convert("RGB")
+    scale = 8
+    overlay = Image.new("RGBA", (size * scale, size * scale), (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
+    wave_y = 0.42 if labeled else 0.52
+    amp = size * (0.13 if labeled else 0.15) * scale * pulse
+    pts = logo_points(
+        size * 0.16 * scale,
+        size * 0.84 * scale,
+        size * wave_y * scale,
+        amp,
+        samples=240,
+    )
+    draw_brush(od, pts, max(3, size * scale // 32), GOLD2 + (255,))
+    _composite_overlay(im, overlay)
+    if labeled:
+        d = ImageDraw.Draw(im)
+        title = "THE SIGNAL"
+        daily = "DAILY"
+        title_font = _fit_cinzel(d, title, size * 0.80, max(12, int(size * 0.112)))
+        daily_font = _fit_cinzel(d, daily, size * 0.70, max(12, int(size * 0.100)))
+        center(d, title, title_font, int(size * 0.63), CREAM, size)
+        center(d, daily, daily_font, int(size * 0.76), GOLD2, size)
+    return im
+
+
+def _navy_field(w: int, h: int) -> Image.Image:
+    """Deep navy field with a warm gold well. No waveform."""
+    im = Image.new("RGB", (w, h), NAVY)
+    px = im.load()
+    cx, cy = w * 0.50, h * 0.42
+    rx, ry = max(1.0, w * 0.62), max(1.0, h * 0.58)
+    for y in range(h):
+        for x in range(w):
+            dx = (x - cx) / rx
+            dy = (y - cy) / ry
+            well = max(0.0, 1.0 - (dx * dx + dy * dy))
+            lift = well * well
+            r = int(NAVY[0] + (NAVY3[0] - NAVY[0]) * 0.55 + GOLD[0] * 0.10 * lift)
+            g = int(NAVY[1] + (NAVY3[1] - NAVY[1]) * 0.55 + GOLD[1] * 0.08 * lift)
+            b = int(NAVY[2] + (NAVY3[2] - NAVY[2]) * 0.55 + GOLD[2] * 0.04 * lift)
+            px[x, y] = (min(255, r), min(255, g), min(255, b))
+    return im
+
+
+def _chrome_duck(max_side: int) -> Image.Image:
+    """Site chrome duck, scaled to fit a wax seal."""
+    path = HERE.parents[1] / "assets/trd/img/duck-banner.webp"
+    duck = Image.open(path).convert("RGBA")
+    duck.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)
+    return duck
+
+
+def _sauce_seal(radius: float) -> Image.Image:
+    """Deep-red wax seal with a gold rim and the chrome duck."""
+    scale = 4
+    r = max(10, int(radius * scale))
+    pad = int(r * 0.22)
+    side = r * 2 + pad * 2
+    im = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    cx = cy = side / 2
+    mask = Image.new("L", (side, side), 0)
+    md = ImageDraw.Draw(mask)
+    pts = []
+    steps = 96
+    for i in range(steps):
+        ang = (i / steps) * math.tau
+        wobble = 1.0 + 0.04 * math.sin(ang * 5.0) + 0.02 * math.sin(ang * 9.0 + 0.6)
+        pts.append((cx + r * wobble * math.cos(ang), cy + r * wobble * math.sin(ang)))
+    md.polygon(pts, fill=255)
+    seal = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    shadow = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).ellipse(
+        [cx - r, cy - r + scale, cx + r, cy + r + scale * 1.6],
+        fill=(0, 0, 0, 90),
+    )
+    seal = Image.alpha_composite(seal, shadow)
+    body = Image.new("RGBA", (side, side), SAUCE + (255,))
+    seal.paste(body, mask=mask)
+    sd = ImageDraw.Draw(seal)
+    sd.ellipse([cx - r * 0.82, cy - r * 0.82, cx + r * 0.82, cy + r * 0.82], fill=SAUCE2 + (255,))
+    sd.ellipse(
+        [cx - r * 0.78, cy - r * 0.78, cx + r * 0.78, cy + r * 0.78],
+        outline=GOLD2 + (255,),
+        width=max(3, int(r * 0.07)),
+    )
+    sd.ellipse(
+        [cx - r * 0.62, cy - r * 0.70, cx - r * 0.08, cy - r * 0.22],
+        fill=(228, 201, 138, 55),
+    )
+    duck = _chrome_duck(int(r * 1.18))
+    seal.alpha_composite(duck, (int(cx - duck.size[0] / 2), int(cy - duck.size[1] / 2 + r * 0.04)))
+    return seal.resize((side // scale, side // scale), Image.Resampling.LANCZOS)
+
+
+def _paste_rgba(im: Image.Image, overlay: Image.Image, xy: tuple[int, int]):
+    base = im.convert("RGBA")
+    base.alpha_composite(overlay, xy)
+    im.paste(base.convert("RGB") if im.mode == "RGB" else base)
+
+
+def draw_rich_letter(im: Image.Image, x: float, y: float, w: float, h: float):
+    """Closed cream envelope, gold edge, deep-red duck seal. Drawn onto RGB."""
+    scale = 3
+    layer = Image.new("RGBA", (im.size[0] * scale, im.size[1] * scale), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    X, Y, W, H = x * scale, y * scale, w * scale, h * scale
+    d.rounded_rectangle(
+        [X + 6 * scale, Y + 8 * scale, X + W + 6 * scale, Y + H + 8 * scale],
+        radius=7 * scale,
+        fill=(0, 0, 0, 110),
+    )
+    d.rounded_rectangle([X, Y, X + W, Y + H], radius=6 * scale, fill=(252, 246, 230, 255))
+    shade = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shade)
+    sd.rectangle([X + 3 * scale, Y + H * 0.58, X + W - 3 * scale, Y + H - 3 * scale], fill=(214, 196, 150, 70))
+    layer.alpha_composite(shade)
+    d = ImageDraw.Draw(layer)
+    d.rounded_rectangle([X, Y, X + W, Y + H], radius=6 * scale, outline=GOLD + (255,), width=max(3, int(2.2 * scale)))
+    flap_y = Y + H * 0.50
+    d.polygon(
+        [(X + 4 * scale, Y + 4 * scale), (X + W / 2, flap_y), (X + W - 4 * scale, Y + 4 * scale)],
+        fill=(236, 220, 184, 255),
+    )
+    d.line([(X + 4 * scale, Y + 4 * scale), (X + W / 2, flap_y)], fill=GOLD_DEEP + (255,), width=max(3, scale + 1))
+    d.line([(X + W / 2, flap_y), (X + W - 4 * scale, Y + 4 * scale)], fill=GOLD_DEEP + (255,), width=max(3, scale + 1))
+    small = layer.resize(im.size, Image.Resampling.LANCZOS)
+    _paste_rgba(im, small, (0, 0))
+    seal = _sauce_seal(min(w, h) * 0.26)
+    sx = int(round(x + w / 2 - seal.size[0] / 2))
+    sy = int(round(y + h * 0.50 - seal.size[1] / 2))
+    _paste_rgba(im, seal, (sx, sy))
+
+
+def render_duck_sauce_icon(root: Path, size=512) -> Image.Image:
+    """Weekly letter icon: navy field, sealed envelope, red duck seal. No lettering."""
+    del root
+    im = _navy_field(size, size)
+    d = ImageDraw.Draw(im)
+    m = int(size * 0.055)
+    d.rounded_rectangle(
+        [m, m, size - m - 1, size - m - 1],
+        radius=int(size * 0.10),
+        outline=GOLD,
+        width=max(5, size // 26),
+    )
+    d.rounded_rectangle(
+        [m + size * 0.028, m + size * 0.028, size - m - size * 0.028, size - m - size * 0.028],
+        radius=int(size * 0.08),
+        outline=NAVY3,
+        width=max(2, size // 90),
+    )
+    lw, lh = size * 0.82, size * 0.62
+    draw_rich_letter(im, (size - lw) / 2, (size - lh) / 2, lw, lh)
+    return im
+
+
+def render_signal_tile() -> Image.Image:
     tile = Image.new("RGB", (1400, 700), NAVY)
     d = ImageDraw.Draw(tile)
     d.rectangle([18, 18, 1381, 681], outline=GOLD, width=3)
     d.rectangle([48, 48, 1352, 652], outline=NAVY3, width=2)
-    draw_waveform(tile, 90, 1310, 230, amp=86, width=9)
+    draw_waveform(tile, 90, 1310, 210, amp=78, width=9)
     d = ImageDraw.Draw(tile)
-    center(d, "THE SIGNAL", cinzel(108, 700), 360, CREAM, 1400)
-    d.line([430, 500, 970, 500], fill=GOLD, width=3)
-    center(d, "a narrative tracker", garamond(42, 500), 530, GOLD2, 1400)
-    tile.save(root / "assets/trd/img/app-grid/tile-the-signal.webp", "WEBP", quality=90)
-    tile.save(root / "assets/trd/img/app-grid/tile-duck-sauce.webp", "WEBP", quality=90)
+    title_font = _fit_cinzel(d, "THE SIGNAL DAILY", 1180, 92)
+    center(d, "THE SIGNAL DAILY", title_font, 360, CREAM, 1400)
+    d.line([360, 490, 1040, 490], fill=GOLD, width=3)
+    center(d, "a narrative tracker", garamond(42, 500), 520, GOLD2, 1400)
+    return tile
 
-    news = _paper_field(1400, 700)
+
+def render_duck_sauce_tile(root: Path) -> Image.Image:
+    del root
+    news = _navy_field(1400, 700)
     d = ImageDraw.Draw(news)
-    d.rectangle([18, 18, 1381, 681], outline=NAVY, width=4)
-    d.rectangle([32, 32, 1367, 667], outline=GOLD, width=2)
-    draw_sealed_letter(news, 90, 150, 520, 400)
+    d.rectangle([18, 18, 1381, 681], outline=GOLD, width=3)
+    d.rectangle([48, 48, 1352, 652], outline=NAVY3, width=2)
+    draw_rich_letter(news, 92, 150, 500, 380)
     d = ImageDraw.Draw(news)
-    label = "Newsletter"
-    label_font = cinzel(72, 700)
-    label_w = d.textlength(label, font=label_font)
-    label_x = 640 + (700 - label_w) / 2
-    d.text((label_x, 250), label, font=label_font, fill=INK)
-    d.line([(label_x, 360), (label_x + label_w, 360)], fill=GOLD, width=3)
-    news.save(root / "assets/trd/img/app-grid/tile-newsletter.webp", "WEBP", quality=90)
+    weekly_font = cinzel(38, 700)
+    title_font = _fit_cinzel(d, "DUCK SAUCE", 680, 78)
+    d.text((680, 214), "WEEKLY", font=weekly_font, fill=GOLD2)
+    d.text((680, 268), "DUCK SAUCE", font=title_font, fill=CREAM)
+    d.line([(680, 372), (1280, 372)], fill=GOLD, width=3)
+    d.text((680, 400), "a weekly letter from The Rubber Duck", font=garamond(32, 500), fill=GOLD2)
+    return news
 
-    news_icon = render_newsletter_logo(512)
-    news_icon.save(root / "assets/trd/img/app-grid/icon-newsletter.webp", "WEBP", quality=92)
 
+def render_signal_face() -> Image.Image:
     face = Image.new("RGB", (560, 872), NAVY)
     d = ImageDraw.Draw(face)
     d.rectangle([0, 0, 559, 871], fill=NAVY)
@@ -787,31 +976,78 @@ def render_site_art(root: Path):
     d.rectangle([28, 28, 531, 843], outline=NAVY3, width=2)
     d.text((40, 42), "TRD-007", font=courier(20, True), fill=GOLD)
     center(d, "THE RUBBER DUCK", courier(18, True), 42, GOLD2, 560)
-    draw_waveform(face, 56, 504, 250, amp=72, width=10, ghosts=True)
+    draw_waveform(face, 56, 504, 240, amp=68, width=10, ghosts=True)
     d = ImageDraw.Draw(face)
-    center(d, "THE SIGNAL", cinzel(52, 700), 390, CREAM, 560)
-    d.line([140, 468, 420, 468], fill=GOLD, width=3)
-    center(d, "narrative tracker", garamond(30, 500), 492, GOLD2, 560)
-    mark = render_logo(220, ghosts=False)
-    face.paste(mark, (170, 560))
+    title_font = _fit_cinzel(d, "THE SIGNAL DAILY", 500, 42)
+    center(d, "THE SIGNAL DAILY", title_font, 378, CREAM, 560)
+    d.line([120, 448, 440, 448], fill=GOLD, width=3)
+    center(d, "narrative tracker", garamond(30, 500), 472, GOLD2, 560)
+    mark = render_signal_icon(220, labeled=True)
+    face.paste(mark, (170, 545))
     d = ImageDraw.Draw(face)
     d.rectangle([0, 802, 560, 872], fill=NAVY2)
     d.rectangle([0, 802, 560, 808], fill=GOLD)
     center(d, "FIELD DISPATCH  ·  TRD-007", courier(18, True), 826, GOLD2, 560)
+    return face
+
+
+def render_duck_sauce_face(root: Path) -> Image.Image:
+    face = _navy_field(560, 872)
+    d = ImageDraw.Draw(face)
+    d.rectangle([14, 14, 545, 857], outline=GOLD, width=5)
+    d.rectangle([28, 28, 531, 843], outline=NAVY3, width=2)
+    d.text((40, 42), "WEEKLY", font=courier(20, True), fill=GOLD2)
+    center(d, "THE RUBBER DUCK", courier(18, True), 42, GOLD, 560)
+    icon = render_duck_sauce_icon(root, 420)
+    face.paste(icon, (70, 150))
+    d = ImageDraw.Draw(face)
+    title_font = _fit_cinzel(d, "WEEKLY DUCK SAUCE", 500, 36)
+    center(d, "WEEKLY DUCK SAUCE", title_font, 600, CREAM, 560)
+    d.line([120, 658, 440, 658], fill=GOLD, width=3)
+    center(d, "a weekly letter", garamond(28, 500), 678, GOLD2, 560)
+    d.rectangle([0, 802, 560, 872], fill=NAVY2)
+    d.rectangle([0, 802, 560, 808], fill=GOLD)
+    center(d, "SUNDAY LETTER", courier(18, True), 826, GOLD2, 560)
+    return face
+
+
+def render_site_art(root: Path):
+    """App cards, icons, cassette faces. Distinct art for THE SIGNAL DAILY and Duck Sauce."""
+    # Cassette spines stay waveform-only so the 42px mark stays readable.
+    spine = render_signal_icon(512, labeled=False)
+    spine.resize((168, 168), Image.Resampling.LANCZOS).save(root / "images/icons/the-signal.webp", "WEBP", quality=92)
+    spine.resize((84, 84), Image.Resampling.LANCZOS).save(root / "images/icons/the-signal-84.webp", "WEBP", quality=92)
+    labeled = render_signal_icon(512, labeled=True)
+    labeled.resize((168, 168), Image.Resampling.LANCZOS).save(root / "images/icons/the-signal-daily.webp", "WEBP", quality=92)
+
+    sauce_icon = render_duck_sauce_icon(root, 512)
+    sauce_icon.save(root / "assets/trd/img/app-grid/icon-duck-sauce-newsletter.webp", "WEBP", quality=92)
+    sauce_icon.resize((168, 168), Image.Resampling.LANCZOS).save(root / "images/icons/ducksauce.webp", "WEBP", quality=92)
+    sauce_icon.resize((84, 84), Image.Resampling.LANCZOS).save(root / "images/icons/ducksauce-84.webp", "WEBP", quality=92)
+
+    tile = render_signal_tile()
+    tile.save(root / "assets/trd/img/app-grid/tile-the-signal.webp", "WEBP", quality=90)
+
+    news = render_duck_sauce_tile(root)
+    news.save(root / "assets/trd/img/app-grid/tile-duck-sauce-newsletter.webp", "WEBP", quality=90)
+
+    face = render_signal_face()
     for name, size in (
         ("face-the-signal.webp", (560, 872)),
         ("face-the-signal-400.webp", (400, 623)),
         ("face-the-signal-200.webp", (200, 311)),
+    ):
+        face.resize(size, Image.Resampling.LANCZOS).save(root / "assets/trd/img/cassettes" / name, "WEBP", quality=90)
+
+    sauce_face = render_duck_sauce_face(root)
+    for name, size in (
         ("face-ducksauce.webp", (560, 872)),
         ("face-ducksauce-400.webp", (400, 623)),
         ("face-ducksauce-200.webp", (200, 311)),
     ):
-        face.resize(size, Image.Resampling.LANCZOS).save(root / "assets/trd/img/cassettes" / name, "WEBP", quality=90)
-    face.resize((400, 623), Image.Resampling.LANCZOS).save(root / "assets/trd/img/cassettes/face-ducksauce-400.jpg", quality=90)
-    face.resize((200, 311), Image.Resampling.LANCZOS).save(root / "assets/trd/img/cassettes/face-ducksauce-200.jpg", quality=90)
-
-    og = Image.open(HERE / "og-newsroom.png").convert("RGB")
-    og.save(root / "images/newsroom/og/newsroom.jpg?v=signal1", quality=90)
+        sauce_face.resize(size, Image.Resampling.LANCZOS).save(root / "assets/trd/img/cassettes" / name, "WEBP", quality=90)
+    sauce_face.resize((400, 623), Image.Resampling.LANCZOS).save(root / "assets/trd/img/cassettes/face-ducksauce-400.jpg", quality=90)
+    sauce_face.resize((200, 311), Image.Resampling.LANCZOS).save(root / "assets/trd/img/cassettes/face-ducksauce-200.jpg", quality=90)
 
 
 def main():

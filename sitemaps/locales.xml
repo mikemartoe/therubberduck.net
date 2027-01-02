@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://therubberduck.net/en-au/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://therubberduck.net/es/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://therubberduck.net/fr/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://therubberduck.net/fr-ca/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://therubberduck.net/de/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://therubberduck.net/nl/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://therubberduck.net/ja/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://therubberduck.net/en-au/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://therubberduck.net/en-gb/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://therubberduck.net/ar/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://therubberduck.net/es/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://therubberduck.net/fr/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://therubberduck.net/fr-ca/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://therubberduck.net/de/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://therubberduck.net/nl/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://therubberduck.net/ja/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://therubberduck.net/pt-br/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://therubberduck.net/es-419/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://therubberduck.net/en-au/merch.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://therubberduck.net/es/merch.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://therubberduck.net/fr/merch.html</loc><lastmod>2026-11-21</lastmod></url>
@@ -134,6 +138,34 @@
   <url><loc>https://therubberduck.net/nl/newsroom/nasas-project-blue-beam/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://therubberduck.net/ja/newsroom/nasas-project-blue-beam/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://therubberduck.net/ru/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://therubberduck.net/ru/what-is-qanon/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://therubberduck.net/ru/Qdrops/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://therubberduck.net/ru/what-is-qanon/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://therubberduck.net/ru/Qdrops/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://therubberduck.net/ar/newsroom/trump-weighs-resuming-iran-strikes/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/de/newsroom/trump-weighs-resuming-iran-strikes/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/es/newsroom/trump-weighs-resuming-iran-strikes/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/fr/newsroom/trump-weighs-resuming-iran-strikes/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/ja/newsroom/trump-weighs-resuming-iran-strikes/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/nl/newsroom/trump-weighs-resuming-iran-strikes/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/pt-br/newsroom/trump-weighs-resuming-iran-strikes/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/es/newsroom/navy-postpones-usns-comfort-panama-visit/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/pt-br/newsroom/navy-postpones-usns-comfort-panama-visit/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/ar/newsroom/navy-postpones-usns-comfort-panama-visit/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/de/newsroom/navy-postpones-usns-comfort-panama-visit/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/fr/newsroom/navy-postpones-usns-comfort-panama-visit/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/ja/newsroom/navy-postpones-usns-comfort-panama-visit/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/nl/newsroom/navy-postpones-usns-comfort-panama-visit/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/es/newsroom/trump-mar-a-lago-news-conference-iran-strikes/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/pt-br/newsroom/trump-mar-a-lago-news-conference-iran-strikes/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/ar/newsroom/trump-mar-a-lago-news-conference-iran-strikes/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/de/newsroom/trump-mar-a-lago-news-conference-iran-strikes/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/fr/newsroom/trump-mar-a-lago-news-conference-iran-strikes/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/ja/newsroom/trump-mar-a-lago-news-conference-iran-strikes/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/nl/newsroom/trump-mar-a-lago-news-conference-iran-strikes/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/ar/gttf/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/de/gttf/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/es/gttf/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/fr/gttf/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/ja/gttf/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/nl/gttf/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://therubberduck.net/pt-br/gttf/</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>

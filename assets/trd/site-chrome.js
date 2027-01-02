@@ -10,8 +10,9 @@
      right-aligned, so it never covers the top-nav search, menu, Install App, ON AIR sign or headings.
      Inside the web app it sits on the right side of the Back + Home bar.
      Swap Shop & Exchange uses its obsidian / liquid chrome / ruby theme (zero gold).
-     Tap: native share sheet when the browser has one; otherwise the link is copied and a
-     "Link copied!" confirmation shows, with quick Copy link and Share on X buttons.
+     Tap: opens the site's share menu on every device: Facebook, X, Copy link and More…
+     (More… opens the device's share sheet when available). The same menu serves the
+     Executive Order library Share buttons.
      The shared link is the current page URL without internal app flags (?app=1, ?source=pwa).
    - Web app: Back + Home appear on every room and subpage opened from /app/ or running in the
      installed app, including pages that never loaded assets/trd/app-nav.js.
@@ -56,6 +57,29 @@
   var HOME_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5.5h4V20"/></svg>';
   var X_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>';
 
+  var FB_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>';
+  var FB_LABELS = {
+    ar: 'شارك على فيسبوك',
+    de: 'Auf Facebook teilen',
+    es: 'Compartir en Facebook',
+    fr: 'Partager sur Facebook',
+    ja: 'Facebookでシェア',
+    nl: 'Delen op Facebook',
+    pt: 'Compartilhar no Facebook',
+    ru: 'Поделиться в Facebook'
+  };
+  function fbAria() {
+    var lang = (D.documentElement.getAttribute('lang') || 'en').toLowerCase().split('-')[0];
+    return FB_LABELS[lang] || 'Share on Facebook';
+  }
+
+
+  var MORE_LABELS = { ar: 'المزيد…', de: 'Mehr…', es: 'Más…', fr: 'Plus…', ja: 'その他…', nl: 'Meer…', pt: 'Mais…', ru: 'Ещё…' };
+  function moreLabel() {
+    var lang = (D.documentElement.getAttribute('lang') || 'en').toLowerCase().split('-')[0];
+    return MORE_LABELS[lang] || 'More…';
+  }
+
   var css =
     '.trd-sharebar{position:relative;z-index:2147482900;display:flex;justify-content:flex-end;align-items:center;gap:10px;box-sizing:border-box;padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top,0px));background:#0C1020;border-bottom:1px solid #6F5A33}' +
     '.trd-sharebtn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;min-width:44px;padding:0 16px;border-radius:999px;border:1.5px solid #E4C98A;background:linear-gradient(180deg,#E4C98A,#D0AF6C);color:#1a1405;font:800 13px/1 Cinzel,"Times New Roman",Times,serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;white-space:nowrap;box-shadow:0 0 0 2px rgba(228,201,138,.28),0 4px 16px rgba(208,175,108,.35);-webkit-tap-highlight-color:transparent}' +
@@ -88,7 +112,12 @@
     'html.trd-swap .trd-appnav .trd-appnav-home{border-color:#D8DCE3;background:linear-gradient(180deg,#F4F6F8,#C5CAD3);color:#0A0A0D;box-shadow:0 4px 14px rgba(0,0,0,.4)}' +
     'html.trd-swap .trd-sharepop,html.trd-swap .trd-sharetoast{background:#0A0A0D;border-color:#D8DCE3;color:#F4F6F8}' +
     'html.trd-swap .trd-sharepop p{color:#F4F6F8}' +
-    'html.trd-swap .trd-sharepop button,html.trd-swap .trd-sharepop a{border-color:#D8DCE3;background:#1C1D24;color:#F4F6F8}';
+    'html.trd-swap .trd-sharepop button,html.trd-swap .trd-sharepop a{border-color:#D8DCE3;background:#1C1D24;color:#F4F6F8}' +
+    '.trd-sharepop{width:320px;max-height:calc(100vh - 16px);overflow:auto}' +
+    '.trd-sharepop-results p{overflow-wrap:anywhere;text-transform:none;letter-spacing:.02em;line-height:1.45}' +
+    '.trd-sharepop-acts{display:flex;flex-direction:column;gap:8px}' +
+    '.trd-sharepop .trd-sharepop-acts>button,.trd-sharepop .trd-sharepop-acts>a{width:100%;justify-content:flex-start;min-height:44px;padding:0 14px;text-align:start}' +
+    'html.trd-swap .trd-sharepop .trd-sharepop-url{color:#D8DCE3}';
 
   function addCss() {
     if (D.querySelector('style[data-trd-site-chrome]')) return;
@@ -105,6 +134,22 @@
     if (u.searchParams.get('source') === 'pwa') u.searchParams.delete('source');
     u.hash = location.hash || '';
     return u.href;
+  }
+
+  function canonicalUrl() {
+    var c = D.querySelector('link[rel~="canonical"][href]');
+    try {
+      if (c) {
+        var u = new URL(c.getAttribute('href'), D.baseURI || location.href);
+        if (u.protocol === 'https:' || u.protocol === 'http:') return u.href;
+      }
+    } catch (e) {}
+    var fallback = new URL(cleanUrl());
+    fallback.hash = '';
+    return fallback.href;
+  }
+  function fbHref(url) {
+    return 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url || canonicalUrl());
   }
 
   function toast(msg) {
@@ -137,29 +182,62 @@
     return Promise.resolve(legacyCopy(text));
   }
 
+  var activeBtn = null;
   function closePop() {
     var p = D.querySelector('.trd-sharepop');
     if (p) p.remove();
+    if (activeBtn) activeBtn.setAttribute('aria-expanded', 'false');
+    activeBtn = null;
   }
-  function showPop(btn, url, copied) {
+  function showPop(btn, url, title, fbUrl, results) {
     closePop();
+    activeBtn = btn;
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.setAttribute('aria-expanded', 'true');
+    title = title || D.title || 'The Rubber Duck';
     var pop = D.createElement('div');
     pop.className = 'trd-sharepop';
     pop.setAttribute('role', 'dialog');
     pop.setAttribute('aria-label', 'Share this page');
-    pop.innerHTML = '<p>' + (copied ? 'Link copied!' : 'Share this page') + '</p>' +
+    pop.innerHTML = '<p>Share this page</p>' +
       '<div class="trd-sharepop-url"></div>' +
       '<div class="trd-sharepop-acts">' +
+      '<a class="trd-sharepop-fb" target="_blank" rel="noopener">' + FB_SVG + '<span>Share on Facebook</span></a>' +
+      '<a class="trd-sharepop-x" target="_blank" rel="noopener">' + X_SVG + '<span>Share on X</span></a>' +
       '<button type="button" class="trd-sharepop-copy">Copy link</button>' +
-      '<a class="trd-sharepop-x" target="_blank" rel="noopener"> ' + X_SVG + '<span>Share on X</span></a>' +
+      (navigator.share ? '<button type="button" class="trd-sharepop-more">' + SHARE_SVG + '<span></span></button>' : '') +
       '</div>';
     pop.querySelector('.trd-sharepop-url').textContent = url;
     var x = pop.querySelector('.trd-sharepop-x');
-    x.href = 'https://x.com/intent/tweet?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(D.title || 'The Rubber Duck');
+    x.href = 'https://x.com/intent/tweet?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(title);
+    var fb = pop.querySelector('.trd-sharepop-fb');
+    fb.href = fbHref(fbUrl);
+    fb.setAttribute('aria-label', fbAria());
+    fb.addEventListener('click', function (ev) {
+      if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      ev.preventDefault();
+      W.open(fb.href, '_blank', 'noopener,width=680,height=640');
+    });
+    if (results) {
+      pop.classList.add('trd-sharepop-results');
+      pop.setAttribute('aria-label', title);
+      var heading = pop.querySelector('p');
+      heading.textContent = title;
+      /* Keep the results title as plain text; the page otherwise turns drop numbers into links. */
+      if (W.MutationObserver) {
+        var keepTitle = new MutationObserver(function () {
+          if (heading.querySelector('.dv-num')) heading.textContent = heading.textContent;
+          if (!pop.parentNode) keepTitle.disconnect();
+        });
+        keepTitle.observe(heading, { childList: true, subtree: true });
+      }
+    }
     D.body.appendChild(pop);
     var r = btn.getBoundingClientRect();
     var top = Math.min(W.innerHeight - pop.offsetHeight - 8, r.bottom + 8);
-    var left = Math.min(W.innerWidth - pop.offsetWidth - 8, Math.max(8, r.right - pop.offsetWidth));
+    var rtl = W.getComputedStyle(D.documentElement).direction === 'rtl';
+    var desired = rtl ? r.left : r.right - pop.offsetWidth;
+    var left = Math.min(W.innerWidth - pop.offsetWidth - 8, Math.max(8, desired));
     pop.style.top = Math.max(8, top) + 'px';
     pop.style.left = left + 'px';
     pop.querySelector('.trd-sharepop-copy').addEventListener('click', function () {
@@ -168,34 +246,79 @@
         if (ok) toast('Link copied!');
       });
     });
+    var more = pop.querySelector('.trd-sharepop-more');
+    if (more) {
+      more.querySelector('span').textContent = moreLabel();
+      more.addEventListener('click', function () {
+        if (!navigator.share) return;
+        try {
+          var p = navigator.share({ title: title, url: url });
+          if (p && p.then) p.then(function () { if (D.body.contains(pop)) closePop(); }, function () {});
+        } catch (e) {}
+      });
+    }
     setTimeout(function () {
       D.addEventListener('click', function away(ev) {
+        if (!pop.parentNode) { D.removeEventListener('click', away, true); return; }
         if (pop.contains(ev.target) || btn.contains(ev.target)) return;
         closePop();
         D.removeEventListener('click', away, true);
       }, true);
     }, 0);
+    try { fb.focus({ preventScroll: true }); } catch (e) {}
   }
 
   function onShare(btn) {
+    if (activeBtn === btn && D.querySelector('.trd-sharepop')) { closePop(); return; }
     var url = cleanUrl();
-    var data = { title: D.title || 'The Rubber Duck', url: url };
-    if (navigator.share) {
-      var p;
-      try { p = navigator.share(data); } catch (e) { p = null; }
-      if (p && p.then) {
-        p.then(function () {}, function (err) {
-          if (err && err.name === 'AbortError') return;
-          copyText(url).then(function (ok) { showPop(btn, url, ok); if (ok) toast('Link copied!'); });
-        });
-        return;
-      }
+    /* DC Watch: every sharing choice uses the same clean public address. */
+    if (D.body && (D.body.classList.contains('dc-watch') || D.body.classList.contains('watch-room'))) {
+      url = canonicalUrl();
+      if (/^#(pentagon-pizza|dc-scanner|white-house|national-mall|us-capitol|house-floor)$/.test(location.hash)) url += location.hash;
     }
-    copyText(url).then(function (ok) {
-      showPop(btn, url, ok);
-      if (ok) toast('Link copied!');
-    });
+    var facebookUrl = D.body && (D.body.classList.contains('dc-watch') || D.body.classList.contains('watch-room')) ? url : canonicalUrl();
+    showPop(btn, url, D.title || 'The Rubber Duck', facebookUrl);
   }
+
+  D.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (t && t.nodeType !== 1) t = t.parentElement;
+    var btn = t && t.closest ? t.closest('#dcShareBtn') : null;
+    if (!btn) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    addCss();
+    onShare(btn);
+  });
+
+  /* Q Drop Ledger search results reuse this same sitewide share menu. */
+  W.trdShareResults = {
+    open: function (btn, url, title) {
+      if (activeBtn === btn && D.querySelector('.trd-sharepop')) { closePop(); return; }
+      addCss();
+      showPop(btn, url, title, url, true);
+    },
+    close: function () {
+      if (activeBtn && activeBtn.id === 'lxSearchShare') closePop();
+    }
+  };
+
+  /* Executive Order and JFK library Share buttons open the same menu. */
+  D.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var btn = t && t.closest ? t.closest('#eolShareBtn') : null;
+    if (!btn) return;
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    onShare(btn);
+  }, true);
+  D.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && D.querySelector('.trd-sharepop')) {
+      var b = activeBtn;
+      closePop();
+      if (b) b.focus();
+    }
+  });
 
   function makeShare() {
     var b = D.createElement('button');
@@ -321,13 +444,31 @@
     if (sign.classList.contains('no-nav')) sign.style.setProperty('transform', 'none', 'important');
   }
 
+  /* Floating mini player (preview, Jan 1, 2027): loaded sitewide from here. */
+  function loadFloat() {
+    if (W.trdFloat || D.querySelector('script[data-trd-float-js]')) return;
+    if (/^\/(studio|intel)(\/|$)/.test(location.pathname)) return;
+    if (!D.querySelector('link[data-trd-float-css]')) {
+      var l = D.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/trd/floating-player.css?v=20270101fp2';
+      l.setAttribute('data-trd-float-css', ''); l.setAttribute('data-trd-keep', '');
+      (D.head || D.documentElement).appendChild(l);
+    }
+    var s = D.createElement('script'); s.src = '/assets/trd/floating-player.js?v=20270101wr1'; s.defer = true;
+    s.setAttribute('data-trd-float-js', ''); s.setAttribute('data-trd-keep', '');
+    (D.head || D.documentElement).appendChild(s);
+  }
   function boot() {
     if (!D.body) return;
     addCss();
     bindMasthead();
     placeShare();
     nudgeOnAir();
+    loadFloat();
   }
+  /* After the floating player swaps in another page, put the Share button back on it. */
+  D.addEventListener('trdfloat:page', function () {
+    try { swap = /^\/swap-shop(\/|$)/.test(location.pathname); placeShare(); nudgeOnAir(); } catch (e) {}
+  });
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot); else boot();
   W.addEventListener('load', function () {
     nudgeOnAir();

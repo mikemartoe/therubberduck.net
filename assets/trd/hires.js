@@ -35,8 +35,8 @@
       '<span class="hxv-shw"><button type="button" class="hxv-b hxv-sh" data-a="share" aria-haspopup="true" aria-expanded="false" title="Share this image">Share</button>' +
       '<span class="hxv-menu" role="menu" hidden><button type="button" class="hxv-mi" role="menuitem" data-a="copy">Copy link</button>' +
       '<a class="hxv-mi" role="menuitem" data-a="x" href="#" target="_blank" rel="noopener">Share on X</a>' +
-      '<a class="hxv-mi" role="menuitem" data-a="fb" href="#" target="_blank" rel="noopener">Share on Facebook</a>' +
-      '<button type="button" class="hxv-mi" role="menuitem" data-a="more" hidden>More options</button>' +
+      '<a class="hxv-mi" role="menuitem" data-a="fb" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" style="width:18px;height:18px;flex:none;margin-right:8px"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Share on Facebook</a>' +
+      '<button type="button" class="hxv-mi" role="menuitem" data-a="more" hidden>More…</button>' +
       '<button type="button" class="hxv-mi" role="menuitem" data-a="dl2">Download original</button></span></span>' +
       '<a class="hxv-b hxv-dl" data-a="dl" href="#" download>Download original</a>' +
       '<button type="button" class="hxv-b hxv-x" data-a="close" aria-label="Close viewer" title="Close (Esc)">&times;</button></div>' +
@@ -49,11 +49,16 @@
       var b = e.target.closest('[data-a]'); if (!b) return;
       var a = b.getAttribute('data-a');
       if (a === 'dl') return download(e, b);
+      if (a === 'fb' && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+        e.preventDefault();
+        window.open(b.href, '_blank', 'noopener,width=680,height=640');
+        menu(false); return;
+      }
       if (a === 'x' || a === 'fb') { menu(false); return; } // real links open the share page in a new tab
       e.preventDefault();
       if (a === 'share') return share(b);
       if (a === 'copy') return copyLink();
-      if (a === 'more') { menu(false); return linkShare(); }
+      if (a === 'more') { return moreShare($('[data-a="share"]', root)); }
       if (a === 'dl2') { menu(false); return $('[data-a="dl"]', root).click(); }
       act(a);
     });
@@ -140,8 +145,12 @@
   }
   function setShareLabel(b, txt, busy) { b.textContent = txt; if (busy) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy'); }
   function share(b) {
+    menu(!menuOpen());
+  }
+  /* More…: share the original image file on devices that can share files, otherwise the link. */
+  function moreShare(b) {
     if (b.getAttribute('aria-busy') === 'true') return;
-    if (!canShareFiles()) return menu(!menuOpen());
+    if (!canShareFiles()) { menu(false); return linkShare(); }
     var it = item, data = function (f) { return { files: [f], title: it.name, url: shareUrl(it) }; };
     var done = function () { shareFile = null; setShareLabel(b, 'Share'); };
     var fail = function (err) {
@@ -149,7 +158,7 @@
       done(); toast('File sharing did not work here. Share the link instead.'); menu(true);
     };
     if (shareFile && shareFile.slug === it.slug) { // second tap after the sheet needed a fresh tap
-      return navigator.share(data(shareFile.file)).then(done, fail);
+      return navigator.share(data(shareFile.file)).then(function () { menu(false); done(); }, fail);
     }
     setShareLabel(b, 'Preparing…', true);
     getBlob(it).then(function (blob) {

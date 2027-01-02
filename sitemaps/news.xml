@@ -2,35 +2,219 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://therubberduck.net/newsroom/cuba-drones-90-miles-from-florida/</loc>
+    <loc>https://therubberduck.net/newsroom/trump-mar-a-lago-news-conference-iran-strikes/</loc>
     <news:news>
       <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
-      <news:publication_date>2026-12-29T15:46:00-05:00</news:publication_date>
-      <news:title>reports say Cuba has more than 300 Iranian Shahed-136 Drone Missiles 90 miles from Florida</news:title>
+      <news:publication_date>2027-01-01T20:30:00-05:00</news:publication_date>
+      <news:title>Trump announces a 9 a.m. Saturday news conference at Mar-a-Lago on the Iran strikes</news:title>
     </news:news>
   </url>
   <url>
-    <loc>https://therubberduck.net/newsroom/trump-somalia-remittances-ban-upcoming-executive-order/</loc>
+    <loc>https://therubberduck.net/es/newsroom/trump-mar-a-lago-news-conference-iran-strikes/</loc>
     <news:news>
-      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
-      <news:publication_date>2026-12-27T18:33:37-05:00</news:publication_date>
-      <news:title>Trump says he will ban money transfers to Somalia through an upcoming executive order</news:title>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>es</news:language></news:publication>
+      <news:publication_date>2027-01-01T20:30:00-05:00</news:publication_date>
+      <news:title>Trump anuncia una rueda de prensa el sábado a las 9 a. m. en Mar-a-Lago sobre los ataques contra Irán</news:title>
     </news:news>
   </url>
   <url>
-    <loc>https://therubberduck.net/newsroom/trump-will-not-sign-chip-export-bill-allows-it-to-become-law/</loc>
+    <loc>https://therubberduck.net/pt-br/newsroom/trump-mar-a-lago-news-conference-iran-strikes/</loc>
     <news:news>
-      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
-      <news:publication_date>2026-12-27T18:33:37-05:00</news:publication_date>
-      <news:title>Trump says he won't sign the chip export bill but will let it become law</news:title>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>pt</news:language></news:publication>
+      <news:publication_date>2027-01-01T20:30:00-05:00</news:publication_date>
+      <news:title>Trump anuncia uma coletiva de imprensa no sábado às 9h em Mar-a-Lago sobre os ataques ao Irã</news:title>
     </news:news>
   </url>
   <url>
-    <loc>https://therubberduck.net/newsroom/faa-south-florida-reroutes-special-operations/</loc>
+    <loc>https://therubberduck.net/ar/newsroom/trump-mar-a-lago-news-conference-iran-strikes/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>ar</news:language></news:publication>
+      <news:publication_date>2027-01-01T20:30:00-05:00</news:publication_date>
+      <news:title>ترامب يعلن عقد مؤتمر صحفي يوم السبت الساعة 9 صباحاً في مار إيه لاغو بشأن الضربات على إيران</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/de/newsroom/trump-mar-a-lago-news-conference-iran-strikes/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>de</news:language></news:publication>
+      <news:publication_date>2027-01-01T20:30:00-05:00</news:publication_date>
+      <news:title>Trump kündigt für Samstag um 9 Uhr eine Pressekonferenz in Mar-a-Lago zu den Angriffen auf den Iran an</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/fr/newsroom/trump-mar-a-lago-news-conference-iran-strikes/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>fr</news:language></news:publication>
+      <news:publication_date>2027-01-01T20:30:00-05:00</news:publication_date>
+      <news:title>Trump annonce une conférence de presse samedi à 9 h à Mar-a-Lago sur les frappes contre l'Iran</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/ja/newsroom/trump-mar-a-lago-news-conference-iran-strikes/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>ja</news:language></news:publication>
+      <news:publication_date>2027-01-01T20:30:00-05:00</news:publication_date>
+      <news:title>トランプ氏、イラン攻撃について土曜日午前9時にマール・ア・ラーゴで記者会見を開くと発表</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/nl/newsroom/trump-mar-a-lago-news-conference-iran-strikes/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>nl</news:language></news:publication>
+      <news:publication_date>2027-01-01T20:30:00-05:00</news:publication_date>
+      <news:title>Trump kondigt voor zaterdag om 9 uur een persconferentie in Mar-a-Lago aan over de aanvallen op Iran</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/newsroom/trump-weighs-resuming-iran-strikes/</loc>
     <news:news>
       <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
-      <news:publication_date>2026-12-27T18:33:37-05:00</news:publication_date>
-      <news:title>FAA reroutes flights into South Florida airports through 9 PM ET and cites only "special operations"</news:title>
+      <news:publication_date>2027-01-01T19:00:00-05:00</news:publication_date>
+      <news:title>Trump says the U.S. and Israel have launched new strikes on Iran</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/es/newsroom/trump-weighs-resuming-iran-strikes/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>es</news:language></news:publication>
+      <news:publication_date>2027-01-01T19:00:00-05:00</news:publication_date>
+      <news:title>Trump dice que EE. UU. e Israel han lanzado nuevos ataques contra Irán</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/pt-br/newsroom/trump-weighs-resuming-iran-strikes/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>pt</news:language></news:publication>
+      <news:publication_date>2027-01-01T19:00:00-05:00</news:publication_date>
+      <news:title>Trump diz que os EUA e Israel lançaram novos ataques contra o Irã</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/ar/newsroom/trump-weighs-resuming-iran-strikes/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>ar</news:language></news:publication>
+      <news:publication_date>2027-01-01T19:00:00-05:00</news:publication_date>
+      <news:title>ترامب يقول إن الولايات المتحدة وإسرائيل شنّتا ضربات جديدة على إيران</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/de/newsroom/trump-weighs-resuming-iran-strikes/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>de</news:language></news:publication>
+      <news:publication_date>2027-01-01T19:00:00-05:00</news:publication_date>
+      <news:title>Trump sagt, die USA und Israel hätten neue Angriffe auf den Iran gestartet</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/fr/newsroom/trump-weighs-resuming-iran-strikes/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>fr</news:language></news:publication>
+      <news:publication_date>2027-01-01T19:00:00-05:00</news:publication_date>
+      <news:title>Trump affirme que les États-Unis et Israël ont lancé de nouvelles frappes contre l'Iran</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/ja/newsroom/trump-weighs-resuming-iran-strikes/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>ja</news:language></news:publication>
+      <news:publication_date>2027-01-01T19:00:00-05:00</news:publication_date>
+      <news:title>トランプ氏、米国とイスラエルがイランへの新たな攻撃を開始したと表明</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/nl/newsroom/trump-weighs-resuming-iran-strikes/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>nl</news:language></news:publication>
+      <news:publication_date>2027-01-01T19:00:00-05:00</news:publication_date>
+      <news:title>Trump zegt dat de VS en Israël nieuwe aanvallen op Iran hebben uitgevoerd</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/newsroom/navy-postpones-usns-comfort-panama-visit/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2027-01-01T15:00:00-05:00</news:publication_date>
+      <news:title>Navy postpones hospital ship USNS Comfort's Panama visit, citing 'evolving operational needs'</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/es/newsroom/navy-postpones-usns-comfort-panama-visit/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>es</news:language></news:publication>
+      <news:publication_date>2027-01-01T15:00:00-05:00</news:publication_date>
+      <news:title>La Armada pospone la visita del buque hospital USNS Comfort a Panamá y cita «necesidades operativas en evolución»</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/pt-br/newsroom/navy-postpones-usns-comfort-panama-visit/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>pt</news:language></news:publication>
+      <news:publication_date>2027-01-01T15:00:00-05:00</news:publication_date>
+      <news:title>Marinha adia visita do navio-hospital USNS Comfort ao Panamá, citando “necessidades operacionais em evolução”</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/ar/newsroom/navy-postpones-usns-comfort-panama-visit/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>ar</news:language></news:publication>
+      <news:publication_date>2027-01-01T15:00:00-05:00</news:publication_date>
+      <news:title>البحرية الأمريكية تؤجل زيارة السفينة المستشفى USNS Comfort إلى بنما، مشيرة إلى احتياجات تشغيلية متطورة</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/de/newsroom/navy-postpones-usns-comfort-panama-visit/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>de</news:language></news:publication>
+      <news:publication_date>2027-01-01T15:00:00-05:00</news:publication_date>
+      <news:title>Die Navy verschiebt den Besuch des Hospitalschiffs USNS Comfort in Panama und nennt sich entwickelnde operative Erfordernisse</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/fr/newsroom/navy-postpones-usns-comfort-panama-visit/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>fr</news:language></news:publication>
+      <news:publication_date>2027-01-01T15:00:00-05:00</news:publication_date>
+      <news:title>La Navy reporte la visite du navire-hôpital USNS Comfort au Panama, invoquant des besoins opérationnels évolutifs</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/ja/newsroom/navy-postpones-usns-comfort-panama-visit/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>ja</news:language></news:publication>
+      <news:publication_date>2027-01-01T15:00:00-05:00</news:publication_date>
+      <news:title>米海軍、病院船USNSコンフォートのパナマ訪問を延期、状況の変化に伴う運用上の必要を理由に挙げる</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/nl/newsroom/navy-postpones-usns-comfort-panama-visit/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>nl</news:language></news:publication>
+      <news:publication_date>2027-01-01T15:00:00-05:00</news:publication_date>
+      <news:title>Marine stelt bezoek van hospitaalschip USNS Comfort aan Panama uit vanwege veranderende operationele behoeften</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/newsroom/cuba-intelligence-questions-trump-reasons-dec-31-2026/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-31T08:20:23-05:00</news:publication_date>
+      <news:title>Trump says Israeli intelligence warned him Cuban drones could target Mar-a-Lago</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/newsroom/trump-calls-war-pornography-story-fake-news/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-31T15:00:00-05:00</news:publication_date>
+      <news:title>Trump denies receiving graphic war videos after Tucker Carlson accuses Pete Hegseth</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/newsroom/trump-signs-ban-on-chinese-cars-for-15-years/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-31T11:00:00-05:00</news:publication_date>
+      <news:title>Trump signs law banning Chinese cars from the U.S. for 15 years</news:title>
     </news:news>
   </url>
 </urlset>

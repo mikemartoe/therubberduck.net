@@ -2,6 +2,18 @@
  "cues": [
   {
    "part": 1,
+   "start": 1573.34,
+   "end": 1606.0,
+   "title": "Federal Rules of Criminal Procedure",
+   "links": [
+    {
+     "label": "PDF",
+     "href": "https://memes.therubberduck.net/david-straight/federal-rules-of-criminal-procedure.pdf"
+    }
+   ]
+  },
+  {
+   "part": 1,
    "start": 3501.77,
    "end": 3560.0,
    "title": "Anatomy of a Birth Certificate",
@@ -37,6 +49,18 @@
    ]
   },
   {
+   "part": 1,
+   "start": 5668.18,
+   "end": 5764.33,
+   "title": "Anatomy of a Birth Certificate",
+   "links": [
+    {
+     "label": "PDF",
+     "href": "https://memes.therubberduck.net/david-straight/anatomyofabc.pdf"
+    }
+   ]
+  },
+  {
    "part": 2,
    "start": 1445.03,
    "end": 1475.03,
@@ -56,6 +80,67 @@
   },
   {
    "part": 2,
+   "start": 2066.43,
+   "end": 2211.77,
+   "title": "Brief to Void Unconstitutional Statute and Support 2nd Amendment + Letter Rogatory + Never Perfect Court Affidavit",
+   "documents": [
+    {
+     "title": "Brief to Void Unconstitutional Statute and Support 2nd Amendment",
+     "links": [
+      {
+       "label": "Word",
+       "href": "https://memes.therubberduck.net/david-straight/BRIEF%20TO%20VOID%20UNCONSTITUTIONAL%20STATUTE%20AND%20SUPPORT%202ND%20AMENDMENT.docx"
+      }
+     ]
+    },
+    {
+     "title": "Letter Rogatory",
+     "links": [
+      {
+       "label": "Word",
+       "href": "https://memes.therubberduck.net/david-straight/Letter%20rogatory%20Redacted.docx"
+      }
+     ]
+    },
+    {
+     "title": "Never Perfect Court Affidavit",
+     "links": [
+      {
+       "label": "Word",
+       "href": "https://memes.therubberduck.net/david-straight/NeverPerfectCourtAffidavit%20%281%29.docx"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "part": 2,
+   "start": 2951.0,
+   "end": 3300.52,
+   "title": "General Notice of Appearance + Notice of Appearance and Dominion",
+   "documents": [
+    {
+     "title": "General Notice of Appearance (Notice of Special Divine Appearance)",
+     "links": [
+      {
+       "label": "Word",
+       "href": "https://memes.therubberduck.net/david-straight/Gen%20notice%20of%20appearance%20.docx"
+      }
+     ]
+    },
+    {
+     "title": "Notice of Appearance and Dominion (Notice of Special Divine Appearance, Status, Standing, Dominion)",
+     "links": [
+      {
+       "label": "Word",
+       "href": "https://memes.therubberduck.net/david-straight/notice%20of%20appearance%20and%20dominion.docx"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "part": 2,
    "start": 3712.43,
    "end": 3742.43,
    "title": "Affidavit of Repudiation (to the Secretary of State / Dept. of State)",
@@ -69,6 +154,18 @@
      "label": "Word",
      "href": "https://memes.therubberduck.net/david-straight/Affidavit-Repudiation%20HIGHLIGHTED%20EDITS.docx",
      "note": "Highlighted edits"
+    }
+   ]
+  },
+  {
+   "part": 2,
+   "start": 5379.84,
+   "end": 5412.0,
+   "title": "Federal Rules of Criminal Procedure",
+   "links": [
+    {
+     "label": "PDF",
+     "href": "https://memes.therubberduck.net/david-straight/federal-rules-of-criminal-procedure.pdf"
     }
    ]
   },
@@ -229,6 +326,18 @@
   },
   {
    "part": 5,
+   "start": 5082.79,
+   "end": 5122.0,
+   "title": "Affidavit and Oath of Acceptance of Trusteeship",
+   "links": [
+    {
+     "label": "Word",
+     "href": "https://memes.therubberduck.net/david-straight/Affidavit%20oath%20of%20acceptance%20trusteeship.docx"
+    }
+   ]
+  },
+  {
+   "part": 5,
    "start": 6740.58,
    "end": 6770.58,
    "title": "Affidavit of Repudiation (to the Secretary of State / Dept. of State)",
@@ -308,6 +417,18 @@
     {
      "label": "PDF",
      "href": "/out-of-babylon/docs/steps-to-freedom.pdf"
+    }
+   ]
+  },
+  {
+   "part": 7,
+   "start": 2955.7,
+   "end": 2979.0,
+   "title": "Affidavit and Oath of Acceptance of Trusteeship",
+   "links": [
+    {
+     "label": "Word",
+     "href": "https://memes.therubberduck.net/david-straight/Affidavit%20oath%20of%20acceptance%20trusteeship.docx"
     }
    ]
   },

@@ -29,6 +29,11 @@ workers/trd-swap-barter/.wrangler/
 workers/trd-swap-barter/node_modules/
 workers/trd-swap-barter/worker-configuration.d.ts
 
+# Studio local Worker state and secrets
+workers/trd-studio/.dev.vars
+workers/trd-studio/.wrangler/
+workers/trd-studio/node_modules/
+
 # THE SIGNAL daily delivery local Worker state and secrets
 workers/trd-signal-delivery/.dev.vars
 workers/trd-signal-delivery/.wrangler/

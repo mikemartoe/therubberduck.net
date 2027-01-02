@@ -45,7 +45,7 @@ def find_key() -> tuple[str, Path]:
 
 
 # Closed beta, private API, and the private dashboard are never submitted.
-EXCLUDED_PREFIXES = ("swap-shop/barter", "api/swap", "intel")
+EXCLUDED_PREFIXES = ("swap-shop/barter", "api/swap", "intel", "studio", "api/studio")
 
 
 def normalize_path(path: str) -> str:

@@ -76,17 +76,19 @@
   /* ================= page-scope sandbox for soft navigation =================
      Listeners, timers and observers created by page scripts are recorded so the
      next soft navigation can clean them up (the page they belonged to is gone). */
-  var epoch = 0, tracked = [], intervals = [], observers = [], runningScripts = false;
+  var epoch = 0, tracked = [], intervals = [], observers = [], runningScripts = false, trackingOnly = false;
   /* Only code from this site's pages is sandboxed. Anything else running in the
      window (browser extensions, analytics from other origins, test tools) keeps
      its listeners and timers untouched. */
   var ORIGIN = location.origin + '/';
   function fromPage() {
-    if (runningScripts) return true;
+    if (runningScripts || trackingOnly) return true;
     var st = (new Error()).stack || '', lines = st.split('\n');
     for (var n = 1; n < lines.length; n++) {
       var ln = lines[n];
       if (ln.indexOf('duckpod.js') >= 0) continue;
+      if (ln.indexOf('floating-player.js') >= 0) return false;
+      if (ln.indexOf('site-chrome.js') >= 0) return false;
       if (ln.indexOf(ORIGIN) >= 0) return true;
     }
     return false;
@@ -892,6 +894,8 @@
     render(); _raf(marquee);
   }
   on(W, 'click', function (e) {
+    /* While the floating mini player is open it handles moves between pages itself. */
+    if (W.trdFloat && W.trdFloat.active && W.trdFloat.active()) return;
     var a = e.target && e.target.closest && e.target.closest('a[href]');
     if (!a || (root && root.contains(a))) return;
     var u = softURL(a, e); if (!u) return;
@@ -902,6 +906,8 @@
   on(D, 'pointerover', prefetch, { passive: true });
   on(D, 'touchstart', prefetch, { passive: true });
   on(W, 'popstate', function (e) {
+    /* The floating mini player handles Back/Forward itself while it is open. */
+    if (W.trdFloat && W.trdFloat.active && W.trdFloat.active()) return;
     var p = location.pathname + location.search;
     if (p === curPath) return;                    // hash-only change: the page handles it
     if (FULL.test(location.pathname)) { location.reload(); return; }
@@ -937,5 +943,6 @@
   W.trdPod = { play: uPlay, pause: uPause, toggle: uToggle, playIndex: uPlayIndex, toggleIndex: uToggleIndex, loadIndex: loadIndex, seek: seek, setVolume: setVolume, setShuffle: setShuffle, toggleShuffle: toggleShuffle, setRepeat: setRepeat, cycleRepeat: cycleRepeat, next: uNext, prev: uPrev,
     state: state, albumState: albumState, pauseAlbum: function () { if (!audio.paused) audio.pause(); },
     useSource: useSource, dropSource: dropSource, refresh: function () { render(); }, source: function () { return X ? X.id : 'album'; }, tracks: TRACKS.map(function (t) { return { title: t.title, src: t.src, length: t.len }; }), audio: audio,
+    leavePage: function () { leavePage(); }, trackPageScripts: function (on) { trackingOnly = !!on; }, syncPath: function () { curPath = location.pathname + location.search; },
     view: function (v, fx) { if (v) setView(v, false, !!fx); return S.view; }, resetPosition: resetPos, launchFrom: launchFrom, navigate: function (h) { return go(h, true); } };
 })();
