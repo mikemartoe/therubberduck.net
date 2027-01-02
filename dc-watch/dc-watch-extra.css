@@ -63,3 +63,11 @@ body.dc-watch .dx-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1p
 }
 
 body.dc-watch .dx-alt img{object-fit:contain;object-position:center;background:#08090a}
+
+body.dc-watch .dx-tracker-wrap{display:flex;justify-content:center;padding-top:12px;padding-bottom:12px}
+body.dc-watch .dc-room a.dx-tracker-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;max-width:100%;padding:9px 22px;border:1.5px solid #cdb57e;border-radius:999px;background:#071525;color:#f0dba8;font:700 .96rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 4px 12px -8px rgba(0,0,0,.9)}
+body.dc-watch .dc-room a.dx-tracker-btn:hover{background:#173555;color:#fff;border-color:#f0dba8;text-decoration:none}
+body.dc-watch .dx-tracker-btn svg{flex:none;width:20px;height:20px}
+body.dc-watch .dx-tracker-btn svg:last-child{width:14px;height:14px}
+body.dc-watch .dx-bottom{grid-column:auto}
+body.dc-watch .dc-wrap.dc-bottom{margin-top:8px}
