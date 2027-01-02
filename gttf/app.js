@@ -1114,15 +1114,13 @@
 
   // Source viewer: outbound card links open a floating window. The anchor still
   // has target=_blank, so the source opens in a new tab when script does not run.
-  const NO_EMBED_HOSTS = [
-    "x.com", "twitter.com", "t.co", "truthsocial.com", "justthenews.com",
-    "trumpstruth.org"
-  ];
   const sourceWindows = [];
   let sourceZ = 1400;
   const TASK_FORCE_NOTE_THROUGH = "jan 28, 2027";
   const STACK_NOTE = "stack and organize multiple sources with THE SIGNAL delivery — coming soon, limited time through " + TASK_FORCE_NOTE_THROUGH + " unless the task force is extended.";
   const LAYOUT_KEY = "gttf-source-layout";
+  const SOURCE_VIEW = (window.GTTF_SOURCE_VIEW && window.GTTF_SOURCE_VIEW.urls) || {};
+  const EXT_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 
   // THE SIGNAL delivery is not built yet. Wire this to the real subscription check
   // when it exists. It must stay false until then, and it must not read the URL.
@@ -1133,11 +1131,8 @@
   function hostOf(url) {
     try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; }
   }
-  function blocksEmbed(url) {
-    const host = hostOf(url);
-    if (!host) return true;
-    if (host === "gov" || host.endsWith(".gov")) return true;
-    return NO_EMBED_HOSTS.some(blocked => host === blocked || host.endsWith("." + blocked));
+  function viewOf(url) {
+    return SOURCE_VIEW[url] || { mode: "excerpt", host: hostOf(url), title: "", excerpt: "", embed: "", videos: [] };
   }
   function phoneViewer() { return window.innerWidth < 700; }
   function bringSourceFront(win) {
@@ -1164,50 +1159,128 @@
     win.style.width = width + "px";
     win.style.height = height + "px";
   }
-  function showSourceFallback(win, title, url, shot) {
-    const frame = win.querySelector("iframe");
+  function clearViewerBody(win) {
+    const body = win.querySelector(".src-viewer-body");
+    body.querySelectorAll("iframe, .src-reader").forEach(node => node.remove());
     const panel = win.querySelector(".src-viewer-fallback");
-    if (frame) frame.remove();
-    panel.hidden = false;
-    panel.querySelector("h2").textContent = title || hostOf(url) || "source";
-    panel.querySelector(".src-viewer-domain").textContent = hostOf(url);
-    const img = panel.querySelector("img");
-    if (shot) { img.src = shot; img.hidden = false; }
-    else { img.hidden = true; img.removeAttribute("src"); }
-    const open = panel.querySelector("a");
-    open.href = url;
+    if (panel) panel.hidden = true;
+    return body;
   }
-  function fillSourceWindow(win, url, title, shot) {
-    const label = title || hostOf(url) || "source";
+  function addViewerFrame(win, src, title) {
+    const frame = document.createElement("iframe");
+    frame.title = title || "source";
+    frame.referrerPolicy = "no-referrer";
+    frame.src = src;
+    win.querySelector(".src-viewer-body").appendChild(frame);
+    return frame;
+  }
+  function videoNode(video) {
+    if (video.embed) {
+      const frame = document.createElement("iframe");
+      frame.src = video.embed;
+      frame.title = video.title || "video";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "no-referrer";
+      return frame;
+    }
+    const player = document.createElement("video");
+    player.controls = true;
+    player.playsInline = true;
+    player.preload = "metadata";
+    if (video.poster) player.poster = video.poster;
+    if (video.src) player.src = video.src;
+    return player;
+  }
+  function showReader(win, url, info, copyLabel) {
+    const body = clearViewerBody(win);
+    const reader = document.createElement("div");
+    reader.className = "src-reader";
+    if (copyLabel) {
+      const label = document.createElement("p");
+      label.className = "src-reader-copy";
+      label.textContent = copyLabel;
+      reader.appendChild(label);
+    }
+    const heading = document.createElement("h2");
+    heading.textContent = info.title || hostOf(url) || "source";
+    reader.appendChild(heading);
+    if (info.excerpt) {
+      const excerpt = document.createElement("p");
+      excerpt.textContent = info.excerpt;
+      reader.appendChild(excerpt);
+    }
+    if (info.embed && info.mode === "embed") {
+      const frame = document.createElement("iframe");
+      frame.className = "src-reader-embed";
+      frame.title = info.title || "post";
+      frame.referrerPolicy = "no-referrer";
+      frame.src = info.embed;
+      reader.appendChild(frame);
+    }
+    const videos = info.videos || [];
+    if (videos.length) {
+      const stage = document.createElement("div");
+      stage.className = "src-reader-video";
+      stage.appendChild(videoNode(videos[0]));
+      reader.appendChild(stage);
+      if (videos.length > 1) {
+        const list = document.createElement("div");
+        list.className = "src-reader-switch";
+        videos.forEach((video, index) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = video.title || ("video " + (index + 1));
+          btn.addEventListener("click", () => {
+            stage.replaceChildren(videoNode(video));
+          });
+          list.appendChild(btn);
+        });
+        reader.appendChild(list);
+      }
+    }
+    body.appendChild(reader);
+  }
+  function fillSourceWindow(win, url, title) {
+    const info = viewOf(url);
+    const label = title || info.title || hostOf(url) || "source";
+    const token = String(Date.now()) + Math.random();
     win.dataset.url = url;
+    win.dataset.fill = token;
     win.querySelector(".src-viewer-title").textContent = label;
     win.querySelector(".src-viewer-title").title = hostOf(url);
-    win.querySelector(".src-viewer-tab").onclick = () => window.open(url, "_blank", "noopener,noreferrer");
-    const body = win.querySelector(".src-viewer-body");
-    body.querySelectorAll("iframe").forEach(frame => frame.remove());
-    const panel = win.querySelector(".src-viewer-fallback");
-    panel.hidden = true;
-    if (blocksEmbed(url)) {
-      showSourceFallback(win, label, url, shot);
+    const ext = win.querySelector(".src-viewer-ext");
+    ext.href = url;
+    clearViewerBody(win);
+    if (info.mode === "pdf") {
+      addViewerFrame(win, "pdf-view.html?u=" + encodeURIComponent(url), label);
       return;
     }
-    const frame = document.createElement("iframe");
-    frame.title = label;
-    frame.referrerPolicy = "no-referrer";
-    let settled = false;
-    const timer = setTimeout(() => {
-      if (settled) return;
-      settled = true;
-      showSourceFallback(win, label, url, shot);
-    }, 4000);
-    frame.addEventListener("load", () => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-    });
-    frame.src = url;
-    body.appendChild(frame);
+    if (info.mode === "embed" && info.embed) {
+      if (info.excerpt) showReader(win, url, info, "");
+      else addViewerFrame(win, info.embed, label);
+      return;
+    }
+    if (info.mode === "direct") {
+      addViewerFrame(win, url, label);
+      return;
+    }
+    if (info.mode === "worker") {
+      const viewUrl = "/api/gttf-view?u=" + encodeURIComponent(url);
+      fetch(viewUrl, { headers: { Accept: "text/html" } }).then(res => {
+        if (win.dataset.fill !== token) return;
+        if (!res.ok) throw new Error("copy unavailable");
+        addViewerFrame(win, viewUrl, label);
+      }).catch(() => {
+        if (win.dataset.fill !== token) return;
+        showReader(win, url, info, "");
+      });
+      return;
+    }
+    const copy = info.mode === "file" ? "" : "";
+    showReader(win, url, info, copy);
   }
+
 
   function showStackNote(win) {
     let note = win.querySelector(".src-viewer-note");
@@ -1333,13 +1406,10 @@
     const left = Math.round((window.innerWidth - width) / 2) + sourceWindows.length * 18;
     const top = Math.round((window.innerHeight - height) / 2) + sourceWindows.length * 18;
     win.innerHTML = '<div class="src-viewer-bar"><span class="src-viewer-title"></span>'
+      + '<a class="src-viewer-ext" target="_blank" rel="noopener noreferrer" title="open the original" aria-label="open the original">' + EXT_ICON + '</a>'
       + '<button type="button" class="src-viewer-max" aria-label="Maximize">□</button>'
-      + '<button type="button" class="src-viewer-tab">open in new tab</button>'
       + '<button type="button" class="src-viewer-close" aria-label="Close">×</button></div>'
-      + '<div class="src-viewer-body"><div class="src-viewer-fallback" hidden>'
-      + '<h2></h2><p class="src-viewer-domain"></p><img alt="" hidden>'
-      + '<a class="src-viewer-open" target="_blank" rel="noopener noreferrer">open source in new tab</a>'
-      + '</div></div>';
+      + '<div class="src-viewer-body"></div>';
     ["n","s","e","w","ne","nw","se","sw"].forEach(edge => {
       const handle = document.createElement("div");
       handle.className = "src-viewer-handle " + edge;
@@ -1399,7 +1469,7 @@
     function local(e) { return { x: e.clientX, y: e.clientY }; }
 
     bar.addEventListener("pointerdown", e => {
-      if (e.target.closest("button")) return;
+      if (e.target.closest("button, a")) return;
       bar.setPointerCapture?.(e.pointerId);
       pointers.set(e.pointerId, local(e));
       if (pointers.size === 1) {
@@ -1449,7 +1519,7 @@
     const framePointers = new Map();
     let framePinch = null;
     win.addEventListener("pointerdown", e => {
-      if (e.target.closest("iframe, button, a, .src-viewer-bar")) return;
+      if (e.target.closest("iframe, button, a, video, .src-reader, .src-viewer-bar")) return;
       if (!e.target.closest(".src-viewer-handle") && e.target !== win && !e.target.classList.contains("src-viewer-body")) return;
       framePointers.set(e.pointerId, local(e));
       if (framePointers.size === 2) {
