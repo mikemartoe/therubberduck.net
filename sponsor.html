@@ -669,7 +669,7 @@ main.shop.spon section{scroll-margin-top:74px}
 <div class="sp-ads-grid">
 <!-- BEGIN Dave Cantera v2 sponsor ads (approval-gated): 4 organizations as 4 separate Q-drop image-only post cards. Duck, Dec 20, 2026: 'make these all separate, that way they can stand on their own' + 'framed like a Q drop image only post'. Hidden until approved, or ?preview=dave-v2 -->
 <div class="qd-wall dave-sponsor-slot" id="dave-cantera-sponsor" hidden aria-label="Sponsor: Four organizations, one cause: hand-counted elections" data-dave-slot="sponsor">
-  <article class="qd-post" data-org="tallyhojersey" aria-label="Sponsor: TallyHoJersey.org">
+  <article class="qd-post" id="sponsor-tallyhojersey" data-org="tallyhojersey" aria-label="Sponsor: TallyHoJersey.org">
     <div class="qd-media"><span class="qd-badge">Sponsor</span>
       <div class="dc-tile ad" data-org="tallyhojersey">
       <article class="tile thj" data-org="tallyhojersey">
@@ -692,7 +692,7 @@ main.shop.spon section{scroll-margin-top:74px}
     </div>
     <div class="qd-tf"><b>TallyHoJersey.org</b><a href="https://TallyHoJersey.org/?utm_source=therubberduck&amp;utm_medium=sponsor&amp;utm_campaign=handcount_3x5&amp;utm_content=tallyhojersey" target="_blank" rel="noopener sponsored">Sponsor &rsaquo;</a></div>
   </article>
-  <article class="qd-post" data-org="causeofamerica" aria-label="Sponsor: CauseOfAmerica.org">
+  <article class="qd-post" id="sponsor-causeofamerica" data-org="causeofamerica" aria-label="Sponsor: CauseOfAmerica.org">
     <div class="qd-media"><span class="qd-badge">Sponsor</span>
       <div class="dc-tile ad" data-org="causeofamerica">
       <article class="tile coa" data-org="causeofamerica">
@@ -716,7 +716,7 @@ main.shop.spon section{scroll-margin-top:74px}
     </div>
     <div class="qd-tf"><b>CauseOfAmerica.org</b><a href="https://CauseOfAmerica.org/?utm_source=therubberduck&amp;utm_medium=sponsor&amp;utm_campaign=handcount_3x5&amp;utm_content=causeofamerica" target="_blank" rel="noopener sponsored">Sponsor &rsaquo;</a></div>
   </article>
-  <article class="qd-post" data-org="tallytexas" aria-label="Sponsor: TallyTexas.org">
+  <article class="qd-post" id="sponsor-tallytexas" data-org="tallytexas" aria-label="Sponsor: TallyTexas.org">
     <div class="qd-media"><span class="qd-badge">Sponsor</span>
       <div class="dc-tile ad" data-org="tallytexas">
       <article class="tile tt" data-org="tallytexas">
@@ -739,7 +739,7 @@ main.shop.spon section{scroll-margin-top:74px}
     </div>
     <div class="qd-tf"><b>TallyTexas.org</b><a href="https://TallyTexas.org/?utm_source=therubberduck&amp;utm_medium=sponsor&amp;utm_campaign=handcount_3x5&amp;utm_content=tallytexas" target="_blank" rel="noopener sponsored">Sponsor &rsaquo;</a></div>
   </article>
-  <article class="qd-post" data-org="handcountroadshow" aria-label="Sponsor: HandCountRoadShow.org">
+  <article class="qd-post" id="sponsor-handcountroadshow" data-org="handcountroadshow" aria-label="Sponsor: HandCountRoadShow.org">
     <div class="qd-media"><span class="qd-badge">Sponsor</span>
       <div class="dc-tile ad" data-org="handcountroadshow">
       <article class="tile hcrs" data-org="handcountroadshow">
@@ -1472,5 +1472,50 @@ main a:hover{color:#F2DFA8}
 }
 </style>
 <script src="/assets/trd/site-chrome.js?v=20261230fbmenu" defer data-trd-keep></script>
+<script>
+(function(){
+  var ids=['sponsor-tallyhojersey','sponsor-causeofamerica','sponsor-tallytexas','sponsor-handcountroadshow','all-family-pharmacy-sponsor'];
+  var active=false,timers=[];
+  function target(){
+    var id=location.hash.slice(1);
+    return ids.indexOf(id)!==-1?document.getElementById(id):null;
+  }
+  function jump(){
+    if(!active||window.matchMedia('(min-width:900px)').matches)return;
+    var el=target();
+    if(!el||el.hidden)return;
+    var wall=el.closest('.qd-wall');
+    if(wall&&wall.hidden)return;
+    if(!el.getClientRects().length)return;
+    var top=0;
+    document.querySelectorAll('header,nav,.trd-nav,.trd-sharebar,.trd-appnav,.trd-onair-strip,#trd-nav,body > div').forEach(function(node){
+      var cs=getComputedStyle(node);
+      if(cs.position!=='fixed'&&cs.position!=='sticky')return;
+      if(cs.display==='none'||cs.visibility==='hidden')return;
+      var r=node.getBoundingClientRect();
+      if(r.width<window.innerWidth*.5||r.height<=0||r.height>220)return;
+      if(cs.position==='sticky'){
+        var t=parseFloat(cs.top);
+        top=Math.max(top,(isNaN(t)?0:t)+r.height);
+      }else if(r.top<=20&&r.bottom>0)top=Math.max(top,r.bottom);
+    });
+    window.scrollTo({top:Math.max(0,window.scrollY+el.getBoundingClientRect().top-top-12),left:0,behavior:'instant'});
+  }
+  function cancel(){active=false;timers.forEach(clearTimeout);timers=[];}
+  function start(){
+    cancel();
+    if(!target()||window.matchMedia('(min-width:900px)').matches)return;
+    active=true;
+    requestAnimationFrame(jump);
+    [150,500,1000,1800,3000].forEach(function(t){timers.push(setTimeout(jump,t));});
+  }
+  ['wheel','touchstart','pointerdown','keydown'].forEach(function(ev){window.addEventListener(ev,cancel,{passive:true});});
+  window.addEventListener('hashchange',start);
+  window.addEventListener('load',jump);
+  var wall=document.getElementById('dave-cantera-sponsor');
+  if(wall&&window.MutationObserver)new MutationObserver(jump).observe(wall,{attributes:true,attributeFilter:['hidden']});
+  start();
+})();
+</script>
 </body>
 </html>

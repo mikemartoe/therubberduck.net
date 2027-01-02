@@ -475,6 +475,41 @@ lists.forEach(function(l,i){l.forEach(function(k){if(m[k])N[i].appendChild(m[k])
     <p class="dave-sponsor-k"><span>Sponsor</span></p>
     <iframe id="dave-cantera-frame" title="Sponsor ad: Four Organizations. One Cause: Hand-Counted Elections" data-src="/sponsors/hand-counted-elections/?embed=1" loading="lazy"></iframe>
     <p class="dave-sponsor-more"><a href="/sponsors/hand-counted-elections/">Open this sponsor ad on its own page &rsaquo;</a></p>
+    <div class="home-sponsor-mobile" id="home-sponsor-mobile">
+      <ul class="hsm-grid" aria-label="Sponsors">
+        <li><a class="hsm-tile" href="/sponsor.html#sponsor-tallyhojersey" aria-label="Tally Ho Jersey: see the full sponsor ad">
+          <span class="hsm-art hsm-light"><img data-hsm-src="/sponsors/hand-counted-elections/assets/thj-full-logo-448-03486cd0.webp" alt="" width="448" height="300" decoding="async"></span>
+          <span class="hsm-label"><span class="hsm-name">Tally Ho Jersey</span><span class="hsm-arrow" aria-hidden="true">&rsaquo;</span></span>
+        </a></li>
+        <li><a class="hsm-tile" href="/sponsor.html#sponsor-causeofamerica" aria-label="Cause of America: see the full sponsor ad">
+          <span class="hsm-art hsm-dark"><img data-hsm-src="/sponsors/hand-counted-elections/assets/coa-logo-white.png" alt="" width="600" height="752" decoding="async"></span>
+          <span class="hsm-label"><span class="hsm-name">Cause of America</span><span class="hsm-arrow" aria-hidden="true">&rsaquo;</span></span>
+        </a></li>
+        <li><a class="hsm-tile" href="/sponsor.html#sponsor-tallytexas" aria-label="Tally Texas: see the full sponsor ad">
+          <span class="hsm-art hsm-light"><img data-hsm-src="/sponsors/hand-counted-elections/assets/tt-logo-tight-400-ef25841c.webp" alt="" width="399" height="399" decoding="async"></span>
+          <span class="hsm-label"><span class="hsm-name">Tally Texas</span><span class="hsm-arrow" aria-hidden="true">&rsaquo;</span></span>
+        </a></li>
+        <li><a class="hsm-tile" href="/sponsor.html#sponsor-handcountroadshow" aria-label="Hand Count Road Show: see the full sponsor ad">
+          <span class="hsm-art hsm-light"><img data-hsm-src="/sponsors/hand-counted-elections/assets/hcrs-rv-cutout-686-d90b4008.webp" alt="" width="686" height="219" decoding="async"></span>
+          <span class="hsm-label"><span class="hsm-name">Hand Count Road Show</span><span class="hsm-arrow" aria-hidden="true">&rsaquo;</span></span>
+        </a></li>
+        <li><a class="hsm-tile" href="/sponsor.html#all-family-pharmacy-sponsor" aria-label="All Family Pharmacy: see the full sponsor ad">
+          <span class="hsm-art hsm-light hsm-pharmacy"><img data-hsm-src="/sponsors/all-family-pharmacy/all-family-pharmacy-tile-20270101.webp" alt="" width="700" height="357" decoding="async"></span>
+          <span class="hsm-label"><span class="hsm-name">All Family Pharmacy</span><span class="hsm-arrow" aria-hidden="true">&rsaquo;</span></span>
+        </a></li>
+      </ul>
+      <div class="hsm-actions">
+        <a class="hsm-all" href="/sponsor.html">See all sponsors &rsaquo;</a>
+        <button class="hsm-share" id="hsm-share" type="button" aria-label="Share the sponsors page" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m0 0L7 8m5-5 5 5M5 13v7h14v-7"/></svg><span>Share</span></button>
+      </div>
+      <div class="hsm-share-menu" id="hsm-share-menu" role="group" aria-label="Share the sponsors page" hidden>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftherubberduck.net%2Fsponsor.html" target="_blank" rel="noopener">Share on Facebook</a>
+        <a href="https://x.com/intent/tweet?url=https%3A%2F%2Ftherubberduck.net%2Fsponsor.html&amp;text=Rubberduck%20Business%20%26%20Service%20Sponsors" target="_blank" rel="noopener">Share on X</a>
+        <button type="button" id="hsm-copy">Copy link</button>
+        <button type="button" id="hsm-native" hidden>More…</button>
+        <input id="hsm-copy-input" type="text" readonly aria-label="Sponsors page link" value="https://therubberduck.net/sponsor.html" hidden>
+      </div>
+    </div>
   </div>
 </section>
 <style>
@@ -487,16 +522,72 @@ lists.forEach(function(l,i){l.forEach(function(k){if(m[k])N[i].appendChild(m[k])
 .dave-sponsor-more{margin:8px 0 0;text-align:center;font-size:14px}
 .dave-sponsor-more a{color:#e4c98a}
 </style>
+<style id="home-sponsor-mobile-style">
+.home-sponsor-mobile{display:none}
+@media (max-width:899.98px){
+  #dave-cantera-sponsor[data-dave-slot="home"] #dave-cantera-frame,
+  #dave-cantera-sponsor[data-dave-slot="home"] .dave-sponsor-more{display:none!important}
+  #home-sponsor-mobile{display:block;max-width:760px;margin:16px auto 6px;color:#fff8e8}
+  #home-sponsor-mobile *{box-sizing:border-box}
+  #home-sponsor-mobile .hsm-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;margin:0;padding:0}
+  #home-sponsor-mobile .hsm-grid>li{display:block;flex:0 0 calc((100% - 10px)/2);width:calc((100% - 10px)/2);min-width:0;margin:0;padding:0;list-style:none}
+  #home-sponsor-mobile a.hsm-tile{display:flex;flex-direction:column;width:100%;aspect-ratio:3.5/2;margin:0;padding:0;overflow:hidden;border:1px solid #d9a93a;border-radius:9px;background:linear-gradient(160deg,#122c54,#091b38);color:#fff8e8;text-decoration:none;box-shadow:0 5px 14px rgba(0,0,0,.32)}
+  #home-sponsor-mobile .hsm-art{display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:0;width:100%;padding:5px 7px;overflow:hidden}
+  #home-sponsor-mobile .hsm-art.hsm-light{background:#fbf7ec}
+  #home-sponsor-mobile .hsm-art.hsm-dark{background:linear-gradient(160deg,#12365f,#071d3d)}
+  #home-sponsor-mobile .hsm-art.hsm-pharmacy{padding:0}
+  #home-sponsor-mobile .hsm-art img{display:block;width:100%;height:100%;min-height:0;max-width:100%;max-height:100%;object-fit:contain;margin:0;border:0;border-radius:0}
+  #home-sponsor-mobile .hsm-label{display:flex;align-items:center;justify-content:space-between;gap:4px;flex:none;min-height:32px;padding:4px 8px;border-top:1px solid #8e7137;background:#0c2143}
+  #home-sponsor-mobile .hsm-name{font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:700;line-height:1.15;color:#fff8e8;letter-spacing:0;text-transform:none}
+  #home-sponsor-mobile .hsm-arrow{flex:none;color:#f3c24d;font:700 20px/1 Arial,sans-serif}
+  #home-sponsor-mobile .hsm-actions{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px}
+  #home-sponsor-mobile a.hsm-all,#home-sponsor-mobile .hsm-share{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;margin:0;padding:8px 16px;border:1px solid #d9a93a;border-radius:6px;font:700 14px/1.2 Arial,Helvetica,sans-serif;letter-spacing:0;text-decoration:none;cursor:pointer}
+  #home-sponsor-mobile a.hsm-all{flex:1;background:#e4c477;color:#0b1c38}
+  #home-sponsor-mobile .hsm-share{background:#0c2143;color:#f3d58e}
+  #home-sponsor-mobile .hsm-share-menu{margin-top:10px;padding:10px;border:1px solid #d9a93a;border-radius:8px;background:#0b1c38}
+  #home-sponsor-mobile .hsm-share-menu:not([hidden]){display:flex;flex-direction:column;gap:6px}
+  #home-sponsor-mobile .hsm-share-menu a,#home-sponsor-mobile .hsm-share-menu button{display:flex;align-items:center;justify-content:center;min-height:44px;margin:0;padding:8px 12px;border:1px solid #756139;border-radius:5px;background:#122c54;color:#fff8e8;font:600 14px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;cursor:pointer}
+  #home-sponsor-mobile #hsm-copy-input{width:100%;margin-top:6px;padding:10px;font-size:16px}
+  #home-sponsor-mobile a:focus-visible,#home-sponsor-mobile button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  #home-sponsor-mobile a.hsm-tile:active{border-color:#fff0b8}
+}
+@media (min-width:600px) and (max-width:899.98px){
+  #home-sponsor-mobile .hsm-grid>li{flex-basis:calc((100% - 20px)/3);width:calc((100% - 20px)/3)}
+  #home-sponsor-mobile .hsm-name{font-size:15px}
+  #home-sponsor-mobile .hsm-label{min-height:38px}
+}
+@media (max-width:350px){
+  #home-sponsor-mobile .hsm-name{font-size:11.5px}
+  #home-sponsor-mobile .hsm-label{padding:3px 5px;min-height:29px}
+}
+</style>
 <script>
 (function(){
   var slot=document.getElementById('dave-cantera-sponsor');
   var frame=document.getElementById('dave-cantera-frame');
   if(!slot||!frame)return;
   var started=false;
+  var sponsorDesktop=window.matchMedia('(min-width:900px)');
+  var sponsorVisible=false;
+  function renderSponsor(){
+    var mobile=document.getElementById('home-sponsor-mobile');
+    if(sponsorDesktop.matches){
+      if(!frame.getAttribute('src'))frame.setAttribute('src',frame.getAttribute('data-src'));
+    }else if(mobile){
+      mobile.querySelectorAll('img[data-hsm-src]').forEach(function(img){
+        img.setAttribute('src',img.getAttribute('data-hsm-src'));
+        img.removeAttribute('data-hsm-src');
+      });
+    }
+  }
+  function sponsorResize(){if(sponsorVisible)renderSponsor();}
+  if(sponsorDesktop.addEventListener)sponsorDesktop.addEventListener('change',sponsorResize);
+  else if(sponsorDesktop.addListener)sponsorDesktop.addListener(sponsorResize);
   function show(){
-    if(!frame.getAttribute('src'))frame.setAttribute('src',frame.getAttribute('data-src'));
+    sponsorVisible=true;
+    renderSponsor();
     slot.hidden=false;
-    try{frame.contentWindow.postMessage({trdSponsorAdAsk:'dave-cantera-v2'},'*');}catch(e){}
+    try{if(frame.getAttribute('src'))frame.contentWindow.postMessage({trdSponsorAdAsk:'dave-cantera-v2'},'*');}catch(e){}
   }
   window.addEventListener('message',function(e){
     if(!e.data||e.data.trdSponsorAd!=='dave-cantera-v2'||e.source!==frame.contentWindow)return;
@@ -524,6 +615,35 @@ lists.forEach(function(l,i){l.forEach(function(k){if(m[k])N[i].appendChild(m[k])
     }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arm,{once:true});else arm();
+})();
+</script>
+<script>
+(function(){
+  var root=document.getElementById('home-sponsor-mobile');
+  if(!root)return;
+  var btn=document.getElementById('hsm-share'),menu=document.getElementById('hsm-share-menu');
+  var url='https://therubberduck.net/sponsor.html',title='Rubberduck Business & Service Sponsors';
+  var copy=document.getElementById('hsm-copy'),native=document.getElementById('hsm-native');
+  function close(focus){menu.hidden=true;btn.setAttribute('aria-expanded','false');if(focus)btn.focus();}
+  btn.addEventListener('click',function(e){
+    e.preventDefault();e.stopPropagation();
+    if(window.trdShareResults&&typeof window.trdShareResults.open==='function'){
+      close(false);window.trdShareResults.open(btn,url,title);return;
+    }
+    if(!menu.hidden){close(false);return;}
+    menu.hidden=false;btn.setAttribute('aria-expanded','true');
+    native.hidden=!navigator.share;
+    menu.querySelector('a').focus({preventScroll:true});
+  });
+  copy.addEventListener('click',function(){
+    function fallback(){var input=document.getElementById('hsm-copy-input');input.hidden=false;input.focus();input.select();}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){copy.textContent='Link copied!';}).catch(fallback);
+    }else fallback();
+  });
+  native.addEventListener('click',function(){if(navigator.share)navigator.share({title:title,url:url}).catch(function(){});});
+  document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target)&&!btn.contains(e.target))close(false);});
+  root.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden)close(true);});
 })();
 </script>
 <!-- END Dave Cantera v2 sponsor ad -->
