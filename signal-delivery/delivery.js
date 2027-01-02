@@ -44,12 +44,12 @@
     var email = (document.getElementById('sd-email').value || '').trim();
     var mobile = smsOn && phone ? (phone.value || '').trim() : '';
     var sms = smsOn && consent ? !!consent.checked : false;
-    if (!plan) return setMsg(msg, 'choose a monthly or yearly plan.', true);
-    if (!email) return setMsg(msg, 'enter the email that should receive THE SIGNAL.', true);
-    if (sms && !mobile) return setMsg(msg, 'add a mobile number, or leave the text box unchecked.', true);
-    if (mobile && !sms) return setMsg(msg, 'check the text consent box to add a mobile number, or clear the number for email only.', true);
+    if (!plan) return setMsg(msg, 'Choose a monthly or yearly plan.', true);
+    if (!email) return setMsg(msg, 'Enter the email that should receive THE SIGNAL.', true);
+    if (sms && !mobile) return setMsg(msg, 'Add a mobile number, or leave the text box unchecked.', true);
+    if (mobile && !sms) return setMsg(msg, 'Check the text consent box to add a mobile number, or clear the number for email only.', true);
     go.disabled = true;
-    setMsg(msg, 'opening checkout…');
+    setMsg(msg, 'Opening checkout…');
     fetch(apiBase() + '/api/signal-delivery/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -68,16 +68,16 @@
         }
         go.disabled = false;
         if (res.j && res.j.manage) {
-          setMsg(msg, res.j.error || 'this email already has an active subscription. use cancel or manage.', true);
+          setMsg(msg, res.j.error || 'This email already has an active subscription. Use cancel or manage.', true);
           var box = document.getElementById('cancel-box');
           if (box) box.scrollIntoView({ behavior: 'smooth' });
           return;
         }
-        setMsg(msg, (res.j && res.j.error) || 'checkout is not open yet. this page is a preview.', true);
+        setMsg(msg, (res.j && res.j.error) || 'Checkout is not open yet. This page is a preview.', true);
       })
       .catch(function () {
         go.disabled = false;
-        setMsg(msg, 'checkout is not open yet. this page is a preview.', true);
+        setMsg(msg, 'Checkout is not open yet. This page is a preview.', true);
       });
   });
 
@@ -85,8 +85,8 @@
     login.addEventListener('submit', function (e) {
       e.preventDefault();
       var email = (document.getElementById('sd-login-email').value || '').trim();
-      if (!email) return setMsg(loginMsg, 'enter the email on the subscription.', true);
-      setMsg(loginMsg, 'sending a sign-in link if that email is on file…');
+      if (!email) return setMsg(loginMsg, 'Enter the email on the subscription.', true);
+      setMsg(loginMsg, 'Sending a sign-in link if that email is on file…');
       fetch(apiBase() + '/api/signal-delivery/login', {
         method: 'POST',
         credentials: 'include',
@@ -94,10 +94,10 @@
         body: JSON.stringify({ email: email })
       }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
-          setMsg(loginMsg, (res.j && res.j.message) || 'if that email is on file, a sign-in link is on the way.', !res.ok);
+          setMsg(loginMsg, (res.j && res.j.message) || 'If that email is on file, a sign-in link is on the way.', !res.ok);
         })
         .catch(function () {
-          setMsg(loginMsg, 'sign-in links open after the delivery Worker is live.', true);
+          setMsg(loginMsg, 'Sign-in links open after the delivery Worker is live.', true);
         });
     });
   }
@@ -106,8 +106,8 @@
     manage.addEventListener('submit', function (e) {
       e.preventDefault();
       var email = (document.getElementById('sd-manage-email').value || '').trim();
-      if (!email) return setMsg(manageMsg, 'enter the email on the subscription.', true);
-      setMsg(manageMsg, 'opening a fresh cancel page…');
+      if (!email) return setMsg(manageMsg, 'Enter the email on the subscription.', true);
+      setMsg(manageMsg, 'Opening a fresh cancel page…');
       fetch(apiBase() + '/api/signal-delivery/portal', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -118,17 +118,17 @@
             location.href = res.j.url;
             return;
           }
-          setMsg(manageMsg, 'sending a manage and cancel link if that email is on file…');
+          setMsg(manageMsg, 'Sending a manage and cancel link if that email is on file…');
           return fetch(apiBase() + '/api/signal-delivery/manage', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({ email: email })
           }).then(function (r) { return r.json(); }).then(function (j) {
-            setMsg(manageMsg, (j && j.message) || 'if that email is on file, a manage and cancel link is on the way.');
+            setMsg(manageMsg, (j && j.message) || 'If that email is on file, a manage and cancel link is on the way.');
           });
         })
         .catch(function () {
-          setMsg(manageMsg, 'cancel and manage open after the delivery Worker is live.', true);
+          setMsg(manageMsg, 'Cancel and manage open after the delivery Worker is live.', true);
         });
     });
   }
@@ -137,18 +137,18 @@
     resub.addEventListener('submit', function (e) {
       e.preventDefault();
       var email = (document.getElementById('sd-resub-email').value || '').trim();
-      if (!email) return setMsg(resubMsg, 'enter the email on the subscription.', true);
-      setMsg(resubMsg, 'turning delivery email back on if that subscription is active…');
+      if (!email) return setMsg(resubMsg, 'Enter the email on the subscription.', true);
+      setMsg(resubMsg, 'Turning delivery email back on if that subscription is active…');
       fetch(apiBase() + '/api/signal-delivery/resubscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ email: email })
       }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
-          setMsg(resubMsg, (res.j && (res.j.message || res.j.error)) || 'if that email has an active delivery subscription, delivery email is on again.', !res.ok);
+          setMsg(resubMsg, (res.j && (res.j.message || res.j.error)) || 'If that email has an active delivery subscription, delivery email is on again.', !res.ok);
         })
         .catch(function () {
-          setMsg(resubMsg, 'email resubscribe opens after the delivery Worker is live.', true);
+          setMsg(resubMsg, 'Email resubscribe opens after the delivery Worker is live.', true);
         });
     });
   }

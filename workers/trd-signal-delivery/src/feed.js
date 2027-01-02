@@ -68,6 +68,6 @@ export async function readGttfTracker(env) {
     guid: 'gttf-tracker-' + updated,
     pubDate: updated,
     published: Date.parse(updated) || 0,
-    description: 'the free GTTF tracker at therubberduck.net/gttf/ has new source-map data. the tracker stays free for everyone.'
+    description: 'The free GTTF tracker at therubberduck.net/gttf/ has new source-map data. The tracker stays free for everyone.'
   };
 }

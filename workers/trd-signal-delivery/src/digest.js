@@ -37,12 +37,12 @@ export function digestEmail({ items, unsubscribeUrl, manageUrl, address, site })
   }).join('');
   const html = '<div style="font-family:Georgia,serif;background:#0C1020;color:#F6F1E4;padding:24px">' +
     '<p style="color:#D0AF6C;letter-spacing:.12em;text-transform:uppercase">THE SIGNAL</p>' +
-    '<h1 style="color:#E4C98A">daily delivery</h1>' +
+    '<h1 style="color:#E4C98A">Daily delivery</h1>' +
     rows +
-    '<p><a href="' + escapeHtml(manageUrl) + '" style="color:#E4C98A">manage subscription</a> · ' +
-    '<a href="' + escapeHtml(unsubscribeUrl) + '" style="color:#E4C98A">unsubscribe</a></p>' +
+    '<p><a href="' + escapeHtml(manageUrl) + '" style="color:#E4C98A">Manage subscription</a> · ' +
+    '<a href="' + escapeHtml(unsubscribeUrl) + '" style="color:#E4C98A">Unsubscribe</a></p>' +
     '<p style="color:#C4C8D6;font-size:14px">' + escapeHtml(MONEY_LINE) + '<br>' +
-    'to cancel billing, open the manage page and use cancel. unsubscribing from email does not cancel billing.<br>' +
+    'To cancel billing, open the manage page and use cancel. Unsubscribing from email does not cancel billing.<br>' +
     escapeHtml(address) + '<br>' +
     '<a href="' + escapeHtml(site) + '" style="color:#E4C98A">' + escapeHtml(site.replace(/^https?:\/\//, '')) + '</a></p>' +
     '</div>';
@@ -51,11 +51,11 @@ export function digestEmail({ items, unsubscribeUrl, manageUrl, address, site })
     '',
     ...items.map((item) => item.title + '\n' + oneLine(item.description) + '\n' + item.link),
     '',
-    'manage or cancel: ' + manageUrl,
-    'unsubscribe: ' + unsubscribeUrl,
+    'Manage or cancel: ' + manageUrl,
+    'Unsubscribe: ' + unsubscribeUrl,
     '',
     MONEY_LINE,
-    'to cancel billing, open the manage page and use cancel. unsubscribing from email does not cancel billing.',
+    'To cancel billing, open the manage page and use cancel. Unsubscribing from email does not cancel billing.',
     address
   ].join('\n');
   return { subject, html, text };

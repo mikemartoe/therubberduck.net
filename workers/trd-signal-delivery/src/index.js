@@ -195,7 +195,7 @@ async function loadSignalSubscription(env, subOrId) {
 
 async function handleCheckout(req, env) {
   if (!sendEnabled(env)) {
-    return json({ error: 'checkout is not open yet. this page is a preview.' }, 503);
+    return json({ error: 'Checkout is not open yet. This page is a preview.' }, 503);
   }
   const parsed = await readJson(req);
   if (parsed.error) return json({ error: parsed.error }, 400);
@@ -204,15 +204,15 @@ async function handleCheckout(req, env) {
   const smsOn = smsEnabled(env);
   const phone = smsOn ? e164(parsed.data.phone) : '';
   const smsConsent = smsOn && (parsed.data.sms_consent === true || parsed.data.sms_consent === 1 || parsed.data.sms_consent === '1');
-  if (!plan) return json({ error: 'choose monthly or yearly' }, 400);
-  if (!email) return json({ error: 'enter a valid email' }, 400);
-  if (smsConsent && !phone) return json({ error: 'add a mobile number for texts, or leave consent unchecked' }, 400);
+  if (!plan) return json({ error: 'Choose monthly or yearly' }, 400);
+  if (!email) return json({ error: 'Enter a valid email' }, 400);
+  if (smsConsent && !phone) return json({ error: 'Add a mobile number for texts, or leave consent unchecked' }, 400);
   if (phone && !smsConsent) return json({ error: textConsentError() }, 400);
 
   const existing = await subscriberByEmail(env, email);
   if (existing && existing.status === 'active') {
     return json({
-      error: 'this email already has an active THE SIGNAL delivery subscription. use cancel or manage instead of buying again.',
+      error: 'This email already has an active THE SIGNAL delivery subscription. Use cancel or manage instead of buying again.',
       manage: true
     }, 409);
   }
@@ -236,14 +236,14 @@ async function handleCheckout(req, env) {
     return json({ url: session.url, id: session.id });
   } catch (err) {
     const msg = err && err.message === 'price_unconfigured'
-      ? 'checkout is not open yet. this page is a preview.'
-      : 'checkout could not start';
+      ? 'Checkout is not open yet. This page is a preview.'
+      : 'Checkout could not start';
     return json({ error: msg }, 503);
   }
 }
 
 function textConsentError() {
-  return 'text consent is required to store a mobile number';
+  return 'Text consent is required to store a mobile number';
 }
 
 async function handleWebhook(req, env) {
@@ -384,8 +384,8 @@ async function handleLogin(req, env) {
   const parsed = await readJson(req);
   if (parsed.error) return json({ error: parsed.error }, 400);
   const email = validEmail(parsed.data.email);
-  const generic = { message: 'if that email is on file, a sign-in link is on the way.' };
-  if (!email) return json({ error: 'enter a valid email' }, 400);
+  const generic = { message: 'If that email is on file, a sign-in link is on the way.' };
+  if (!email) return json({ error: 'Enter a valid email' }, 400);
   const row = await subscriberByEmail(env, email);
   if (!row || row.status !== 'active') return json(generic);
   if (!sendEnabled(env) || !emailReady(env)) return json(generic);
@@ -396,9 +396,9 @@ async function handleLogin(req, env) {
     const { date } = nyParts();
     await sendCountedEmail(env, date, {
       to: email,
-      subject: 'THE SIGNAL: sign in on this browser',
-      text: 'open this link to sign in: ' + link + '\n\n' + MONEY_LINE + '\n' + mailingAddress(env),
-      html: '<p><a href="' + link + '">sign in for THE SIGNAL subscriber benefits</a></p><p>' + MONEY_LINE + '</p><p>' + mailingAddress(env) + '</p>',
+      subject: 'THE SIGNAL: Sign in on this browser',
+      text: 'Open this link to sign in: ' + link + '\n\n' + MONEY_LINE + '\n' + mailingAddress(env),
+      html: '<p><a href="' + link + '">Sign in for THE SIGNAL subscriber benefits</a></p><p>' + MONEY_LINE + '</p><p>' + mailingAddress(env) + '</p>',
       headers: {}
     });
   } catch { /* generic reply either way */ }
@@ -410,7 +410,7 @@ async function handleLoginClaim(req, env) {
   const id = await readToken(env, url.searchParams.get('token') || '', 'login');
   const row = id ? await activeSubscriber(env, id) : null;
   const site = env.SITE || 'https://therubberduck.net';
-  if (!row) return html('<p>that sign-in link is not valid.</p>', 400);
+  if (!row) return html('<p>That sign-in link is not valid.</p>', 400);
   const res = Response.redirect(site + '/gttf/', 302);
   return withCookie(res, await subscriberCookie(env, row.id));
 }
@@ -425,8 +425,8 @@ async function handleManage(req, env) {
   const parsed = await readJson(req);
   if (parsed.error) return json({ error: parsed.error }, 400);
   const email = validEmail(parsed.data.email);
-  const generic = { message: 'if that email is on file, a manage and cancel link is on the way.' };
-  if (!email) return json({ error: 'enter a valid email' }, 400);
+  const generic = { message: 'If that email is on file, a manage and cancel link is on the way.' };
+  if (!email) return json({ error: 'Enter a valid email' }, 400);
   const row = await subscriberByEmail(env, email);
   if (!row || !row.stripe_customer_id) return json(generic);
   try {
@@ -437,9 +437,9 @@ async function handleManage(req, env) {
       const { date } = nyParts();
       await sendCountedEmail(env, date, {
         to: email,
-        subject: 'THE SIGNAL: manage or cancel delivery',
-        text: 'open this link to manage or cancel: ' + link + '\n\nbilling continues until you cancel.\n\n' + MONEY_LINE + '\n' + mailingAddress(env),
-        html: '<p><a href="' + link + '">manage or cancel THE SIGNAL delivery</a></p><p>billing continues until you cancel.</p><p>' + MONEY_LINE + '</p><p>' + mailingAddress(env) + '</p>',
+        subject: 'THE SIGNAL: Manage or cancel delivery',
+        text: 'Open this link to manage or cancel: ' + link + '\n\nBilling continues until you cancel.\n\n' + MONEY_LINE + '\n' + mailingAddress(env),
+        html: '<p><a href="' + link + '">Manage or cancel THE SIGNAL delivery</a></p><p>Billing continues until you cancel.</p><p>' + MONEY_LINE + '</p><p>' + mailingAddress(env) + '</p>',
         headers: {}
       });
     }
@@ -463,29 +463,29 @@ async function handlePortalClick(req, env) {
     row = email ? await subscriberByEmail(env, email) : null;
   }
   if (!row || !row.stripe_customer_id) {
-    if (req.method === 'GET') return html('<p>that manage link is not valid.</p>', 400);
-    return json({ error: 'no subscription found for that email' }, 404);
+    if (req.method === 'GET') return html('<p>That manage link is not valid.</p>', 400);
+    return json({ error: 'No subscription found for that email' }, 404);
   }
   try {
     const portal = await portalUrlFor(env, row);
-    if (!portal) return json({ error: 'cancel and manage is not open yet' }, 503);
+    if (!portal) return json({ error: 'Cancel and manage is not open yet' }, 503);
     if (req.method === 'GET') return Response.redirect(portal, 302);
     return json({ url: portal });
   } catch {
-    return json({ error: 'could not open the cancel page' }, 503);
+    return json({ error: 'Could not open the cancel page' }, 503);
   }
 }
 
 function unsubPage(site) {
   return '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
-    '<title>unsubscribed from THE SIGNAL delivery email</title>' +
+    '<title>Unsubscribed from THE SIGNAL delivery email</title>' +
     '<body style="background:#0C1020;color:#F6F1E4;font-family:Georgia,serif;padding:32px;max-width:40rem">' +
-    '<p>you are unsubscribed from THE SIGNAL delivery email.</p>' +
-    '<p>billing continues until you cancel. unsubscribing from email does not cancel the subscription.</p>' +
-    '<p><a href="' + site + '/signal-delivery/#cancel" style="color:#E4C98A">cancel THE SIGNAL delivery billing</a></p>' +
-    '<p><a href="' + site + '/signal-delivery/#resubscribe" style="color:#E4C98A">resubscribe to delivery email</a></p>' +
+    '<p>You are unsubscribed from THE SIGNAL delivery email.</p>' +
+    '<p>Billing continues until you cancel. Unsubscribing from email does not cancel the subscription.</p>' +
+    '<p><a href="' + site + '/signal-delivery/#cancel" style="color:#E4C98A">Cancel THE SIGNAL delivery billing</a></p>' +
+    '<p><a href="' + site + '/signal-delivery/#resubscribe" style="color:#E4C98A">Resubscribe to delivery email</a></p>' +
     '<p>' + MONEY_LINE + '</p>' +
-    '<p>THE SIGNAL stays free on the site. <a href="' + site + '/newsroom.html" style="color:#E4C98A">read it here</a>.</p>' +
+    '<p>THE SIGNAL stays free on the site. <a href="' + site + '/newsroom.html" style="color:#E4C98A">Read it here</a>.</p>' +
     '<p>' + mailingAddress({ MAILING_ADDRESS: 'The Rubber Duck, 605 W 9th Street, Suite #4376, Austin, TX 78701' }) + '</p>' +
     '</body>';
 }
@@ -494,7 +494,7 @@ async function handleUnsubscribe(req, env) {
   const url = new URL(req.url);
   const token = url.searchParams.get('token') || '';
   const id = await readToken(env, token, 'unsub');
-  if (!id) return html('<p>that unsubscribe link is not valid.</p>', 400);
+  if (!id) return html('<p>That unsubscribe link is not valid.</p>', 400);
   await env.DB.prepare('UPDATE subscribers SET email_optout = 1, updated_at = ? WHERE id = ?').bind(nowIso(), id).run();
   if (req.method === 'POST') return json({ ok: true });
   return html(unsubPage(env.SITE || 'https://therubberduck.net'));
@@ -504,8 +504,8 @@ async function handleResubscribe(req, env) {
   const parsed = await readJson(req);
   if (parsed.error) return json({ error: parsed.error }, 400);
   const email = validEmail(parsed.data.email);
-  const generic = { message: 'if that email has an active delivery subscription, delivery email is on again.' };
-  if (!email) return json({ error: 'enter a valid email' }, 400);
+  const generic = { message: 'If that email has an active delivery subscription, delivery email is on again.' };
+  if (!email) return json({ error: 'Enter a valid email' }, 400);
   const row = await subscriberByEmail(env, email);
   if (row && row.status === 'active') {
     await env.DB.prepare('UPDATE subscribers SET email_optout = 0, updated_at = ? WHERE id = ?').bind(nowIso(), row.id).run();
