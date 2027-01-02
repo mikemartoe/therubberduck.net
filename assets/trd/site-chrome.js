@@ -274,7 +274,7 @@
     /* DC Watch: every sharing choice uses the same clean public address. */
     if (D.body && (D.body.classList.contains('dc-watch') || D.body.classList.contains('watch-room'))) {
       url = canonicalUrl();
-      if (/^#(white-house|national-mall|us-capitol|house-floor)$/.test(location.hash)) url += location.hash;
+      if (/^#(pentagon-pizza|dc-scanner|white-house|national-mall|us-capitol|house-floor)$/.test(location.hash)) url += location.hash;
     }
     var facebookUrl = D.body && (D.body.classList.contains('dc-watch') || D.body.classList.contains('watch-room')) ? url : canonicalUrl();
     showPop(btn, url, D.title || 'The Rubber Duck', facebookUrl);
