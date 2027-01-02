@@ -18,6 +18,62 @@
     </news:news>
   </url>
   <url>
+    <loc>https://therubberduck.net/es/newsroom/navy-postpones-usns-comfort-panama-visit/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>es</news:language></news:publication>
+      <news:publication_date>2027-01-01T15:00:00-05:00</news:publication_date>
+      <news:title>La Armada pospone la visita del buque hospital USNS Comfort a Panamá y cita «necesidades operativas en evolución»</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/pt-br/newsroom/navy-postpones-usns-comfort-panama-visit/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>pt</news:language></news:publication>
+      <news:publication_date>2027-01-01T15:00:00-05:00</news:publication_date>
+      <news:title>Marinha adia visita do navio-hospital USNS Comfort ao Panamá, citando “necessidades operacionais em evolução”</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/ar/newsroom/navy-postpones-usns-comfort-panama-visit/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>ar</news:language></news:publication>
+      <news:publication_date>2027-01-01T15:00:00-05:00</news:publication_date>
+      <news:title>البحرية الأمريكية تؤجل زيارة السفينة المستشفى USNS Comfort إلى بنما، مشيرة إلى احتياجات تشغيلية متطورة</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/de/newsroom/navy-postpones-usns-comfort-panama-visit/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>de</news:language></news:publication>
+      <news:publication_date>2027-01-01T15:00:00-05:00</news:publication_date>
+      <news:title>Die Navy verschiebt den Besuch des Hospitalschiffs USNS Comfort in Panama und nennt sich entwickelnde operative Erfordernisse</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/fr/newsroom/navy-postpones-usns-comfort-panama-visit/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>fr</news:language></news:publication>
+      <news:publication_date>2027-01-01T15:00:00-05:00</news:publication_date>
+      <news:title>La Navy reporte la visite du navire-hôpital USNS Comfort au Panama, invoquant des besoins opérationnels évolutifs</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/ja/newsroom/navy-postpones-usns-comfort-panama-visit/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>ja</news:language></news:publication>
+      <news:publication_date>2027-01-01T15:00:00-05:00</news:publication_date>
+      <news:title>米海軍、病院船USNSコンフォートのパナマ訪問を延期、状況の変化に伴う運用上の必要を理由に挙げる</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://therubberduck.net/nl/newsroom/navy-postpones-usns-comfort-panama-visit/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>nl</news:language></news:publication>
+      <news:publication_date>2027-01-01T15:00:00-05:00</news:publication_date>
+      <news:title>Marine stelt bezoek van hospitaalschip USNS Comfort aan Panama uit vanwege veranderende operationele behoeften</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://therubberduck.net/newsroom/trump-calls-war-pornography-story-fake-news/</loc>
     <news:news>
       <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
