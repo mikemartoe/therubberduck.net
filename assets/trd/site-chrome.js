@@ -457,8 +457,21 @@
     s.setAttribute('data-trd-float-js', ''); s.setAttribute('data-trd-keep', '');
     (D.head || D.documentElement).appendChild(s);
   }
+  function loadUpdates() {
+    if (W.trdAppUpdate || D.querySelector('script[src*="/assets/trd/app-update.js"]')) return;
+    if (noUpdateArea()) return;
+    var s = D.createElement('script');
+    s.src = '/assets/trd/app-update.js?v=20270102up1';
+    s.defer = true;
+    s.setAttribute('data-trd-keep', '');
+    (D.head || D.documentElement).appendChild(s);
+  }
+  function noUpdateArea() {
+    return /^\/(swap-shop\/barter|intel|studio|api\/studio)(\/|$)/.test(location.pathname);
+  }
   function boot() {
     if (!D.body) return;
+    loadUpdates();
     addCss();
     bindMasthead();
     placeShare();
@@ -467,6 +480,7 @@
   }
   /* After the floating player swaps in another page, put the Share button back on it. */
   D.addEventListener('trdfloat:page', function () {
+    try { loadUpdates(); } catch (e) {}
     try { swap = /^\/swap-shop(\/|$)/.test(location.pathname); placeShare(); nudgeOnAir(); } catch (e) {}
   });
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot); else boot();

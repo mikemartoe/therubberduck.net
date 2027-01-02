@@ -4,7 +4,7 @@
      offline page is shown instead. Drop pages are never cached here.
    - Everything else goes straight to the network (normal HTTP caching).
    - Handles push alerts (new drops, daily Deltas digest). */
-var VERSION = 'trd-shell-20270102gttfreal8';
+var VERSION = 'trd-shell-20270102updatebutton1';
 var SHELL = [
   '/offline.html',
   '/assets/trd/pwa.css?v=20261230a',
@@ -21,7 +21,8 @@ function fetchRetry(req, n) {
 }
 
 var LAUNCH_TAG = '<script src="/assets/trd/app-launch.js?v=20261227b" defer data-trd-keep></script>';
-var CHROME_TAG = '<script src="/assets/trd/site-chrome.js?v=20270101fp3" defer data-trd-keep></script>';
+var CHROME_TAG = '<script src="/assets/trd/site-chrome.js?v=20270102up1" defer data-trd-keep></script>';
+var UPDATE_TAG = '<script src="/assets/trd/app-update.js?v=20270102up1" defer data-trd-keep></script>';
 /* separate installed apps and private areas that must not count main-app launches:
    the closed-beta Swap Shop & Exchange (/swap-shop/barter/, its own manifest) and /intel/ */
 function noLaunch(u) {
@@ -37,6 +38,7 @@ function injectChrome(res, pageUrl) {
       var i = lower.lastIndexOf('</body>');
       if (i === -1) return new Response(html, { status: res.status, statusText: res.statusText, headers: res.headers });
       var add = html.indexOf('site-chrome.js') !== -1 ? '' : CHROME_TAG + '\n';
+      if (html.indexOf('app-update.js') === -1) add += UPDATE_TAG + '\n';
       /* installed-app launch counts (Dec 27, 2026): every page gets the small launch script */
       if (lower.indexOf('app-launch.js') === -1 && !noLaunch(pageUrl || res.url)) add += LAUNCH_TAG + '\n';
       if (!add) return new Response(html, { status: res.status, statusText: res.statusText, headers: res.headers });
@@ -64,6 +66,10 @@ self.addEventListener('fetch', function (e) {
   /* Older page copies, including untouched proof pages, get the corrected share menu too. */
   /* Versioned files are cached for a long time. Older pages also get the scripts
      that include the floating mini player. */
+  if (url.origin === self.location.origin && url.pathname === '/assets/trd/site-chrome.js') {
+    if (url.search !== '?v=20270102up1') e.respondWith(fetch(url.pathname + '?v=20270102up1'));
+    return;
+  }
   if (url.origin === self.location.origin &&
       /^\/assets\/trd\/(site-chrome|duckpod|sitenav|signup-pop|home-page-v2-20261230|home-page-v2-locale-20261230)\.js$/.test(url.pathname) &&
       url.search !== '?v=20270101fp3') {
@@ -118,4 +124,22 @@ self.addEventListener('notificationclick', function (e) {
     for (var i = 0; i < list.length; i++) { if (list[i].url === target && 'focus' in list[i]) return list[i].focus(); }
     return self.clients.openWindow(target);
   }));
+});
+
+self.addEventListener('message', function (e) {
+  var d = e.data || {};
+  var type = typeof d === 'string' ? d : d.type;
+  var port = e.ports && e.ports[0];
+  if (type === 'SKIP_WAITING') {
+    e.waitUntil(self.skipWaiting());
+  } else if (type === 'TRD_VERSION') {
+    if (port) port.postMessage({ version: VERSION });
+  } else if (type === 'TRD_REBUILD_SHELL') {
+    /* Restore the small offline shell after a manual refresh. */
+    e.waitUntil(caches.open(VERSION).then(function (c) {
+      return c.addAll(SHELL.map(function (u) { return new Request(u, { cache: 'reload' }); }));
+    }).catch(function () {}).then(function () {
+      if (port) port.postMessage({ version: VERSION });
+    }));
+  }
 });
