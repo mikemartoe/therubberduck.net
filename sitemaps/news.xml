@@ -2,6 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://therubberduck.net/newsroom/trump-says-ayatollah-mojtaba-khamenei-is-dead/</loc>
+    <news:news>
+      <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2027-01-02T12:45:00-05:00</news:publication_date>
+      <news:title>trump says iran&#x27;s supreme leader mojtaba khamenei is dead</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://therubberduck.net/newsroom/trump-mar-a-lago-news-conference-iran-strikes/</loc>
     <news:news>
       <news:publication><news:name>The Rubber Duck</news:name><news:language>en</news:language></news:publication>

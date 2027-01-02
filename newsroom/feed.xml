@@ -6,8 +6,20 @@
     <atom:link href="https://therubberduck.net/newsroom/feed.xml" rel="self" type="application/rss+xml"/>
     <description>breaking news and a narrative tracker by the rubber duck. stories tracked as they break, with original news, commentary and dispatches.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 20:30:00 -0500</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 12:45:00 -0500</lastBuildDate>
     <image><url>https://therubberduck.net/favicon-192.png</url><title>THE SIGNAL | breaking news, a narrative tracker by The Rubber Duck</title><link>https://therubberduck.net/newsroom.html</link></image>
+    <item>
+      <title>trump says iran&#x27;s supreme leader mojtaba khamenei is dead</title>
+      <link>https://therubberduck.net/newsroom/trump-says-ayatollah-mojtaba-khamenei-is-dead/</link>
+      <guid isPermaLink="true">https://therubberduck.net/newsroom/trump-says-ayatollah-mojtaba-khamenei-is-dead/</guid>
+      <pubDate>Sat, 02 Jan 2027 12:45:00 -0500</pubDate>
+      <dc:date>2027-01-02T12:45:00-05:00</dc:date>
+      <atom:updated>2027-01-02T12:45:00-05:00</atom:updated>
+      <dc:creator>The Rubber Duck</dc:creator>
+      <category>news</category>
+      <description>at 12:29 PM ET on Saturday, Jan 2, 2027, President Trump posted on Truth Social: &quot;The Ayatollah, Mojtaba Khamenei, is dead, along with numerous of his highest ranking Generals.&quot;</description>
+      <enclosure url="https://therubberduck.net/newsroom/trump-says-ayatollah-mojtaba-khamenei-is-dead/hero.png?v=brk20270102a" type="image/png" length="389326"/>
+    </item>
     <item>
       <title>Trump announces a 9 a.m. Saturday news conference at Mar-a-Lago on the Iran strikes</title>
       <link>https://therubberduck.net/newsroom/trump-mar-a-lago-news-conference-iran-strikes/</link>
