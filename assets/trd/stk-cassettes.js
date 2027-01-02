@@ -93,8 +93,8 @@
           var ar=a.getBoundingClientRect(),cr=ctl.getBoundingClientRect();
           var sc=ctl.offsetWidth&&cr.width?cr.width/ctl.offsetWidth:1;
           var rtl=document.documentElement.dir==='rtl';
-          g.style.setProperty('--ctl-x',((ar.left+ar.width/2-cr.left)/sc-22)+'px');
-          g.style.setProperty('--ctl-y',((rtl?ar.top-cr.top:ar.bottom-cr.top)/sc+(rtl?4:-32))+'px');
+          g.style.setProperty('--ctl-x',((rtl?ar.left-cr.left:ar.right-cr.left)/sc+(rtl?6:-60))+'px');
+          g.style.setProperty('--ctl-y',((ar.top+ar.height/2-cr.top)/sc-15)+'px');
         }
         var up=g.querySelector('.up'),dn=g.querySelector('.dn'),nm=name(a);
         up.setAttribute('aria-label',fmt(C.moveUp,{name:nm,i:i+1,n:n}));
@@ -296,7 +296,7 @@
     var KEY='trd.stk.tip';if(lsGet(KEY))return;
     try{if(window.trdPod&&window.trdPod.state().started)return;}catch(e){}
     var shown=false,timer=0,x=tip.querySelector('.stk-tip-x');
-    function place(){var k=deck.querySelector('.deck-keys');if(!k)return;var kr=k.getBoundingClientRect(),br=bay.getBoundingClientRect();tip.style.top=Math.max(4,kr.top-br.top-tip.offsetHeight-14)+'px';}
+    function place(){var k=deck.querySelector('.deck-keys');if(!k)return;var kr=k.getBoundingClientRect(),br=bay.getBoundingClientRect();tip.style.top=Math.max(4,kr.top-br.top-tip.offsetHeight-(window.matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches?24:14))+'px';var pm=window.matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches;if(pm){tip.style.setProperty('--player-hint-x',((kr.left+kr.width/2-br.left))+'px');}else{tip.style.removeProperty('--player-hint-x');}}
     function hide(){
       if(!shown)return;shown=false;clearTimeout(timer);tip.classList.remove('on');deck.classList.remove('stk-glow');
       setTimeout(function(){tip.hidden=true;},520);
@@ -374,7 +374,7 @@
     function check(){try{if(window.trdPod&&window.trdPod.state().started)armed=false;}catch(e){}}
     check();
     if(!window.trdPod)document.addEventListener('DOMContentLoaded',check);
-    function place(){var k=deck.querySelector('.deck-keys');if(!k)return;var kr=k.getBoundingClientRect(),br=bay.getBoundingClientRect();tip.style.top=Math.max(4,kr.top-br.top-tip.offsetHeight-14)+'px';}
+    function place(){var k=deck.querySelector('.deck-keys');if(!k)return;var kr=k.getBoundingClientRect(),br=bay.getBoundingClientRect();tip.style.top=Math.max(4,kr.top-br.top-tip.offsetHeight-(window.matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches?24:14))+'px';var pm=window.matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches;if(pm){tip.style.setProperty('--player-hint-x',((kr.left+kr.width/2-br.left))+'px');}else{tip.style.removeProperty('--player-hint-x');}}
     function hide(){
       if(!shown)return;shown=false;clearTimeout(timer);tip.classList.remove('on');
       setTimeout(function(){if(!shown)tip.hidden=true;},520);
