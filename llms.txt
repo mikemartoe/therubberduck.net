@@ -88,6 +88,7 @@ The site presents source material and leaves interpretation to the reader. Q dro
 - [Videos and livestreams](https://therubberduck.net/watch/): 84 features, each with a summary and a link to Rumble
 - [X Spaces and shows](https://therubberduck.net/listen/): 81 Listening Room volumes, each with a written summary
 - [The Rubber Duck™ Podcast (RSS feed)](https://therubberduck.net/podcast.xml): X Spaces hosted by The Rubber Duck as a podcast feed with 5 episodes, in his own words; show notes, minutes and topics for each are linked from the Listening Room hub at /listen/
+  - [The Rubber Duck LIVE - Premiere - Friday, January 1, 2027](https://therubberduck.net/listen/TRD-20270101-001/): Jan 1, 2027, 54:00, podcast episode
   - [‼️REBOOT‼️ \[C\] before \[D\] - Drop #23 - Flynn Marker \[203\] = GO TIME! — December 31, 2026](https://therubberduck.net/listen/1aWrBbNmyKavRK/): Dec 31, 2026, 1:10:39
   - [\[C\] before \[D\] - Drop #23 - Flynn Marker \[203\] = GO TIME! — December 31, 2026](https://therubberduck.net/listen/1kERzoaRkAdzMN/): Dec 31, 2026, 2:29:58
   - [Rubber Duck Live — December 30, 2026](https://therubberduck.net/listen/1evrvBvQAXBpVl/): Dec 30, 2026, 3:01:40
