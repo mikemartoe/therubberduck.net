@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X post</title>
+<style>
+  html, body { margin: 0; background: #fff; }
+  .pad { padding: 8px; }
+</style>
+</head>
+<body>
+<div class="pad" id="mount"></div>
+<script>
+  const params = new URLSearchParams(location.search);
+  const id = params.get("id") || "";
+  const user = params.get("user") || "";
+  const mount = document.getElementById("mount");
+  if (id) {
+    mount.innerHTML = '<blockquote class="twitter-tweet"><a href="https://twitter.com/i/status/' + id + '"></a></blockquote>';
+  } else if (user) {
+    mount.innerHTML = '<a class="twitter-timeline" data-height="640" href="https://twitter.com/' + user + '">Posts by ' + user + '</a>';
+  }
+  const s = document.createElement("script");
+  s.src = "https://platform.twitter.com/widgets.js";
+  s.async = true;
+  document.body.appendChild(s);
+</script>
+</body>
+</html>

@@ -1022,8 +1022,46 @@ body > .trd-appnav a {
 }
 .src-viewer-bar button:hover,
 .src-viewer-bar button:focus-visible { background: #D0AF6C; color: #0C1020; }
+.src-viewer-ext {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: #E4C98A;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.src-viewer-ext:hover,
+.src-viewer-ext:focus-visible { background: rgba(208,175,108,.18); outline: none; }
 .src-viewer-body { position: relative; flex: 1 1 auto; min-height: 0; background: #0C1020; }
 .src-viewer-body iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+.src-reader {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  touch-action: pan-y;
+  padding: 16px 16px 22px;
+  background: #151B33;
+  color: #F6F1E4;
+}
+.src-reader-copy { margin: 0 0 8px; color: #E4C98A; font: 400 12px/1.3 "Barlow", sans-serif; }
+.src-reader h2 { margin: 0 0 10px; color: #E4C98A; font: 700 22px/1.25 "Barlow", sans-serif; }
+.src-reader p { margin: 0 0 12px; font: 400 15px/1.45 "Barlow", sans-serif; }
+.src-reader-embed { display: block; width: 100%; height: 460px; margin-top: 8px; border: 0; background: #fff; }
+.src-reader-video { margin: 8px 0 10px; background: #000; }
+.src-reader-video iframe,
+.src-reader-video video { display: block; width: 100%; max-height: 240px; aspect-ratio: 16 / 9; height: auto; border: 0; background: #000; object-fit: contain; }
+.src-reader-switch { display: flex; flex-direction: column; gap: 6px; }
+.src-reader-switch button {
+  text-align: left;
+  border: 1px solid #D0AF6C;
+  background: #1C2444;
+  color: #F6F1E4;
+  padding: 8px 10px;
+  font: 600 13px/1.3 "Barlow", sans-serif;
+  cursor: pointer;
+}
 .src-viewer-fallback {
   position: absolute;
   inset: 0;

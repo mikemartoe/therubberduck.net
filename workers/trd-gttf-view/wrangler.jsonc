@@ -1,0 +1,14 @@
+{
+  "name": "trd-gttf-view",
+  "main": "worker.js",
+  "compatibility_date": "2027-01-02",
+  "routes": [
+    { "pattern": "therubberduck.net/api/gttf-view*", "zone_name": "therubberduck.net" },
+    { "pattern": "www.therubberduck.net/api/gttf-view*", "zone_name": "therubberduck.net" }
+  ],
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+  }
+}
